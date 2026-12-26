@@ -1,0 +1,472 @@
+{
+ "twin": "amd-helios-rd121",
+ "basis": "Schneider Electric Reference Design 121 (greenfield, ANSI): four 3.75 MW IT powertrains in 4 makes 3, each a 5,000 A / 65 kA switchboard with three 1,250 kW Galaxy VXL UPS (5 minutes), and two 2 MW mechanical powertrains in 2N.",
+ "confirmed": "rack counts and power, powertrain count and ratings, 3 x 1,250 kW UPS per IT train with 5 minutes at rated load, 65 kA switchboards, 20,000 + 5,000 gal storage",
+ "tool": "pandapower 3.5.6",
+ "assumptions": {
+  "ups_efficiency": 0.97,
+  "it_power_factor": 0.99,
+  "mech_peak_kw": 1200.0,
+  "mech_power_factor": 0.9,
+  "mv_kv": 13.2,
+  "grid_fault_mva": 500.0,
+  "grid_rx": 0.1,
+  "transformer_vk_percent": {
+   "3.75": 6.5,
+   "2.0": 5.75
+  },
+  "transformer_vkr_percent": 1.0,
+  "generator_on_load_s": 60.0,
+  "chiller_restart_s": 180.0,
+  "notes": "Transformer ratings taken from the powertrain ratings. Mechanical peak of about 1.2 MW is derived from the datasheet's 11,614 kW total facility peak (San Francisco) less the 10,440 kW IT load. Storage is the two tanks combined (75.7 + 18.9 m3) over a weighted 11.6 K loop difference (12 K high-temperature, 10 K low-temperature)."
+ },
+ "cases": [
+  {
+   "case": "Normal",
+   "out": null,
+   "rack_kw": 246.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 2691,
+     "loading_pct": 73.7,
+     "lv_voltage_pu": 0.9849,
+     "loss_kw": 24.4
+    },
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 2691,
+     "loading_pct": 73.7,
+     "lv_voltage_pu": 0.9849,
+     "loss_kw": 24.4
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 2691,
+     "loading_pct": 73.7,
+     "lv_voltage_pu": 0.9849,
+     "loss_kw": 24.4
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 2691,
+     "loading_pct": 73.7,
+     "lv_voltage_pu": 0.9849,
+     "loss_kw": 24.4
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.0,
+     "load_kw": 600,
+     "loading_pct": 33.9,
+     "lv_voltage_pu": 0.9884,
+     "loss_kw": 4.5
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.0,
+     "load_kw": 600,
+     "loading_pct": 33.9,
+     "lv_voltage_pu": 0.9884,
+     "loss_kw": 4.5
+    }
+   ],
+   "grid_mw": 12.069,
+   "loss_kw": 106.6,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 2610,
+   "ups_loading_pct": 69.6,
+   "ride": 0
+  },
+  {
+   "case": "IT-A out",
+   "out": "IT-A",
+   "rack_kw": 246.0,
+   "trains": [
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 3588,
+     "loading_pct": 98.8,
+     "lv_voltage_pu": 0.9793,
+     "loss_kw": 40.6
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 3588,
+     "loading_pct": 98.8,
+     "lv_voltage_pu": 0.9793,
+     "loss_kw": 40.6
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 3588,
+     "loading_pct": 98.8,
+     "lv_voltage_pu": 0.9793,
+     "loss_kw": 40.6
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.0,
+     "load_kw": 600,
+     "loading_pct": 33.9,
+     "lv_voltage_pu": 0.9884,
+     "loss_kw": 4.5
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.0,
+     "load_kw": 600,
+     "loading_pct": 33.9,
+     "lv_voltage_pu": 0.9884,
+     "loss_kw": 4.5
+    }
+   ],
+   "grid_mw": 12.094,
+   "loss_kw": 130.8,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 3480,
+   "ups_loading_pct": 92.8,
+   "ride": 1
+  },
+  {
+   "case": "IT-B out",
+   "out": "IT-B",
+   "rack_kw": 246.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 3588,
+     "loading_pct": 98.8,
+     "lv_voltage_pu": 0.9793,
+     "loss_kw": 40.6
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 3588,
+     "loading_pct": 98.8,
+     "lv_voltage_pu": 0.9793,
+     "loss_kw": 40.6
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 3588,
+     "loading_pct": 98.8,
+     "lv_voltage_pu": 0.9793,
+     "loss_kw": 40.6
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.0,
+     "load_kw": 600,
+     "loading_pct": 33.9,
+     "lv_voltage_pu": 0.9884,
+     "loss_kw": 4.5
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.0,
+     "load_kw": 600,
+     "loading_pct": 33.9,
+     "lv_voltage_pu": 0.9884,
+     "loss_kw": 4.5
+    }
+   ],
+   "grid_mw": 12.094,
+   "loss_kw": 130.8,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 3480,
+   "ups_loading_pct": 92.8,
+   "ride": 1
+  },
+  {
+   "case": "IT-C out",
+   "out": "IT-C",
+   "rack_kw": 246.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 3588,
+     "loading_pct": 98.8,
+     "lv_voltage_pu": 0.9793,
+     "loss_kw": 40.6
+    },
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 3588,
+     "loading_pct": 98.8,
+     "lv_voltage_pu": 0.9793,
+     "loss_kw": 40.6
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 3588,
+     "loading_pct": 98.8,
+     "lv_voltage_pu": 0.9793,
+     "loss_kw": 40.6
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.0,
+     "load_kw": 600,
+     "loading_pct": 33.9,
+     "lv_voltage_pu": 0.9884,
+     "loss_kw": 4.5
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.0,
+     "load_kw": 600,
+     "loading_pct": 33.9,
+     "lv_voltage_pu": 0.9884,
+     "loss_kw": 4.5
+    }
+   ],
+   "grid_mw": 12.094,
+   "loss_kw": 130.8,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 3480,
+   "ups_loading_pct": 92.8,
+   "ride": 1
+  },
+  {
+   "case": "IT-D out",
+   "out": "IT-D",
+   "rack_kw": 246.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 3588,
+     "loading_pct": 98.8,
+     "lv_voltage_pu": 0.9793,
+     "loss_kw": 40.6
+    },
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 3588,
+     "loading_pct": 98.8,
+     "lv_voltage_pu": 0.9793,
+     "loss_kw": 40.6
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 3588,
+     "loading_pct": 98.8,
+     "lv_voltage_pu": 0.9793,
+     "loss_kw": 40.6
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.0,
+     "load_kw": 600,
+     "loading_pct": 33.9,
+     "lv_voltage_pu": 0.9884,
+     "loss_kw": 4.5
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.0,
+     "load_kw": 600,
+     "loading_pct": 33.9,
+     "lv_voltage_pu": 0.9884,
+     "loss_kw": 4.5
+    }
+   ],
+   "grid_mw": 12.094,
+   "loss_kw": 130.8,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 3480,
+   "ups_loading_pct": 92.8,
+   "ride": 1
+  },
+  {
+   "case": "MECH-A out",
+   "out": "MECH-A",
+   "rack_kw": 246.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 2691,
+     "loading_pct": 73.7,
+     "lv_voltage_pu": 0.9849,
+     "loss_kw": 24.4
+    },
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 2691,
+     "loading_pct": 73.7,
+     "lv_voltage_pu": 0.9849,
+     "loss_kw": 24.4
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 2691,
+     "loading_pct": 73.7,
+     "lv_voltage_pu": 0.9849,
+     "loss_kw": 24.4
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 2691,
+     "loading_pct": 73.7,
+     "lv_voltage_pu": 0.9849,
+     "loss_kw": 24.4
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.0,
+     "load_kw": 1200,
+     "loading_pct": 68.5,
+     "lv_voltage_pu": 0.9764,
+     "loss_kw": 11.5
+    }
+   ],
+   "grid_mw": 12.072,
+   "loss_kw": 109.1,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 2610,
+   "ups_loading_pct": 69.6,
+   "ride": 0
+  },
+  {
+   "case": "MECH-B out",
+   "out": "MECH-B",
+   "rack_kw": 246.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 2691,
+     "loading_pct": 73.7,
+     "lv_voltage_pu": 0.9849,
+     "loss_kw": 24.4
+    },
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 2691,
+     "loading_pct": 73.7,
+     "lv_voltage_pu": 0.9849,
+     "loss_kw": 24.4
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 2691,
+     "loading_pct": 73.7,
+     "lv_voltage_pu": 0.9849,
+     "loss_kw": 24.4
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 2691,
+     "loading_pct": 73.7,
+     "lv_voltage_pu": 0.9849,
+     "loss_kw": 24.4
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.0,
+     "load_kw": 1200,
+     "loading_pct": 68.5,
+     "lv_voltage_pu": 0.9764,
+     "loss_kw": 11.5
+    }
+   ],
+   "grid_mw": 12.072,
+   "loss_kw": 109.1,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 2610,
+   "ups_loading_pct": 69.6,
+   "ride": 0
+  }
+ ],
+ "fault": [
+  {
+   "it_transformer_vk_percent": 6.5,
+   "it_bus_ka": 67.4,
+   "mech_bus_ka": 42.3,
+   "rating_ka": 65.0,
+   "it_within_rating": false
+  },
+  {
+   "it_transformer_vk_percent": 5.75,
+   "it_bus_ka": 74.8,
+   "mech_bus_ka": 42.3,
+   "rating_ka": 65.0,
+   "it_within_rating": false
+  }
+ ],
+ "ride_through": [
+  {
+   "case": "Normal",
+   "ups_output_kw_per_train": 2610,
+   "battery_kwh_per_train": 312,
+   "battery_runtime_min": 7.2,
+   "battery_used_pct": 13.9,
+   "tank_kwh_thermal": 1276,
+   "tank_runtime_min": 7.3,
+   "time_without_chillers_min": 4.0,
+   "tank_margin_min": 3.3
+  },
+  {
+   "case": "One IT train out",
+   "ups_output_kw_per_train": 3480,
+   "battery_kwh_per_train": 312,
+   "battery_runtime_min": 5.4,
+   "battery_used_pct": 18.6,
+   "tank_kwh_thermal": 1276,
+   "tank_runtime_min": 7.3,
+   "time_without_chillers_min": 4.0,
+   "tank_margin_min": 3.3
+  }
+ ],
+ "groups": {
+  "IT-A": "IT powertrain A",
+  "IT-B": "IT powertrain B",
+  "IT-C": "IT powertrain C",
+  "IT-D": "IT powertrain D",
+  "MECH-A": "Mechanical powertrain A",
+  "MECH-B": "Mechanical powertrain B"
+ },
+ "assumptions_text": "13.2 kV supply, 500 MVA grid fault level, transformer impedance 6.5% (3.75 MVA), 5.75% (2 MVA), 1.2 MW mechanical peak, 97% UPS efficiency, generators on load in 60 s, chillers back 180 s later. Transformer ratings taken from the powertrain ratings. Mechanical peak of about 1.2 MW is derived from the datasheet's 11,614 kW total facility peak (San Francisco) less the 10,440 kW IT load. Storage is the two tanks combined (75.7 + 18.9 m3) over a weighted 11.6 K loop difference (12 K high-temperature, 10 K low-temperature).",
+ "timeline": [
+  {
+   "t_s": 0,
+   "event": "Utility lost. UPS batteries carry the IT load. Chillers stop."
+  },
+  {
+   "t_s": 60.0,
+   "event": "Generators on load (assumed). UPS batteries stop discharging."
+  },
+  {
+   "t_s": 240.0,
+   "event": "Chillers back at capacity (assumed)."
+  },
+  {
+   "t_s": 300.0,
+   "event": "Rated limit of the UPS batteries (5 minutes)."
+  }
+ ],
+ "note": "Screening study. Inputs under 'assumptions' are not from the reference design. Battery runtime is on an energy basis from 5 minutes at 3,750 kW per train. Tank runtime uses the full 94.6 m3 over a 11.6 K loop temperature difference against the whole IT load."
+}

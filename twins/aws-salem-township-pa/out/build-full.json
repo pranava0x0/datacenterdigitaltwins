@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "catalog_entry": {
+    "id": "aws-salem-township-pa",
+    "title": "AWS at Talen Susquehanna, Salem Township PA: a real site, estimated",
+    "viewer_title": "AWS Salem Township PA (Susquehanna): real site, estimated",
+    "description": "The AWS building next to the Susquehanna nuclear plant, roof fans at the Great Oak density and 109 permitted diesel generators. The Nautilus bitcoin mine next door is not modelled.",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  "through": "full",
+  "python": "3.14.2 (main, Jan 14 2026, 23:37:46) [Clang 21.1.4 ]",
+  "evidence": "legacy-unmigrated",
+  "inputs": {
+    "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
+    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
+    "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
+    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
+    "tools/realsite.py": "e366101d00d0365c04438c5fbf3ec91f7352dba043b9455e529debd1cf3a6a0b",
+    "tools/site_check.py": "427e32598eb8bb0d220970ec1272182f68c4ff0d4e175270bf3da2f5bc7efb39",
+    "tools/twin_catalog.py": "489b4c334b4628696e3bdba17cbc348133b4956363a48410f661ab8ae09e4d30",
+    "tools/twinlib.py": "d84c3458f3d3a457818126a89cc0a0042c62c53427f7b584e4e6e5de8b3fe492",
+    "tools/validate_data.py": "39a82f9eff6f84dae440adfd3b976fb8ba3310da3469aaf66e6ab3f94d5b70aa",
+    "twins/aws-salem-township-pa/osm_geom.json": "84f40346ba4fb1b9a774cbfd7a85198d46077d6dabc3cc14948dc600081bbc44",
+    "twins/aws-salem-township-pa/site.json": "8a9e05ee690b597f18002851c2c483faf7190136e1796b0d366ff923dbfc5453"
+  },
+  "outputs": {
+    "data/noise-aws-salem-township-pa.js": "d5f7a1537b997cd6571c4d68986d5cc0f7bf454db38d3367c4f5e4f81303787e",
+    "twins/aws-salem-township-pa/noise.json": "acc9614daffadc371b7ac87fe7d3927304832301043c806d9cdef799fd2d201d",
+    "twins/aws-salem-township-pa/out/aws-salem-township-pa.glb": "ec6841c3373384939f072b6f9b074c711effb3850d1e18365a8ac7b1cf9d6f44",
+    "twins/aws-salem-township-pa/out/aws-salem-township-pa.usda": "b1490921207a206f0df85581c3077b63252d766fe9fdacde8b752cf9a2b330f1",
+    "twins/aws-salem-township-pa/out/parts.csv": "329d9ee162ab2b21480a0acbd42bd1a9a1e11c71883e3ecd9694522746c74f35",
+    "twins/aws-salem-township-pa/out/scene.js": "98bfa406c572cd7a72eb05d096585206de2d14e8baf8dd85d79a906f34c065e6"
+  },
+  "steps": [
+    [
+      "geometry",
+      "tools/realsite.py",
+      "build",
+      "aws-salem-township-pa"
+    ],
+    [
+      "noise",
+      "tools/noise.py",
+      "aws-salem-township-pa"
+    ],
+    [
+      "site-check",
+      "tools/site_check.py",
+      "aws-salem-township-pa"
+    ],
+    [
+      "data-check",
+      "tools/validate_data.py"
+    ],
+    [
+      "page-scripts",
+      "tools/check_scripts.py",
+      "."
+    ]
+  ]
+}

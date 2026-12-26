@@ -1,0 +1,676 @@
+{
+ "bom_updates": [
+  {
+   "id": "b300-gpu-module",
+   "set": {
+    "kind": "rollup",
+    "note": "Qty confirmed (Lenovo). Price per GPU module: list 40-50k and street ~53k per reseller blogs; Data Gravity implies ~3.4M/72 = ~47k inside a rack. No official NVIDIA list price. This price CONTAINS the compute dies, CoWoS-L packaging, 8 HBM3E stacks, ABF substrate and final test; those lines are its children and must never be added to it. Grace CPU and LPDDR5X are not inside it."
+   },
+   "reason": "Memory and packaging were double counted: the HBM line (8.3-11.1M per hall), CoWoS line and ABF substrate line were all kind=part alongside a GPU price that already includes them. Marking the module as a rollup over its chip-level children removes the double count."
+  },
+  {
+   "id": "cowos-l-packaging",
+   "set": {
+    "unit_cost_usd_low": 1250,
+    "unit_cost_usd_high": 1700,
+    "confidence": "estimate",
+    "source_urls": [
+     "https://epoch.ai/data-insights/b200-cost-breakdown"
+    ],
+    "note": "Epoch AI B200 cost model: CoWoS-L advanced packaging 1,000-1,200 per B200 plus a separate packaging-yield-loss item of 430-1,700; Epoch assumes a 25-40% packaging premium for Blackwell Ultra. 1,000 x 1.25 = 1,250 and 1,200 x 1.4 = 1,680 (rounded to 1,700); yield loss excluded. Inside the GPU module price; never add to it. TSMC does the CoWoS-L interposer (CoW) step; ASE/SPIL and Amkor are reported only as back-end (oS) partners, not second sources for CoWoS-L itself (industry knowledge, not verified)."
+   },
+   "reason": "The previous 50-90 USD per GPU was an order of magnitude too low (Epoch puts B200 CoWoS-L at 1,000-1,200, about 17% of chip cost); the 'Silicon Analysts' snippet appears to have been misread."
+  },
+  {
+   "id": "hbm3e-12hi-stack",
+   "set": {
+    "unit_cost_usd_low": 400,
+    "unit_cost_usd_high": 612,
+    "confidence": "reported",
+    "source_urls": [
+     "https://epoch.ai/data-insights/b200-cost-breakdown",
+     "https://www.trendforce.com/news/2025/12/24/news-samsung-sk-hynix-reportedly-plan-20-hbm3e-price-hike-for-2026/",
+     "https://siliconanalysts.com/data/hbm-pricing"
+    ],
+    "note": "Qty = 72 GPUs x 8 stacks (288 GB / 36 GB). Low 400 = top of the 300-400 LTA range after the reported ~20% 2026 HBM3E price rise (~11/GB). High 612 = Epoch AI's 17 USD/GB upper bound x 36 GB (Epoch models 14-17/GB for B200 HBM3E). Per GPU: 3.2-4.9k, 8-11% of the module price. Inside the GPU module price; never add to it. The ~2,100 spot figure (Sep 2026, secondary) is not used."
+   },
+   "reason": "300-400 per 36 GB stack (8-11 USD/GB) sat below Epoch's 14-17 USD/GB for HBM3E; raised the range and tied it explicitly to the GPU module rollup."
+  },
+  {
+   "id": "abf-package-substrate",
+   "set": {
+    "note": "Morgan Stanley: GB300 ABF substrate ~11,200 USD per rack (~155/GPU); Rubin GPU substrate ~100 to ~200. Inside the GPU module price; never add to it. Supplier names from industry knowledge, not in the article."
+   },
+   "reason": "Clarify that the substrate is a child of the GPU module rollup, not an additive part."
+  },
+  {
+   "id": "compute-tray-cooling-kit",
+   "set": {
+    "unit_cost_usd_high": 3154,
+    "note": "Low: Morgan Stanley 2,660 per compute tray (x18 = 47,880), via press summaries. High: (64,600 rack cooling excl. side CDU - 7,830 switch-tray content) / 18 = 3,154, so compute + switch tray lines never exceed the 64.6k rollup. The two MS totals (49,860 vs 64,600) still conflict; basis unresolved. Supplier names from industry knowledge."
+   },
+   "reason": "The old high (3,590 = 64,600/18) already included switch trays, so adding the separate switch-tray line exceeded the in-rack cooling rollup."
+  },
+  {
+   "id": "bluefield-3-dpu",
+   "set": {
+    "confidence": "estimate",
+    "note": "1 per compute tray (Lenovo; quantity confirmed). Price is reseller snippets of mixed models; the model used in GB300 is unconfirmed."
+   },
+   "reason": "Confidence must describe the price when one is given; the price is a reseller estimate, so 'confirmed' was wrong."
+  },
+  {
+   "id": "rack-mgmt-nodes",
+   "set": {
+    "qty_basis": "per hall",
+    "note": "NVIDIA's NVL72 AI-factory reference architecture lists 12 management nodes for the cluster, not per rack (12 per rack would be 576 servers for 48 racks). Treated as 12 per hall; scaling with cluster size not verified. No price."
+   },
+   "reason": "Quantity basis was per rack, which multiplies a cluster-level count by 48."
+  },
+  {
+   "id": "quantum-x800-q3400",
+   "set": {
+    "unit_cost_usd_low": 93182,
+    "unit_cost_usd_high": 153900,
+    "confidence": "estimate",
+    "source_urls": [
+     "https://www.globalsources.com/Server/Infiniband-Switch-1228443812p.htm",
+     "https://serverorbit.com/nvidia-920-9b36f-00rx-8s0-quantum-3-based-xdr-infiniband-72-osfp-ports-switch/",
+     "https://octopart.com/part/nvidia/920-9B36F-00RX-8S0",
+     "https://marketplace-admin.uvation.com/nvidia-quantum-x800-q3400-ra-144-port-800g-infiniband-switch.html"
+    ],
+    "note": "Qty check: 48 racks x 72 ConnectX-8 = 3,456 x 800G endpoints; 2-tier non-blocking fat tree on 144-port switches = 48 leaf (72 down / 72 up) + 24 spine (3,456 uplinks / 144) = 72. Arithmetic holds. Price: reseller listings for 920-9B36F-00RX-8S0 range ~93k (Global Sources) to 153.9k list (ServerOrbit; shown at 114k); Naddod 107k, Octopart 128k. Search-result snippets, not opened; no NVIDIA list price. A storage/north-south fabric is not counted."
+   },
+   "reason": "One listing (107k) replaced by the observed reseller range; quantity re-derived and confirmed."
+  },
+  {
+   "id": "spectrum-x-ethernet",
+   "set": {
+    "kind": "option",
+    "unit_cost_usd_low": 69548.99,
+    "note": "Alternative scale-out fabric to Quantum-X800; not used in this hall. Priced on SN5600 (64-port 800GbE): low 69,549 (Central Computer snippet), high 87,125 (Avendor stated list). The 55,250 Uvation figure appears to describe a different 64x400G 1U product and is dropped."
+   },
+   "reason": "It is an alternative (qty null), so kind should be option; the low price came from a listing that matches a different product."
+  },
+  {
+   "id": "osfp-800g-transceiver",
+   "set": {
+    "name": "800G single-port OSFP transceivers, ConnectX-8 NIC side (DR4/SR4 class)",
+    "qty": 3456,
+    "qty_basis": "per hall",
+    "note": "Qty = one module per ConnectX-8 NIC (48 racks x 72). The old 13,824 counted 800G port-ends (6,912 links x 2), but Quantum-X800 cages take twin-port 2x800G modules, so switch-side ends are 5,184 separate modules (see osfp-1p6t-transceiver). Price is reseller retail; an unverified aggregator puts hyperscale ASP near 400 for 800G, so volume pricing could be far lower. Supplier roles from industry knowledge."
+   },
+   "reason": "13,824 transceivers was a port-end count, not a module count; total modules are 3,456 NIC-side + 5,184 switch-side twin-port = 8,640."
+  },
+  {
+   "id": "osfp-1p6t-transceiver",
+   "set": {
+    "name": "1.6T twin-port (2x800G) OSFP transceivers, Quantum-X800 switch side",
+    "qty": 5184,
+    "qty_basis": "per hall",
+    "kind": "part",
+    "note": "Qty = 3,456 leaf-down + 3,456 leaf-up + 3,456 spine ports at 800G = 10,368 ports / 2 ports per twin-port module = 5,184. Price is the Naddod storefront range (snippet); an unverified aggregator puts 1.6T ASP at 700-800, so volume pricing could be lower. Yole: InnoLight ~50-60% of 1.6T in 2026 (not verified here)."
+   },
+   "reason": "Switch-side optics for Quantum-X800 are twin-port modules; this line now carries them instead of being an unused option."
+  },
+  {
+   "id": "cdu-inrow-1350kw",
+   "set": {
+    "note": "Qty 9 = 3 pods x (2 duty + 1 standby), from the twin. Price derived: 32k per 250 kW in-rack CDU (Data Gravity) = ~128/kW x ~1,350 kW = ~173k (low); high 2x for redundant pumps (judgment). No published price for MW-class CDUs (Vertiv lists models to 2,300 kW)."
+   },
+   "reason": "The old note derived 7 CDUs (6+1), contradicting the qty of 9 and the name."
+  },
+  {
+   "id": "chiller-air-cooled-3mw",
+   "set": {
+    "unit_cost_usd_low": 256,
+    "unit_cost_usd_high": 398,
+    "note": "Qty 9 = 6 high-temperature + 3 low-temperature (estimated sizes, ~9,900 kW total), from the twin. Price is equipment only, so pumps, piping and tanks stay on their own lines: Terrapin Critical Group (consultant blog, snippet) gives air-cooled chiller equipment at 900-1,400 USD/ton = 256-398 USD/kW at 3.517 kW/ton. The same source's installed-plant figure (2,200-3,600/ton = 626-1,024/kW) is not used because it overlaps the pump, piping and tank lines and the mechanical benchmark. Verify against bids."
+   },
+   "reason": "The old installed-plant rate double counted pumps and piping that have their own lines, and the note still described a 3+1 chiller plant."
+  },
+  {
+   "id": "diesel-gensets-2p5mw",
+   "set": {
+    "name": "Diesel standby generator (4 x 3 MW IT, 2 x 2 MW mechanical; 16 MW total)",
+    "unit_cost_usd_low": null,
+    "unit_cost_usd_high": null,
+    "confidence": "estimate",
+    "note": "Qty 6 from the twin: 4 x 3 MW + 2 x 2 MW = 16 MW. Price set to null: the old 900-1,300/kW hardware and 1,400-1,800/kW installed figures are gas reciprocating-engine (ICE) benchmarks, not diesel standby. Judgment only: 500-1,000/kW for diesel standby sets with enclosure (~8-16M for 16 MW), unsourced. Lead times 52-104 weeks (Terrapin, enki; secondary). Prices reportedly up ~45% since 2021."
+   },
+   "reason": "The price came from a gas-engine benchmark applied to diesel standby sets and to a 2.5 MW unit size the design does not use; no better source found."
+  },
+  {
+   "id": "padmount-transformers",
+   "set": {
+    "note": "Qty 6 from the twin: 4 x 3 MVA (IT) + 2 x 2.5 MVA (mechanical) = 17 MVA. Price: surplus-marketplace asking prices for 2,500 kVA pad-mount units with 480Y/277 secondary (snippets): Westinghouse/Onan 57,500 = 23,000/MVA; Prolec GE 2024 new-surplus 89,500 = 35,800/MVA. Other listings ran 8-11k/MVA (used or sold). Not manufacturer quotes; new 3 MVA units bought to order may cost more."
+   },
+   "reason": "Notes said 'No price', 'sized to 10 MW' and '8 per hall', contradicting the price and qty 6."
+  },
+  {
+   "id": "busway-tapoff",
+   "set": {
+    "note": "Qty: one run per rack row segment (24 runs, ~259 m), 8 tap-offs per rack = ~384 tap-off boxes (not priced). Price is for 400 A plug-in busway applied to 800 A runs, so it likely understates material; distributor list prices also exceed contract prices. Installation excluded."
+   },
+   "reason": "Note said 'No price' while a price was set; flagged the 400 A vs 800 A mismatch."
+  },
+  {
+   "id": "fire-suppression",
+   "set": {
+    "note": "Priced per sq ft of the 37,178 sq ft building (clean agent, Buildermuse snippet). Pre-action sprinkler scope not added."
+   },
+   "reason": "Note said 'No price' while a price was set."
+  },
+  {
+   "id": "building-shell-core",
+   "set": {
+    "qty": 37178,
+    "qty_basis": "sq ft per hall",
+    "note": "Qty is gross building area (3,454 m2 = 37,178 sq ft). Shell and core only, 250-400/sq ft (Buildermuse snippet). Epoch's 'buildings ~7.6M/MW' is a campus-scale figure that includes fit-out and would overstate this dense hall (~200 W/sq ft)."
+   },
+   "reason": "qty was 6.8 (MW) while the price unit is per sq ft."
+  }
+ ],
+ "bom_remove": [],
+ "bom_add": [],
+ "sc_node_updates": [
+  {
+   "id": "gallium",
+   "set": {
+    "countries": [
+     {"country": "China", "share_pct": 99, "stage": "refining"}
+    ],
+    "chokepoint_note": "China produced 99% of primary gallium in 2024 (USGS). Export licensing since Aug 2023; the Dec 2024 US-specific ban is suspended only until 27 Nov 2026.",
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china",
+     "https://compoundsemiconductor.net/article/122926/China_suspends_US_export_ban_on_Ga_and_Ge_and_Sb"
+    ]
+   },
+   "reason": "Share confirmed at 99% (USGS China page, 2024); ban was suspended to 27 Nov 2026, not lifted."
+  },
+  {
+   "id": "germanium",
+   "set": {
+    "countries": [
+     {"country": "China", "share_pct": 60, "stage": "refining"}
+    ],
+    "chokepoint_note": "China held nearly 60% of refined germanium in 2023 (Project Blue via Mining.com); other estimates run 68-83%. Export licensing since Aug 2023; US ban suspended until 27 Nov 2026.",
+    "confidence": "reported",
+    "source_urls": [
+     "https://compoundsemiconductor.net/article/122926/China_suspends_US_export_ban_on_Ga_and_Ge_and_Sb"
+    ]
+   },
+   "reason": "USGS withholds country data; 60% is the sourced lower bound; export controls in force."
+  },
+  {
+   "id": "tungsten",
+   "set": {
+    "countries": [
+     {"country": "China", "share_pct": 82, "stage": "mining"}
+    ],
+    "chokepoint_note": "China mined ~82% of tungsten in 2024 (USGS est.); export controls since Feb 2025 (not re-checked here).",
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china"
+    ]
+   },
+   "reason": "Share updated from 80 to 82 per USGS China page."
+  },
+  {
+   "id": "rare-earth-ore",
+   "set": {
+    "countries": [
+     {"country": "China", "share_pct": 71, "stage": "mining"}
+    ],
+    "chokepoint": false,
+    "chokepoint_note": null,
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china"
+    ]
+   },
+   "reason": "Share 71% (USGS 2024 est.). Unflagged: the binding stage is separation (87%+) and magnets (94%), which stay flagged."
+  },
+  {
+   "id": "ndpr-oxide-metal",
+   "set": {
+    "countries": [
+     {"country": "China", "share_pct": 87, "stage": "refining"}
+    ],
+    "chokepoint_note": "China does 87% of rare-earth processing (USGS); IEA puts separation at ~91%. Heavy rare earths export-licensed since Apr 2025.",
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china",
+     "https://www.iea.org/reports/rare-earth-elements/executive-summary"
+    ]
+   },
+   "reason": "USGS gives 87% processing; IEA 91% kept as the upper figure (IEA page returned 403 on fetch)."
+  },
+  {
+   "id": "ndfeb-magnets",
+   "set": {
+    "confidence": "reported"
+   },
+   "reason": "IEA 94% figure could not be re-opened (403); kept as reported, flag retained (China >60% plus export licensing)."
+  },
+  {
+   "id": "graphite",
+   "set": {
+    "countries": [
+     {"country": "China", "share_pct": 82, "stage": "mining"}
+    ],
+    "chokepoint_note": "China mined 82% of natural graphite in 2024 (USGS) and dominates anode processing; export licences since Dec 2023.",
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china"
+    ]
+   },
+   "reason": "Share updated from 77 to 82 per USGS China page."
+  },
+  {
+   "id": "cobalt",
+   "set": {
+    "countries": [
+     {"country": "DR Congo", "share_pct": 70, "stage": "mining"}
+    ],
+    "chokepoint_note": "DR Congo mines more than 70% of cobalt (USGS via Fastmarkets; ~73% in 2025 per secondary summaries). Export ban Feb-Oct 2025, then quotas to end-2027: 87,000 t contained cobalt for 2026 plus a 9,600 t discretionary strategic quota.",
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.fastmarkets.com/insights/drc-may-reduce-cobalt-quota-if-market-needs-rebalancing-arecoms-says-exclusive/"
+    ]
+   },
+   "reason": "Share stated as 'more than 70%' by the source; quota regime replaces the ban described in the old note."
+  },
+  {
+   "id": "indium",
+   "set": {
+    "countries": [
+     {"country": "China", "share_pct": 70, "stage": "refining"}
+    ],
+    "chokepoint_note": "China refined 70% of indium in 2024 (USGS); indium was among the metals China placed under export control in Feb 2025 (not re-checked here). Needed for InP lasers and indium TIM.",
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china"
+    ]
+   },
+   "reason": "70% confirmed by USGS; flag kept on concentration plus export controls."
+  },
+  {
+   "id": "helium",
+   "set": {
+    "chokepoint": false,
+    "chokepoint_note": null,
+    "confidence": "reported",
+    "source_urls": [
+     "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-helium.pdf"
+    ]
+   },
+   "reason": "USGS MCS 2025 table (via search; PDF returned 403): US ~81 and Qatar ~64 of ~190 million m3, so 43% / 33% stand. No single country above 60% and no export controls: fails the test."
+  },
+  {
+   "id": "fluorspar",
+   "set": {
+    "chokepoint": false,
+    "chokepoint_note": null,
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china"
+    ]
+   },
+   "reason": "China 58% (USGS 2024 est.) confirmed; below the ~60% test and no export controls on fluorspar itself."
+  },
+  {
+   "id": "quartz-hp",
+   "set": {
+    "chokepoint_note": "Spruce Pine, NC supplies roughly 70-90% of high-purity quartz for semiconductor crucibles from two operators (Sibelco, The Quartz Corp); Hurricane Helene halted it in Sep 2024.",
+    "confidence": "reported",
+    "source_urls": [
+     "https://ceramics.org/ceramic-tech-today/strategic-silica-sourcing"
+    ]
+   },
+   "reason": "70-90% range sourced (American Ceramic Society); 80% point value kept. A July 2026 report of The Quartz Corp closing its plant was not verified."
+  },
+  {
+   "id": "cu-cathode-rod",
+   "set": {
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china"
+    ]
+   },
+   "reason": "China 45% of refined copper confirmed by USGS; value unchanged, not a chokepoint."
+  },
+  {
+   "id": "aluminium",
+   "set": {
+    "countries": [
+     {"country": "China", "share_pct": 60, "stage": "refining"}
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china"
+    ]
+   },
+   "reason": "USGS: China 60% of smelted aluminium (2024). Not flagged: many non-Chinese sources and no export controls."
+  },
+  {
+   "id": "structural-steel",
+   "set": {
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china"
+    ]
+   },
+   "reason": "China 54% of raw steel confirmed by USGS; value unchanged."
+  },
+  {
+   "id": "polysilicon",
+   "set": {
+    "countries": [
+     {"country": "China", "share_pct": 94, "stage": "manufacturing"}
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china"
+    ]
+   },
+   "reason": "USGS gives China 94% of polysilicon capacity, all grades (mostly solar). Electronic-grade supply is led by Wacker, Hemlock and Tokuyama (estimate), so the node stays unflagged."
+  },
+  {
+   "id": "goes-steel",
+   "set": {
+    "countries": [
+     {"country": "China", "share_pct": 56, "stage": "manufacturing"}
+    ],
+    "chokepoint": false,
+    "chokepoint_note": null,
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.fastmarkets.com/insights/electrical-steel-now-chinas-star-product-amid-global-decarbonization-drive/",
+     "https://powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/"
+    ]
+   },
+   "reason": "China made 2.65 Mt GOES in 2023 (Fastmarkets); a 56% share is quoted elsewhere by Fastmarkets (not opened). Below 60%, several non-US producers; the transformer lead-time risk is carried by the transformer node."
+  },
+  {
+   "id": "wafer-300mm",
+   "set": {
+    "chokepoint": false,
+    "chokepoint_note": null
+   },
+   "reason": "Company shares (28/25/15/12/11) appear only in an unreliable industry report; five suppliers, Japan ~53%, no export controls. Fails the test."
+  },
+  {
+   "id": "asml-euv",
+   "set": {
+    "countries": [
+     {"country": "Netherlands", "share_pct": 100, "stage": "manufacturing"}
+    ],
+    "chokepoint_note": "ASML is the only EUV scanner maker ('unique to ASML'); Dutch and US export controls bar sales to China.",
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.asml.com/en/products/euv-lithography-systems"
+    ]
+   },
+   "reason": "Sole supplier confirmed on ASML's own page."
+  },
+  {
+   "id": "cowos-l-packaging",
+   "set": {
+    "countries": [
+     {"country": "Taiwan", "share_pct": 90, "stage": "manufacturing"}
+    ],
+    "chokepoint_note": "TSMC alone does the CoWoS-L front end; 2026 capacity 120-140k wafers/month with OSATs adding 50-60k for back-end steps. Supply-demand gap ~20%, seen narrowing to ~10% by end-2026.",
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands"
+    ]
+   },
+   "reason": "Capacity and gap sourced (TrendForce, June 2026). Taiwan share is an estimate from TSMC's site footprint."
+  },
+  {
+   "id": "hbm3e-12hi-stack",
+   "set": {
+    "companies": [
+     {"name": "SK hynix", "hq": "South Korea", "share_pct": 57, "ticker": "000660.KS"},
+     {"name": "Samsung", "hq": "South Korea", "share_pct": 22, "ticker": "005930.KS"},
+     {"name": "Micron", "hq": "US", "share_pct": 21, "ticker": "MU"}
+    ],
+    "countries": [
+     {"country": "South Korea", "share_pct": 79, "stage": "manufacturing"}
+    ],
+    "chokepoint_note": "Three qualified suppliers; Q3 2025 HBM sales share SK hynix 57%, Samsung 22%, Micron 21% (Counterpoint). Korean firms ~79%. US export controls cover HBM sales to China.",
+    "confidence": "reported",
+    "source_urls": [
+     "https://marklapedus.substack.com/p/sk-hynix-lead-shrinks-in-dram-hbm"
+    ]
+   },
+   "reason": "Company shares sourced (Counterpoint via Semiecosystem, Dec 2025); country share derived from company HQs (Micron fabs HBM outside Korea)."
+  },
+  {
+   "id": "t-glass-cloth",
+   "set": {
+    "chokepoint_note": "Nittobo has a near-monopoly on production-grade T-glass (TrendForce); search reports put its share at ~70-90%. Shortage expected through 2026, with tripled capacity not due until about 2027.",
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.trendforce.com/news/2025/11/24/news-what-is-glass-fiber-fabric-and-why-is-t-glass-critical-for-ai-servers-a-deep-dive/"
+    ]
+   },
+   "reason": "Near-monopoly confirmed in an opened TrendForce article; percentage range from snippets only."
+  },
+  {
+   "id": "battery-cells",
+   "set": {
+    "countries": [
+     {"country": "China", "share_pct": 80, "stage": "manufacturing"}
+    ],
+    "chokepoint_note": "China made 80% of battery cells in 2024 (IEA via electrive); US tariffs and FEOC rules constrain UPS and BESS sourcing.",
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.electrive.com/2025/06/03/iea-report-dimensions-and-trends-of-the-global-battery-market"
+    ]
+   },
+   "reason": "Share updated from 75 to 80 (IEA 2024)."
+  },
+  {
+   "id": "battery-cathode",
+   "set": {
+    "chokepoint": false,
+    "chokepoint_note": null,
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.electrive.com/2025/06/03/iea-report-dimensions-and-trends-of-the-global-battery-market"
+    ]
+   },
+   "reason": "China ~85% confirmed (IEA via electrive), but the same concentration is carried by the flagged battery-cells node; flag only where it binds for this hall."
+  },
+  {
+   "id": "battery-anode",
+   "set": {
+    "countries": [
+     {"country": "China", "share_pct": 90, "stage": "manufacturing"}
+    ],
+    "chokepoint": false,
+    "chokepoint_note": null,
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.electrive.com/2025/06/03/iea-report-dimensions-and-trends-of-the-global-battery-market"
+    ]
+   },
+   "reason": "IEA says 'over 90%'; concentration is carried by the flagged graphite and battery-cells nodes."
+  },
+  {
+   "id": "diesel-gensets-2p5mw",
+   "set": {
+    "name": "Diesel standby gensets (2-3 MW)",
+    "chokepoint": true,
+    "chokepoint_note": "Lead times for 2-3 MW standby sets of 52-104 weeks; the hall cannot be energised for critical load without them.",
+    "lead_time": "52-104 weeks (Terrapin 2026; enki), secondary sources",
+    "confidence": "reported",
+    "source_urls": [
+     "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+     "https://enkiai.com/data-center/backup-generators-hyperscale-market/"
+    ]
+   },
+   "reason": "Newly flagged: meets the lead-time test and, unlike the turbine option, sits in the reference design."
+  },
+  {
+   "id": "mv-switchgear-15kv",
+   "set": {
+    "chokepoint_note": "15 kV switchgear lead times of 52-80 weeks (38 kV: 78-104 weeks).",
+    "lead_time": "52-80 weeks (15 kV), Terrapin 2026",
+    "confidence": "reported",
+    "source_urls": [
+     "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026"
+    ]
+   },
+   "reason": "Flag retained on the lead-time test; lead time moved into the lead_time field with its source."
+  },
+  {"id": "copper-foil", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "No share data; several Japanese/Taiwanese makers. Fails the test on available evidence."},
+  {"id": "quartz-crucible", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Inherits the Spruce Pine constraint, which stays flagged on quartz-hp; several crucible makers."},
+  {"id": "photoresist", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Japan ~90% is an unverified estimate and the risk is upstream of the flagged TSMC/ASML nodes."},
+  {"id": "euv-blank-pellicle", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Share unverified; constraint is captured at the flagged EUV and TSMC nodes."},
+  {"id": "compound-substrates", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Inherits gallium/indium/germanium concentration, which stays flagged upstream; at least three substrate makers."},
+  {"id": "emc-underfill", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Japan 75% unverified; several qualified makers."},
+  {"id": "superalloy-ingot", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Feeds only the optional gas turbine, whose lead time stays flagged; four or more melters."},
+  {"id": "hbm-bonders", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Three or more vendors; risk captured at the flagged HBM node."},
+  {"id": "dram-lpddr5x-dies", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Three-firm oligopoly but the binding memory constraint is HBM, which stays flagged; no share data verified."},
+  {"id": "abf-package-substrate", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Four or more makers; the binding inputs (ABF film, T-glass) stay flagged."},
+  {"id": "ate-test", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Test-equipment duopoly is real but does not gate hall delivery; not on the BOM path."},
+  {"id": "bianca-board-pcb", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Several PCB makers in China and Taiwan; no country share verified."},
+  {"id": "laser-eml-vcsel", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Several InP laser makers; tight capacity reported but no share or lead-time evidence found."},
+  {"id": "optical-dsp", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Marvell/Broadcom duopoly is an unverified estimate; left unflagged until sourced."},
+  {"id": "motors", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Inherits the NdFeB magnet constraint, which stays flagged; many motor makers."},
+  {"id": "transformer-core-coil", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Duplicate of the flagged site-main-transformer lead-time constraint; lead_time field kept."},
+  {"id": "hv-bushings", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Inherits the flagged transformer constraint; no share data."},
+  {"id": "turbine-castings", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Feeds only the optional gas turbine, which stays flagged."},
+  {"id": "nvswitch-asic", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Same NVIDIA/TSMC/CoWoS path already flagged at the GPU module and die nodes."},
+  {"id": "osfp-800g-transceiver", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Several makers in China, US and Thailand; Chinese share not verified."},
+  {"id": "cold-plate", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Four or more makers; no share data."},
+  {"id": "quick-disconnects", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Four named qualified vendors (Staubli, CPC, Parker, Danfoss)."},
+  {"id": "nvlink-backplane-cartridge", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Amphenol single-source claim is unverified (Luxshare and TE named as alternates); left unflagged until sourced."},
+  {"id": "ups-battery-strings", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Inherits the battery-cell concentration, which stays flagged."},
+  {"id": "tray-integration-assembly", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "At least three ODMs (Foxconn, Quanta, Wistron) build trays."},
+  {"id": "utility-substation", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Option only; its breaker and transformer lead times stay flagged on those nodes."},
+  {"id": "gb300-nvl72-rack-complete", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "Several ODM/OEM integrators; the single-vendor constraint is flagged at the GPU module."},
+  {"id": "data-hall", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "System node; its constraints are flagged on the gear nodes."},
+  {"id": "ai-campus-site", "set": {"chokepoint": false, "chokepoint_note": null}, "reason": "System node; no single-country, single-supplier or lead-time evidence of its own."}
+ ],
+ "sc_node_remove": [],
+ "sc_node_add": [],
+ "sc_edge_add": [],
+ "sc_edge_remove": [],
+ "cost_rollup": {
+  "buckets": [
+   {
+    "label": "NVL72 racks (48)",
+    "low_usd": 191520000,
+    "high_usd": 241440000,
+    "method": "48 x the complete-rack price of 3.99M (Morgan Stanley ODM/CSP BOM) to 5.03M (Data Gravity purchase orders incl. in-rack CDU), which already includes GPUs, CPUs, NVLink, NICs/DPUs, power shelves and in-rack cooling.",
+    "confidence": "reported"
+   },
+   {
+    "label": "Networking (scale-out switches, optics, cabling)",
+    "low_usd": 20778864,
+    "high_usd": 34236704,
+    "method": "72 Quantum-X800 switches at 93-154k plus 3,456 NIC-side 800G modules at 1,199-2,499 plus 5,184 switch-side twin-port modules at 1,799-2,415 plus a 0.6-2.0M fibre and cabling allowance; NICs are inside the rack price.",
+    "confidence": "estimate"
+   },
+   {
+    "label": "Electrical plant",
+    "low_usd": 34665600,
+    "high_usd": 40694400,
+    "method": "Benchmark 4.6-5.4M per MW of IT (Epoch AI 12% of ~38M/MW; JLL-based ~48% of 11.3M shell-and-core) x 7.536 MW, covering MV gear, transformers, gensets, UPS, batteries, LV gear and busway.",
+    "confidence": "reported"
+   },
+   {
+    "label": "Cooling plant",
+    "low_usd": 14318400,
+    "high_usd": 36172800,
+    "method": "Benchmark 1.9M/MW (Epoch AI) to 4.8M/MW (Archdesk liquid-cooled 5.2M less ~0.4M/MW of in-rack cooling already in the rack price) x 7.536 MW, covering chillers, CDUs, fan walls, pumps, piping and tanks.",
+    "confidence": "reported"
+   },
+   {
+    "label": "Building, site and fees",
+    "low_usd": 17072316,
+    "high_usd": 39166380,
+    "method": "Shell and core 37,178 sq ft at 250-400/sq ft, plus 25-50% for civil, fire, security, BMS and fit-out, plus 9-17% GC and design fees on the electrical, cooling and building subtotal.",
+    "confidence": "estimate"
+   },
+   {
+    "label": "Land",
+    "low_usd": 800000,
+    "high_usd": 32000000,
+    "method": "8 acres (assumed) at 0.1M/acre (Central Ohio, Phoenix, Atlanta) to 4.0M/acre (Northern Virginia deals) per Altus Group.",
+    "confidence": "reported"
+   }
+  ],
+  "rack_breakdown": [
+   {
+    "label": "GPU modules excl. HBM (72 B300: dies, CoWoS-L, substrate, test, NVIDIA margin)",
+    "low_usd": 2649600,
+    "high_usd": 3463488,
+    "note": "72 x 40-53k module price minus the HBM line below.",
+    "confidence": "reported"
+   },
+   {
+    "label": "HBM3E (576 x 36 GB stacks)",
+    "low_usd": 230400,
+    "high_usd": 352512,
+    "note": "400-612 per stack (11-17 USD/GB); carved out of the GPU module price, not added to it.",
+    "confidence": "reported"
+   },
+   {
+    "label": "LPDDR5X for Grace (36 x 480 GB)",
+    "low_usd": 138240,
+    "high_usd": 172800,
+    "note": "8-10 USD/GB from a low-reliability aggregator; consistent with Morgan Stanley's ~370k total rack memory.",
+    "confidence": "estimate"
+   },
+   {
+    "label": "NICs and DPUs (72 ConnectX-8, 18 BlueField-3)",
+    "low_usd": 192635,
+    "high_usd": 280421,
+    "note": "Reseller prices: 2,031-2,520 per ConnectX-8 and 2,578-5,499 per BlueField-3.",
+    "confidence": "estimate"
+   },
+   {
+    "label": "Power shelves (8 x 33 kW)",
+    "low_usd": 57600,
+    "high_usd": 76000,
+    "note": "Morgan Stanley-derived 57.6k per rack; the high is a judgment allowance.",
+    "confidence": "reported"
+   },
+   {
+    "label": "In-rack liquid cooling (cold plates, QDs, manifolds)",
+    "low_usd": 49860,
+    "high_usd": 64600,
+    "note": "Two conflicting Morgan Stanley totals used as bounds.",
+    "confidence": "reported"
+   },
+   {
+    "label": "NVLink copper backplane and cables",
+    "low_usd": 21816,
+    "high_usd": 23436,
+    "note": "SemiAnalysis dashboard rows via search (36 x 576 plus 72 cables at 15-37.5); NVSwitch trays are in the residual.",
+    "confidence": "estimate"
+   },
+   {
+    "label": "Boards (PCBs and MLCCs)",
+    "low_usd": 36630,
+    "high_usd": 36630,
+    "note": "Morgan Stanley: PCB 35.1k plus MLCC 1.5k per rack; ABF substrates sit inside the GPU modules.",
+    "confidence": "reported"
+   },
+   {
+    "label": "Everything else (residual)",
+    "low_usd": 613219,
+    "high_usd": 560113,
+    "note": "Rack price minus the lines above in each scenario (so the low scenario's residual is the larger): Grace CPUs, NVSwitch trays, SSDs, chassis, busbar, rails, BMCs, integration, test and ODM/NVIDIA margin.",
+    "confidence": "estimate"
+   }
+  ],
+  "notes": "Total capital cost is about 279M to 424M USD, or 37M to 56M USD per MW of the 7.536 MW IT load (about 37M to 52M per MW excluding land); the rack purchase is 57-69% of it. It includes the IT racks, the InfiniBand scale-out fabric with its optics, the facility electrical and cooling plant, the building with fees, and land; it excludes a utility substation or on-site generation, a storage or north-south network, spares, software, sales tax, financing and owner's costs. The electrical and cooling buckets are per-MW benchmarks from secondary aggregators, and the building bucket is a bottom-up estimate that comes in below campus-scale benchmarks because this hall is dense."
+ }
+}

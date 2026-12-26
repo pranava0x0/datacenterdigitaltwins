@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "catalog_entry": {
+    "id": "schneider-rd115-rapidscale",
+    "title": "Modular: Schneider RD115 RapidScale, Vera Rubin NVL72",
+    "viewer_title": "Modular: Schneider RD115 RapidScale, Vera Rubin NVL72, 10,414-11,408 kW",
+    "description": "10,414 to 11,408 kW IT. 56 Vera Rubin NVL72 racks (4,032 GPUs) and 32 network racks in one hall. It is built from prefabricated RapidScale powertrain modules (four 3.75 MW IT, two 2.5 MW mechanical), skidded CDUs and IT pod frames. Counts from the datasheet; module sizes, building, transformers, generators and the second deployment unit are estimates.",
+    "kind": "reference",
+    "builder": "design",
+    "published": true
+  },
+  "through": "full",
+  "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "evidence": "legacy-unmigrated",
+  "inputs": {
+    "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
+    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
+    "tools/blocks.py": "e8f120defacd3cf795a1c9cc620cff756a33d02164bdc911981cc8a280667dbc",
+    "tools/build_bom_twin.py": "7e3debb9ba02172eeeab804eeeb5642a45737d0b8b9c0c5506cbff87f6aedca7",
+    "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
+    "tools/loadflow.py": "9daa0713be52c842693d99ac1b2196f59e8470c2a353bd7233cbd6390227537b",
+    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
+    "tools/prefab.py": "e5a41e9ed170ca048afbf54bb9d9392e59a0470a2df99df26a7dbf1c15039b71",
+    "tools/twin_catalog.py": "489b4c334b4628696e3bdba17cbc348133b4956363a48410f661ab8ae09e4d30",
+    "tools/twinlib.py": "d84c3458f3d3a457818126a89cc0a0042c62c53427f7b584e4e6e5de8b3fe492",
+    "tools/validate_data.py": "39a82f9eff6f84dae440adfd3b976fb8ba3310da3469aaf66e6ab3f94d5b70aa",
+    "twins/schneider-rd115-rapidscale/bom.json": "fab537a079b23244fa944c63d3eccf8fde37a5efcdccd2e623361a44ecd85366",
+    "twins/schneider-rd115-rapidscale/design.py": "c2a29e8ebd5e5ae025e9556195cf5872b963e6d3ada4fb2c2807363db670c9ed",
+    "twins/schneider-rd115-rapidscale/noise.json": "f697676ca499b755572924ad57434ee84e2123d6e972fef4101a7eadd18968b0",
+    "twins/schneider-rd115-rapidscale/power.json": "86543865257a47a08e50b5ac3dc95bac5ed05a83ba074692b96a32d4d773a90a"
+  },
+  "outputs": {
+    "data/bom-schneider-rd115-rapidscale.js": "a1e00c667132beb66767d186d68d6aaa6aa9a800a722fbee304f394bc5bfc4dd",
+    "data/bom-schneider-rd115-rapidscale.json": "d4f66d44d0edebe633131b943e8ac020c7bf4d828d15494104452a5716cf7c70",
+    "data/loadflow-schneider-rd115-rapidscale.json": "c961148552aecaec4df30203182876ac788169e9fbbe280a6348b8ca6a8b4143",
+    "data/noise-schneider-rd115-rapidscale.js": "6d97e0b36a2886b01e853c618005ad14af7e5f4531a3ce9af8e4e7f375649add",
+    "twins/schneider-rd115-rapidscale/out/parts.csv": "15a978f054cb4ab90b3fd823fb9db69267be80a6adbe68953f8d1bf5718d9830",
+    "twins/schneider-rd115-rapidscale/out/scene.js": "21046671bc6104c35a7897e9bc1961941d44ee73094fbfc8b3acd8e7876fa533",
+    "twins/schneider-rd115-rapidscale/out/schneider-rd115-rapidscale.glb": "cb9af4d5b8e6aa105e737ca049726e0465aefbe70f715fd55ac142ab444f056f",
+    "twins/schneider-rd115-rapidscale/out/schneider-rd115-rapidscale.usda": "60b9c88b530e8bfc5d4d5a740c2bf972ee1dc77568006cbb9cf2bf460acca751"
+  },
+  "steps": [
+    [
+      "geometry",
+      "twins/schneider-rd115-rapidscale/design.py"
+    ],
+    [
+      "bom",
+      "tools/build_bom_twin.py",
+      "schneider-rd115-rapidscale"
+    ],
+    [
+      "power",
+      "tools/loadflow.py",
+      "schneider-rd115-rapidscale"
+    ],
+    [
+      "geometry-with-studies",
+      "twins/schneider-rd115-rapidscale/design.py"
+    ],
+    [
+      "noise",
+      "tools/noise.py",
+      "schneider-rd115-rapidscale"
+    ],
+    [
+      "data-check",
+      "tools/validate_data.py"
+    ],
+    [
+      "page-scripts",
+      "tools/check_scripts.py",
+      "."
+    ]
+  ]
+}

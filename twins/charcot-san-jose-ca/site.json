@@ -1,0 +1,48 @@
+{
+  "title": "Charcot Avenue Data Center, San Jos\u00e9 CA",
+  "subtitle": "Unpublished candidate: Proposed; CEC project page lists Under Review at retrieval",
+  "height_m": null,
+  "fence": null,
+  "buildings": [],
+  "roof_units": {
+    "count": null
+  },
+  "gens": [],
+  "turbines": [],
+  "screens": [],
+  "transformers": [],
+  "config": [],
+  "sources": [],
+  "notes": [
+    "Unknown geometry/equipment inputs remain null or unimplemented; empty arrays do not assert absence."
+  ],
+  "candidate_facts": [
+    {
+      "parameter": "generators",
+      "value": 44,
+      "unit": "sets",
+      "phase": "proposed",
+      "source_id": "charcot",
+      "locator": "Project Description",
+      "note": "42\u00d73MW plus two up-to-1.5MW house units; stacked yard."
+    },
+    {
+      "parameter": "backup_delivery",
+      "value": 99,
+      "unit": "MW",
+      "phase": "proposed",
+      "source_id": "charcot",
+      "locator": "Capacity / Project Description",
+      "note": "Not summed generator nameplate, utility demand or IT capacity."
+    },
+    {
+      "parameter": "site_area",
+      "value": 12.88,
+      "unit": "acres",
+      "phase": "proposed",
+      "source_id": "charcot",
+      "locator": "Project Description",
+      "note": "Address match required before geometry acquisition."
+    }
+  ]
+}

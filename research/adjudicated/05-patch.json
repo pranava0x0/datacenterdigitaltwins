@@ -1,0 +1,73 @@
+{
+ "note": "Review of research/raw/16-bom-price-fill-procurement.json, 2026-11-16. The file holds 14 records, not 16: 7 with prices and 7 null. One price accepted (fuel-tanks, reported, re-read on the listing). Six priced records rejected: three do not match their BOM line in kind (MV load-interrupter switch sections, a DCIM licence, CDU-integrated secondary pumps), one is an unsourced blog figure (aisle containment), one has no design duty to check it against and could not be re-opened (primary pumps), and one would replace an existing snippet estimate with another snippet that could not be re-opened (UPS batteries). Re-fetch notes: the Introl containment figure has no cited source; the CDW, IP Security Depot, Eagle Tanks and Pump-Stop pages returned 403 or 429; the $62,215.99 battery cabinet price seen by the earlier pass is on cdw.ca (Canadian site, currency not stated), so it is not a US price for the same cabinet.",
+ "bom_updates": [
+  {
+   "id": "fuel-tanks",
+   "set": {
+    "unit_cost_usd_low": 30295.49,
+    "unit_cost_usd_high": 37869.36,
+    "price_unit": "each",
+    "price_confidence": "reported",
+    "price_note": "Newberry 8,000 gallon double-wall saddle tank, UL 142, new (page marks schema.org NewCondition), Tank and Barrel distributor listing read 2026-11-16: $30,295.49 marked '20% Off Sale!' against a struck-through $37,869.36; price valid 2026-11-16 to 2027-11-16, lead time 20 to 22 weeks. Tank only with one primer coat; pumps, vents, gauges, freight and installation are excluded. Each means one 8,000 gallon tank; the design sets neither tank size nor count, so no hall cost is shown. A 20,000 gallon Eagle Tanks figure ($67,036, search snippet, page returned 403) was not used.",
+    "source_urls": [
+     "https://tankandbarrel.com/double-wall-saddle-tanks-nb08000dwb096250-newberry-double-wall-saddle-tank-ul142-8000-gallon-p-4424.html"
+    ]
+   },
+   "reason": "A new UL 142 double-wall bulk diesel tank is the same kind of item as the BOM line, and both prices were read on the distributor page. The range is the sale price and the pre-sale price of one tank, not a spread across sizes."
+  }
+ ],
+ "bom_price_rejected": [
+  {
+   "id": "mv-switchgear-15kv",
+   "why": "The Square D HVL and HVL/cc listings are 15 kV load-interrupter switch sections, which are neither the vacuum-breaker metal-clad sections nor the gas-insulated ring-main units in the design."
+  },
+  {
+   "id": "bms-dcim",
+   "why": "Sunbird dcTrack and DCIM Suite list prices are software licences per cabinet per year, not the BMS and EPMS controllers, field devices and integration this capital line covers."
+  },
+  {
+   "id": "aisle-containment",
+   "why": "The $400 to $1,500 per rack position figure is from an Introl blog that, on re-reading, cites no source or method and calls its figures illustrative."
+  },
+  {
+   "id": "primary-chw-pumps",
+   "why": "One Grundfos NBS 1,060 gpm, 40 HP listing that returned HTTP 429 on re-fetch, with motor and drive inclusion unknown, and the BOM gives no pump count or duty for the 8.3 MW plant, so a size match cannot be shown."
+  },
+  {
+   "id": "secondary-pumps",
+   "why": "The same single 40 HP pump snippet, with no secondary loop duty matched, for a line whose BOM note says the pumps are usually inside the 1,350 kW CDUs, so pricing it risks a double count."
+  },
+  {
+   "id": "ups-battery-strings",
+   "why": "The 34.68 kWh APC Galaxy cabinet price ($51,029.99 sale, $80,245 list) is snippet only, CDW and IP Security Depot returned 403, and a new search shows a different reseller price ($53,493.99), so the existing snippet-based range of $1,677 to $2,547 per kWh is left as it is."
+  },
+  {
+   "id": "lv-switchgear",
+   "why": "Null record: searched bid tabulations for 4,000 A 480 V switchboards, Eaton, Square D and Siemens new prices per section, and distributor price lists; found only lump-sum standby power bids, used listings and a bare 3,200 A breaker."
+  },
+  {
+   "id": "static-transfer-switch",
+   "why": "Null record: searched static transfer switch prices and university bids; the only price was an APC Symmetra PX static bypass module inside a UPS, which is not a source-to-source STS."
+  },
+  {
+   "id": "pdu-rpp-500kva",
+   "why": "Null record: searched Eaton, Vertiv and PowerSecure PDU prices; found only bare 500 kVA transformers, which lack the panelboards, breakers and monitoring of a PDU."
+  },
+  {
+   "id": "crah-fan-wall",
+   "why": "Null record: searched Vertiv Liebert CW and PEX3, Daikin, Carrier 39CV and Uniflair, plus NREL, LBNL and PNNL cost tables; vendors give no prices and the one blog CRAC figure was unverified and for a different unit type."
+  },
+  {
+   "id": "cdu-inrow-1350kw",
+   "why": "Null record: searched LiquidStack, Trane, Airedale, Ecolab, RDP, Carrier and Supermicro MW-class CDUs and found no second price; the existing derived range stays unchanged."
+  },
+  {
+   "id": "thermal-storage-water-tank",
+   "why": "Null record: searched insulated 20 to 60 m3 chilled-water buffer tanks; found only a 15 m3 plastic cold-water tank in GBP and campus-scale stratified tanks about 100 times too large."
+  },
+  {
+   "id": "epms-metering",
+   "why": "Null record: searched EPMS metering cost per point and per MW and procurement awards; Mantis, Siemens, Schneider and ABB pages give no dollar figures."
+  }
+ ]
+}

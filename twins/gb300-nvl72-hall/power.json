@@ -1,0 +1,33 @@
+{
+ "basis": "Schneider Electric Reference Design 110: four IT power trains (3 MVA each, 3+1 distributed redundant, every rack fed from all four) and two mechanical trains (2.5 MVA each, 2N).",
+ "racks": [{"n": 48, "kw": 142.0, "peak_kw": 155.0}, {"n": 48, "kw": 15.0}],
+ "lv_kv": 0.4,
+ "trains": [
+  {"name": "IT-A", "mva": 3.0, "carries": ["it"], "group": "IT power train A"},
+  {"name": "IT-B", "mva": 3.0, "carries": ["it"], "group": "IT power train B"},
+  {"name": "IT-C", "mva": 3.0, "carries": ["it"], "group": "IT power train C"},
+  {"name": "IT-D", "mva": 3.0, "carries": ["it"], "group": "IT power train D"},
+  {"name": "MECH-A", "mva": 2.5, "carries": ["mech"], "group": "Mechanical power train A"},
+  {"name": "MECH-B", "mva": 2.5, "carries": ["mech"], "group": "Mechanical power train B"}
+ ],
+ "ups_kw_per_train": 3000.0,
+ "ups_runtime_min": 5.0,
+ "swbd_ka": 66.0,
+ "tank_m3": 56.8,
+ "loop_dt_k": 10.0,
+ "confirmed": "rack counts and power, train count and ratings, 3 x 1,000 kW UPS per IT train with 5 minutes at rated load, 66 kA switchboards, 56.8 m3 thermal storage",
+ "assumptions": {
+  "ups_efficiency": 0.97,
+  "it_power_factor": 0.99,
+  "mech_peak_kw": 1900.0,
+  "mech_power_factor": 0.90,
+  "mv_kv": 20.0,
+  "grid_fault_mva": 500.0,
+  "grid_rx": 0.1,
+  "transformer_vk_percent": {"3.0": 7.0, "2.5": 6.0},
+  "transformer_vkr_percent": 1.0,
+  "generator_on_load_s": 60.0,
+  "chiller_restart_s": 180.0
+ },
+ "fault_vk_cases": [7.0, 6.0]
+}

@@ -1,0 +1,1555 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-22",
+  "note": "Pilot evidence inventory. Source confidence is separate from physical validation. Coverage applies only to the declared parameter inventory; it is not whole-model completeness. Eligibility is metadata readiness, never proof of agreement.",
+  "sources": [
+    {
+      "id": "rd110",
+      "title": "Schneider Electric RD110DS Revision 3, archived text and prior adjudication",
+      "url": "https://download.se.com/files?p_Doc_Ref=RD110DSR0&p_enDocType=Reference+design&p_File_Name=RD110DSR3-GB300.pdf",
+      "accessed": "2026-11-15",
+      "primary": true,
+      "review": "primary-reviewed",
+      "archive": "research/raw/14-rd110-datasheet-text.txt"
+    },
+    {
+      "id": "great-oak-retrofit",
+      "title": "Prince William Times, AWS retrofit report (prior research extraction)",
+      "url": "https://www.princewilliamtimes.com/news/amazon-tones-down-its-data-center-noise-after-residents-sound-the-alarm/article_b81154ea-5178-59cb-ac3b-82228a2a52cf.html",
+      "accessed": null,
+      "primary": false,
+      "review": "prior-review",
+      "archive": "research/raw/35b-pwc-great-oak-proffers.json"
+    },
+    {
+      "id": "reading-great-oak-aws-manassas-1",
+      "title": "Prince William County DCOAG / local reporting",
+      "url": "https://www.pwcva.gov/assets/2025-03/DCOAG%20Great%20Oak%20Status%20Proposed%20Ordinance%20Levels%20PowerPoint%2020250319.pdf",
+      "accessed": null,
+      "primary": false,
+      "review": "prior-review",
+      "archive": "research/datasets/measured-noise-readings.json"
+    },
+    {
+      "id": "reading-cyrusone-aurora-il-1",
+      "title": "NPR Illinois / CyrusOne Aurora mitigation page",
+      "url": "https://www.nprillinois.org/2026-03-26/aurora-passes-some-of-the-strongest-data-center-regulations-in-illinois",
+      "accessed": null,
+      "primary": false,
+      "review": "prior-review",
+      "archive": "research/datasets/measured-noise-readings.json"
+    },
+    {
+      "id": "reading-dowagiac-mi-1",
+      "title": "Michigan Advance",
+      "url": "https://michiganadvance.com/2026/05/27/federal-class-action-lawsuit-filed-over-dowagiac-data-center-noise/",
+      "accessed": null,
+      "primary": false,
+      "review": "prior-review",
+      "archive": "research/datasets/measured-noise-readings.json"
+    },
+    {
+      "id": "reading-vantage-va2-1",
+      "title": "Northern Virginia Magazine",
+      "url": "https://northernvirginiamag.com/news/2026/07/21/sterling-resident-says-data-centers-generators-produced-excessive-noise-pollution/",
+      "accessed": null,
+      "primary": false,
+      "review": "prior-review",
+      "archive": "research/datasets/measured-noise-readings.json"
+    },
+    {
+      "id": "reading-aws-new-carlisle-in-1",
+      "title": "Independent acoustic study cited in site records",
+      "url": "https://measuredai.substack.com/p/aws-new-carlisle-data-center-campus",
+      "accessed": null,
+      "primary": false,
+      "review": "prior-review",
+      "archive": "research/datasets/measured-noise-readings.json"
+    }
+  ],
+  "twins": {
+    "gb300-nvl72-hall": {
+      "inventory_scope": "Pilot inventory of selected RD110 governing rack, power and cooling parameters; not a complete design.py inventory.",
+      "limitations": [
+        "No physical calibration or field energy validation.",
+        "Chiller count/sizing, hydraulic network, efficiency coefficients, rack geometry and cost provenance are outside this declared pilot.",
+        "Confirmed denotes a reviewed reference document; it does not establish installed or operating equipment."
+      ],
+      "coverage": {
+        "status": "pilot",
+        "total_parameters": 20,
+        "documented_parameters": 14,
+        "by_confidence": {
+          "confirmed": 14,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 2
+        },
+        "uncovered_parameters": [
+          "cdu_kw",
+          "field.facility_energy",
+          "model.pump_overhead",
+          "model.elec_loss_frac",
+          "model.ht_chiller_cop",
+          "model.lt_chiller_cop"
+        ]
+      },
+      "claims": [
+        {
+          "parameter": "pods",
+          "value": 3,
+          "unit": "units",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 4, IT Space"
+            }
+          ],
+          "scope": "single RD110 hall",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Reference layout, not an installed campus.",
+          "uncertainty": "Reference layout, not an installed campus",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "pods"
+          }
+        },
+        {
+          "parameter": "it_racks_per_row",
+          "value": 8,
+          "unit": "units",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 4, IT Space"
+            }
+          ],
+          "scope": "compute racks per row",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Two rows per pod; six rows total.",
+          "uncertainty": "Two rows per pod; six rows total",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "it_racks_per_row"
+          }
+        },
+        {
+          "parameter": "net_racks_per_row",
+          "value": 8,
+          "unit": "units",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 4, IT Space"
+            }
+          ],
+          "scope": "network racks per row",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Six rows; 48 network racks total.",
+          "uncertainty": "Six rows; 48 network racks total",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "net_racks_per_row"
+          }
+        },
+        {
+          "parameter": "rack_kw",
+          "value": 142,
+          "unit": "kW",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "pp. 1 and 4, IT Space Attributes"
+            }
+          ],
+          "scope": "per GB300 NVL72 compute rack, design maximum",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Capacity/design basis; actual workload draw unknown.",
+          "uncertainty": "Capacity/design basis; actual workload draw unknown",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "rack_kw"
+          }
+        },
+        {
+          "parameter": "net_rack_kw",
+          "value": 15,
+          "unit": "kW",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 4, IT Space"
+            }
+          ],
+          "scope": "per networking rack, design basis",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Not measured operating consumption.",
+          "uncertainty": "Not measured operating consumption",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "net_rack_kw"
+          }
+        },
+        {
+          "parameter": "liquid_frac",
+          "value": 0.87,
+          "unit": "fraction",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 4, IT Space, liquid/air heat split"
+            }
+          ],
+          "scope": "RD110 facility sizing, liquid share of compute heat",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: RD110 87/13 differs from OEM 90/10 nameplate basis.",
+          "uncertainty": "RD110 87/13 differs from OEM 90/10 nameplate basis",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "liquid_frac"
+          }
+        },
+        {
+          "parameter": "cdus_per_pod",
+          "value": 3,
+          "unit": "units",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 4, IT Space"
+            }
+          ],
+          "scope": "CDUs per pod, N+1",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Two duty plus one standby; unit rating not published.",
+          "uncertainty": "Two duty plus one standby; unit rating not published",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "cdus_per_pod"
+          }
+        },
+        {
+          "parameter": "fan_walls",
+          "value": 6,
+          "unit": "units",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 4, IT Space"
+            }
+          ],
+          "scope": "fan walls per hall, N+1",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Reference arrangement, not measured fan output.",
+          "uncertainty": "Reference arrangement, not measured fan output",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "fan_walls"
+          }
+        },
+        {
+          "parameter": "it_trains",
+          "value": 4,
+          "unit": "units",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 2, Facility Power"
+            }
+          ],
+          "scope": "IT powertrains per hall, 3+1",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Redundancy must be applied before usable capacity.",
+          "uncertainty": "Redundancy must be applied before usable capacity",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "it_trains"
+          }
+        },
+        {
+          "parameter": "ups_per_train",
+          "value": 3,
+          "unit": "units",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 2, Facility Power"
+            }
+          ],
+          "scope": "UPS units per IT powertrain",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Three parallel units; four IT powertrains.",
+          "uncertainty": "Three parallel units; four IT powertrains",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "ups_per_train"
+          }
+        },
+        {
+          "parameter": "ups_kw",
+          "value": 1000,
+          "unit": "kW",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 2, Facility Power"
+            }
+          ],
+          "scope": "per IT UPS rated output",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Capacity, not metered draw.",
+          "uncertainty": "Capacity, not metered draw",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "ups_kw"
+          }
+        },
+        {
+          "parameter": "tcs_c",
+          "value": [
+            40,
+            50
+          ],
+          "unit": "degC",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 4, IT Space Attributes, TCS loop supply/return"
+            }
+          ],
+          "scope": "technology cooling loop [supply, return]",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Design temperatures, not field measurements.",
+          "uncertainty": "Design temperatures, not field measurements",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "tcs_c"
+          }
+        },
+        {
+          "parameter": "ht_c",
+          "value": [
+            37,
+            47
+          ],
+          "unit": "degC",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 4, IT Space Attributes, CDU CW supply/return"
+            }
+          ],
+          "scope": "facility high-temperature loop [supply, return]",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Design temperatures; approach/flow vary in service.",
+          "uncertainty": "Design temperatures; approach/flow vary in service",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "ht_c"
+          }
+        },
+        {
+          "parameter": "lt_c",
+          "value": [
+            23,
+            33
+          ],
+          "unit": "degC",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "source_id": "rd110",
+              "locator": "p. 4, IT Space Attributes, CW supply/return"
+            }
+          ],
+          "scope": "facility low-temperature loop [supply, return]",
+          "phase": "RD110 Revision 3 reference design",
+          "status": "reference-design",
+          "rationale": "Migrated from the archived primary RD110 text: Design temperatures, not field measurements.",
+          "uncertainty": "Design temperatures, not field measurements",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "lt_c"
+          }
+        },
+        {
+          "parameter": "cdu_kw",
+          "value": null,
+          "unit": "kW",
+          "confidence": "unknown",
+          "sources": [],
+          "scope": "per modeled CDU",
+          "phase": "RD110 reference design",
+          "status": "unknown",
+          "rationale": "The engineering package/model number was not acquired; the current 1,000 kW modeling assumption is not an OEM rating.",
+          "uncertainty": "Actual CDU rating unknown; no physical validation.",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/gb300-nvl72-hall/design.py",
+            "format": "python-parameter",
+            "locator": "cdu_kw"
+          },
+          "model_value": 1000
+        },
+        {
+          "parameter": "field.facility_energy",
+          "value": null,
+          "unit": "kW",
+          "confidence": "unknown",
+          "sources": [],
+          "scope": "facility actual operating demand",
+          "phase": "operating state unknown",
+          "status": "unknown",
+          "rationale": "No synchronized facility/IT field meters in this evidence inventory.",
+          "uncertainty": "Provisioned capacity and reference PUE do not establish actual consumption.",
+          "validation": "not-validated",
+          "target": null
+        }
+      ],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "vertiv-027": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "amd-helios-rd121": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "vantage-va2": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [
+        {
+          "id": "reading-vantage-va2-1",
+          "kind": "resident-report",
+          "date": {
+            "label": "2026-07",
+            "start": null,
+            "end": null
+          },
+          "value": {
+            "numeric": null,
+            "unit": "dB",
+            "text": "~60 dB at property line during generator run"
+          },
+          "metric": {
+            "quantity": "sound-pressure-level",
+            "statistic": null,
+            "weighting": null,
+            "averaging_seconds": null,
+            "description": "Resident reading during standby generator operation"
+          },
+          "receptor": {
+            "id": null,
+            "coordinates": null,
+            "distance_m": null,
+            "description": "Legacy reported receiver/distance; exact location and reference point not supplied"
+          },
+          "operating_state": null,
+          "instrument": {
+            "model": null,
+            "calibration": null,
+            "method": null
+          },
+          "uncertainty": "Unknown instrument calibration, averaging window and matched operating state. Original text is preserved; no numeric residual or calibration claim is made.",
+          "sources": [
+            {
+              "source_id": "reading-vantage-va2-1",
+              "locator": "Legacy reading /sites/vantage-va2/readings/0; primary page/figure not verified"
+            }
+          ],
+          "comparison": null,
+          "legacy": {
+            "path": "research/datasets/measured-noise-readings.json",
+            "locator": "/sites/vantage-va2/readings/0",
+            "kind": "resident_measured",
+            "is_model": false
+          },
+          "eligibility": {
+            "eligible": false,
+            "reasons": [
+              "Observation is not a calibrated field measurement",
+              "No single numeric observation (reported prose preserved)",
+              "Unknown metric statistic",
+              "Unknown metric weighting",
+              "Unknown metric averaging_seconds",
+              "Exact receptor identity/coordinates unknown",
+              "Matched operating state unknown",
+              "Instrument calibration unknown",
+              "No frozen model comparison with matched boundaries"
+            ]
+          }
+        }
+      ],
+      "inputs_checked": "2026-12-07",
+      "staleness_note": "Model carries 51 diesel generators (assumed); Virginia DEQ registration 74242 assessment (Apr 2026) cites 40 emergency + 2 black-start sets plus louver/blanket upgrades.",
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 1,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "great-oak-aws-manassas": {
+      "inventory_scope": "Pilot inventory of selected Great Oak governing outdoor-noise assumptions and unresolved field evidence; not a whole-site audit.",
+      "limitations": [
+        "Legacy residential readings lack complete comparable measurement metadata.",
+        "Current permit, ordinance applicability, equipment schedules and operating phase remain unresolved.",
+        "Source assumptions are recorded without changing the solver or upgrading physical validation."
+      ],
+      "coverage": {
+        "status": "pilot",
+        "total_parameters": 9,
+        "documented_parameters": 4,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 1,
+          "estimate": 3,
+          "unknown": 3
+        },
+        "uncovered_parameters": [
+          "roof_units.calibrated_spectrum",
+          "gens.installed_count",
+          "receiver.calibrated_level",
+          "terrain",
+          "receiver.survey"
+        ]
+      },
+      "claims": [
+        {
+          "parameter": "roof_units.count",
+          "value": 424,
+          "unit": "units",
+          "confidence": "reported",
+          "sources": [
+            {
+              "source_id": "great-oak-retrofit",
+              "locator": "Archived research item M1, retrofit count; article replacement paragraph"
+            }
+          ],
+          "scope": "all four AWS Tanner Way buildings; fans replaced, not all simultaneously running",
+          "phase": "2023 fan retrofit",
+          "status": "reported",
+          "rationale": "Existing research reports replacement of all 424 roof exhaust fans; this supports the model count, not installed/running count today.",
+          "uncertainty": "Secondary reporting; no as-built schedule, speed or operating-state reconciliation.",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/great-oak-aws-manassas/site.json",
+            "format": "json-pointer",
+            "locator": "/roof_units/count"
+          }
+        },
+        {
+          "parameter": "height_m",
+          "value": 12,
+          "unit": "m",
+          "confidence": "estimate",
+          "sources": [],
+          "scope": "modeled building height",
+          "phase": "post-2023-retrofit screening",
+          "status": "assumed",
+          "rationale": "Existing single-storey 12 m screening height; no site height record read.",
+          "uncertainty": "Actual height unknown; not surveyed.",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/great-oak-aws-manassas/site.json",
+            "format": "json-pointer",
+            "locator": "/height_m"
+          }
+        },
+        {
+          "parameter": "kind_overrides.chiller.std",
+          "value": 91,
+          "unit": "dB(A) Lw",
+          "confidence": "estimate",
+          "sources": [],
+          "scope": "per modeled Great Oak roof fan, standard mode",
+          "phase": "post-2023-retrofit screening",
+          "status": "analogue",
+          "rationale": "Existing model borrows upgraded roof exhaust fan sound power from Chantilly Premier. No Great Oak unit spectrum is available in this migration.",
+          "uncertainty": "Different site/equipment; unknown model, fan speed, directivity and octave spectrum.",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/great-oak-aws-manassas/site.json",
+            "format": "json-pointer",
+            "locator": "/kind_overrides/chiller/std"
+          }
+        },
+        {
+          "parameter": "kind_overrides.chiller.quiet",
+          "value": 85,
+          "unit": "dB(A) Lw",
+          "confidence": "estimate",
+          "sources": [],
+          "scope": "per modeled Great Oak roof fan, quiet scenario",
+          "phase": "hypothetical quiet screening",
+          "status": "assumed",
+          "rationale": "Existing model quiet-mode source level is a scenario assumption.",
+          "uncertainty": "No verified Great Oak quiet-mode specification or spectrum.",
+          "validation": "not-validated",
+          "target": {
+            "path": "twins/great-oak-aws-manassas/site.json",
+            "format": "json-pointer",
+            "locator": "/kind_overrides/chiller/quiet"
+          }
+        },
+        {
+          "parameter": "roof_units.calibrated_spectrum",
+          "value": null,
+          "unit": "dB Lw",
+          "confidence": "unknown",
+          "sources": [],
+          "scope": "Great Oak fans, octave-band sound power",
+          "phase": "actual operating phase unknown",
+          "status": "unknown",
+          "rationale": "No calibrated Great Oak source spectrum in the reviewed corpus.",
+          "uncertainty": "Resident receiver reports do not establish a per-unit sound-power spectrum.",
+          "validation": "not-validated",
+          "target": null
+        },
+        {
+          "parameter": "gens.installed_count",
+          "value": null,
+          "unit": "units",
+          "confidence": "unknown",
+          "sources": [],
+          "scope": "installed generators across the four AWS buildings",
+          "phase": "current operating phase unknown",
+          "status": "unknown",
+          "rationale": "Research contains conflicting counts and a permit lead not reverified; no exact installed count promoted.",
+          "uncertainty": "Permitted, imagery-counted, installed and simultaneously running quantities differ.",
+          "validation": "not-validated",
+          "target": null
+        },
+        {
+          "parameter": "receiver.calibrated_level",
+          "value": null,
+          "unit": "dB",
+          "confidence": "unknown",
+          "sources": [],
+          "scope": "nearest off-site receptor",
+          "phase": "matched date and operating state unknown",
+          "status": "unknown",
+          "rationale": "Legacy resident reports and phone readings have no complete calibrated measurement record.",
+          "uncertainty": "Exact receiver, weighting, statistic, instrument, duration and operating state are incomplete.",
+          "validation": "not-validated",
+          "target": null
+        }
+      ],
+      "observations": [
+        {
+          "id": "reading-great-oak-aws-manassas-1",
+          "kind": "resident-report",
+          "date": {
+            "label": "2022\u20132023",
+            "start": null,
+            "end": null
+          },
+          "value": {
+            "numeric": null,
+            "unit": "dB",
+            "text": "58\u201365 dB(A) pre-retrofit; ~50 dB(A) post-2023 fan retrofit"
+          },
+          "metric": {
+            "quantity": "sound-pressure-level",
+            "statistic": null,
+            "weighting": null,
+            "averaging_seconds": null,
+            "description": "dB(A) at nearby homes"
+          },
+          "receptor": {
+            "id": null,
+            "coordinates": null,
+            "distance_m": 180,
+            "description": "Legacy reported receiver/distance; exact location and reference point not supplied"
+          },
+          "operating_state": null,
+          "instrument": {
+            "model": null,
+            "calibration": null,
+            "method": null
+          },
+          "uncertainty": "Unknown instrument calibration, averaging window and matched operating state. Original text is preserved; no numeric residual or calibration claim is made.",
+          "sources": [
+            {
+              "source_id": "reading-great-oak-aws-manassas-1",
+              "locator": "Legacy reading /sites/great-oak-aws-manassas/readings/0; primary page/figure not verified"
+            }
+          ],
+          "comparison": null,
+          "legacy": {
+            "path": "research/datasets/measured-noise-readings.json",
+            "locator": "/sites/great-oak-aws-manassas/readings/0",
+            "kind": "resident_measured",
+            "is_model": false
+          },
+          "eligibility": {
+            "eligible": false,
+            "reasons": [
+              "Observation is not a calibrated field measurement",
+              "No single numeric observation (reported prose preserved)",
+              "Unknown metric statistic",
+              "Unknown metric weighting",
+              "Unknown metric averaging_seconds",
+              "Exact receptor identity/coordinates unknown",
+              "Matched operating state unknown",
+              "Instrument calibration unknown",
+              "No frozen model comparison with matched boundaries"
+            ]
+          }
+        }
+      ],
+      "inputs_checked": "2026-12-07",
+      "staleness_note": "County staff cited 3 years of Great Oak acoustic monitoring in 2025 ordinance revisions; post-retrofit fan changes and nearby campus additions may affect current ambient levels.",
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 1,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "cyrusone-chandler-az": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "dataone-vineland": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": "2026-12-07",
+      "staleness_note": "NJDEP fined site $1.07M (Sept 2026) for 62 unpermitted gas generators; planning board approved transition to Bloom solid-oxide fuel cells (Aug 2026).",
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "marathon-granbury-tx": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "xai-southaven-colonial-hills": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": "2026-12-07",
+      "staleness_note": "Turbine fleet is in transition: MDEQ agreement schedules removal of 69 temporary mobile turbines (Aug 2026\u2013Jul 2027) while permanent 41-turbine plant and 2 additional data centers (Nov 2026) advance.",
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "stargate-abilene-tx": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "aws-new-carlisle-in": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [
+        {
+          "id": "reading-aws-new-carlisle-in-1",
+          "kind": "independent-model",
+          "date": {
+            "label": "2025",
+            "start": null,
+            "end": null
+          },
+          "value": {
+            "numeric": null,
+            "unit": "dB",
+            "text": "46.4 dB(A) at 540 m (independent acoustic model, not field measurement)"
+          },
+          "metric": {
+            "quantity": "sound-pressure-level",
+            "statistic": null,
+            "weighting": "A",
+            "averaging_seconds": null,
+            "description": "Modelled dB(A) for residents"
+          },
+          "receptor": {
+            "id": null,
+            "coordinates": null,
+            "distance_m": 540,
+            "description": "Legacy reported receiver/distance; exact location and reference point not supplied"
+          },
+          "operating_state": null,
+          "instrument": {
+            "model": null,
+            "calibration": null,
+            "method": null
+          },
+          "uncertainty": "Unknown instrument calibration, averaging window and matched operating state. Original text is preserved; no numeric residual or calibration claim is made.",
+          "sources": [
+            {
+              "source_id": "reading-aws-new-carlisle-in-1",
+              "locator": "Legacy reading /sites/aws-new-carlisle-in/readings/0; primary page/figure not verified"
+            }
+          ],
+          "comparison": null,
+          "legacy": {
+            "path": "research/datasets/measured-noise-readings.json",
+            "locator": "/sites/aws-new-carlisle-in/readings/0",
+            "kind": "independent_model",
+            "is_model": true
+          },
+          "eligibility": {
+            "eligible": false,
+            "reasons": [
+              "Observation is not a calibrated field measurement",
+              "No single numeric observation (reported prose preserved)",
+              "Unknown metric statistic",
+              "Unknown metric averaging_seconds",
+              "Exact receptor identity/coordinates unknown",
+              "Matched operating state unknown",
+              "Instrument calibration unknown",
+              "No frozen model comparison with matched boundaries"
+            ]
+          }
+        }
+      ],
+      "inputs_checked": "2026-12-07",
+      "staleness_note": "South campus expansion (14 buildings, ~775 MW) filed IDEM air permit in May 2026; north campus build-out ongoing.",
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 1,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "aws-salem-township-pa": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "cyrusone-aurora-il": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [
+        {
+          "id": "reading-cyrusone-aurora-il-1",
+          "kind": "resident-phone",
+          "date": {
+            "label": "2025\u20132026",
+            "start": null,
+            "end": null
+          },
+          "value": {
+            "numeric": null,
+            "unit": "dB",
+            "text": "63\u201385 dB (unofficial phone readings; 4 city citations)"
+          },
+          "metric": {
+            "quantity": "sound-pressure-level",
+            "statistic": null,
+            "weighting": null,
+            "averaging_seconds": null,
+            "description": "Unweighted / phone app (not ANSI Type 1)"
+          },
+          "receptor": {
+            "id": null,
+            "coordinates": null,
+            "distance_m": null,
+            "description": "Legacy reported receiver/distance; exact location and reference point not supplied"
+          },
+          "operating_state": null,
+          "instrument": {
+            "model": null,
+            "calibration": null,
+            "method": null
+          },
+          "uncertainty": "Unknown instrument calibration, averaging window and matched operating state. Original text is preserved; no numeric residual or calibration claim is made.",
+          "sources": [
+            {
+              "source_id": "reading-cyrusone-aurora-il-1",
+              "locator": "Legacy reading /sites/cyrusone-aurora-il/readings/0; primary page/figure not verified"
+            }
+          ],
+          "comparison": null,
+          "legacy": {
+            "path": "research/datasets/measured-noise-readings.json",
+            "locator": "/sites/cyrusone-aurora-il/readings/0",
+            "kind": "resident_phone",
+            "is_model": false
+          },
+          "eligibility": {
+            "eligible": false,
+            "reasons": [
+              "Observation is not a calibrated field measurement",
+              "No single numeric observation (reported prose preserved)",
+              "Unknown metric statistic",
+              "Unknown metric weighting",
+              "Unknown metric averaging_seconds",
+              "Exact receptor identity/coordinates unknown",
+              "Matched operating state unknown",
+              "Instrument calibration unknown",
+              "No frozen model comparison with matched boundaries"
+            ]
+          }
+        }
+      ],
+      "inputs_checked": "2026-12-07",
+      "staleness_note": "Aurora overhauled data center noise rules in March 2026; CyrusOne published a 3-phase sound mitigation update (Sept 2026) under a city agreement after 4 citations. Modelled source levels may precede later retrofit phases.",
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 1,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "dowagiac-mi": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [
+        {
+          "id": "reading-dowagiac-mi-1",
+          "kind": "resident-report",
+          "date": {
+            "label": "2026-05",
+            "start": null,
+            "end": null
+          },
+          "value": {
+            "numeric": null,
+            "unit": "dB",
+            "text": "48\u201360 dB(A) outside nearby homes (class action complaint)"
+          },
+          "metric": {
+            "quantity": "sound-pressure-level",
+            "statistic": null,
+            "weighting": null,
+            "averaging_seconds": null,
+            "description": "dB(A) outdoors (method contested in city fines)"
+          },
+          "receptor": {
+            "id": null,
+            "coordinates": null,
+            "distance_m": null,
+            "description": "Legacy reported receiver/distance; exact location and reference point not supplied"
+          },
+          "operating_state": null,
+          "instrument": {
+            "model": null,
+            "calibration": null,
+            "method": null
+          },
+          "uncertainty": "Unknown instrument calibration, averaging window and matched operating state. Original text is preserved; no numeric residual or calibration claim is made.",
+          "sources": [
+            {
+              "source_id": "reading-dowagiac-mi-1",
+              "locator": "Legacy reading /sites/dowagiac-mi/readings/0; primary page/figure not verified"
+            }
+          ],
+          "comparison": null,
+          "legacy": {
+            "path": "research/datasets/measured-noise-readings.json",
+            "locator": "/sites/dowagiac-mi/readings/0",
+            "kind": "complaint_reported",
+            "is_model": false
+          },
+          "eligibility": {
+            "eligible": false,
+            "reasons": [
+              "Observation is not a calibrated field measurement",
+              "No single numeric observation (reported prose preserved)",
+              "Unknown metric statistic",
+              "Unknown metric weighting",
+              "Unknown metric averaging_seconds",
+              "Exact receptor identity/coordinates unknown",
+              "Matched operating state unknown",
+              "Instrument calibration unknown",
+              "No frozen model comparison with matched boundaries"
+            ]
+          }
+        }
+      ],
+      "inputs_checked": "2026-12-07",
+      "staleness_note": "City adopted its first industrial noise ordinance in March 2026 (65 day / 55 night dB(A)); federal class action filed May 2026; expansion to ~340 MW and additional acreage reported.",
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 1,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "schneider-rd115-rapidscale": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "vertiv-megamod-hdx-combo": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "vertiv-onecore-12p5": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "aws-wilmington-oh": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": "2026-12-07",
+      "staleness_note": "City council passed noise and rezoning ordinances in Aug 2026; AWS filed noise assessment (Jan 2026, 60 dB(A) daytime limit) for proposed campus.",
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "related-oracle-saline-mi": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "martin-santa-clara-ca": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "aligned-coal-city-il": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "microsoft-fairwater-mount-pleasant": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "northtown-san-jose-ca": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    },
+    "charcot-san-jose-ca": {
+      "inventory_scope": "Parameter inventory has not been migrated",
+      "limitations": [
+        "No parameter-level coverage claim is available"
+      ],
+      "coverage": {
+        "status": "not-migrated",
+        "total_parameters": null,
+        "documented_parameters": 0,
+        "by_confidence": {
+          "confirmed": 0,
+          "reported": 0,
+          "estimate": 0,
+          "unknown": 0
+        },
+        "uncovered_parameters": []
+      },
+      "claims": [],
+      "observations": [],
+      "inputs_checked": null,
+      "staleness_note": null,
+      "validation": {
+        "status": "not-validated",
+        "observation_count": 0,
+        "eligible_observations": 0,
+        "reason": "No matched calibrated field measurements and reviewed validation study are available"
+      }
+    }
+  }
+}

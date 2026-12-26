@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "catalog_entry": {
+    "id": "vertiv-onecore-12p5",
+    "title": "Modular: Vertiv OneCore 12.5, prefabricated hybrid build",
+    "viewer_title": "Modular: Vertiv OneCore 12.5, hybrid prefab, 12,500 kW",
+    "description": "12,500 kW IT. 80 GB200 NVL72 racks and 156 network and storage racks in a steel shell fitted with factory-built Power Modules, cooling skids, SmartRun overhead frames, Service and auxiliary modules. Rack counts and topology from the brochure; block counts and sizes are estimates.",
+    "kind": "reference",
+    "builder": "design",
+    "published": true
+  },
+  "through": "full",
+  "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "evidence": "legacy-unmigrated",
+  "inputs": {
+    "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
+    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
+    "tools/blocks.py": "e8f120defacd3cf795a1c9cc620cff756a33d02164bdc911981cc8a280667dbc",
+    "tools/build_bom_twin.py": "7e3debb9ba02172eeeab804eeeb5642a45737d0b8b9c0c5506cbff87f6aedca7",
+    "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
+    "tools/loadflow.py": "9daa0713be52c842693d99ac1b2196f59e8470c2a353bd7233cbd6390227537b",
+    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
+    "tools/prefab.py": "e5a41e9ed170ca048afbf54bb9d9392e59a0470a2df99df26a7dbf1c15039b71",
+    "tools/twin_catalog.py": "489b4c334b4628696e3bdba17cbc348133b4956363a48410f661ab8ae09e4d30",
+    "tools/twinlib.py": "d84c3458f3d3a457818126a89cc0a0042c62c53427f7b584e4e6e5de8b3fe492",
+    "tools/validate_data.py": "39a82f9eff6f84dae440adfd3b976fb8ba3310da3469aaf66e6ab3f94d5b70aa",
+    "twins/vertiv-onecore-12p5/bom.json": "9462923a72625e5ae24d49b860b57daf93701fc7b412ab494d42b13ad3b112b8",
+    "twins/vertiv-onecore-12p5/design.py": "91273382c4d99d2900b677ce392cf71cbafa9d7d2c6aaa1783ddf50041ce25dc",
+    "twins/vertiv-onecore-12p5/noise.json": "a3279c5e7a1e98901ff5cb2e513a1941c765b7c5e6e51f85c0b0ac3cd4e1310f",
+    "twins/vertiv-onecore-12p5/power.json": "4f00a6a96f479076ddfc7d835a2949c287a67708de9d38abc45edbe4f3ad7920"
+  },
+  "outputs": {
+    "data/bom-vertiv-onecore-12p5.js": "29edb2fd3f97380f54a28f4bcb1f5128b945c9cc94d274534d36f381523ec980",
+    "data/bom-vertiv-onecore-12p5.json": "f12911eba3fd3ca9ef2cc672c4e9c067dc12c774307c4f641ca00ae4f960a6e8",
+    "data/loadflow-vertiv-onecore-12p5.json": "b6aa952cecc5a285822ebe377a07fa58a9db54ffbb552a94a99e5ed845a8dad2",
+    "data/noise-vertiv-onecore-12p5.js": "34ebffa6967f9f6ce0d3919c37788e27a0deb51b46690b9aae92de4b5189ad84",
+    "twins/vertiv-onecore-12p5/out/parts.csv": "e924d765a6033ff084ecd2aebe5c0c2d0e77094386ad66d89d870a2eeb2494d1",
+    "twins/vertiv-onecore-12p5/out/scene.js": "488e6ea34b9c9283dc9f5ae55faaa23d9c836595817bace074c7a35e02d71d06",
+    "twins/vertiv-onecore-12p5/out/vertiv-onecore-12p5.glb": "e1c9854d310cd45b9fbf280ad0f054be319e2b30a947bbcfbcd16e6f94b63a82",
+    "twins/vertiv-onecore-12p5/out/vertiv-onecore-12p5.usda": "2725c4b3d1ec5761b2a1e6710e752344e1ff4373772f64eeaa4363705a3d4d65"
+  },
+  "steps": [
+    [
+      "geometry",
+      "twins/vertiv-onecore-12p5/design.py"
+    ],
+    [
+      "bom",
+      "tools/build_bom_twin.py",
+      "vertiv-onecore-12p5"
+    ],
+    [
+      "power",
+      "tools/loadflow.py",
+      "vertiv-onecore-12p5"
+    ],
+    [
+      "geometry-with-studies",
+      "twins/vertiv-onecore-12p5/design.py"
+    ],
+    [
+      "noise",
+      "tools/noise.py",
+      "vertiv-onecore-12p5"
+    ],
+    [
+      "data-check",
+      "tools/validate_data.py"
+    ],
+    [
+      "page-scripts",
+      "tools/check_scripts.py",
+      "."
+    ]
+  ]
+}

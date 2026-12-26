@@ -1,0 +1,4451 @@
+{
+ "meta": {
+  "design": "NVIDIA GB300 NVL72 AI data hall, 7,536 kW IT (Schneider Electric Reference Design 110)",
+  "racks": 48,
+  "it_mw": 7.536,
+  "overall_m2": 3454,
+  "items": 112,
+  "priced": 47,
+  "suppliers": 175,
+  "built": "2026-11-15"
+ },
+ "cost_rollup": {
+  "buckets": [
+   {
+    "label": "NVL72 racks (48)",
+    "low_usd": 191520000,
+    "high_usd": 241440000,
+    "method": "48 x the complete-rack price of 3.99M (Morgan Stanley ODM/CSP BOM) to 5.03M (Data Gravity purchase orders incl. in-rack CDU), which already includes GPUs, CPUs, NVLink, NICs/DPUs, power shelves and in-rack cooling.",
+    "confidence": "reported"
+   },
+   {
+    "label": "Networking (scale-out switches, optics, cabling)",
+    "low_usd": 20778864,
+    "high_usd": 34236704,
+    "method": "72 Quantum-X800 switches at 93-154k plus 3,456 NIC-side 800G modules at 1,199-2,499 plus 5,184 switch-side twin-port modules at 1,799-2,415 plus a 0.6-2.0M fibre and cabling allowance; NICs are inside the rack price.",
+    "confidence": "estimate"
+   },
+   {
+    "label": "Electrical plant",
+    "low_usd": 34665600,
+    "high_usd": 40694400,
+    "method": "Benchmark 4.6-5.4M per MW of IT (Epoch AI 12% of ~38M/MW; JLL-based ~48% of 11.3M shell-and-core) x 7.536 MW, covering MV gear, transformers, gensets, UPS, batteries, LV gear and busway.",
+    "confidence": "reported"
+   },
+   {
+    "label": "Cooling plant",
+    "low_usd": 14318400,
+    "high_usd": 36172800,
+    "method": "Benchmark 1.9M/MW (Epoch AI) to 4.8M/MW (Archdesk liquid-cooled 5.2M less ~0.4M/MW of in-rack cooling already in the rack price) x 7.536 MW, covering chillers, CDUs, fan walls, pumps, piping and tanks.",
+    "confidence": "reported"
+   },
+   {
+    "label": "Building, site and fees",
+    "low_usd": 17072316,
+    "high_usd": 39166380,
+    "method": "Shell and core 37,178 sq ft at 250-400/sq ft, plus 25-50% for civil, fire, security, BMS and fit-out, plus 9-17% GC and design fees on the electrical, cooling and building subtotal.",
+    "confidence": "estimate"
+   },
+   {
+    "label": "Land",
+    "low_usd": 800000,
+    "high_usd": 32000000,
+    "method": "8 acres (assumed) at 0.1M/acre (Central Ohio, Phoenix, Atlanta) to 4.0M/acre (Northern Virginia deals) per Altus Group.",
+    "confidence": "reported"
+   }
+  ],
+  "rack_breakdown": [
+   {
+    "label": "GPU modules excl. HBM (72 B300: dies, CoWoS-L, substrate, test, NVIDIA margin)",
+    "low_usd": 2649600,
+    "high_usd": 3463488,
+    "note": "72 x 40-53k module price minus the HBM line below.",
+    "confidence": "reported"
+   },
+   {
+    "label": "HBM3E (576 x 36 GB stacks)",
+    "low_usd": 230400,
+    "high_usd": 352512,
+    "note": "400-612 per stack (11-17 USD/GB); carved out of the GPU module price, not added to it.",
+    "confidence": "reported"
+   },
+   {
+    "label": "LPDDR5X for Grace (36 x 480 GB)",
+    "low_usd": 138240,
+    "high_usd": 172800,
+    "note": "8-10 USD/GB from a low-reliability aggregator; consistent with Morgan Stanley's ~370k total rack memory.",
+    "confidence": "estimate"
+   },
+   {
+    "label": "NICs and DPUs (72 ConnectX-8, 18 BlueField-3)",
+    "low_usd": 192635,
+    "high_usd": 280421,
+    "note": "Reseller prices: 2,031-2,520 per ConnectX-8 and 2,578-5,499 per BlueField-3.",
+    "confidence": "estimate"
+   },
+   {
+    "label": "Power shelves (8 x 33 kW)",
+    "low_usd": 57600,
+    "high_usd": 76000,
+    "note": "Morgan Stanley-derived 57.6k per rack; the high is a judgment allowance.",
+    "confidence": "reported"
+   },
+   {
+    "label": "In-rack liquid cooling (cold plates, QDs, manifolds)",
+    "low_usd": 49860,
+    "high_usd": 64600,
+    "note": "Two conflicting Morgan Stanley totals used as bounds.",
+    "confidence": "reported"
+   },
+   {
+    "label": "NVLink copper backplane and cables",
+    "low_usd": 21816,
+    "high_usd": 23436,
+    "note": "SemiAnalysis dashboard rows via search (36 x 576 plus 72 cables at 15-37.5); NVSwitch trays are in the residual.",
+    "confidence": "estimate"
+   },
+   {
+    "label": "Boards (PCBs and MLCCs)",
+    "low_usd": 36630,
+    "high_usd": 36630,
+    "note": "Morgan Stanley: PCB 35.1k plus MLCC 1.5k per rack; ABF substrates sit inside the GPU modules.",
+    "confidence": "reported"
+   },
+   {
+    "label": "Everything else (residual)",
+    "low_usd": 613219,
+    "high_usd": 560113,
+    "note": "Rack price minus the lines above in each scenario (so the low scenario's residual is the larger): Grace CPUs, NVSwitch trays, SSDs, chassis, busbar, rails, BMCs, integration, test and ODM/NVIDIA margin.",
+    "confidence": "estimate"
+   }
+  ],
+  "notes": "Total capital cost is about 279M to 424M USD, or 37M to 56M USD per MW of the 7.536 MW IT load (about 37M to 52M per MW excluding land); the rack purchase is 57-69% of it. It includes the IT racks, the InfiniBand scale-out fabric with its optics, the facility electrical and cooling plant, the building with fees, and land; it excludes a utility substation or on-site generation, a storage or north-south network, spares, software, sales tax, financing and owner's costs. The electrical and cooling buckets are per-MW benchmarks from secondary aggregators, and the building bucket is a bottom-up estimate that comes in below campus-scale benchmarks because this hall is dense."
+ },
+ "items": [
+  {
+   "id": "b300-gpu-module",
+   "tier": "chip",
+   "category": "GPU",
+   "name": "B300 (Blackwell Ultra) GPU module, 288 GB HBM3e, 1100 W",
+   "qty": 72,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 40000,
+   "unit_cost_usd_high": 53000,
+   "suppliers": [
+    {
+     "name": "NVIDIA",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "NVDA"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.thundercompute.com/blog/nvidia-b300-pricing",
+    "https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost",
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "Qty confirmed (Lenovo). Price per GPU module: list 40-50k and street ~53k per reseller blogs; Data Gravity implies ~3.4M/72 = ~47k inside a rack. No official NVIDIA list price. This price CONTAINS the compute dies, CoWoS-L packaging, 8 HBM3E stacks, ABF substrate and final test; those lines are its children and must never be added to it. Grace CPU and LPDDR5X are not inside it.",
+   "price_unit": "each",
+   "kind": "rollup",
+   "adjudication": [
+    "Memory and packaging were double counted: the HBM line (8.3-11.1M per hall), CoWoS line and ABF substrate line were all kind=part alongside a GPU price that already includes them. Marking the module as a rollup over its chip-level children removes the double count."
+   ],
+   "ext_low": 138240000,
+   "ext_high": 183168000
+  },
+  {
+   "id": "b300-die-tsmc-n4p",
+   "tier": "chip",
+   "category": "GPU",
+   "name": "B300 compute die wafers, TSMC 4NP (two reticle-limited dies per GPU)",
+   "qty": 144,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "TSMC",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "TSM"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "Die count = 2 per GPU x 72 (architecture knowledge, not in sources read). Wafer price not found in a verifiable public source; left null. Wafer cost is inside the GPU module price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "cowos-l-packaging",
+   "tier": "chip",
+   "category": "Advanced packaging",
+   "name": "CoWoS-L 2.5D packaging (interposer with LSI bridges)",
+   "qty": 72,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 1250,
+   "unit_cost_usd_high": 1700,
+   "suppliers": [
+    {
+     "name": "TSMC",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "TSM"
+    },
+    {
+     "name": "ASE/SPIL",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "3711.TW"
+    },
+    {
+     "name": "Amkor",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "AMKR"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://epoch.ai/data-insights/b200-cost-breakdown"
+   ],
+   "note": "Epoch AI B200 cost model: CoWoS-L advanced packaging 1,000-1,200 per B200 plus a separate packaging-yield-loss item of 430-1,700; Epoch assumes a 25-40% packaging premium for Blackwell Ultra. 1,000 x 1.25 = 1,250 and 1,200 x 1.4 = 1,680 (rounded to 1,700); yield loss excluded. Inside the GPU module price; never add to it. TSMC does the CoWoS-L interposer (CoW) step; ASE/SPIL and Amkor are reported only as back-end (oS) partners, not second sources for CoWoS-L itself (industry knowledge, not verified).",
+   "price_unit": "each",
+   "kind": "part",
+   "adjudication": [
+    "The previous 50-90 USD per GPU was an order of magnitude too low (Epoch puts B200 CoWoS-L at 1,000-1,200, about 17% of chip cost); the 'Silicon Analysts' snippet appears to have been misread."
+   ],
+   "ext_low": 4320000,
+   "ext_high": 5875200
+  },
+  {
+   "id": "hbm3e-12hi-stack",
+   "tier": "chip",
+   "category": "Memory",
+   "name": "HBM3E 12-high 36 GB stack (8 per GPU)",
+   "qty": 576,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 400,
+   "unit_cost_usd_high": 612,
+   "suppliers": [
+    {
+     "name": "SK hynix",
+     "role": "primary",
+     "hq": "South Korea",
+     "ticker": "000660.KS"
+    },
+    {
+     "name": "Micron",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "MU"
+    },
+    {
+     "name": "Samsung",
+     "role": "second source",
+     "hq": "South Korea",
+     "ticker": "005930.KS"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://epoch.ai/data-insights/b200-cost-breakdown",
+    "https://www.trendforce.com/news/2025/12/24/news-samsung-sk-hynix-reportedly-plan-20-hbm3e-price-hike-for-2026/",
+    "https://siliconanalysts.com/data/hbm-pricing"
+   ],
+   "note": "Qty = 72 GPUs x 8 stacks (288 GB / 36 GB). Low 400 = top of the 300-400 LTA range after the reported ~20% 2026 HBM3E price rise (~11/GB). High 612 = Epoch AI's 17 USD/GB upper bound x 36 GB (Epoch models 14-17/GB for B200 HBM3E). Per GPU: 3.2-4.9k, 8-11% of the module price. Inside the GPU module price; never add to it. The ~2,100 spot figure (Sep 2026, secondary) is not used.",
+   "price_unit": "each",
+   "kind": "part",
+   "adjudication": [
+    "300-400 per 36 GB stack (8-11 USD/GB) sat below Epoch's 14-17 USD/GB for HBM3E; raised the range and tied it explicitly to the GPU module rollup."
+   ],
+   "ext_low": 11059200,
+   "ext_high": 16920576
+  },
+  {
+   "id": "grace-cpu",
+   "tier": "chip",
+   "category": "CPU",
+   "name": "NVIDIA Grace CPU (72-core Neoverse V2) on GB300 superchip",
+   "qty": 36,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "NVIDIA",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "NVDA"
+    },
+    {
+     "name": "TSMC",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "TSM"
+    }
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html"
+   ],
+   "note": "Qty confirmed (NVIDIA). No public per-unit price; Grace is not sold separately in this configuration. Confidence refers to quantity.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "nvswitch-asic",
+   "tier": "chip",
+   "category": "Switch ASIC",
+   "name": "NVLink 5 NVSwitch ASIC",
+   "qty": 18,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "NVIDIA",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "NVDA"
+    },
+    {
+     "name": "TSMC",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "TSM"
+    }
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html"
+   ],
+   "note": "9 switch trays x 2 ASICs (NVIDIA). Price not public. Confidence refers to quantity.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "connectx-8-supernic",
+   "tier": "chip",
+   "category": "NIC",
+   "name": "ConnectX-8 800 Gb/s SuperNIC",
+   "qty": 72,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 2030.99,
+   "unit_cost_usd_high": 2519.99,
+   "suppliers": [
+    {
+     "name": "NVIDIA",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "NVDA"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai",
+    "https://www.newegg.com/p/0XP-00VH-000B6",
+    "https://www.centralcomputer.com/nvidia-connectx-8-supernic-for-ocp-3-0-pci-express-6-0-x16-800-gbit-s-1-x-total-infiniband-port-s-1-x-total-expansion-slot-s-osfp-ocp-3-0-sff.html"
+   ],
+   "note": "Qty = 4 per tray x 18 trays per Lenovo; the spec text is inconsistent on devices versus ports. No public price found.",
+   "price_unit": "each",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Snippet-only reseller prices for ConnectX-8 single-port 800G OSFP (C8180 class). Low $2,030.99 (Newegg). High $2,519.99 (Central Computer). Dual-port C8240 listings ($2,519.99 to $3,268, one out of stock) not used. No NVIDIA list price found.",
+   "ext_low": 7019101.44,
+   "ext_high": 8709085.44
+  },
+  {
+   "id": "bluefield-3-dpu",
+   "tier": "chip",
+   "category": "DPU",
+   "name": "BlueField-3 DPU (north-south)",
+   "qty": 18,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 2578.0,
+   "unit_cost_usd_high": 5499.0,
+   "suppliers": [
+    {
+     "name": "NVIDIA",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "NVDA"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai",
+    "https://store.supermicro.com/nvidia-bluefield-3-b3220sh-e-series-storage-controller-gpu-nvdpu-b3220sh-h.html",
+    "https://www.naddod.com/ja/collections/nvidia-networking/nvidia-bluefield-3-dpus"
+   ],
+   "note": "1 per compute tray (Lenovo; quantity confirmed). Price is reseller snippets of mixed models; the model used in GB300 is unconfirmed.",
+   "price_unit": "each",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Snippet-only reseller prices, mixed models. Low $2,578 (Supermicro B3220SH, snippet). High $5,499 (NADDOD B3220 dual-port 200GbE, snippet). eBay listings ($2,899.88 to $4,988.88) and a Weka article's $3,600 to $4,000 (model unspecified) not used. Model used in GB300 unconfirmed.",
+   "adjudication": [
+    "Confidence must describe the price when one is given; the price is a reseller estimate, so 'confirmed' was wrong."
+   ],
+   "ext_low": 2227392.0,
+   "ext_high": 4751136.0
+  },
+  {
+   "id": "abf-package-substrate",
+   "tier": "chip",
+   "category": "Substrate",
+   "name": "ABF package substrate for GPU (large-body FC-BGA)",
+   "qty": 72,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 100,
+   "unit_cost_usd_high": 156,
+   "suppliers": [
+    {
+     "name": "Ibiden",
+     "role": "primary",
+     "hq": "Japan",
+     "ticker": "4062.T"
+    },
+    {
+     "name": "Unimicron",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "3037.TW"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.itiger.com/news/1188068712"
+   ],
+   "note": "Morgan Stanley: GB300 ABF substrate ~11,200 USD per rack (~155/GPU); Rubin GPU substrate ~100 to ~200. Inside the GPU module price; never add to it. Supplier names from industry knowledge, not in the article.",
+   "price_unit": "each",
+   "kind": "part",
+   "adjudication": [
+    "Clarify that the substrate is a child of the GPU module rollup, not an additive part."
+   ],
+   "ext_low": 345600,
+   "ext_high": 539136
+  },
+  {
+   "id": "abf-film",
+   "tier": "chip",
+   "category": "Substrate materials",
+   "name": "ABF build-up film (Ajinomoto Build-up Film)",
+   "qty": null,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Ajinomoto Fine-Techno",
+     "role": "materials",
+     "hq": "Japan",
+     "ticker": "2802.T"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Near-monopoly material for ABF substrates. Cost sits inside the substrate price; not separately priced.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "t-glass-cloth",
+   "tier": "chip",
+   "category": "Substrate materials",
+   "name": "T-glass / low-CTE glass cloth for substrates and CCL",
+   "qty": null,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Nittobo",
+     "role": "materials",
+     "hq": "Japan",
+     "ticker": "3110.T"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Supply-constrained input widely discussed in trade press; no price located. Supplier from industry knowledge.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "gpu-test-osat",
+   "tier": "chip",
+   "category": "Test",
+   "name": "Final test and burn-in of GPU packages",
+   "qty": 72,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "ASE/SPIL",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "3711.TW"
+    },
+    {
+     "name": "KYEC",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "2449.TW"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Supplier assignment from industry knowledge, unverified. No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "lpddr5x-grace",
+   "tier": "chip",
+   "category": "Memory",
+   "name": "LPDDR5X for Grace (480 GB per CPU)",
+   "qty": 36,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 3840,
+   "unit_cost_usd_high": 4800,
+   "suppliers": [
+    {
+     "name": "Micron",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "MU"
+    },
+    {
+     "name": "Samsung",
+     "role": "second source",
+     "hq": "South Korea",
+     "ticker": "005930.KS"
+    },
+    {
+     "name": "SK hynix",
+     "role": "second source",
+     "hq": "South Korea",
+     "ticker": "000660.KS"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://news.lavx.hu/article/nvidia-s-ai-rack-costs-surge-memory-now-25-of-7-8-m-price-tag",
+    "https://www.itiger.com/news/1188068712"
+   ],
+   "note": "Derived: 480 GB x 8-10 USD/GB. The 8-10/GB comes from a low-reliability aggregator (its table does not sum); 480 GB per Grace is NVIDIA spec knowledge. Consistent with Morgan Stanley GB300 total memory ~370k (see HBM line). LPCAMM/SOCAMM module form on tray is not confirmed here.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": 6635520,
+   "ext_high": 8294400
+  },
+  {
+   "id": "bianca-board-pcb",
+   "tier": "tray",
+   "category": "PCB",
+   "name": "Compute tray PCBs (Bianca board, riser, boards) total per rack",
+   "qty": 1,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 35100,
+   "unit_cost_usd_high": 35100,
+   "suppliers": [
+    {
+     "name": "Victory Giant",
+     "role": "primary",
+     "hq": "China",
+     "ticker": "300476.SZ"
+    },
+    {
+     "name": "WUS Printed Circuit",
+     "role": "primary",
+     "hq": "China",
+     "ticker": "002463.SZ"
+    },
+    {
+     "name": "Gold Circuit",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "2368.TW"
+    },
+    {
+     "name": "Unimicron",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "3037.TW"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.itiger.com/news/1188068712"
+   ],
+   "note": "Morgan Stanley GB300 PCB ~35,100 per rack (Rubin ~116,700). Supplier names from industry knowledge, not from the article.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": 1684800,
+   "ext_high": 1684800
+  },
+  {
+   "id": "nvlink-switch-tray-pcb",
+   "tier": "tray",
+   "category": "PCB",
+   "name": "NVLink switch tray PCBs (24-layer class)",
+   "qty": 9,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Victory Giant",
+     "role": "primary",
+     "hq": "China",
+     "ticker": "300476.SZ"
+    },
+    {
+     "name": "Gold Circuit",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "2368.TW"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.itiger.com/news/1188068712"
+   ],
+   "note": "Morgan Stanley says Rubin switch tray PCB goes 24 to 32 layers. Likely included in the 35,100 per rack PCB figure; not separately priced. Do not add to the PCB line.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "ccl-laminate",
+   "tier": "tray",
+   "category": "CCL",
+   "name": "Copper-clad laminate, M7 class (GB300), M8 for Rubin",
+   "qty": null,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Elite Material (EMC)",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "2383.TW"
+    },
+    {
+     "name": "TUC",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "6274.TW"
+    },
+    {
+     "name": "Doosan Electro-Materials",
+     "role": "second source",
+     "hq": "South Korea",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.itiger.com/news/1188068712"
+   ],
+   "note": "Morgan Stanley only notes the grade change M7 to M8. Value is inside the PCB price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "mlcc",
+   "tier": "tray",
+   "category": "Passives",
+   "name": "MLCCs (compute and switch trays)",
+   "qty": 1,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 1530,
+   "unit_cost_usd_high": 1530,
+   "suppliers": [
+    {
+     "name": "Murata",
+     "role": "primary",
+     "hq": "Japan",
+     "ticker": "6981.T"
+    },
+    {
+     "name": "Samsung Electro-Mechanics",
+     "role": "primary",
+     "hq": "South Korea",
+     "ticker": "009150.KS"
+    },
+    {
+     "name": "Taiyo Yuden",
+     "role": "second source",
+     "hq": "Japan",
+     "ticker": "6976.T"
+    },
+    {
+     "name": "Yageo",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "2327.TW"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.itiger.com/news/1188068712"
+   ],
+   "note": "Morgan Stanley GB300 MLCC ~1,530 per rack (Rubin ~4,320). Suppliers from industry knowledge.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": 73440,
+   "ext_high": 73440
+  },
+  {
+   "id": "compute-tray-cooling-kit",
+   "tier": "tray",
+   "category": "Liquid cooling",
+   "name": "Compute tray liquid-cooling content (cold plates, hoses, QDs, tray manifold)",
+   "qty": 18,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 2660,
+   "unit_cost_usd_high": 3154,
+   "suppliers": [
+    {
+     "name": "AVC (Asia Vital Components)",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "3017.TW"
+    },
+    {
+     "name": "Auras",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "3324.TW"
+    },
+    {
+     "name": "Cooler Master",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": null
+    },
+    {
+     "name": "Boyd",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Delta Electronics",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "2308.TW"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.tomshardware.com/pc-components/cooling/cooling-system-for-a-single-nvidia-blackwell-ultra-nvl72-rack-costs-a-staggering-usd50-000-set-to-increase-to-usd56-000-with-next-generation-nvl144-racks",
+    "https://www.itiger.com/news/1188068712"
+   ],
+   "note": "Low: Morgan Stanley 2,660 per compute tray (x18 = 47,880), via press summaries. High: (64,600 rack cooling excl. side CDU - 7,830 switch-tray content) / 18 = 3,154, so compute + switch tray lines never exceed the 64.6k rollup. The two MS totals (49,860 vs 64,600) still conflict; basis unresolved. Supplier names from industry knowledge.",
+   "price_unit": "each",
+   "kind": "part",
+   "adjudication": [
+    "The old high (3,590 = 64,600/18) already included switch trays, so adding the separate switch-tray line exceeded the in-rack cooling rollup."
+   ],
+   "ext_low": 2298240,
+   "ext_high": 2725056
+  },
+  {
+   "id": "switch-tray-cooling-kit",
+   "tier": "tray",
+   "category": "Liquid cooling",
+   "name": "NVLink switch tray liquid-cooling content",
+   "qty": 9,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 870,
+   "unit_cost_usd_high": 870,
+   "suppliers": [
+    {
+     "name": "AVC (Asia Vital Components)",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "3017.TW"
+    },
+    {
+     "name": "Auras",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "3324.TW"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.tomshardware.com/pc-components/cooling/cooling-system-for-a-single-nvidia-blackwell-ultra-nvl72-rack-costs-a-staggering-usd50-000-set-to-increase-to-usd56-000-with-next-generation-nvl144-racks"
+   ],
+   "note": "870 per switch tray (x9 = 7,830) via press summary of Morgan Stanley. 47,880 + 7,830 = 55,710, which does not equal the quoted 49,860 total; do not sum with the compute-tray line without reconciling.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": 375840,
+   "ext_high": 375840
+  },
+  {
+   "id": "cold-plate",
+   "tier": "tray",
+   "category": "Liquid cooling",
+   "name": "GPU and CPU cold plates (microchannel copper)",
+   "qty": null,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "AVC (Asia Vital Components)",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "3017.TW"
+    },
+    {
+     "name": "Auras",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "3324.TW"
+    },
+    {
+     "name": "Cooler Master",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": null
+    },
+    {
+     "name": "Boyd",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Included in the compute tray cooling kit; plate count per tray not found. Do not add to the kit.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "quick-disconnects",
+   "tier": "tray",
+   "category": "Liquid cooling",
+   "name": "Quick disconnects (UQD/blind-mate), tray and manifold side",
+   "qty": 300,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Staubli",
+     "role": "primary",
+     "hq": "Switzerland",
+     "ticker": null
+    },
+    {
+     "name": "CPC (Colder Products)",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Parker Hannifin",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "PH"
+    },
+    {
+     "name": "Danfoss",
+     "role": "second source",
+     "hq": "Denmark",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.spheron.network/blog/gb300-nvl72-power-consumption-and-liquid-cooling-requirement/"
+   ],
+   "note": "Spheron blog: ~280-310 QDs per rack (18 trays x 14 = 252 on trays). Midpoint used. Unit price not found; included in cooling kit totals.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "tray-hoses-fittings",
+   "tier": "tray",
+   "category": "Liquid cooling",
+   "name": "Tray hoses, tubing, manifolds inside tray",
+   "qty": 18,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Eaton",
+     "role": "primary",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    },
+    {
+     "name": "Parker Hannifin",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "PH"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Part of the cooling kit; no separate price. Supplier names from industry knowledge.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "tray-chassis",
+   "tier": "tray",
+   "category": "Mechanical",
+   "name": "1U compute tray chassis and sheet metal",
+   "qty": 18,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Chenbro",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "8210.TW"
+    },
+    {
+     "name": "Foxconn/Hon Hai",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "2317.TW"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price. Datagravity bounds steel, cabling, busbar, power shelves, cold plates and integration combined at under ~8% of rack value (<~400k).",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "vrm-power-stages",
+   "tier": "tray",
+   "category": "Power semis",
+   "name": "VRMs, power stages and DC-DC for GPU/CPU (50 V to 0.8 V)",
+   "qty": null,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Monolithic Power Systems",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "MPWR"
+    },
+    {
+     "name": "Infineon",
+     "role": "primary",
+     "hq": "Germany",
+     "ticker": "IFX.DE"
+    },
+    {
+     "name": "Renesas",
+     "role": "second source",
+     "hq": "Japan",
+     "ticker": "6723.T"
+    },
+    {
+     "name": "Vicor",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "VICR"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-Generation-of-ai-factories"
+   ],
+   "note": "NVIDIA names MPS, Infineon, Renesas as 800 VDC partners. Per-rack value not found.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "e1s-ssd",
+   "tier": "tray",
+   "category": "Storage",
+   "name": "E1.S NVMe SSDs (local tray storage)",
+   "qty": 72,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 104.0,
+   "unit_cost_usd_high": 138.02,
+   "suppliers": [
+    {
+     "name": "Samsung",
+     "role": "primary",
+     "hq": "South Korea",
+     "ticker": "005930.KS"
+    },
+    {
+     "name": "Micron",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "MU"
+    },
+    {
+     "name": "SK hynix/Solidigm",
+     "role": "second source",
+     "hq": "South Korea",
+     "ticker": "000660.KS"
+    },
+    {
+     "name": "Kioxia",
+     "role": "second source",
+     "hq": "Japan",
+     "ticker": "285A.T"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.aloinfousa.com/pages/enterprise-ssd-price-guide-2026",
+    "https://datacenterdisk.com/trends/ssd"
+   ],
+   "note": "Qty assumes 4 E1.S per tray (unverified). Capacity and price not found; NAND prices spiked in 2026 per aggregator reports.",
+   "price_unit": "per TB",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Snippet-only. Low: Samsung PM9A3 7.68TB enterprise NVMe at $799-$999 gives $799/7.68 = $104.04/TB (vendor guide; form factor not confirmed as E1.S). High: Samsung PM9A3 E1.S 3.84TB at $138.02/TB (retail listing, snippet). Point-in-time retail view; 2026 enterprise SSD prices are volatile and rising.",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "bbu-supercap",
+   "tier": "tray",
+   "category": "Power",
+   "name": "Battery backup unit / supercapacitor modules for power smoothing",
+   "qty": null,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Delta Electronics",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "2308.TW"
+    },
+    {
+     "name": "Lite-On",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "2301.TW"
+    },
+    {
+     "name": "Eaton",
+     "role": "second source",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "BBU/supercap content on GB300 racks is reported in trade press but count and price were not verified in this pass.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "tim-materials",
+   "tier": "tray",
+   "category": "Thermal materials",
+   "name": "Thermal interface materials (phase-change pads, gap fillers)",
+   "qty": null,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Honeywell",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "HON"
+    },
+    {
+     "name": "Shin-Etsu",
+     "role": "second source",
+     "hq": "Japan",
+     "ticker": "4063.T"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price; supplier names from industry knowledge.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "bmc-mgmt-controller",
+   "tier": "tray",
+   "category": "Controllers",
+   "name": "BMC / management controllers",
+   "qty": 27,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Aspeed",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "5274.TW"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Qty = one per compute/switch tray (assumption). No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "pcie-retimers",
+   "tier": "tray",
+   "category": "Connectivity silicon",
+   "name": "PCIe/Ethernet retimers and signal-conditioning",
+   "qty": null,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Astera Labs",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "ALAB"
+    },
+    {
+     "name": "Broadcom",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "AVGO"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Presence per GB300 tray not verified; no price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "tray-fans-air-path",
+   "tier": "tray",
+   "category": "Air cooling",
+   "name": "Tray fans and air path for the ~10% air-cooled load",
+   "qty": null,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Delta Electronics",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "2308.TW"
+    },
+    {
+     "name": "AVC (Asia Vital Components)",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "3017.TW"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "Lenovo gives a ~90/10 liquid/air split. No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "tray-power-connectors",
+   "tier": "tray",
+   "category": "Connectors",
+   "name": "Power blind-mate connectors and busbar clips on trays",
+   "qty": 27,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Amphenol",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "APH"
+    },
+    {
+     "name": "TE Connectivity",
+     "role": "second source",
+     "hq": "Switzerland",
+     "ticker": "TEL"
+    },
+    {
+     "name": "Molex",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price; supplier names from industry knowledge.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "tray-integration-assembly",
+   "tier": "tray",
+   "category": "Assembly",
+   "name": "Compute and switch tray assembly, test and burn-in (ODM value-add)",
+   "qty": 27,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Foxconn/Hon Hai",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "2317.TW"
+    },
+    {
+     "name": "Quanta",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "2382.TW"
+    },
+    {
+     "name": "Wistron/Wiwynn",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "3231.TW"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "ODM margin not separately disclosed. Morgan Stanley (via aggregator) 'misc, packaging, test, markup' items are not reliable.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "gb300-nvl72-rack-complete",
+   "tier": "rack",
+   "category": "System price",
+   "name": "Complete GB300 NVL72 rack (ODM/OEM purchase price, excl. facility)",
+   "qty": 1,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 3990000,
+   "unit_cost_usd_high": 5030000,
+   "suppliers": [
+    {
+     "name": "Foxconn/Hon Hai",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "2317.TW"
+    },
+    {
+     "name": "Quanta",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "2382.TW"
+    },
+    {
+     "name": "Wistron/Wiwynn",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "3231.TW"
+    },
+    {
+     "name": "Dell",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "DELL"
+    },
+    {
+     "name": "Supermicro",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "SMCI"
+    },
+    {
+     "name": "HPE",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "HPE"
+    },
+    {
+     "name": "Lenovo",
+     "role": "second source",
+     "hq": "Hong Kong",
+     "ticker": "0992.HK"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.itiger.com/news/1188068712",
+    "https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost"
+   ],
+   "note": "Low 3.99M = Morgan Stanley ODM-procured GB300 NVL72. High ~5.03M = Data Gravity (just under 5.0M from Aug 2026 POs, +~32k with 250 kW in-rack CDU). Media estimates 6-6.5M; deployed with add-ons ~5.7M (Data Gravity model). Rollup of the chip/tray/rack lines; do not add to children.",
+   "price_unit": "each",
+   "kind": "rollup",
+   "ext_low": 191520000,
+   "ext_high": 241440000
+  },
+  {
+   "id": "mgx-rack-frame",
+   "tier": "rack",
+   "category": "Structure",
+   "name": "MGX / Oberon 48U rack frame, 600 x 1068 mm",
+   "qty": 1,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Foxconn/Hon Hai",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "2317.TW"
+    },
+    {
+     "name": "Chenbro",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "8210.TW"
+    },
+    {
+     "name": "Rittal",
+     "role": "second source",
+     "hq": "Germany",
+     "ticker": null
+    },
+    {
+     "name": "Vertiv",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "VRT"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "Rack dims and 185 kg weight from Lenovo (other vendors conflict). No price; bounded inside the sub-8% 'everything else' group.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "rack-rails-slides",
+   "tier": "rack",
+   "category": "Structure",
+   "name": "Tray rails and slides",
+   "qty": 27,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "King Slide",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "2059.TW"
+    },
+    {
+     "name": "Nan Juen (Repon)",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price; supplier names from industry knowledge.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "power-shelf-33kw",
+   "tier": "rack",
+   "category": "Power",
+   "name": "33 kW 1U power shelf, 50 VDC output (incl. PSU modules)",
+   "qty": 8,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 7200,
+   "unit_cost_usd_high": 9500,
+   "suppliers": [
+    {
+     "name": "Delta Electronics",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "2308.TW"
+    },
+    {
+     "name": "Lite-On",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "2301.TW"
+    },
+    {
+     "name": "Flex Power",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "FLEX"
+    },
+    {
+     "name": "Megmeet",
+     "role": "second source",
+     "hq": "China",
+     "ticker": "002851.SZ"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.itiger.com/news/1188068712",
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "Qty 8 shelves (Lenovo). Morgan Stanley GB300 power supply ~57,600 per rack /8 = 7,200 per shelf (that figure was derived from a +32% statement). High 9,500 is my allowance if the 57.6k excludes shelf controls; judgment, not sourced.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": 2764800,
+   "ext_high": 3648000
+  },
+  {
+   "id": "busbar-1400a",
+   "tier": "rack",
+   "category": "Power",
+   "name": "Rear 50 VDC busbar, 1,400 A",
+   "qty": 1,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Amphenol",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "APH"
+    },
+    {
+     "name": "TE Connectivity",
+     "role": "second source",
+     "hq": "Switzerland",
+     "ticker": "TEL"
+    },
+    {
+     "name": "Molex",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Rogers (Curamik/busbar)",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "ROG"
+    },
+    {
+     "name": "Interplex",
+     "role": "second source",
+     "hq": "Singapore",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "1,400 A rating per Lenovo (SemiAnalysis cites ~2,900 A on GB200 per aggregator, which conflicts). No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "nvlink-backplane-cartridge",
+   "tier": "rack",
+   "category": "Interconnect",
+   "name": "NVLink copper backplane / cable cartridge connector content",
+   "qty": 36,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 576,
+   "unit_cost_usd_high": 576,
+   "suppliers": [
+    {
+     "name": "Amphenol",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "APH"
+    },
+    {
+     "name": "Luxshare",
+     "role": "second source",
+     "hq": "China",
+     "ticker": "002475.SZ"
+    },
+    {
+     "name": "TE Connectivity",
+     "role": "second source",
+     "hq": "Switzerland",
+     "ticker": "TEL"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://networking-model-dashboard.semianalysis.com/internal/networking-clusters/aws-gb300-nvl72-cx8-eth-wb"
+   ],
+   "note": "SemiAnalysis dashboard GB200 row: 576 per backplane unit, Amphenol, 36 per rack (~20.7k per rack; my multiplication, via a search summary, not read directly). 4 cartridges per rack per Lenovo; the 36 count basis is unverified. Luxshare/TE second sources from industry knowledge.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": 995328,
+   "ext_high": 995328
+  },
+  {
+   "id": "nvlink-compute-cables",
+   "tier": "rack",
+   "category": "Interconnect",
+   "name": "High-speed copper cables (compute-tray side)",
+   "qty": 72,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 15,
+   "unit_cost_usd_high": 37.5,
+   "suppliers": [
+    {
+     "name": "Amphenol",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "APH"
+    },
+    {
+     "name": "Luxshare",
+     "role": "second source",
+     "hq": "China",
+     "ticker": "002475.SZ"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://networking-model-dashboard.semianalysis.com/internal/networking-clusters/aws-gb300-nvl72-cx8-eth-wb"
+   ],
+   "note": "SemiAnalysis dashboard: 37.5 per cable on a GB200 row, 15 on a GB300 AWS row, 72 per rack (via search summary; my multiplication gives ~1.1k-2.7k per rack). Single analyst database.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": 51840,
+   "ext_high": 129600.0
+  },
+  {
+   "id": "rack-manifold",
+   "tier": "rack",
+   "category": "Liquid cooling",
+   "name": "Rear L/R stainless coolant manifolds (304L/316L, CA40 or C5RN)",
+   "qty": 2,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "AVC (Asia Vital Components)",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "3017.TW"
+    },
+    {
+     "name": "Auras",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "3324.TW"
+    },
+    {
+     "name": "Vertiv",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "VRT"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "Spec per Lenovo. Price not separate; likely part of the 49.9-64.6k rack cooling content. Suppliers from industry knowledge.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "rack-cooling-rollup",
+   "tier": "rack",
+   "category": "Liquid cooling",
+   "name": "Total in-rack liquid-cooling content (rollup)",
+   "qty": 1,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 49860,
+   "unit_cost_usd_high": 64600,
+   "suppliers": [
+    {
+     "name": "AVC (Asia Vital Components)",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "3017.TW"
+    },
+    {
+     "name": "Auras",
+     "role": "primary",
+     "hq": "Taiwan",
+     "ticker": "3324.TW"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.tomshardware.com/pc-components/cooling/cooling-system-for-a-single-nvidia-blackwell-ultra-nvl72-rack-costs-a-staggering-usd50-000-set-to-increase-to-usd56-000-with-next-generation-nvl144-racks",
+    "https://www.itiger.com/news/1188068712"
+   ],
+   "note": "Morgan Stanley: ~49,860 (via Tom's Hardware, GB200 ~42k) vs ~64,600 excl. side CDU (itiger summary). Rollup; do not add to the tray/manifold lines.",
+   "price_unit": "each",
+   "kind": "rollup",
+   "ext_low": 2393280,
+   "ext_high": 3100800
+  },
+  {
+   "id": "rack-leak-detection",
+   "tier": "rack",
+   "category": "Liquid cooling",
+   "name": "Rack leak sensors and flow/temperature sensing",
+   "qty": 1,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "nVent (Raychem TraceTek)",
+     "role": "primary",
+     "hq": "UK/US",
+     "ticker": "NVT"
+    },
+    {
+     "name": "Honeywell",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "HON"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price found.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "rack-power-whips",
+   "tier": "rack",
+   "category": "Power",
+   "name": "Rack power whips, 60 A IEC 60309 (one per shelf)",
+   "qty": 8,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Legrand (Starline)",
+     "role": "primary",
+     "hq": "France",
+     "ticker": "LR.PA"
+    },
+    {
+     "name": "Eaton",
+     "role": "second source",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    }
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "Qty per Lenovo. Confidence refers to quantity; no price. Vertiv #027 uses 60 A tap-off boxes.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "rack-tor-oob-switch",
+   "tier": "rack",
+   "category": "Management network",
+   "name": "NVIDIA SN2201 48-port 1GbE management/OOB switch",
+   "qty": 2,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "NVIDIA",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "NVDA"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "Count conflicts in Lenovo BOM; 2 used. No price found.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "rack-mgmt-nodes",
+   "tier": "rack",
+   "category": "Management",
+   "name": "Management nodes (x86 or ARM) per NVL72 cluster",
+   "qty": 12,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Dell",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "DELL"
+    },
+    {
+     "name": "Supermicro",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "SMCI"
+    },
+    {
+     "name": "Lenovo",
+     "role": "second source",
+     "hq": "Hong Kong",
+     "ticker": "0992.HK"
+    }
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html"
+   ],
+   "note": "NVIDIA's NVL72 AI-factory reference architecture lists 12 management nodes for the cluster, not per rack (12 per rack would be 576 servers for 48 racks). Treated as 12 per hall; scaling with cluster size not verified. No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "adjudication": [
+    "Quantity basis was per rack, which multiplies a cluster-level count by 48."
+   ],
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "in-rack-cdu-250kw",
+   "tier": "rack",
+   "category": "Liquid cooling",
+   "name": "Optional in-rack 250 kW CDU (liquid-to-air/liquid)",
+   "qty": null,
+   "qty_basis": "per rack",
+   "unit_cost_usd_low": 15000,
+   "unit_cost_usd_high": 32000,
+   "suppliers": [
+    {
+     "name": "Supermicro",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "SMCI"
+    },
+    {
+     "name": "Vertiv",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "VRT"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost",
+    "https://www.onartificialintelligence.com/articles/34213/two-phase-d2c-cooling-in-data-center-thermal-management-cost-analysis"
+   ],
+   "note": "Data Gravity: ~32k extra on POs with 250 kW CDU. IDTechEx: in-rack CDU ASP 15-30k. Not used in the in-row hall design; shown as the alternative.",
+   "price_unit": "each",
+   "kind": "option",
+   "qty_note": "not used: this design has room-level liquid-to-liquid CDUs",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "quantum-x800-q3400",
+   "tier": "network",
+   "category": "Switch",
+   "name": "Quantum-X800 Q3400-RA 144-port 800G InfiniBand switch",
+   "qty": 72,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 93182,
+   "unit_cost_usd_high": 153900,
+   "suppliers": [
+    {
+     "name": "NVIDIA",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "NVDA"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.globalsources.com/Server/Infiniband-Switch-1228443812p.htm",
+    "https://serverorbit.com/nvidia-920-9b36f-00rx-8s0-quantum-3-based-xdr-infiniband-72-osfp-ports-switch/",
+    "https://octopart.com/part/nvidia/920-9B36F-00RX-8S0",
+    "https://marketplace-admin.uvation.com/nvidia-quantum-x800-q3400-ra-144-port-800g-infiniband-switch.html"
+   ],
+   "note": "Qty check: 48 racks x 72 ConnectX-8 = 3,456 x 800G endpoints; 2-tier non-blocking fat tree on 144-port switches = 48 leaf (72 down / 72 up) + 24 spine (3,456 uplinks / 144) = 72. Arithmetic holds. Price: reseller listings for 920-9B36F-00RX-8S0 range ~93k (Global Sources) to 153.9k list (ServerOrbit; shown at 114k); Naddod 107k, Octopart 128k. Search-result snippets, not opened; no NVIDIA list price. A storage/north-south fabric is not counted.",
+   "price_unit": "each",
+   "kind": "part",
+   "adjudication": [
+    "One listing (107k) replaced by the observed reseller range; quantity re-derived and confirmed."
+   ],
+   "ext_low": 6709104,
+   "ext_high": 11080800
+  },
+  {
+   "id": "spectrum-x-ethernet",
+   "tier": "network",
+   "category": "Switch",
+   "name": "Spectrum-X Ethernet switches (SN5600/SN6810 class), alternative fabric",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 69548.99,
+   "unit_cost_usd_high": 87125.0,
+   "suppliers": [
+    {
+     "name": "NVIDIA",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "NVDA"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://nvidianews.nvidia.com/news/networking-switches-gpu-computing-ai",
+    "https://marketplace-admin.uvation.com/nvidia-spectrum-sn5600-800g-ethernet-switch.html",
+    "https://www.avendor.com/products/nvidia-spectrum-sn5600-ethernet-switch"
+   ],
+   "note": "Alternative scale-out fabric to Quantum-X800; not used in this hall. Priced on SN5600 (64-port 800GbE): low 69,549 (Central Computer snippet), high 87,125 (Avendor stated list). The 55,250 Uvation figure appears to describe a different 64x400G 1U product and is dropped.",
+   "price_unit": "each",
+   "kind": "option",
+   "adjudication": [
+    "It is an alternative (qty null), so kind should be option; the low price came from a listing that matches a different product."
+   ],
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "osfp-800g-transceiver",
+   "tier": "network",
+   "category": "Optics",
+   "name": "800G single-port OSFP transceivers, ConnectX-8 NIC side (DR4/SR4 class)",
+   "qty": 3456,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 1199.0,
+   "unit_cost_usd_high": 2499.0,
+   "suppliers": [
+    {
+     "name": "InnoLight",
+     "role": "primary",
+     "hq": "China",
+     "ticker": "300308.SZ"
+    },
+    {
+     "name": "Eoptolink",
+     "role": "primary",
+     "hq": "China",
+     "ticker": "300502.SZ"
+    },
+    {
+     "name": "Coherent",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "COHR"
+    },
+    {
+     "name": "Fabrinet",
+     "role": "materials",
+     "hq": "Thailand",
+     "ticker": "FN"
+    },
+    {
+     "name": "Applied Optoelectronics",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "AAOI"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.fibermall.com/blog/osfp-future-roadmap-2025-2027.htm",
+    "https://aio.lv/en/product--nvidia-980-9i51a-00ns00--10662053.md",
+    "https://naddod.com/products/32798.html",
+    "https://www.newegg.com/p/2NS-00B9-00013",
+    "https://www.networktigers.com/products/osfp-800g-2xdr4-arista-osfp.oembed",
+    "https://www.cdw.com/product/proline-msa-and-taa-800gbase-2xdr4-pam4-osfp-transceiver-smf-1310nm-500m/8554896"
+   ],
+   "note": "Qty = one module per ConnectX-8 NIC (48 racks x 72). The old 13,824 counted 800G port-ends (6,912 links x 2), but Quantum-X800 cages take twin-port 2x800G modules, so switch-side ends are 5,184 separate modules (see osfp-1p6t-transceiver). Price is reseller retail; an unverified aggregator puts hyperscale ASP near 400 for 800G, so volume pricing could be far lower. Supplier roles from industry knowledge.",
+   "price_unit": "each",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Snippet-only vendor listings, per module, undated. Low: generic 800G OSFP 2xDR4-class module at $1,199 (NADDOD listing, snippet). High: refurbished Arista OSFP-800G-2XDR4 at $2,499 (Newegg, snippet). Other snippet points: NetworkTigers Arista-equivalent $2,203.99; CDW Proline 2xDR4 500m $2,391.99. Reach labels are inconsistent (2xDR4 vs 2xXDR4 2km), so the range mixes reaches. Not a 2026 market index. Qty 13824 per hall is from the BOM.",
+   "adjudication": [
+    "13,824 transceivers was a port-end count, not a module count; total modules are 3,456 NIC-side + 5,184 switch-side twin-port = 8,640."
+   ],
+   "ext_low": 4143744.0,
+   "ext_high": 8636544.0
+  },
+  {
+   "id": "osfp-1p6t-transceiver",
+   "tier": "network",
+   "category": "Optics",
+   "name": "1.6T twin-port (2x800G) OSFP transceivers, Quantum-X800 switch side",
+   "qty": 5184,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 1799.0,
+   "unit_cost_usd_high": 2415.0,
+   "suppliers": [
+    {
+     "name": "InnoLight",
+     "role": "primary",
+     "hq": "China",
+     "ticker": "300308.SZ"
+    },
+    {
+     "name": "Coherent",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "COHR"
+    },
+    {
+     "name": "Eoptolink",
+     "role": "second source",
+     "hq": "China",
+     "ticker": "300502.SZ"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.fibermall.com/blog/osfp-future-roadmap-2025-2027.htm",
+    "https://www.yolegroup.com/product/quarterly-monitor/photonics-market-monitor/",
+    "https://www.naddod.com/collections/1600g-osfp-transceivers"
+   ],
+   "note": "Qty = 3,456 leaf-down + 3,456 leaf-up + 3,456 spine ports at 800G = 10,368 ports / 2 ports per twin-port module = 5,184. Price is the Naddod storefront range (snippet); an unverified aggregator puts 1.6T ASP at 700-800, so volume pricing could be lower. Yole: InnoLight ~50-60% of 1.6T in 2026 (not verified here).",
+   "price_unit": "each",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Snippet of NADDOD 1.6T OSFP224 collection page: modules at roughly US$1,799 to US$2,415 each depending on variant. Vendor storefront, undated; one variant marked for Aug 2026 delivery. Not a distributor quote.",
+   "adjudication": [
+    "Switch-side optics for Quantum-X800 are twin-port modules; this line now carries them instead of being an unused option."
+   ],
+   "ext_low": 9326016.0,
+   "ext_high": 12519360.0
+  },
+  {
+   "id": "laser-eml-vcsel",
+   "tier": "network",
+   "category": "Optics materials",
+   "name": "EML / CW lasers and VCSELs for transceivers",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Lumentum",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "LITE"
+    },
+    {
+     "name": "Coherent",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "COHR"
+    },
+    {
+     "name": "Broadcom",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "AVGO"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Inside transceiver ASP; no separate price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "optical-dsp",
+   "tier": "network",
+   "category": "Optics materials",
+   "name": "Optical DSP / driver chips",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Marvell",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "MRVL"
+    },
+    {
+     "name": "Broadcom",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "AVGO"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Inside transceiver ASP; no separate price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "mpo-fiber-trunks",
+   "tier": "network",
+   "category": "Cabling",
+   "name": "MPO/MTP fibre trunk and breakout cables",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Corning",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "GLW"
+    },
+    {
+     "name": "CommScope",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "COMM"
+    },
+    {
+     "name": "Prysmian",
+     "role": "second source",
+     "hq": "Italy",
+     "ticker": "PRY.MI"
+    },
+    {
+     "name": "Furukawa",
+     "role": "second source",
+     "hq": "Japan",
+     "ticker": "5801.T"
+    },
+    {
+     "name": "Sumitomo Electric",
+     "role": "second source",
+     "hq": "Japan",
+     "ticker": "5802.T"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Count follows the optics count; price not found.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "structured-cabling-panels",
+   "tier": "network",
+   "category": "Cabling",
+   "name": "Patch panels, ODFs, cassettes",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Panduit",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Legrand",
+     "role": "second source",
+     "hq": "France",
+     "ticker": "LR.PA"
+    },
+    {
+     "name": "CommScope",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "COMM"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "fibre-tray-raceway",
+   "tier": "network",
+   "category": "Cabling",
+   "name": "Overhead fibre tray and raceway",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Panduit (FiberRunner)",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Legrand (Cablofil)",
+     "role": "second source",
+     "hq": "France",
+     "ticker": "LR.PA"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "aec-dac-cables",
+   "tier": "network",
+   "category": "Cabling",
+   "name": "AEC/DAC cables (OOB, short-reach management)",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 125.0,
+   "unit_cost_usd_high": 600.0,
+   "suppliers": [
+    {
+     "name": "Credo",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "CRDO"
+    },
+    {
+     "name": "Amphenol",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "APH"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.fibermall.com/blog/infiniband-price-guide-2026.htm"
+   ],
+   "note": "No price; GB300 NVL72 uses fibre/optics for scale-out and internal copper for NVLink.",
+   "price_unit": "each",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Fibermall 2026 InfiniBand price guide table (snippet): passive DAC 800G NDR OSFP 1 m about $125 (low); active copper (ACC) 800G NDR OSFP 3 m about $600 (high). AEC not separately priced in any source found. Generic FS OSFP-800G passive cables at $129-169 (0.5-1.5 m) not cited with URL, not used. Management-network use may use shorter or different cables.",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "fiber-connectors-ferrules",
+   "tier": "network",
+   "category": "Cabling materials",
+   "name": "Connectors, ferrules and fibre glass",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "US Conec",
+     "role": "materials",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Corning",
+     "role": "materials",
+     "hq": "US",
+     "ticker": "GLW"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "network-timing-ptp",
+   "tier": "network",
+   "category": "Timing",
+   "name": "PTP/GPS time source for the hall",
+   "qty": 2,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Microchip",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "MCHP"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Quantity is an assumption; no price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "cdu-inrow-1350kw",
+   "tier": "hall-mechanical",
+   "category": "Liquid cooling",
+   "name": "Liquid-to-liquid CDU, about 1 MW (3 per pod, 2 duty + 1 standby)",
+   "qty": 9,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 173000,
+   "unit_cost_usd_high": 350000,
+   "suppliers": [
+    {
+     "name": "Vertiv",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "VRT"
+    },
+    {
+     "name": "Schneider Electric (Motivair)",
+     "role": "primary",
+     "hq": "France",
+     "ticker": "SU.PA"
+    },
+    {
+     "name": "CoolIT",
+     "role": "second source",
+     "hq": "Canada",
+     "ticker": null
+    },
+    {
+     "name": "Boyd",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Delta Electronics",
+     "role": "second source",
+     "hq": "Taiwan",
+     "ticker": "2308.TW"
+    },
+    {
+     "name": "nVent",
+     "role": "second source",
+     "hq": "UK/US",
+     "ticker": "NVT"
+    },
+    {
+     "name": "LiquidStack (Trane)",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "TT"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost",
+    "https://www.vertiv.com/en-us/products-catalog/thermal-management/high-density-solutions/liebert-xdu-x-treme-density-coolant-distribution-unit/"
+   ],
+   "note": "Qty 9 = 3 pods x (2 duty + 1 standby), from the twin. Price derived: 32k per 250 kW in-rack CDU (Data Gravity) = ~128/kW x ~1,350 kW = ~173k (low); high 2x for redundant pumps (judgment). No published price for MW-class CDUs (Vertiv lists models to 2,300 kW).",
+   "price_unit": "each",
+   "kind": "part",
+   "qty_note": "count from the twin",
+   "adjudication": [
+    "The old note derived 7 CDUs (6+1), contradicting the qty of 9 and the name."
+   ],
+   "ext_low": 1557000,
+   "ext_high": 3150000
+  },
+  {
+   "id": "secondary-loop-piping",
+   "tier": "hall-mechanical",
+   "category": "Piping",
+   "name": "Technology cooling system (TCS) secondary loop piping, stainless/PP-R, headers",
+   "qty": 6.8,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Victaulic",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Georg Fischer",
+     "role": "primary",
+     "hq": "Switzerland",
+     "ticker": "GF.SW"
+    },
+    {
+     "name": "Aquatherm",
+     "role": "second source",
+     "hq": "Germany",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Qty in MW of IT (qty_basis 'per hall' = 6.8 MW). No price; falls inside mechanical $/MW benchmark.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "valves-fittings",
+   "tier": "hall-mechanical",
+   "category": "Piping",
+   "name": "Isolation valves, couplings, fittings",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Victaulic",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Belimo",
+     "role": "second source",
+     "hq": "Switzerland",
+     "ticker": "BEAN.SW"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "pg25-coolant",
+   "tier": "hall-mechanical",
+   "category": "Coolant",
+   "name": "PG25 (25% propylene glycol/water) coolant fill with inhibitors",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Dow (DOWFROST)",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "DOW"
+    },
+    {
+     "name": "Shell",
+     "role": "second source",
+     "hq": "UK",
+     "ticker": "SHEL"
+    },
+    {
+     "name": "Castrol (BP)",
+     "role": "second source",
+     "hq": "UK",
+     "ticker": "BP"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "Lenovo: DI water or PG25. Rack flow 59-177 LPM by supply temp, so fill volume per hall unknown. No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "water-treatment-filtration",
+   "tier": "hall-mechanical",
+   "category": "Water treatment",
+   "name": "Loop filtration, chemical dosing, fill/flush skid",
+   "qty": 1,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Pentair",
+     "role": "primary",
+     "hq": "UK/US",
+     "ticker": "PNR"
+    },
+    {
+     "name": "Xylem",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "XYL"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "crah-fan-wall",
+   "tier": "hall-mechanical",
+   "category": "Air cooling",
+   "name": "Fan wall for the air-cooled share of the load (6, N+1)",
+   "qty": 6,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Vertiv",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "VRT"
+    },
+    {
+     "name": "Schneider Electric",
+     "role": "second source",
+     "hq": "France",
+     "ticker": "SU.PA"
+    },
+    {
+     "name": "Munters",
+     "role": "second source",
+     "hq": "Sweden",
+     "ticker": "MTRS.ST"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "Qty in MW of air load = ~10% of ~6.8 MW (Lenovo split; Vertiv cites 15%). No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "qty_note": "count from the twin",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "rear-door-hx",
+   "tier": "hall-mechanical",
+   "category": "Air cooling",
+   "name": "Rear-door heat exchangers (optional for residual air load)",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Vertiv",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "VRT"
+    },
+    {
+     "name": "nVent",
+     "role": "second source",
+     "hq": "UK/US",
+     "ticker": "NVT"
+    },
+    {
+     "name": "Motivair (Schneider)",
+     "role": "second source",
+     "hq": "France",
+     "ticker": "SU.PA"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Optional alternative; no price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "aisle-containment",
+   "tier": "hall-mechanical",
+   "category": "Air management",
+   "name": "Hot/cold aisle containment",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Subzero Engineering",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Schneider Electric",
+     "role": "second source",
+     "hq": "France",
+     "ticker": "SU.PA"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Less relevant at 90% liquid; no price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "secondary-pumps",
+   "tier": "hall-mechanical",
+   "category": "Pumps",
+   "name": "TCS secondary pumps and VFDs (N+1)",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Grundfos",
+     "role": "primary",
+     "hq": "Denmark",
+     "ticker": null
+    },
+    {
+     "name": "Xylem (Bell & Gossett)",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "XYL"
+    },
+    {
+     "name": "Armstrong Fluid Technology",
+     "role": "second source",
+     "hq": "Canada",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Usually integrated in CDUs; hall-level pumps only if the CDU lacks them. No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "expansion-buffer-tanks",
+   "tier": "hall-mechanical",
+   "category": "Hydronics",
+   "name": "Expansion/pressurisation units and buffer tanks",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Xylem",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "XYL"
+    },
+    {
+     "name": "Reflex",
+     "role": "second source",
+     "hq": "Germany",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "hall-leak-detection",
+   "tier": "hall-mechanical",
+   "category": "Safety",
+   "name": "Hall leak detection cable/zone controllers",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "nVent (Raychem TraceTek)",
+     "role": "primary",
+     "hq": "UK/US",
+     "ticker": "NVT"
+    },
+    {
+     "name": "Honeywell",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "HON"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "flow-sensors-valves-controls",
+   "tier": "hall-mechanical",
+   "category": "Controls",
+   "name": "Flow meters, temperature/pressure sensors, control valves",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Belimo",
+     "role": "primary",
+     "hq": "Switzerland",
+     "ticker": "BEAN.SW"
+    },
+    {
+     "name": "Siemens",
+     "role": "second source",
+     "hq": "Germany",
+     "ticker": "SIE.DE"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "raised-floor-or-slab",
+   "tier": "hall-mechanical",
+   "category": "Structure",
+   "name": "Slab-on-grade or raised floor with floor loading for ~1,000+ kg racks",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Tate Access Floors",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "Rack weight sources conflict (185 kg Lenovo; Vertiv rates 3,000 lb dynamic). Most liquid-cooled halls use slab-on-grade with overhead services. No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "mech-benchmark-rollup",
+   "tier": "hall-mechanical",
+   "category": "Rollup",
+   "name": "Mechanical (cooling) benchmark, liquid-cooled AI hall, incl. heat rejection",
+   "qty": 1,
+   "qty_basis": "per MW IT",
+   "unit_cost_usd_low": 1900000,
+   "unit_cost_usd_high": 5200000,
+   "suppliers": [
+    {
+     "name": "Vertiv",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "VRT"
+    },
+    {
+     "name": "Trane Technologies",
+     "role": "primary",
+     "hq": "Ireland",
+     "ticker": "TT"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.coradvisors.net/2026/06/ai-data-center-development-costs-2026.html"
+   ],
+   "note": "Epoch AI 1 GW campus: mechanical ~5% of 38B = ~1.9M/MW. Archdesk: liquid cooling 4.5-5.2M/MW vs air ~1.8M/MW (secondary aggregators; scope differs). Rollup; do not add to children.",
+   "price_unit": "each",
+   "kind": "rollup",
+   "ext_low": 14318400.0,
+   "ext_high": 39187200.0
+  },
+  {
+   "id": "ups-1000kva",
+   "tier": "hall-electrical",
+   "category": "UPS",
+   "name": "IT UPS module, 1,000 kW (3 per power train, 3+1 trains)",
+   "qty": 12,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 800000,
+   "unit_cost_usd_high": 800000,
+   "suppliers": [
+    {
+     "name": "Vertiv",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "VRT"
+    },
+    {
+     "name": "Schneider Electric",
+     "role": "primary",
+     "hq": "France",
+     "ticker": "SU.PA"
+    },
+    {
+     "name": "Eaton",
+     "role": "second source",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    },
+    {
+     "name": "ABB",
+     "role": "second source",
+     "hq": "Switzerland",
+     "ticker": "ABBN.SW"
+    },
+    {
+     "name": "Huawei",
+     "role": "second source",
+     "hq": "China",
+     "ticker": null
+    },
+    {
+     "name": "Mitsubishi Electric",
+     "role": "second source",
+     "hq": "Japan",
+     "ticker": "6503.T"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.vertiv.com/4986e3/globalassets/documents/brochures/vertiv-reference-design-027-ds-en-na-2025-sl-80148-web.pdf",
+    "https://datacenterscope.com/power/power-infrastructure-cost/"
+   ],
+   "note": "Qty scaled from #027: 2.5 MW uses four 1,000 kVA UPS; 7.5 MW = 12 (my scaling, snippet-only source). No usable UPS $/kW found.",
+   "price_unit": "per MW IT",
+   "kind": "part",
+   "qty_note": "count from the twin",
+   "price_confidence": "estimate",
+   "price_note": "One benchmark, \"roughly $0.8 million/MW for UPS\", on an aggregator page that cites an Eaton slide citing BofA. Neither original was found. Read here as per MW of IT load; whether batteries are included is not stated.",
+   "adjudication": [
+    "Facility price pass (research/raw/12-bom-price-fill-facility.json), accepted in review."
+   ],
+   "ext_low": 6028800.0,
+   "ext_high": 6028800.0,
+   "ext_note": "7.536 MW of IT load"
+  },
+  {
+   "id": "ups-battery-strings",
+   "tier": "hall-electrical",
+   "category": "Batteries",
+   "name": "UPS energy storage (Li-ion cabinets), few-minute runtime",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 1677,
+   "unit_cost_usd_high": 2547,
+   "suppliers": [
+    {
+     "name": "Saft",
+     "role": "primary",
+     "hq": "France",
+     "ticker": "TTE"
+    },
+    {
+     "name": "LG Energy Solution",
+     "role": "second source",
+     "hq": "South Korea",
+     "ticker": "373220.KS"
+    },
+    {
+     "name": "EnerSys",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "ENS"
+    },
+    {
+     "name": "CATL",
+     "role": "second source",
+     "hq": "China",
+     "ticker": "300750.SZ"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.cdw.com/product/apc-by-schneider-electric-galaxy-lithium-ion-battery-cabinet-ul-with-17-x-2/7895166",
+    "https://cdw.com/product/apc-by-schneider-electric-galaxy-lithium-ion-battery-cabinet-ul-with-13-x-2/6631375",
+    "https://www.ipsecuritydepot.com/galaxy-li-ion-battery-cabinet-ul-with-13-x-2-04-kwh-battery-modules/libsesmg13ul/"
+   ],
+   "note": "No price; supplier names from industry knowledge.",
+   "price_unit": "per kWh",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Retail prices for APC Galaxy lithium-ion cabinets of 26.5 kWh (44k sale to 68k list at CDW), search snippets only. Small-quantity retail; a hall-scale order would cost less per kWh. Cabinet count for the hall is not known, so no hall cost is shown.",
+   "adjudication": [
+    "Facility price pass (research/raw/12-bom-price-fill-facility.json), accepted in review."
+   ],
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "facility-ups-240kva",
+   "tier": "hall-electrical",
+   "category": "UPS",
+   "name": "Mechanical UPS, 200 kW (CDUs and pumps), 2N",
+   "qty": 2,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 357,
+   "unit_cost_usd_high": 736,
+   "suppliers": [
+    {
+     "name": "Vertiv",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "VRT"
+    },
+    {
+     "name": "Eaton",
+     "role": "second source",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.vertiv.com/4986e3/globalassets/documents/brochures/vertiv-reference-design-027-ds-en-na-2025-sl-80148-web.pdf",
+    "https://www.sabrepc.com/9P325D0027E20R2-Eaton-S1720926",
+    "https://www.compsource.com/pn/9P320D0029A00R2/1191",
+    "https://www.avendor.com/products/eaton-93pm-usp-480v-250kw-all-comm-cards-3-breaker-mbs"
+   ],
+   "note": "Vertiv #027: two 240 kVA facility UPS in 2N at 2.5 MW. Taken at 2 per hall without scaling; likely larger at 7.5 MW. No price.",
+   "price_unit": "per kW",
+   "kind": "part",
+   "qty_note": "count from the twin",
+   "price_confidence": "estimate",
+   "price_note": "Reseller listings for an Eaton 93PM 250 kW UPS at about 89k to 184k USD, divided by 250 kW. Search snippets only, and a different make and size from the 200 kW unit in the design.",
+   "adjudication": [
+    "Facility price pass (research/raw/12-bom-price-fill-facility.json), accepted in review."
+   ],
+   "ext_low": 142800,
+   "ext_high": 294400,
+   "ext_note": "400 kW of mechanical UPS"
+  },
+  {
+   "id": "bess-site",
+   "tier": "hall-electrical",
+   "category": "Storage",
+   "name": "Grid-scale BESS for load smoothing / peak shaving (4-hour)",
+   "qty": null,
+   "qty_basis": "per MW IT",
+   "unit_cost_usd_low": 334,
+   "unit_cost_usd_high": 334,
+   "suppliers": [
+    {
+     "name": "Tesla",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "TSLA"
+    },
+    {
+     "name": "Fluence",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "FLNC"
+    },
+    {
+     "name": "CATL",
+     "role": "second source",
+     "hq": "China",
+     "ticker": "300750.SZ"
+    },
+    {
+     "name": "LG Energy Solution",
+     "role": "second source",
+     "hq": "South Korea",
+     "ticker": "373220.KS"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://research-viewer.pages.dev/orbital-ai-datacenters-3/pages/terrestrial-power-asset-capex/"
+   ],
+   "note": "Unit is per kWh; qty is kWh for a 4 h system sized 1:1 to IT MW (optional, my assumption). NREL 2025 4 h battery 334/kWh (1,336/kW), via an aggregator page. Source page 404'd on a later direct fetch.",
+   "price_unit": "each",
+   "kind": "option",
+   "qty_note": "not part of the reference design",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "lv-switchgear",
+   "tier": "hall-electrical",
+   "category": "Switchgear",
+   "name": "LV switchboards: 5,000 A main and distribution per IT train, 3,200 A mechanical",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Eaton",
+     "role": "primary",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    },
+    {
+     "name": "Schneider Electric",
+     "role": "primary",
+     "hq": "France",
+     "ticker": "SU.PA"
+    },
+    {
+     "name": "Siemens",
+     "role": "second source",
+     "hq": "Germany",
+     "ticker": "SIE.DE"
+    },
+    {
+     "name": "ABB",
+     "role": "second source",
+     "hq": "Switzerland",
+     "ticker": "ABBN.SW"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.vertiv.com/4986e3/globalassets/documents/brochures/vertiv-reference-design-027-ds-en-na-2025-sl-80148-web.pdf",
+    "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026"
+   ],
+   "note": "Vertiv #027 switchboard 1,800 A vs 2,000 A (conflict). Lead times 52-80 weeks (15 kV) per Terrapin. No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "static-transfer-switch",
+   "tier": "hall-electrical",
+   "category": "Switchgear",
+   "name": "Static transfer switches / bypass",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Vertiv",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "VRT"
+    },
+    {
+     "name": "Eaton",
+     "role": "second source",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    },
+    {
+     "name": "Schneider Electric",
+     "role": "second source",
+     "hq": "France",
+     "ticker": "SU.PA"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "busway-tapoff",
+   "tier": "hall-electrical",
+   "category": "Distribution",
+   "name": "Overhead busway, 800 A (4 per row, 24 runs) with 63 A tap-offs",
+   "qty": 24,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 1731.8,
+   "unit_cost_usd_high": 3539.3,
+   "suppliers": [
+    {
+     "name": "Legrand (Starline)",
+     "role": "primary",
+     "hq": "France",
+     "ticker": "LR.PA"
+    },
+    {
+     "name": "Siemens",
+     "role": "second source",
+     "hq": "Germany",
+     "ticker": "SIE.DE"
+    },
+    {
+     "name": "Eaton",
+     "role": "second source",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    },
+    {
+     "name": "Vertiv",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "VRT"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.vertiv.com/4986e3/globalassets/documents/brochures/vertiv-reference-design-027-ds-en-na-2025-sl-80148-web.pdf",
+    "https://www.crescentelectric.com/power-distribution-and-protection/busways-and-accessories/busway/straight-length-i-line-busway-400a-600vac-3-phase-3-wire-without-protection-al-plug-in-10ft",
+    "https://www.standardelectricsupply.com/Square-D-AP50410-I-Line-Plug-In-Busway",
+    "https://www.crescentelectric.com/product/380771/straight-length-i-line-busway-400a-600vac-3-phase-3-wire-no-integral-ground-bus-cu-plug-in-10ft",
+    "https://www.steinerelectric.com/Product/Square-D-CP304G10-Straight-Length-Plug-In-Busway600-VAC400-A3-Wires3-PhaseIP54-Enclosure-1211825"
+   ],
+   "note": "Qty: one run per rack row segment (24 runs, ~259 m), 8 tap-offs per rack = ~384 tap-off boxes (not priced). Price is for 400 A plug-in busway applied to 800 A runs, so it likely understates material; distributor list prices also exceed contract prices. Installation excluded.",
+   "price_unit": "per metre",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Distributor list prices for 400A plug-in busway, 10 ft (3.048 m) sections, material only. Low: Al I-Line $5,279 per 10 ft = $527.9/ft = $1,731.8/m (Crescent, snippet). High: Cu 400A $10,789 per 10 ft = $1,078.9/ft = $3,539.3/m (Steiner, snippet). Other points: Al $5,581 = $1,831.0/m (Standard Electric); Cu $7,873 = $2,583.0/m (Crescent). Excludes installation, hangers, feeders, plugs and tap-off boxes; installed cost not sourced (Starline model not usable as per-metre rate).",
+   "qty_note": "busway runs in the twin",
+   "adjudication": [
+    "Note said 'No price' while a price was set; flagged the 400 A vs 800 A mismatch."
+   ],
+   "ext_low": 448882.56000000006,
+   "ext_high": 917386.5600000002,
+   "ext_note": "259 metres of row busway, feeders excluded"
+  },
+  {
+   "id": "pdu-rpp-500kva",
+   "tier": "hall-electrical",
+   "category": "Distribution",
+   "name": "500 kVA PDUs / RPPs",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Vertiv",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "VRT"
+    },
+    {
+     "name": "Schneider Electric",
+     "role": "second source",
+     "hq": "France",
+     "ticker": "SU.PA"
+    },
+    {
+     "name": "Eaton",
+     "role": "second source",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.vertiv.com/4986e3/globalassets/documents/brochures/vertiv-reference-design-027-ds-en-na-2025-sl-80148-web.pdf"
+   ],
+   "note": "Vertiv #027: eight 500 kVA PDUs at 2.5 MW; 7.5 MW = 24 (my scaling). No price.",
+   "price_unit": "each",
+   "kind": "option",
+   "qty_note": "not used: busway feeds racks directly in this design",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "epms-metering",
+   "tier": "hall-electrical",
+   "category": "Controls",
+   "name": "Electrical power monitoring and branch metering",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Schneider Electric",
+     "role": "primary",
+     "hq": "France",
+     "ticker": "SU.PA"
+    },
+    {
+     "name": "Siemens",
+     "role": "second source",
+     "hq": "Germany",
+     "ticker": "SIE.DE"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "grounding-bonding",
+   "tier": "hall-electrical",
+   "category": "Safety",
+   "name": "Grounding, bonding and surge protection",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "nVent (Erico)",
+     "role": "primary",
+     "hq": "UK/US",
+     "ticker": "NVT"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "elec-benchmark-rollup",
+   "tier": "hall-electrical",
+   "category": "Rollup",
+   "name": "Electrical systems benchmark (substation to PDU, incl. UPS and gensets)",
+   "qty": 1,
+   "qty_basis": "per MW IT",
+   "unit_cost_usd_low": 4600000,
+   "unit_cost_usd_high": 5400000,
+   "suppliers": [
+    {
+     "name": "Vertiv",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "VRT"
+    },
+    {
+     "name": "Schneider Electric",
+     "role": "primary",
+     "hq": "France",
+     "ticker": "SU.PA"
+    },
+    {
+     "name": "Eaton",
+     "role": "primary",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.coradvisors.net/2026/06/ai-data-center-development-costs-2026.html",
+    "https://www.mckinsey.com/industrials-and-electronics/our-insights/beyond-compute-infrastructure-that-powers-and-cools-ai-data-centers"
+   ],
+   "note": "Epoch AI: electrical 12% of ~38M/MW = ~4.6M/MW. Another source: electrical ~48% of 11.3M shell-and-core = ~5.4M/MW. McKinsey: power equipment 35-40% of non-IT capex (55% distribution, 45% backup). Rollup; do not add to children.",
+   "price_unit": "each",
+   "kind": "rollup",
+   "ext_low": 34665600.0,
+   "ext_high": 40694400.0
+  },
+  {
+   "id": "chiller-air-cooled-3mw",
+   "tier": "yard",
+   "category": "Heat rejection",
+   "name": "Air-cooled chiller with free cooling (6 high-temperature, 3 low-temperature)",
+   "qty": 9,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 256,
+   "unit_cost_usd_high": 398,
+   "suppliers": [
+    {
+     "name": "Trane",
+     "role": "primary",
+     "hq": "Ireland",
+     "ticker": "TT"
+    },
+    {
+     "name": "Carrier",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "CARR"
+    },
+    {
+     "name": "Johnson Controls (York)",
+     "role": "second source",
+     "hq": "Ireland",
+     "ticker": "JCI"
+    },
+    {
+     "name": "Daikin",
+     "role": "second source",
+     "hq": "Japan",
+     "ticker": "6367.T"
+    },
+    {
+     "name": "Vertiv",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "VRT"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.trane.com/commercial/north-america/us/en/products-systems/chillers/data-center-chillers.html",
+    "https://terrapincg.com/news/data-center-chiller-cost-lead-times-2026"
+   ],
+   "note": "Qty 9 = 6 high-temperature + 3 low-temperature (estimated sizes, ~9,900 kW total), from the twin. Price is equipment only, so pumps, piping and tanks stay on their own lines: Terrapin Critical Group (consultant blog, snippet) gives air-cooled chiller equipment at 900-1,400 USD/ton = 256-398 USD/kW at 3.517 kW/ton. The same source's installed-plant figure (2,200-3,600/ton = 626-1,024/kW) is not used because it overlaps the pump, piping and tank lines and the mechanical benchmark. Verify against bids.",
+   "price_unit": "per kW",
+   "kind": "part",
+   "qty_note": "count from the twin; chiller count is an estimate",
+   "adjudication": [
+    "The old installed-plant rate double counted pumps and piping that have their own lines, and the note still described a 3+1 chiller plant."
+   ],
+   "ext_low": 2691840,
+   "ext_high": 4184970,
+   "ext_note": "10,515 kW of installed chiller capacity (estimated unit sizes)"
+  },
+  {
+   "id": "dry-adiabatic-coolers",
+   "tier": "yard",
+   "category": "Heat rejection",
+   "name": "Dry coolers with adiabatic assist, ~40 C supply",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Baltimore Aircoil",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Evapco",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "SPX Cooling",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "SPXC"
+    },
+    {
+     "name": "Guntner",
+     "role": "second source",
+     "hq": "Germany",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+   ],
+   "note": "Qty is a placeholder (about 1 MW per unit). Rack inlet up to 45 C per Lenovo makes dry cooling feasible. No price.",
+   "price_unit": "each",
+   "kind": "option",
+   "qty_note": "optional in the reference design; chillers provide free cooling",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "primary-chw-pumps",
+   "tier": "yard",
+   "category": "Pumps",
+   "name": "Primary/condenser water pumps (N+1)",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Grundfos",
+     "role": "primary",
+     "hq": "Denmark",
+     "ticker": null
+    },
+    {
+     "name": "Xylem (Bell & Gossett)",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "XYL"
+    },
+    {
+     "name": "Armstrong Fluid Technology",
+     "role": "second source",
+     "hq": "Canada",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "thermal-storage-water-tank",
+   "tier": "yard",
+   "category": "Hydronics",
+   "name": "Thermal storage tanks, 56.8 m3 combined (5 minutes of ride-through)",
+   "qty": 2,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Xylem",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "XYL"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "qty_note": "count from the twin; split into two tanks is an estimate",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "yard-underground-piping",
+   "tier": "yard",
+   "category": "Piping",
+   "name": "Underground/yard chilled and facility water piping",
+   "qty": null,
+   "qty_basis": "per site",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Georg Fischer",
+     "role": "primary",
+     "hq": "Switzerland",
+     "ticker": "GF.SW"
+    },
+    {
+     "name": "Aquatherm",
+     "role": "second source",
+     "hq": "Germany",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "diesel-gensets-2p5mw",
+   "tier": "yard",
+   "category": "Backup power",
+   "name": "Diesel standby generator (4 x 3 MW IT, 2 x 2 MW mechanical; 16 MW total)",
+   "qty": 6,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 540,
+   "unit_cost_usd_high": 580,
+   "suppliers": [
+    {
+     "name": "Caterpillar",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "CAT"
+    },
+    {
+     "name": "Cummins",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "CMI"
+    },
+    {
+     "name": "Rolls-Royce mtu",
+     "role": "second source",
+     "hq": "UK",
+     "ticker": "RR.L"
+    },
+    {
+     "name": "Kohler/Rehlko",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Generac",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "GNRC"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://enkiai.com/data-center/backup-generators-hyperscale-market/",
+    "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+    "https://surplusrecord.com/listing/2500-kw-cummins-dqkan-diesel-generator-set-277-480-volts-3640-hp-1800-rpm-qsk60-g19-nr2-engine-epa-tier-2-sound-attenuated-enclosure-3750-gal-sub-base-fuel-tank-2026-new-1105453/",
+    "https://www.powersystemstoday.com/listing/for-sale/253718667/2025-cummins-2500-kw-stationary-generators",
+    "https://datacenterscope.com/power/power-infrastructure-cost/"
+   ],
+   "note": "Qty 6 from the twin: 4 x 3 MW + 2 x 2 MW = 16 MW. Price set to null: the old 900-1,300/kW hardware and 1,400-1,800/kW installed figures are gas reciprocating-engine (ICE) benchmarks, not diesel standby. Judgment only: 500-1,000/kW for diesel standby sets with enclosure (~8-16M for 16 MW), unsourced. Lead times 52-104 weeks (Terrapin, enki; secondary). Prices reportedly up ~45% since 2021.",
+   "price_unit": "per kW",
+   "kind": "part",
+   "qty_note": "count from the twin",
+   "adjudication": [
+    "The price came from a gas-engine benchmark applied to diesel standby sets and to a 2.5 MW unit size the design does not use; no better source found.",
+    "Facility price pass (research/raw/12-bom-price-fill-facility.json), accepted in review."
+   ],
+   "price_confidence": "estimate",
+   "price_note": "New 2,500 kW Cummins standby sets at dealer asking prices of 1.35M to 1.45M USD (2025 to 2026), divided by 2,500 kW. The hall uses 3 MW and 2 MW sets, so this is a size-scaled figure. The high end was read on the listing; the low end is a search snippet.",
+   "ext_low": 8640000,
+   "ext_high": 9280000,
+   "ext_note": "16,000 kW of standby generation"
+  },
+  {
+   "id": "fuel-tanks",
+   "tier": "yard",
+   "category": "Backup power",
+   "name": "Diesel day tanks and bulk storage (24-48 h)",
+   "qty": null,
+   "qty_basis": "per site",
+   "unit_cost_usd_low": 30295.49,
+   "unit_cost_usd_high": 37869.36,
+   "suppliers": [
+    {
+     "name": "Highland Tank",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Modern Welding",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://tankandbarrel.com/double-wall-saddle-tanks-nb08000dwb096250-newberry-double-wall-saddle-tank-ul142-8000-gallon-p-4424.html"
+   ],
+   "note": "No price; supplier names from industry knowledge.",
+   "price_unit": "each",
+   "kind": "part",
+   "price_confidence": "reported",
+   "price_note": "Newberry 8,000 gallon double-wall saddle tank, UL 142, new (page marks schema.org NewCondition), Tank and Barrel distributor listing read 2026-11-16: $30,295.49 marked '20% Off Sale!' against a struck-through $37,869.36; price valid 2026-11-16 to 2027-11-16, lead time 20 to 22 weeks. Tank only with one primer coat; pumps, vents, gauges, freight and installation are excluded. Each means one 8,000 gallon tank; the design sets neither tank size nor count, so no hall cost is shown. A 20,000 gallon Eagle Tanks figure ($67,036, search snippet, page returned 403) was not used.",
+   "adjudication": [
+    "A new UL 142 double-wall bulk diesel tank is the same kind of item as the BOM line, and both prices were read on the distributor page. The range is the sale price and the pre-sale price of one tank, not a spread across sizes."
+   ],
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "onsite-gas-turbine",
+   "tier": "yard",
+   "category": "On-site power",
+   "name": "Gas turbine (aeroderivative/industrial) for behind-the-meter power",
+   "qty": null,
+   "qty_basis": "per MW IT",
+   "unit_cost_usd_low": 800000,
+   "unit_cost_usd_high": 1800000,
+   "suppliers": [
+    {
+     "name": "GE Vernova",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "GEV"
+    },
+    {
+     "name": "Siemens Energy",
+     "role": "primary",
+     "hq": "Germany",
+     "ticker": "ENR.DE"
+    },
+    {
+     "name": "Mitsubishi Heavy Industries",
+     "role": "second source",
+     "hq": "Japan",
+     "ticker": "7011.T"
+    },
+    {
+     "name": "Solar Turbines (Caterpillar)",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "CAT"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://research-viewer.pages.dev/orbital-ai-datacenters-3/pages/terrestrial-power-asset-capex/",
+    "https://www.power-eng.com/gas/turbines/gas-turbine-prices-climb-195-as-supply-crunch-reshapes-power-development/"
+   ],
+   "note": "Unit is per MW of generation: simple-cycle 800-1,800/kW (page) and 728-1,965 (GridLab filings); combined cycle 1,116-2,256/kW; turbine equipment alone toward 600/kW by 2027 (Wood Mackenzie). Qty 1.3 MW gen per MW IT is my assumption (PUE and redundancy).",
+   "price_unit": "each",
+   "kind": "option",
+   "qty_note": "not part of the reference design; option for behind-the-meter power",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "onsite-recip-engines",
+   "tier": "yard",
+   "category": "On-site power",
+   "name": "Gas reciprocating engine gensets (behind-the-meter)",
+   "qty": null,
+   "qty_basis": "per MW IT",
+   "unit_cost_usd_low": 1400000,
+   "unit_cost_usd_high": 1800000,
+   "suppliers": [
+    {
+     "name": "Wartsila",
+     "role": "primary",
+     "hq": "Finland",
+     "ticker": "WRT1V.HE"
+    },
+    {
+     "name": "INNIO Jenbacher",
+     "role": "primary",
+     "hq": "Austria",
+     "ticker": null
+    },
+    {
+     "name": "Caterpillar",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "CAT"
+    },
+    {
+     "name": "Rolls-Royce mtu",
+     "role": "second source",
+     "hq": "UK",
+     "ticker": "RR.L"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://enkiai.com/data-center/backup-generators-hyperscale-market/"
+   ],
+   "note": "Unit per MW gen. 1,400-1,800/kW installed ICE range from a vendor-oriented guide cited in search results (EIA-based, unverified); not a Wartsila/Jenbacher quote.",
+   "price_unit": "each",
+   "kind": "option",
+   "qty_note": "not part of the reference design; option for behind-the-meter power",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "onsite-fuel-cells",
+   "tier": "yard",
+   "category": "On-site power",
+   "name": "Solid-oxide fuel cells for on-site power",
+   "qty": null,
+   "qty_basis": "per MW IT",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Bloom Energy",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "BE"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No verified $/kW found in this pass.",
+   "price_unit": "each",
+   "kind": "option",
+   "qty_note": "not part of the reference design; option for behind-the-meter power",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "mv-switchgear-15kv",
+   "tier": "yard",
+   "category": "MV",
+   "name": "15 kV-class MV switchgear lineups",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Eaton",
+     "role": "primary",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    },
+    {
+     "name": "Schneider Electric",
+     "role": "primary",
+     "hq": "France",
+     "ticker": "SU.PA"
+    },
+    {
+     "name": "Siemens Energy",
+     "role": "second source",
+     "hq": "Germany",
+     "ticker": "ENR.DE"
+    },
+    {
+     "name": "ABB",
+     "role": "second source",
+     "hq": "Switzerland",
+     "ticker": "ABBN.SW"
+    },
+    {
+     "name": "Hitachi Energy",
+     "role": "second source",
+     "hq": "Switzerland",
+     "ticker": "6501.T"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026"
+   ],
+   "note": "Lead time 52-80 weeks for 15 kV (Terrapin); 38 kV 78-104 weeks. No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "site-main-transformer",
+   "tier": "yard",
+   "category": "Transformers",
+   "name": "Utility-interconnect step-down transformer (e.g. 25 MVA class)",
+   "qty": null,
+   "qty_basis": "per site",
+   "unit_cost_usd_low": 15000,
+   "unit_cost_usd_high": 21000,
+   "suppliers": [
+    {
+     "name": "Hitachi Energy",
+     "role": "primary",
+     "hq": "Switzerland",
+     "ticker": "6501.T"
+    },
+    {
+     "name": "Siemens Energy",
+     "role": "primary",
+     "hq": "Germany",
+     "ticker": "ENR.DE"
+    },
+    {
+     "name": "HD Hyundai Electric",
+     "role": "second source",
+     "hq": "South Korea",
+     "ticker": "267260.KS"
+    },
+    {
+     "name": "Virginia Transformer",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Hammond Power",
+     "role": "second source",
+     "hq": "Canada",
+     "ticker": "HPS.A.TO"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.nextmsc.com/industry-deep-dive/us-transformer-switchgear-prices-lead-times-2026"
+   ],
+   "note": "Unit per MVA. 15-21k/MVA is a large-power-transformer benchmark (attributed to USITC via a research aggregator), applied loosely to a ~25 MVA unit for a ~10 MW site (assumption). Lead times 30-36 months for large units (cited), up to 128 weeks elsewhere.",
+   "price_unit": "each",
+   "kind": "option",
+   "qty_note": "not part of the reference design: the hall takes six medium-voltage utility feeds",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "padmount-transformers",
+   "tier": "yard",
+   "category": "Transformers",
+   "name": "MV/LV transformer (4 x 3 MVA IT, 2 x 2.5 MVA mechanical)",
+   "qty": 6,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 23000.0,
+   "unit_cost_usd_high": 35800.0,
+   "suppliers": [
+    {
+     "name": "Eaton",
+     "role": "primary",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    },
+    {
+     "name": "Schneider Electric",
+     "role": "primary",
+     "hq": "France",
+     "ticker": "SU.PA"
+    },
+    {
+     "name": "Hammond Power",
+     "role": "second source",
+     "hq": "Canada",
+     "ticker": "HPS.A.TO"
+    },
+    {
+     "name": "ABB",
+     "role": "second source",
+     "hq": "Switzerland",
+     "ticker": "ABBN.SW"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://surplusrecord.com/listing/2500kva-27600-15935-pri-to-480-277-sec-westinghouse-onan-cu-top-side-w-taps-485520",
+    "https://surplusrecord.com/listing/2500-kva-prolec-ge-pad-mount-transformer-26-4-kv-480y-277v-2024-new-surplus-1159068/"
+   ],
+   "note": "Qty 6 from the twin: 4 x 3 MVA (IT) + 2 x 2.5 MVA (mechanical) = 17 MVA. Price: surplus-marketplace asking prices for 2,500 kVA pad-mount units with 480Y/277 secondary (snippets): Westinghouse/Onan 57,500 = 23,000/MVA; Prolec GE 2024 new-surplus 89,500 = 35,800/MVA. Other listings ran 8-11k/MVA (used or sold). Not manufacturer quotes; new 3 MVA units bought to order may cost more.",
+   "price_unit": "per MVA",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Surplus-marketplace listing prices for 2500 kVA pad-mount units with 480Y/277 secondary (snippets; asking prices, not distributor quotes). Low: Westinghouse/Onan 2500 kVA at $57,500 / 2.5 MVA = $23,000/MVA (listed new/used not stated). High: Prolec GE 2024 new-surplus 2500 kVA asking $89,500 / 2.5 MVA = $35,800/MVA. Per-MVA is the price unit; BOM qty is 8 per hall for 480 V step-down units; sizing of those units not confirmed.",
+   "qty_note": "count from the twin",
+   "adjudication": [
+    "Notes said 'No price', 'sized to 10 MW' and '8 per hall', contradicting the price and qty 6."
+   ],
+   "ext_low": 391000.0,
+   "ext_high": 608600.0,
+   "ext_note": "17 MVA"
+  },
+  {
+   "id": "mv-hv-cable",
+   "tier": "yard",
+   "category": "Cable",
+   "name": "MV and LV power cable and conduit",
+   "qty": null,
+   "qty_basis": "per site",
+   "unit_cost_usd_low": 79.82,
+   "unit_cost_usd_high": 79.82,
+   "suppliers": [
+    {
+     "name": "Southwire",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Prysmian (incl. Encore Wire)",
+     "role": "primary",
+     "hq": "Italy",
+     "ticker": "PRY.MI"
+    },
+    {
+     "name": "Nexans",
+     "role": "second source",
+     "hq": "France",
+     "ticker": "NEX.PA"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://iewc.com/product/000000000032120591"
+   ],
+   "note": "No price. Encore was acquired by Prysmian in 2024 (industry knowledge).",
+   "price_unit": "per metre",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "One distributor listing, 15 kV 500 kcmil MV-105 cable at 24,329 USD per 1,000 ft, search snippet only. Material only. Route lengths are not known, so no hall cost is shown.",
+   "adjudication": [
+    "Facility price pass (research/raw/12-bom-price-fill-facility.json), accepted in review."
+   ],
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "utility-substation",
+   "tier": "yard",
+   "category": "Substation",
+   "name": "Utility interconnection substation, HV breakers and protection",
+   "qty": null,
+   "qty_basis": "per site",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Hitachi Energy",
+     "role": "primary",
+     "hq": "Switzerland",
+     "ticker": "6501.T"
+    },
+    {
+     "name": "Siemens Energy",
+     "role": "primary",
+     "hq": "Germany",
+     "ticker": "ENR.DE"
+    },
+    {
+     "name": "GE Vernova",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "GEV"
+    },
+    {
+     "name": "ABB",
+     "role": "second source",
+     "hq": "Switzerland",
+     "ticker": "ABBN.SW"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price; often utility-funded in part.",
+   "price_unit": "each",
+   "kind": "option",
+   "qty_note": "not part of the reference design: the hall takes six medium-voltage utility feeds",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "land-acquisition",
+   "tier": "building-site",
+   "category": "Land",
+   "name": "Land for a ~7.5 MW hall plus yard and substation",
+   "qty": 8,
+   "qty_basis": "per site",
+   "unit_cost_usd_low": 100000,
+   "unit_cost_usd_high": 4000000,
+   "suppliers": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.altusgroup.com/insights/where-value-is-created-in-data-center-land/",
+    "https://www.nahb.org/blog/2026/07/servers-over-shelter-ai-data-centers-outbidding-home-builders-for-land"
+   ],
+   "note": "Unit per acre. Altus: NoVA median 2.8M/acre (80 deals), deals 3.75-4M; Central Ohio/Phoenix/Atlanta 100-460k; Dallas-area sites >350k (from ~20-40k three years ago). Acre qty (8) is my assumption.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": 800000,
+   "ext_high": 32000000
+  },
+  {
+   "id": "building-shell-core",
+   "tier": "building-site",
+   "category": "Shell",
+   "name": "Building shell and core (precast/tilt-up/steel)",
+   "qty": 37178,
+   "qty_basis": "sq ft per hall",
+   "unit_cost_usd_low": 250.0,
+   "unit_cost_usd_high": 400.0,
+   "suppliers": [
+    {
+     "name": "Nucor (steel)",
+     "role": "materials",
+     "hq": "US",
+     "ticker": "NUE"
+    },
+    {
+     "name": "Clark Pacific (precast)",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.coradvisors.net/2026/06/ai-data-center-development-costs-2026.html",
+    "https://buildermuse.com/economy/data-center-construction-costs-per-square-foot/"
+   ],
+   "note": "Qty is gross building area (3,454 m2 = 37,178 sq ft). Shell and core only, 250-400/sq ft (Buildermuse snippet). Epoch's 'buildings ~7.6M/MW' is a campus-scale figure that includes fit-out and would overstate this dense hall (~200 W/sq ft).",
+   "price_unit": "per sq ft",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Snippet of Buildermuse (contractor-marketing site): shell construction $250-400 per sq ft. A conflicting snippet ($80-160/sq ft shell, Dgtl Infra via a research page) was not used because its definition is unclear. Shell-only scope not verified against RSMeans.",
+   "adjudication": [
+    "qty was 6.8 (MW) while the price unit is per sq ft."
+   ],
+   "ext_low": 9294500.0,
+   "ext_high": 14871200.0,
+   "ext_note": "37,178 sq ft overall (3,454 m2)"
+  },
+  {
+   "id": "roofing",
+   "tier": "building-site",
+   "category": "Shell",
+   "name": "Roofing and waterproofing",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Carlisle Companies",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "CSL"
+    },
+    {
+     "name": "GAF",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "slab-foundations",
+   "tier": "building-site",
+   "category": "Civil",
+   "name": "Foundations, slab, site civil, roads and fencing",
+   "qty": null,
+   "qty_basis": "per site",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "Local contractors; no price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "fire-suppression",
+   "tier": "building-site",
+   "category": "Fire",
+   "name": "Fire suppression (pre-action sprinkler or Victaulic Vortex, clean agent)",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 5.0,
+   "unit_cost_usd_high": 12.0,
+   "suppliers": [
+    {
+     "name": "Johnson Controls",
+     "role": "primary",
+     "hq": "Ireland",
+     "ticker": "JCI"
+    },
+    {
+     "name": "Siemens",
+     "role": "second source",
+     "hq": "Germany",
+     "ticker": "SIE.DE"
+    },
+    {
+     "name": "Fike",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Victaulic (Vortex)",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://buildermuse.com/labor-wages/data-center-fire-protection-clean-agent-suppression/"
+   ],
+   "note": "Priced per sq ft of the 37,178 sq ft building (clean agent, Buildermuse snippet). Pre-action sprinkler scope not added.",
+   "price_unit": "per sq ft",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Snippet: clean-agent system for a 5,000 sq ft data hall runs roughly $5 to $12 per sq ft installed (Buildermuse). Generic pre-action sprinkler range ($4.50-7.80/sq ft, getsafeandsound.com 2026 guide) not combined because scope overlap is unclear. Confirm whether cylinder footprint is included.",
+   "adjudication": [
+    "Note said 'No price' while a price was set."
+   ],
+   "ext_low": 185890.0,
+   "ext_high": 446136.0,
+   "ext_note": "37,178 sq ft overall"
+  },
+  {
+   "id": "fire-detection",
+   "tier": "building-site",
+   "category": "Fire",
+   "name": "Very early smoke detection and fire alarm",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": 4771,
+   "unit_cost_usd_high": 6999,
+   "suppliers": [
+    {
+     "name": "Honeywell (Xtralis)",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "HON"
+    },
+    {
+     "name": "Siemens",
+     "role": "second source",
+     "hq": "Germany",
+     "ticker": "SIE.DE"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://firealarm.com/product/vesda-vlp-012/",
+    "https://iqelectro.com/products/vlp-002-vesda-laserplus-aspirating-smoke-detector-with-autolearn-and-4-pipe-sampling"
+   ],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Per VESDA VLP aspirating detector at reseller prices, search snippets only. Sampling pipe, panel, installation and commissioning are excluded, and the detector count is not known, so no hall cost is shown.",
+   "adjudication": [
+    "Facility price pass (research/raw/12-bom-price-fill-facility.json), accepted in review."
+   ],
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "lighting",
+   "tier": "building-site",
+   "category": "Building services",
+   "name": "LED lighting and emergency lighting",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Signify",
+     "role": "primary",
+     "hq": "Netherlands",
+     "ticker": "LIGHT.AS"
+    },
+    {
+     "name": "Acuity Brands",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "AYI"
+    },
+    {
+     "name": "Eaton (Cooper)",
+     "role": "second source",
+     "hq": "Ireland",
+     "ticker": "ETN"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "security-access",
+   "tier": "building-site",
+   "category": "Security",
+   "name": "Physical security, access control, CCTV, fencing",
+   "qty": null,
+   "qty_basis": "per site",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Genetec",
+     "role": "primary",
+     "hq": "Canada",
+     "ticker": null
+    },
+    {
+     "name": "HID Global (Assa Abloy)",
+     "role": "second source",
+     "hq": "Sweden",
+     "ticker": "ASSA-B.ST"
+    },
+    {
+     "name": "Axis Communications",
+     "role": "second source",
+     "hq": "Sweden",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "bms-dcim",
+   "tier": "building-site",
+   "category": "Controls",
+   "name": "BMS, EPMS and DCIM software/controls (links to NVIDIA Mission Control)",
+   "qty": 1,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Schneider Electric",
+     "role": "primary",
+     "hq": "France",
+     "ticker": "SU.PA"
+    },
+    {
+     "name": "Siemens",
+     "role": "primary",
+     "hq": "Germany",
+     "ticker": "SIE.DE"
+    },
+    {
+     "name": "Honeywell",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "HON"
+    },
+    {
+     "name": "Johnson Controls",
+     "role": "second source",
+     "hq": "Ireland",
+     "ticker": "JCI"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://datacentrenews.uk/story/how-schneider-electric-and-nvidia-are-redefining-ai-data-center-design"
+   ],
+   "note": "Schneider CRD1 controls reference design is documented; no price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "cages-partitions",
+   "tier": "building-site",
+   "category": "Fit-out",
+   "name": "Cages, partitions, cable management fit-out",
+   "qty": null,
+   "qty_basis": "per hall",
+   "unit_cost_usd_low": null,
+   "unit_cost_usd_high": null,
+   "suppliers": [
+    {
+     "name": "Rittal",
+     "role": "primary",
+     "hq": "Germany",
+     "ticker": null
+    },
+    {
+     "name": "Chatsworth Products",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [],
+   "note": "No price.",
+   "price_unit": "each",
+   "kind": "part",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "egc-general-contractor",
+   "tier": "building-site",
+   "category": "Construction",
+   "name": "EPC/GC delivery (construction management, labour, markup)",
+   "qty": 1,
+   "qty_basis": "per site",
+   "unit_cost_usd_low": 6.0,
+   "unit_cost_usd_high": 10.0,
+   "suppliers": [
+    {
+     "name": "DPR Construction",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Holder Construction",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Turner Construction",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Mortenson",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "JE Dunn",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Bechtel",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Fluor",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "FLR"
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.turnerandtownsend.com/insights/data-centre-construction-cost-index-2026-27/",
+    "https://reports.turnerandtownsend.com/data-centre-construction-cost-index-2025/"
+   ],
+   "note": "Fee/markup share not found. Turner & Townsend: AI-ready builds cost 7-10% more than traditional.",
+   "price_unit": "percent of construction",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "Snippet: Turner & Townsend 2025 index treats GC fees as about 10% of construction cost for air- and liquid-cooled facilities (high end). Low 6%: another snippet cites GC general conditions and profit at 6-8% of budget (consultant source, URL not captured). Scope is GC fee/margin, not full EPC labour.",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "design-engineering",
+   "tier": "building-site",
+   "category": "Design",
+   "name": "Architecture, engineering and commissioning design",
+   "qty": 1,
+   "qty_basis": "per site",
+   "unit_cost_usd_low": 3.0,
+   "unit_cost_usd_high": 7.0,
+   "suppliers": [
+    {
+     "name": "Corgan",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "HKS",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "Jacobs",
+     "role": "second source",
+     "hq": "US",
+     "ticker": "J"
+    },
+    {
+     "name": "Burns & McDonnell",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    },
+    {
+     "name": "kW Mission Critical",
+     "role": "second source",
+     "hq": "US",
+     "ticker": null
+    }
+   ],
+   "confidence": "estimate",
+   "source_urls": [
+    "https://www.rsmeans.com/model-pages/computer-data-center"
+   ],
+   "note": "No fee data found.",
+   "price_unit": "percent of construction",
+   "kind": "part",
+   "price_confidence": "estimate",
+   "price_note": "RSMeans 2019 model for a computer data center: architectural fees 7% of subtotal (snippet, dated and not data-center-specific). Low 3% from a consultant snippet of design fees at 3-5% of total project cost on greenfield builds (source URL not captured). Planning range only.",
+   "ext_low": null,
+   "ext_high": null
+  },
+  {
+   "id": "facility-allin-benchmark",
+   "tier": "building-site",
+   "category": "Rollup",
+   "name": "All-in facility capex benchmark (shell + MEP, excl. IT and land)",
+   "qty": 1,
+   "qty_basis": "per MW IT",
+   "unit_cost_usd_low": 10000000,
+   "unit_cost_usd_high": 20000000,
+   "suppliers": [
+    {
+     "name": "DPR Construction",
+     "role": "primary",
+     "hq": "US",
+     "ticker": null
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.coradvisors.net/2026/06/ai-data-center-development-costs-2026.html",
+    "https://www.turnerandtownsend.com/insights/data-centre-construction-cost-index-2026-27/"
+   ],
+   "note": "JLL shell-and-core ~11.3M/MW (2026), Goldman: traditional ~10M, AI-optimised 15-20M/MW; Archdesk ~20M/MW; Epoch ~15M/MW non-IT (buildings 7.6 + electrical 4.6 + mechanical 1.9 + other 1.1). Secondary aggregator quotes; rollup, do not add to children.",
+   "price_unit": "each",
+   "kind": "rollup",
+   "ext_low": 75360000.0,
+   "ext_high": 150720000.0
+  },
+  {
+   "id": "it-capex-benchmark",
+   "tier": "rack",
+   "category": "Rollup",
+   "name": "IT hardware capex benchmark per MW (GPU systems incl. networking)",
+   "qty": 1,
+   "qty_basis": "per MW IT",
+   "unit_cost_usd_low": 22800000,
+   "unit_cost_usd_high": 40000000,
+   "suppliers": [
+    {
+     "name": "NVIDIA",
+     "role": "primary",
+     "hq": "US",
+     "ticker": "NVDA"
+    }
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.coradvisors.net/2026/06/ai-data-center-development-costs-2026.html"
+   ],
+   "note": "Epoch ~22.8M/MW (60% of 38B per GW); Alpha-Matica 25-40M/MW (100 MW case). Bottom-up check: 3.99-5.03M per rack / 0.142 MW = 28-35M per MW (rack only, excl. network). Rollup.",
+   "price_unit": "each",
+   "kind": "rollup",
+   "ext_low": 171820800.0,
+   "ext_high": 301440000.0
+  }
+ ]
+}

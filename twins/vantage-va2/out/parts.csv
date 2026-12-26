@@ -1,0 +1,12 @@
+type,label,layer,shape,instances,info_json
+ground,Ground,site,box,1,"{""nopick"": 1}"
+road,Road,site,box,1,"{""nopick"": 1}"
+fence,Campus edge,site,box,4,"{""spec"": ""from imagery"", ""confidence"": ""estimate""}"
+wall,Data center building (Vantage VA2),structure,box,5,"{""spec"": ""about 17,300 m2 footprint (OpenStreetMap); about 18 m tall, estimated from its shadow"", ""confidence"": ""estimate""}"
+screen,Screening wall,structure,box,6,"{""spec"": ""height an estimate (6 m); walls reported upgraded with sound panels in 2026"", ""confidence"": ""estimate""}"
+home,Home (OpenStreetMap),site,box,164,"{""spec"": ""footprint position from OpenStreetMap; drawn as a 10 m house"", ""confidence"": ""confirmed""}"
+turbine,Natural-gas simple-cycle turbine package,power,box,8,"{""spec"": ""8 (TG-01 to TG-08, DEQ permit 74242, confirmed); about 16.5 MW each (reported); main power source, not backup"", ""unit_kw"": 16500, ""confidence"": ""confirmed""}"
+stack,"Turbine exhaust stack, 2.74 m diameter",power,cyl,8,"{""spec"": ""about 15 m tall (PEC report, from public records)"", ""confidence"": ""reported""}"
+gen,Diesel generator set,power,box,51,"{""spec"": ""51 in the model, unresolved: the DEQ assessment of the 2023 permit describes 40 emergency and 2 black-start sets; positions in the bays estimated"", ""confidence"": ""estimate""}"
+chiller,Roof unit (air-cooled chiller or condenser),liquid,box,78,"{""spec"": ""about 78 counted on imagery; type and rating estimated"", ""confidence"": ""estimate""}"
+xfmr,Switchgear and transformer pad,power,box,3,"{""spec"": ""from imagery"", ""confidence"": ""estimate""}"

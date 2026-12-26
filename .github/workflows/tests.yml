@@ -1,0 +1,28 @@
+name: Validate component
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Component regression tests
+        run: python3 -S -m unittest discover -s tests
+      - name: Rebuild public model data without private research
+        run: |
+          python3 tools/build_data.py
+          python3 tools/build_cooling.py
+          python3 tools/build_policy.py
+          git diff --exit-code -- data/

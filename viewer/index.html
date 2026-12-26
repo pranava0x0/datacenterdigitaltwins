@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Center Digital Twin</title>
+<style>
+  :root { --bg:#eef1f4; --panel:rgba(255,255,255,.93); --ink:#17212b; --mute:#5b6875; --line:#d5dbe1; --accent:#0b6bcb; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; overflow:hidden; }
+  canvas { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; display:block; touch-action:none; }
+  .panel { position:fixed; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 14px; max-height:calc(100vh - 24px); overflow:auto; }
+  #left { top:12px; left:12px; width:250px; }
+  #right { top:12px; right:12px; width:310px; }
+  h1 { font-size:15px; margin:0 0 2px; }
+  h2 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:14px 0 6px; }
+  .sub { color:var(--mute); font-size:12px; }
+  label.row { display:flex; align-items:center; gap:8px; padding:2px 0; cursor:pointer; }
+  .sw { width:11px; height:11px; border-radius:2px; flex:none; border:1px solid rgba(0,0,0,.2); }
+  button { font:inherit; padding:4px 9px; margin:0 4px 4px 0; border:1px solid var(--line); border-radius:5px; background:#fff; color:var(--ink); cursor:pointer; }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+  table { border-collapse:collapse; width:100%; }
+  td { padding:2px 0; vertical-align:top; border-bottom:1px solid #edf0f3; }
+  td:first-child { color:var(--mute); padding-right:8px; white-space:nowrap; }
+  td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; margin:2px 0 6px; }
+  #twins,#cams { overflow:hidden; }
+  select:focus-visible { outline-offset:-2px; }
+  select { max-width:100%; min-width:0; overflow:hidden; text-overflow:ellipsis; font:inherit; width:100%; padding:3px 4px; margin:0 0 6px; border:1px solid var(--line); border-radius:5px; background:#fff; color:var(--ink); }
+  .bar { display:inline-block; width:60px; height:7px; background:#e4e8ec; border-radius:3px; margin-right:6px; vertical-align:middle; overflow:hidden; }
+  .bar i { display:block; height:100%; }
+  tr.head td { color:var(--mute); font-size:11px; text-transform:uppercase; letter-spacing:.05em; padding-top:8px; border-bottom:none; }
+  .tag { display:inline-block; font-size:10px; padding:0 5px; border-radius:8px; border:1px solid var(--line); color:var(--mute); margin-left:4px; }
+  .hint { color:var(--mute); font-size:11px; margin-top:8px; }
+  .model-evidence-content,#annual-pue-evidence { overflow-wrap:anywhere; }
+  #annual-pue-evidence h3 { font-size:12px; margin:12px 0 4px; }
+  #annual-pue-evidence ul { padding-left:18px; }
+  details.settings { margin-top:12px; border-top:1px solid var(--line); }
+  details.settings > summary { cursor:pointer; font-weight:600; padding:12px 0; min-height:44px; }
+  #right details.settings > summary .tag { font-weight:400; }
+  body.noui .panel { display:none; }
+  .mobile-bar,.mobile-head,.mobile-sheet-head,#mobile-scrim { display:none; }
+  body.noui .mobile-bar,body.noui .mobile-head,body.noui #mobile-scrim { display:none; }
+  @media (max-width:640px), (max-height:500px) and (pointer:coarse) {
+    .mobile-head { display:flex; position:fixed; top:calc(8px + env(safe-area-inset-top)); left:8px; right:8px; align-items:center; gap:12px; background:var(--panel); border-radius:8px; padding:8px 12px; }
+    .mobile-head a { color:var(--accent); flex:none; padding:8px 0; }
+    .mobile-gesture-hint { position:fixed; top:calc(68px + env(safe-area-inset-top)); left:8px; right:8px; text-align:center; color:var(--mute); font-size:12px; pointer-events:none; }
+    select { font-size:16px; min-height:44px; }
+    input[type=range] { min-height:32px; }
+    #mobile-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
+    #left > .home { display:none !important; }
+    #left > h1,#left > .sub { display:none; }
+    .mobile-bar { display:grid; grid-template-columns:1fr 1fr 44px 44px; gap:6px; position:fixed; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom)); z-index:4; background:var(--panel); border-radius:8px; padding:6px; }
+    .mobile-bar button { min-height:44px; margin:0; }
+    .mobile-bar button[aria-expanded=true] { color:var(--accent); border-color:var(--accent); }
+    #left,#right { display:none; top:auto; bottom:calc(76px + env(safe-area-inset-bottom)); left:8px; right:8px; width:auto; max-height:60vh; max-height:60dvh; z-index:3; }
+    body[data-mobile-panel=left] #left,body[data-mobile-panel=right] #right { display:block; }
+    body[data-mobile-panel] #mobile-scrim { display:block; position:fixed; inset:0; z-index:2; background:rgba(0,0,0,.15); }
+    .mobile-sheet-head { display:flex; position:sticky; top:-9px; align-items:center; justify-content:space-between; background:var(--panel); padding:4px 0; z-index:1; }
+    .mobile-sheet-head button { min-height:44px; margin:0; }
+    label.row { padding:6px 0; }
+  }
+  #err { position:fixed; left:50%; top:45%; transform:translate(-50%,-50%); font-size:15px; color:#a12; }
+  #site-records { width:min(1000px,94vw); max-height:90vh; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:var(--bg); padding:0; }
+  #site-records::backdrop { background:rgba(10,20,30,.6); }
+  .records-header { position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; background:var(--bg); padding:16px 20px; border-bottom:1px solid var(--line); z-index:1; }
+  .records-header h2 { font-size:18px; color:var(--ink); text-transform:none; margin:0; letter-spacing:0; }
+  #records-content { padding:0 20px 24px; }
+  #records-content details { margin:16px 0; border:1px solid var(--line); border-radius:6px; padding:12px; background:var(--panel); }
+  #records-content summary { cursor:pointer; font-weight:600; font-size:15px; }
+  #records-content a { color:#075eac; overflow-wrap:anywhere; }
+  #records-content .record { padding:10px 0; border-bottom:1px solid var(--line); }
+  #records-content h3 { font-size:15px; margin:8px 0; }
+  .record-status { font-weight:600; }
+  .record-gap { border-left:3px solid #ad7835; padding:8px 12px; background:#f6f0e6; }
+  .history-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin:12px 0; }
+  .history-controls select { width:auto; margin:0; }
+  .history-grid { display:flex; flex-wrap:wrap; gap:16px; }
+  .history-grid figure { flex:1 1 260px; margin:0; min-width:0; }
+  .history-grid img { width:100%; height:auto; aspect-ratio:1; background:#ddd; }
+  .history-grid figcaption { font-weight:600; margin-top:6px; }
+  .legend { display:flex; flex-wrap:wrap; gap:2px 8px; font-size:11px; color:var(--mute); margin:6px 0; }
+  .legend span { display:inline-flex; align-items:center; gap:4px; }
+  .legend i { display:inline-block; width:11px; height:11px; border-radius:2px; border:1px solid rgba(0,0,0,.15); }
+  .basis { display:inline-block; min-width:62px; font-size:10px; border-radius:7px; padding:0 5px; border:1px solid; text-align:center; }
+  .b-known { border-color:#8cc8a0; color:#1f6b3a; } .b-reported { border-color:#e3c27a; color:#7a5a12; }
+  .b-estimated { border-color:#eab08a; color:#8a4a1c; } .b-assumed { border-color:#e5a3a3; color:#8a2b2b; }
+  .water-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
+  .water-card { background:#f5f7f9; border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  .water-card .wl { font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); }
+  .water-card .wv { font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; margin:1px 0; }
+  .water-card .ws { font-size:11px; color:var(--mute); font-variant-numeric:tabular-nums; }
+  .pod-legend { height:7px; border-radius:3px; background:linear-gradient(90deg,#000004,#3b0f70,#8c2981,#de4968,#fe9f6d,#fcfdbf); border:1px solid rgba(0,0,0,.15); margin:3px 0 2px; }
+  .pod-scale { display:flex; justify-content:space-between; font-size:10px; color:var(--mute); font-variant-numeric:tabular-nums; margin-bottom:4px; }
+  #tour-hud { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); width:min(540px,calc(100vw - 24px)); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; box-shadow:0 6px 24px rgba(15,28,45,.16); z-index:20; }
+  .tour-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .tour-step { font-size:11px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+  .tour-clock { font-size:11px; color:var(--mute); font-variant-numeric:tabular-nums; background:#eef2f6; border:1px solid var(--line); border-radius:10px; padding:1px 7px; }
+  .tour-title { font-size:15px; font-weight:600; margin:3px 0 2px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .tour-desc { font-size:12px; color:var(--mute); margin:0 0 8px; }
+  .tour-metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:8px; }
+  .tour-metric { background:#f5f7f9; border:1px solid var(--line); border-radius:5px; padding:4px 6px; text-align:center; }
+  .tour-metric span { display:block; font-size:10px; color:var(--mute); text-transform:uppercase; letter-spacing:.03em; }
+  .tour-metric b { font-size:13px; font-variant-numeric:tabular-nums; }
+  .tour-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .tour-actions button { margin:0; }
+  .tour-dots { display:flex; gap:5px; align-items:center; }
+  .tour-dot { width:8px; height:8px; border-radius:50%; border:1px solid var(--line); background:#fff; padding:0; cursor:pointer; }
+  .tour-dot.active { background:var(--accent); border-color:var(--accent); }
+  @media(max-width:620px) { .panel { padding:9px; } }     /* panel placement on phones: the 640px rule above */
+</style>
+<script src="../data/site-records.js" defer onerror="void 0"></script>
+<script src="../viz/evidence-view.js" defer></script>
+<script src="site-records.js" defer></script>
+<script src="model.js"></script>
+<script src="../data/sat-overlay.js"></script>
+<script src="../data/thermal-models.js" onerror="void 0"></script>
+<script src="../data/pod-gb300-nvl72-hall.js" onerror="void 0"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="err"></div>
+<div class="mobile-head"><a href="../">All models</a><span id="mobile-title">Digital twin</span><small class="mobile-gesture-hint">Drag to rotate · Pinch or + / − to zoom</small></div>
+<div id="mobile-scrim"></div>
+<nav class="mobile-bar" aria-label="Twin controls">
+  <button id="mobile-controls" aria-controls="left" aria-expanded="false">Controls</button>
+  <button id="mobile-details" aria-controls="right" aria-expanded="false">Details</button>
+  <button id="mobile-zoom-out" aria-label="Zoom out">−</button>
+  <button id="mobile-zoom-in" aria-label="Zoom in">+</button>
+</nav>
+<div class="panel" id="left" role="region" aria-label="Model controls">
+  <div class="mobile-sheet-head"><b>Model controls</b><button data-close-panel>Close</button></div>
+  <a class="home" href="../" style="display:inline-block;font-size:12px;margin-bottom:4px;color:#0b6bcb;text-decoration:none">&larr; All models</a>
+  <h1 id="title">Digital twin</h1>
+  <div class="sub" id="subtitle"></div>
+  <div id="twinbox" style="display:none"><h2>Twins</h2><div id="twins"></div></div>
+  <h2><label for="camera-view">View</label></h2><div id="cams"><select id="camera-view" aria-label="Camera view"><option value="" disabled>Custom view — choose a view</option></select></div>
+  <details class="settings" id="viewer-settings"><summary>Layers &amp; model settings</summary>
+  <h2>Layers</h2><div id="layers"></div><div id="satrow"></div>
+  <h2>Display</h2>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+    <span style="font-size:12px">Section cut <b id="vClip">Off</b></span>
+    <span>
+      <button id="cutaway-btn" type="button" style="margin:0;padding:2px 7px;font-size:11px">Cutaway</button>
+    </span>
+  </div>
+  <input type="range" id="sClip" min="0" max="100" value="100" aria-label="Section cut height">
+  <label class="row"><input type="checkbox" id="flow-chk"><span class="sw" style="background:linear-gradient(90deg,#14e0ff,#ff5c1a,#ffd624)"></span>Flow overlay</label>
+  <button id="tour-btn" type="button" style="display:none;width:100%;margin:6px 0 2px">Follow the heat</button>
+  <div id="podbox" style="display:none;margin-top:6px">
+    <label class="row"><input type="checkbox" id="pod-chk"><span class="sw" style="background:linear-gradient(90deg,#3b0f70,#de4968,#fcfdbf)"></span>Thermal slice (POD)</label>
+    <div id="pod-ctl" style="display:none;margin-top:2px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mute)"><span>Slice height</span><b id="vPodY" style="color:var(--ink)">1.5 m</b></div>
+      <input type="range" id="sPodY" min="0" max="50" value="15" aria-label="Thermal slice height">
+      <div class="pod-legend"></div>
+      <div class="pod-scale"><span>15 &deg;C</span><span>2 &deg;C contours</span><span>55 &deg;C</span></div>
+    </div>
+  </div>
+  <div id="kcfg" style="display:none;font-size:11px;margin-top:6px"></div>
+  <div class="hint">Drag / arrows / WASD: orbit (Shift or right-drag: pan). Pinch / wheel / +&minus;: zoom. 1&ndash;9: views. Click a part for details (Esc: clear).</div>
+  <p class="hint"><a href="../research.html">Research projects & data gaps</a></p>
+  </details>
+</div>
+<div class="panel" id="right" role="region" aria-label="Model details">
+  <div class="mobile-sheet-head"><b>Model details</b><button data-close-panel>Close</button></div>
+  <button id="open-records" aria-haspopup="dialog">Site records & history</button>
+  <p class="hint" style="margin:0 0 12px">Permits, zoning, utilities and dated imagery</p>
+  <h2 style="margin-top:0">Selected part</h2>
+  <div id="sel" class="sub">Nothing selected.</div>
+  <details class="settings" id="modelbox" style="display:none">
+    <summary>Energy model <span class="tag" id="modeltag">lumped estimate</span></summary>
+    <div>IT load <b id="vU"></b></div><input type="range" id="sU" min="10" max="100" value="100">
+    <div>Coolant supply to racks <b id="vT"></b></div><input type="range" id="sT" min="25" max="45" value="35">
+    <div>Outdoor dry-bulb <b id="vA"></b></div><input type="range" id="sA" min="-5" max="45" value="25">
+    <table id="model"></table>
+    <div id="waterbox" style="display:none"></div>
+    <div class="hint" id="modelnote"></div>
+    <section id="annual-pue-evidence" class="hint" aria-label="Vendor annualized PUE design cases" hidden></section>
+  </details>
+  <details class="settings" id="powerbox" style="display:none">
+    <summary>Power trains <span class="tag">screening study</span></summary>
+    <select id="pcase"></select>
+    <table id="ptable"></table>
+    <div class="hint" id="pnote"></div>
+  </details>
+  <details class="settings" id="noisebox" style="display:none">
+    <summary>Outdoor noise <span class="tag">ISO 9613-2 screening</span></summary>
+    <button id="nload">Show the noise map</button>
+    <div id="nctl" style="display:none">
+      <select id="nmode" aria-label="Operating case"></select>
+      <div id="nvars"></div>
+      <div class="legend" id="nlegend"></div>
+      <table id="nsum"></table>
+      <div class="hint" id="nnote"></div>
+    </div>
+  </details>
+<details class="settings" data-model-evidence data-source="../data/model-evidence.json"><summary>Parameter evidence &amp; observations</summary></details>
+</div>
+<dialog id="site-records" aria-labelledby="records-title">
+  <div class="records-header"><h2 id="records-title">Site records & history</h2><button id="close-records" autofocus>Close</button></div>
+  <div id="records-content"></div>
+</dialog>
+<div id="tour-hud" style="display:none" aria-live="polite"></div>
+<script>
+'use strict';
+let mobileOpener = null;
+function setMobilePanel(name) {
+  if (name) document.body.dataset.mobilePanel = name;
+  else delete document.body.dataset.mobilePanel;
+  for (const [id,panel] of [['mobile-controls','left'],['mobile-details','right']])
+    document.getElementById(id).setAttribute('aria-expanded', String(name === panel));
+  if (name) document.querySelector('#' + name + ' [data-close-panel]').focus();
+  else if (mobileOpener) mobileOpener.focus();
+}
+for (const [id,panel] of [['mobile-controls','left'],['mobile-details','right']])
+  document.getElementById(id).onclick = e => { mobileOpener = e.currentTarget; setMobilePanel(document.body.dataset.mobilePanel === panel ? '' : panel); };
+document.querySelectorAll('[data-close-panel]').forEach(b => b.onclick = () => setMobilePanel(''));
+document.getElementById('mobile-scrim').onclick = () => setMobilePanel('');
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.dataset.mobilePanel && !document.getElementById('site-records').open) setMobilePanel(''); });
+const mobileLayout = matchMedia('(max-width:640px), (max-height:500px) and (pointer:coarse)');
+mobileLayout.addEventListener('change', () => { delete document.body.dataset.mobilePanel; document.querySelectorAll('.mobile-bar [aria-expanded]').forEach(b => b.setAttribute('aria-expanded','false')); });
+const Q = new URLSearchParams(location.search);
+const TWIN_ID = (Q.get('twin') || 'gb300-nvl72-hall').replace(/[^a-z0-9-]/gi, '');
+if (Q.get('ui') === '0') document.body.classList.add('noui');
+const sc = document.createElement('script');
+sc.src = '../twins/' + TWIN_ID + '/out/scene.js';
+sc.onload = main;
+sc.onerror = () => { document.getElementById('err').textContent = 'Could not load twins/' + TWIN_ID + '/out/scene.js. Run the design script first.'; };
+document.head.appendChild(sc);
+const ix = document.createElement('script');
+ix.src = '../twins/index.js';
+ix.onload = () => { if (!window.TWINS || window.TWINS.length < 2) return; document.getElementById('twinbox').style.display = '';
+  document.getElementById('twins').innerHTML = '<select aria-label="Digital twin">' + window.TWINS.map(t => '<option value="' + t.id + '"' + (t.id === TWIN_ID ? ' selected' : '') + '>' + t.title + '</option>').join('') + '</select>';
+  document.getElementById('twins').onchange = e => { location.search = '?twin=' + e.target.value; }; };
+document.head.appendChild(ix);
+
+// ---------- tiny mat4 library (column-major) ----------
+const M = {
+  mul(a, b) { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; },
+  persp(fovy, asp, n, f) { const t = 1 / Math.tan(fovy / 2), o = new Float32Array(16); o[0] = t / asp; o[5] = t; o[10] = (f + n) / (n - f); o[11] = -1; o[14] = 2 * f * n / (n - f); return o; },
+  ortho(l, r, b, t, n, f) { const o = new Float32Array(16); o[0] = 2 / (r - l); o[5] = 2 / (t - b); o[10] = -2 / (f - n); o[12] = -(r + l) / (r - l); o[13] = -(t + b) / (t - b); o[14] = -(f + n) / (f - n); o[15] = 1; return o; },
+  look(e, c, up) { const z = norm(sub(e, c)), x = norm(cross(up, z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); },
+  inv(m) { const o = new Float32Array(16), a = m;
+    const b00 = a[0] * a[5] - a[1] * a[4], b01 = a[0] * a[6] - a[2] * a[4], b02 = a[0] * a[7] - a[3] * a[4], b03 = a[1] * a[6] - a[2] * a[5], b04 = a[1] * a[7] - a[3] * a[5], b05 = a[2] * a[7] - a[3] * a[6];
+    const b06 = a[8] * a[13] - a[9] * a[12], b07 = a[8] * a[14] - a[10] * a[12], b08 = a[8] * a[15] - a[11] * a[12], b09 = a[9] * a[14] - a[10] * a[13], b10 = a[9] * a[15] - a[11] * a[13], b11 = a[10] * a[15] - a[11] * a[14];
+    const d = 1 / (b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06);
+    o[0] = (a[5] * b11 - a[6] * b10 + a[7] * b09) * d; o[1] = (a[2] * b10 - a[1] * b11 - a[3] * b09) * d; o[2] = (a[13] * b05 - a[14] * b04 + a[15] * b03) * d; o[3] = (a[10] * b04 - a[9] * b05 - a[11] * b03) * d;
+    o[4] = (a[6] * b08 - a[4] * b11 - a[7] * b07) * d; o[5] = (a[0] * b11 - a[2] * b08 + a[3] * b07) * d; o[6] = (a[14] * b02 - a[12] * b05 - a[15] * b01) * d; o[7] = (a[8] * b05 - a[10] * b02 + a[11] * b01) * d;
+    o[8] = (a[4] * b10 - a[5] * b08 + a[7] * b06) * d; o[9] = (a[1] * b08 - a[0] * b10 - a[3] * b06) * d; o[10] = (a[12] * b04 - a[13] * b02 + a[15] * b00) * d; o[11] = (a[9] * b02 - a[8] * b04 - a[11] * b00) * d;
+    o[12] = (a[5] * b07 - a[4] * b09 - a[6] * b06) * d; o[13] = (a[0] * b09 - a[1] * b07 + a[2] * b06) * d; o[14] = (a[13] * b01 - a[12] * b03 - a[14] * b00) * d; o[15] = (a[8] * b03 - a[9] * b01 + a[10] * b00) * d; return o; },
+  xf(m, v) { const w = m[3] * v[0] + m[7] * v[1] + m[11] * v[2] + m[15]; return [(m[0] * v[0] + m[4] * v[1] + m[8] * v[2] + m[12]) / w, (m[1] * v[0] + m[5] * v[1] + m[9] * v[2] + m[13]) / w, (m[2] * v[0] + m[6] * v[1] + m[10] * v[2] + m[14]) / w]; }
+};
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mulS = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const lerp = (a, b, t) => a + (b - a) * t;
+
+const VS = `#version 300 es
+layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm;
+layout(location=2) in vec3 iPos; layout(location=3) in vec3 iSize; layout(location=4) in vec2 iRA; layout(location=5) in vec4 iCol; layout(location=6) in float iSel; layout(location=7) in vec4 iMat;
+uniform mat4 uVP, uLVP;
+out vec3 vN, vWPos, vLocal, vSize; out vec4 vCol, vLP, vMat; out float vBox, vSel;
+vec3 xf(vec3 v){ if(iRA.y>-0.5){ if(iRA.y<0.5) v=v.yxz; else if(iRA.y>1.5) v=v.xzy; }
+  float c=cos(iRA.x), s=sin(iRA.x); return vec3(v.x*c+v.z*s, v.y, -v.x*s+v.z*c); }
+void main(){ vec3 w = xf(aPos*iSize)+iPos; vN = xf(aNrm); vWPos = w; vLocal = aPos; vSize = iSize; vCol = iCol; vSel = iSel; vMat = iMat;
+  vBox = iRA.y < -0.5 ? 1.0 : 0.0; vLP = uLVP*vec4(w,1.0); gl_Position = uVP*vec4(w,1.0); }`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow;
+in vec3 vN, vWPos, vLocal, vSize; in vec4 vCol, vLP, vMat; in float vBox, vSel;
+uniform vec3 uL, uCamPos; uniform sampler2DShadow uSh; uniform float uShOn, uShPx, uFog, uClipY, uTime, uFlowOn;
+out vec4 o;
+const float PI = 3.14159265;
+float ggxD(float ndh, float a2){ float d = ndh*ndh*(a2-1.0)+1.0; return a2/max(PI*d*d, 1e-4); }
+float schlickG1(float ndv, float k){ return ndv/max(ndv*(1.0-k)+k, 1e-4); }
+vec3 aces(vec3 x){ return (x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14); }
+void main(){
+  if(vWPos.y > uClipY) discard;
+  vec3 n = normalize(vN); if(!gl_FrontFacing) n = -n;
+  vec3 V = normalize(uCamPos - vWPos);
+  vec3 H = normalize(uL + V);
+  float ndl = max(dot(n, uL), 0.0);
+  float ndv = max(dot(n, V), 1e-3);
+  float ndh = max(dot(n, H), 0.0);
+  float vdh = max(dot(V, H), 0.0);
+  vec3 sc = vLP.xyz/vLP.w*0.5+0.5; float sh = 1.0;
+  if(uShOn>0.5 && sc.x>0.0 && sc.x<1.0 && sc.y>0.0 && sc.y<1.0 && sc.z>0.0 && sc.z<1.0){
+    float b = 0.0012 + 0.003*(1.0-ndl); sh = 0.0;
+    for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) sh += texture(uSh, vec3(sc.xy+vec2(float(i),float(j))*uShPx, sc.z-b));
+    sh /= 9.0;
+  }
+  float rough = clamp(vMat.x, 0.08, 0.98);
+  float metal = clamp(vMat.y, 0.0, 1.0);
+  float a = rough*rough, a2 = a*a;
+  float k = ((rough+1.0)*(rough+1.0))*0.125;
+  vec3 base = pow(max(vCol.rgb, vec3(0.0)), vec3(2.2));
+  vec3 F0 = mix(vec3(0.04), base, metal);
+  vec3 F = F0 + (1.0 - F0)*pow(clamp(1.0 - vdh, 0.0, 1.0), 5.0);
+  vec3 Fview = F0 + (max(vec3(1.0 - rough), F0) - F0)*pow(clamp(1.0 - ndv, 0.0, 1.0), 5.0);
+  float D = ggxD(ndh, a2);
+  float G = schlickG1(ndv, k)*schlickG1(ndl, k);
+  vec3 spec = (D*G*F)/max(4.0*ndv*ndl, 0.001);
+  vec3 kD = (1.0 - F)*(1.0 - metal);
+  vec3 sun = vec3(1.0, 0.97, 0.90)*1.15;
+  vec3 direct = (kD*base + spec)*sun*ndl*sh;
+  vec3 hemi = mix(vec3(0.14, 0.135, 0.13), vec3(0.36, 0.40, 0.48), n.y*0.5+0.5);
+  vec3 R = reflect(-V, n);
+  vec3 env = mix(vec3(0.15, 0.14, 0.13), vec3(0.48, 0.55, 0.66), smoothstep(-0.25, 0.65, R.y));
+  env += vec3(0.9, 0.93, 1.0)*pow(max(dot(R, uL), 0.0), mix(48.0, 4.0, rough))*mix(0.2, 0.9, metal)*(1.0-rough*0.65)*0.22;
+  float gao = mix(0.84, 1.0, smoothstep(0.0, 1.8, vWPos.y));
+  vec3 ibl = (base*hemi*(1.0 - metal*0.65) + env*Fview*(1.0 - rough*0.52))*gao;
+  vec3 lin = (direct + ibl)*1.05;
+  vec3 col = pow(clamp(aces(max(lin, vec3(0.0))), 0.0, 1.0), vec3(1.0/2.2));
+  if(uFlowOn > 0.5 && abs(vMat.z) > 0.01){
+    float axisCoord = vBox < 0.5 ? vLocal.y*vSize.y
+      : (vSize.x >= vSize.y && vSize.x >= vSize.z ? vLocal.x*vSize.x
+      : (vSize.y >= vSize.z ? vLocal.y*vSize.y : vLocal.z*vSize.z));
+    float freq = vMat.w > 2.5 ? 0.45 : 0.65;
+    float phase = fract(axisCoord*freq - uTime*vMat.z);
+    float pulse = smoothstep(0.0, 0.18, phase)*(1.0 - smoothstep(0.18, 0.52, phase));
+    vec3 fcol = vMat.w < 1.5 ? vec3(0.08, 0.88, 1.0)
+              : vMat.w < 2.5 ? vec3(1.0, 0.36, 0.10)
+              : vec3(1.0, 0.84, 0.14);
+    col = mix(col, fcol, pulse*0.72);
+  }
+  if(vBox>0.5){ vec3 d = (0.5-abs(vLocal))*vSize; float mid = d.x+d.y+d.z-min(d.x,min(d.y,d.z))-max(d.x,max(d.y,d.z));
+    float e = 1.0-smoothstep(0.0, 1.3*fwidth(mid), mid); col = mix(col, col*0.55, e*0.75*min(1.0,vCol.a*3.0)); }
+  if(vSel>0.5) col = mix(col, vec3(1.0,0.75,0.1), 0.6);
+  float dist = length(vWPos-uCamPos); col = mix(col, vec3(0.87,0.9,0.93), clamp(dist*uFog,0.0,0.55));
+  o = vec4(col, vCol.a); }`;
+const VSD = `#version 300 es
+layout(location=0) in vec3 aPos; layout(location=2) in vec3 iPos; layout(location=3) in vec3 iSize; layout(location=4) in vec2 iRA;
+uniform mat4 uVP;
+out vec3 vWPos;
+vec3 xf(vec3 v){ if(iRA.y>-0.5){ if(iRA.y<0.5) v=v.yxz; else if(iRA.y>1.5) v=v.xzy; }
+  float c=cos(iRA.x), s=sin(iRA.x); return vec3(v.x*c+v.z*s, v.y, -v.x*s+v.z*c); }
+void main(){ vec3 w = xf(aPos*iSize)+iPos; vWPos = w; gl_Position = uVP*vec4(w,1.0); }`;
+const FSD = `#version 300 es
+precision highp float;
+in vec3 vWPos;
+uniform float uClipY;
+void main(){ if(vWPos.y > uClipY) discard; }`;
+
+function main() {
+  const T = window.TWIN, cv = document.getElementById('c'), errEl = document.getElementById('err');
+  const KEEP_BUF = new URLSearchParams(location.search).get('capture') === '1' || new URLSearchParams(location.search).get('test') === '1' || new URLSearchParams(location.search).get('ui') === '0';
+  const SH = (Q.get('capture') === '1' || Q.get('ui') === '0') ? 4096 : 2048;
+  const gl = cv.getContext('webgl2', { antialias: true, preserveDrawingBuffer: KEEP_BUF });
+  if (!gl) { errEl.textContent = 'WebGL2 is not available in this browser.'; return; }
+  document.getElementById('title').textContent = T.title;
+  document.getElementById('mobile-title').textContent = T.title;
+  document.getElementById('subtitle').textContent = (T.meta.subtitle || '') + ' ' + T.parts.length.toLocaleString() + ' parts, ' + T.types.length + ' component types.';
+  if ((T.meta.config || []).length) { const kc = document.getElementById('kcfg'); kc.style.display = '';
+    const esc2 = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const nb = b => T.meta.config.filter(x => x.basis === b).length;
+    kc.innerHTML = '<b>Known and assumed</b> <span class="sub">(' + ['known', 'reported', 'estimated', 'assumed'].filter(nb).map(b => nb(b) + ' ' + b).join(', ') + ')</span>'
+      + T.meta.config.map(x => '<div style="margin-top:3px" title="' + esc2(x.note) + '"><span class="basis b-' + esc2(x.basis) + '">' + esc2(x.basis) + '</span> ' + esc2(x.element) + (x.count != null && x.count !== '' ? ': ' + esc2(x.count) : '') + (x.url ? ' <a href="' + esc2(x.url) + '" target="_blank" rel="noopener noreferrer">source</a>' : '') + '</div>').join('')
+      + '<div class="sub" style="margin-top:4px">Known and reported rows cite a source. Estimated and assumed rows are the model\'s own choices; hover a row for how it was set.</div>'; }
+  document.title = T.title;
+
+  function prog(vs, fs) { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); gl.attachShader(p, sh); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; }
+  const locs = (p, names) => Object.fromEntries(names.map(n => [n, gl.getUniformLocation(p, n)]));
+
+  // unit meshes (built once in JS, uploaded on init & context restore)
+  function boxMesh() { const v = [], F = [[[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [-1, 0, 0], [0, 1, 0]], [[1, 0, 0], [0, 0, -1], [0, 1, 0]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], [[0, 1, 0], [1, 0, 0], [0, 0, -1]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]]];
+    for (const [n, u, w] of F) for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) v.push((n[0] + a * u[0] + b * w[0]) / 2, (n[1] + a * u[1] + b * w[1]) / 2, (n[2] + a * u[2] + b * w[2]) / 2, n[0], n[1], n[2]); return new Float32Array(v); }
+  function cylMesh(seg = 20) { const v = []; for (let i = 0; i < seg; i++) { const a0 = 2 * Math.PI * i / seg, a1 = 2 * Math.PI * (i + 1) / seg, x0 = Math.cos(a0) / 2, z0 = Math.sin(a0) / 2, x1 = Math.cos(a1) / 2, z1 = Math.sin(a1) / 2;
+      const q = [[x0, -.5, z0, x0 * 2, 0, z0 * 2], [x1, -.5, z1, x1 * 2, 0, z1 * 2], [x1, .5, z1, x1 * 2, 0, z1 * 2], [x0, .5, z0, x0 * 2, 0, z0 * 2]];
+      for (const k of [0, 1, 2, 0, 2, 3]) v.push(...q[k]);
+      v.push(0, .5, 0, 0, 1, 0, x0, .5, z0, 0, 1, 0, x1, .5, z1, 0, 1, 0, 0, -.5, 0, 0, -1, 0, x1, -.5, z1, 0, -1, 0, x0, -.5, z0, 0, -1, 0); } return new Float32Array(v); }
+  const meshVerts = [boxMesh(), cylMesh()];
+
+  // state
+  const layerNames = [...new Set(T.types.map(t => t.layer))];
+  const layerOn = Object.fromEntries(layerNames.map(l => [l, true]));
+  if (Q.get('layers')) { const want = Q.get('layers').split(','); layerNames.forEach(l => layerOn[l] = want.includes(l)); }
+  let selected = -1, overrideColor = {}, partTint = {}, confOn = Q.get('conf') === '1', noiseTint = {}, noiseHome = {}, NO = null, SATG = null, PODS = null;
+  // confidence of each component type (info.confidence): confirmed from a primary source, reported by others, or the model's estimate
+  const CONF = { confirmed: [0.18, 0.56, 0.31], reported: [0.89, 0.66, 0.12], estimate: [0.80, 0.27, 0.23] }, CONF_NONE = [0.80, 0.82, 0.84];
+  const confCol = t => CONF[t.info.confidence] || CONF_NONE;
+
+  // bounds
+  const { lo, hi } = TwinModel.bounds(T.parts);
+  const span = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) || 1;
+  const Ldir = norm([0.35, 0.8, -0.45]);
+
+  let P, PD, uP, uPD, meshes, shTex, shFbo, LVP = new Float32Array(16);
+  const batches = [0, 1, 2, 3].map(i => ({ alpha: i >> 1, mesh: null, vao: null, sbuf: null, dbuf: null, parts: new Int32Array(0), sdata: new Float32Array(0), ddata: new Float32Array(0), n: 0 }));
+  let tween = null, dirty = true, shadowDirty = true, rafId = 0, contextLost = false;
+  let clipFrac = 1.0, clipY = 1e9, flowOn = false, flowTime = 0, lastLoopT = 0;
+  function requestRender() { dirty = true; if (!rafId && !contextLost) rafId = requestAnimationFrame(loop); }
+
+  // Per-instance material & flow attribute inference: [roughness, metalness, flowSpeed, flowKind]
+  function inferMat(t, p) {
+    const key = (t.key || '').toLowerCase(), lbl = (t.label || '').toLowerCase(), role = (t.info && t.info.role) || '', layer = t.layer || '';
+    let rough = 0.72, metal = 0.15, flowSpeed = 0.0, flowKind = 0.0;
+    if (t.alpha < 0.99 || /glass|window|enclos|glaz|transp/.test(key + ' ' + lbl)) {
+      rough = 0.15; metal = 0.10;
+    } else if (/slab|wall|berm|ground|road|home|house|pave|pad|asphalt|concrete|lawn|grass|roof|fence|curb|soil|earth/.test(key + ' ' + lbl) || layer === 'site' || (layer === 'structure' && !/steel|truss|beam|col|duct|pipe|frame|rack|catwalk/.test(key + ' ' + lbl))) {
+      rough = /concrete|slab|wall|berm|ground|road|soil|earth|pave|asphalt/.test(key + ' ' + lbl) ? 0.90 : 0.86;
+      metal = 0.0;
+    } else if (/pipe|header|manifold|chiller|cdu|pump|tank|cooler|dry_cool|transformer|xfmr|busway|busbar|bus\b|rack|cabinet|switch|ups|pdu|rpp|gen|exhaust|duct|fan|coil|tray|steel|truss|beam/.test(key + ' ' + lbl) || layer === 'liquid' || layer === 'power' || layer === 'it' || layer === 'air') {
+      if (/pipe|header|manifold|busway|busbar/.test(key + ' ' + lbl)) { rough = 0.28; metal = 0.72; }
+      else if (/chiller|cdu|pump|transformer|xfmr|tank/.test(key + ' ' + lbl)) { rough = 0.34; metal = 0.62; }
+      else if (/rack|cabinet|switch|ups|pdu|rpp|tray/.test(key + ' ' + lbl)) { rough = 0.40; metal = 0.50; }
+      else { rough = 0.42; metal = 0.48; }
+    }
+    if (role === 'supply') { flowSpeed = 1.0; flowKind = 1.0; }
+    else if (role === 'return') { flowSpeed = -1.0; flowKind = 2.0; }
+    else if (layer === 'power') {
+      const isCyl = p[8] >= 0;
+      const len = isCyl ? p[5] : Math.max(p[4], p[5], p[6]);
+      const thick = isCyl ? p[4] : Math.min(p[4], p[5], p[6]);
+      if (len > 1.5 && thick < 0.75 && len / Math.max(0.01, thick) > 3.5) {
+        flowSpeed = 0.7; flowKind = 3.0;
+      }
+    }
+    return [rough, metal, flowSpeed, flowKind];
+  }
+
+  function initCoreGL() {
+    P = prog(VS, FS); PD = prog(VSD, FSD);
+    uPD = locs(PD, ['uVP', 'uClipY']);
+    uP = locs(P, ['uVP', 'uLVP', 'uL', 'uCamPos', 'uSh', 'uShOn', 'uShPx', 'uFog', 'uClipY', 'uTime', 'uFlowOn']);
+    meshes = meshVerts.map(d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return { buf: b, n: d.length / 6 }; });
+    batches.forEach((b, i) => {
+      b.mesh = meshes[i & 1]; b.vao = gl.createVertexArray(); b.sbuf = gl.createBuffer(); b.dbuf = gl.createBuffer();
+      gl.bindVertexArray(b.vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, b.mesh.buf);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+      // Static instance VBO: iPos[3], iSize[3], iRA[2], iMat[4] (48 bytes/instance)
+      gl.bindBuffer(gl.ARRAY_BUFFER, b.sbuf);
+      let off = 0; for (const [loc, n] of [[2, 3], [3, 3], [4, 2], [7, 4]]) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 48, off); gl.vertexAttribDivisor(loc, 1); off += n * 4; }
+      // Dynamic instance VBO: iCol[4], iSel[1] (20 bytes/instance)
+      gl.bindBuffer(gl.ARRAY_BUFFER, b.dbuf);
+      off = 0; for (const [loc, n] of [[5, 4], [6, 1]]) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 20, off); gl.vertexAttribDivisor(loc, 1); off += n * 4; }
+    });
+    gl.bindVertexArray(null);
+    shTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, shTex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SH, SH);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    shFbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, shFbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shTex, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+  initCoreGL();
+
+  function computeLightVP(blo, bhi) {
+    const focus = [(blo[0] + bhi[0]) * 0.5, (blo[1] + bhi[1]) * 0.5, (blo[2] + bhi[2]) * 0.5];
+    const rad = Math.max(1, Math.hypot(bhi[0] - blo[0], bhi[1] - blo[1], bhi[2] - blo[2]) * 0.5);
+    const lv = M.look(add(focus, mulS(Ldir, rad * 2)), focus, [0, 1, 0]);
+    let xl = 1e9, xr = -1e9, yb = 1e9, yt = -1e9, zn = 1e9, zf = -1e9;
+    for (let m = 0; m < 8; m++) {
+      const cx = m & 1 ? bhi[0] : blo[0], cy = m & 2 ? bhi[1] : blo[1], cz = m & 4 ? bhi[2] : blo[2];
+      const vx = lv[0] * cx + lv[4] * cy + lv[8] * cz + lv[12];
+      const vy = lv[1] * cx + lv[5] * cy + lv[9] * cz + lv[13];
+      const d = -(lv[2] * cx + lv[6] * cy + lv[10] * cz + lv[14]);
+      if (vx < xl) xl = vx; if (vx > xr) xr = vx;
+      if (vy < yb) yb = vy; if (vy > yt) yt = vy;
+      if (d < zn) zn = d; if (d > zf) zf = d;
+    }
+    const pad = Math.max(0.5, rad * 0.02);
+    return M.mul(M.ortho(xl - pad, xr + pad, yb - pad, yt + pad, Math.max(0.1, zn - pad), Math.max(1, zf + pad)), lv);
+  }
+
+  function updateDynamic() {
+    if (contextLost) return;
+    for (const b of batches) {
+      if (!b.n) continue;
+      const pts = b.parts, dd = b.ddata;
+      for (let k = 0; k < b.n; k++) {
+        const i = pts[k], p = T.parts[i], t = T.types[p[0]];
+        const c = partTint[i] || noiseTint[i] || (confOn ? confCol(t) : null) || overrideColor[p[0]] || t.color;
+        const o = k * 5;
+        dd[o] = c[0]; dd[o + 1] = c[1]; dd[o + 2] = c[2]; dd[o + 3] = t.alpha;
+        dd[o + 4] = i === selected ? 1 : 0;
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, b.dbuf);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, dd);
+    }
+    requestRender();
+  }
+
+  function rebuildStatic() {
+    const counts = [0, 0, 0, 0], N = T.parts.length, DEG = Math.PI / 180;
+    for (let i = 0; i < N; i++) {
+      const p = T.parts[i], t = T.types[p[0]];
+      if (!layerOn[t.layer]) continue;
+      counts[(t.alpha < 1 ? 2 : 0) + (p[8] >= 0 ? 1 : 0)]++;
+    }
+    for (let bi = 0; bi < 4; bi++) {
+      const b = batches[bi], n = counts[bi];
+      b.n = n; b.parts = new Int32Array(n); b.sdata = new Float32Array(n * 12); b.ddata = new Float32Array(n * 5);
+    }
+    const cur = [0, 0, 0, 0];
+    let olo0 = 1e9, olo1 = 1e9, olo2 = 1e9, ohi0 = -1e9, ohi1 = -1e9, ohi2 = -1e9;
+    for (let i = 0; i < N; i++) {
+      const p = T.parts[i], t = T.types[p[0]];
+      if (!layerOn[t.layer]) continue;
+      const op = t.alpha >= 1, bi = (op ? 0 : 2) + (p[8] >= 0 ? 1 : 0), b = batches[bi], k = cur[bi]++, so = k * 12;
+      const mat = inferMat(t, p);
+      b.parts[k] = i;
+      b.sdata[so] = p[1]; b.sdata[so + 1] = p[2]; b.sdata[so + 2] = p[3];
+      b.sdata[so + 3] = p[4]; b.sdata[so + 4] = p[5]; b.sdata[so + 5] = p[6];
+      b.sdata[so + 6] = p[7] * DEG; b.sdata[so + 7] = p[8];
+      b.sdata[so + 8] = mat[0]; b.sdata[so + 9] = mat[1]; b.sdata[so + 10] = mat[2]; b.sdata[so + 11] = mat[3];
+      if (op) {
+        let hr, hy;
+        if (p[8] === 0) { hr = Math.hypot(p[5], p[6]) * 0.5; hy = p[4] * 0.5; }
+        else if (p[8] === 2) { hr = Math.hypot(p[4], p[5]) * 0.5; hy = p[6] * 0.5; }
+        else { hr = Math.hypot(p[4], p[6]) * 0.5; hy = p[5] * 0.5; }
+        if (p[1] - hr < olo0) olo0 = p[1] - hr; if (p[1] + hr > ohi0) ohi0 = p[1] + hr;
+        if (p[2] - hy < olo1) olo1 = p[2] - hy; if (p[2] + hy > ohi1) ohi1 = p[2] + hy;
+        if (p[3] - hr < olo2) olo2 = p[3] - hr; if (p[3] + hr > ohi2) ohi2 = p[3] + hr;
+      }
+    }
+    LVP = computeLightVP(olo0 <= ohi0 ? [olo0, olo1, olo2] : lo, olo0 <= ohi0 ? [ohi0, ohi1, ohi2] : hi);
+    shadowDirty = true;
+    if (!contextLost) {
+      for (const b of batches) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, b.sbuf); gl.bufferData(gl.ARRAY_BUFFER, b.sdata, gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, b.dbuf); gl.bufferData(gl.ARRAY_BUFFER, Math.max(4, b.ddata.byteLength), gl.DYNAMIC_DRAW);
+      }
+    }
+    updateDynamic();
+  }
+
+  // camera
+  const cam = { eye: [hi[0] + span * .3, hi[1] + span * .35, hi[2] + span * .5], target: [(lo[0] + hi[0]) / 2, 0, (lo[2] + hi[2]) / 2] };
+  function setCam(eye, target, ms = 0) { if (!ms) { cam.eye = eye.slice(); cam.target = target.slice(); tween = null; } else tween = { e0: cam.eye.slice(), t0: cam.target.slice(), e1: eye, t1: target, s: performance.now(), ms }; requestRender(); }
+  const camNames = Object.keys(T.cameras);
+  const start = T.cameras[Q.get('cam')] || T.cameras[camNames[0]]; if (start) setCam(start.eye, start.target);
+  const camSelect = document.getElementById('camera-view');
+  for (const k of camNames) { const o = document.createElement('option'); o.value = k; o.textContent = T.cameras[k].label; camSelect.appendChild(o); }
+  camSelect.value = T.cameras[Q.get('cam')] ? Q.get('cam') : camNames[0];
+  camSelect.onchange = () => { const c = T.cameras[camSelect.value]; if (!c) return; setCam(c.eye,c.target,900); if (mobileLayout.matches) setMobilePanel(''); };
+
+  // layers UI
+  const layerLabel = { site: 'Site and yard', structure: 'Building shell', it: 'IT racks and trays', network: 'Network and fibre', power: 'Power chain', liquid: 'Liquid cooling', air: 'Air cooling', detail: 'Tray internals' };
+  const layerSw = { site: '#8a9a7b', structure: '#b8bec6', it: '#2b2f36', network: '#7a3fc0', power: '#e08a00', liquid: '#1f77c9', air: '#58b5b0', detail: '#76b900' };
+  const lb = document.getElementById('layers');
+  for (const l of layerNames) { const r = document.createElement('label'); r.className = 'row'; r.innerHTML = '<input type="checkbox"' + (layerOn[l] ? ' checked' : '') + '><span class="sw" style="background:' + layerSw[l] + '"></span>' + (layerLabel[l] || l);
+    r.firstChild.onchange = e => { layerOn[l] = e.target.checked; rebuildStatic(); }; lb.appendChild(r); }
+  { // colour every part by how well its type is sourced, so the assumptions are visible in the model itself
+    const n = { confirmed: 0, reported: 0, estimate: 0, none: 0 }; let homes = 0;
+    T.parts.forEach(p => { const t = T.types[p[0]]; if (t.info.nopick) return; if (t.key === 'home') { homes++; return; } n[CONF[t.info.confidence] ? t.info.confidence : 'none']++; });
+    const css = c => 'rgb(' + c.map(v => Math.round(v * 255)).join(',') + ')';
+    const r = document.createElement('div'); r.style.marginTop = '6px';
+    r.innerHTML = '<label class="row"><input type="checkbox" id="confchk"' + (confOn ? ' checked' : '') + '><b>Colour by source confidence</b></label><div class="legend" id="conflegend" style="display:' + (confOn ? 'flex' : 'none') + '">'
+      + [['confirmed', 'confirmed (primary source)'], ['reported', 'reported (secondary)'], ['estimate', 'estimated or assumed']].map(([k, l]) => '<span><i style="background:' + css(CONF[k]) + '"></i>' + l + ': ' + n[k].toLocaleString() + '</span>').join('')
+      + (n.none ? '<span><i style="background:' + css(CONF_NONE) + '"></i>not tagged: ' + n.none.toLocaleString() + '</span>' : '')
+      + '<div class="hint" style="flex-basis:100%">Counts are equipment and building parts, coloured by their type\'s tag.' + (homes ? ' ' + homes.toLocaleString() + ' nearby homes are coloured too but not counted.' : '')
+      + (T.meta && T.meta.config ? ' The known-and-assumed table under Configuration says where each figure comes from.' : '') + '</div></div>';
+    lb.appendChild(r);
+    r.querySelector('#confchk').onchange = e => { confOn = e.target.checked; document.getElementById('conflegend').style.display = confOn ? 'flex' : 'none'; updateDynamic(); }; }
+
+  // section cut & flow overlay controls
+  const sClipEl = document.getElementById('sClip'), vClipEl = document.getElementById('vClip'), cutBtn = document.getElementById('cutaway-btn'), flowChk = document.getElementById('flow-chk');
+  const setClip = frac => {
+    clipFrac = Math.max(0, Math.min(1, Number.isFinite(+frac) ? +frac : 1));
+    clipY = clipFrac >= 0.9999 ? 1e9 : lo[1] + (hi[1] - lo[1]) * clipFrac;
+    if (sClipEl) sClipEl.value = String(Math.round(clipFrac * 100));
+    if (vClipEl) vClipEl.textContent = clipFrac >= 0.9999 ? 'Off' : Math.round(clipFrac * 100) + '%';
+    if (cutBtn) cutBtn.textContent = clipFrac >= 0.9999 ? 'Cutaway' : 'Reset cut';
+    shadowDirty = true;
+    requestRender();
+  };
+  if (sClipEl) sClipEl.oninput = e => setClip(+e.target.value / 100);
+  if (cutBtn) cutBtn.onclick = () => setClip(clipFrac >= 0.9999 ? 0.55 : 1.0);
+  const setFlow = on => {
+    flowOn = !!on;
+    if (flowChk) flowChk.checked = flowOn;
+    lastLoopT = performance.now();
+    requestRender();
+  };
+  if (flowChk) flowChk.onchange = e => setFlow(e.target.checked);
+
+  // controls (mouse, multi-touch pinch/pan, wheel, keyboard, mobile zoom)
+  function clearCamSelect() { if (typeof camSelect !== 'undefined' && camSelect) camSelect.value = ''; }
+  function orbitBy(dx, dy) {
+    const off = sub(cam.eye, cam.target), r = Math.hypot(...off) || 1;
+    const yaw = Math.atan2(off[0], off[2]) - dx * 0.005;
+    const pitch = Math.max(-1.5, Math.min(1.5, Math.asin(Math.max(-1, Math.min(1, off[1] / r))) + dy * 0.005));
+    cam.eye = add(cam.target, [r * Math.cos(pitch) * Math.sin(yaw), r * Math.sin(pitch), r * Math.cos(pitch) * Math.cos(yaw)]);
+    if (dx || dy) clearCamSelect();
+  }
+  function panBy(dx, dy) {
+    const off = sub(cam.eye, cam.target), r = Math.hypot(...off) || 1;
+    const f = norm(mulS(off, -1)), rt = norm(cross(f, [0, 1, 0])), up = cross(rt, f), k = r * 0.0012;
+    const d = add(mulS(rt, -dx * k), mulS(up, dy * k));
+    cam.eye = add(cam.eye, d); cam.target = add(cam.target, d);
+    if (dx || dy) clearCamSelect();
+  }
+  function zoomBy(k) {
+    const off = sub(cam.eye, cam.target), r = Math.hypot(...off);
+    if (r * k > 0.15 && r * k < span * 25) { cam.eye = add(cam.target, mulS(off, k)); if (k !== 1) clearCamSelect(); }
+  }
+
+  const pointers = new Map();
+  let pinch = null, tap = null;
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  cv.addEventListener('pointerdown', e => {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey });
+    try { cv.setPointerCapture(e.pointerId); } catch {}
+    if (pointers.size === 1) { tap = { id: e.pointerId, moved: 0, button: e.button }; pinch = null; }
+    else {
+      tap = null;
+      if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        pinch = { mx: (a.x + b.x) * 0.5, my: (a.y + b.y) * 0.5, dist: Math.hypot(a.x - b.x, a.y - b.y) || 1 };
+      }
+    }
+  });
+  cv.addEventListener('pointermove', e => {
+    const pt = pointers.get(e.pointerId);
+    if (!pt) return;
+    const dx = e.clientX - pt.x, dy = e.clientY - pt.y;
+    pt.x = e.clientX; pt.y = e.clientY;
+    if (!dx && !dy) return;
+    tween = null;
+    if (pointers.size === 1) {
+      if (tap && tap.id === e.pointerId) tap.moved += Math.abs(dx) + Math.abs(dy);
+      if (pt.pan || e.shiftKey) panBy(dx, dy); else orbitBy(dx, dy);
+      requestRender();
+    } else if (pointers.size >= 2) {
+      const [a, b] = [...pointers.values()];
+      const mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5, dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      if (pinch) {
+        panBy(mx - pinch.mx, my - pinch.my);
+        if (pinch.dist > 4 && dist > 4) zoomBy(pinch.dist / dist);
+      }
+      pinch = { mx, my, dist };
+      requestRender();
+    }
+  });
+  function endPointer(e, canPick) {
+    pointers.delete(e.pointerId);
+    if (canPick && tap && tap.id === e.pointerId && tap.moved < 4 && tap.button !== 2 && pointers.size === 0) pick(e.clientX, e.clientY);
+    if (pointers.size < 2) pinch = null;
+    if (pointers.size === 0) tap = null;
+  }
+  cv.addEventListener('pointerup', e => endPointer(e, true));
+  cv.addEventListener('pointercancel', e => endPointer(e, false));
+  window.addEventListener('blur', () => { pointers.clear(); pinch = null; tap = null; });
+  cv.addEventListener('wheel', e => { e.preventDefault(); tween = null; zoomBy(Math.exp(e.deltaY * 0.0012)); requestRender(); }, { passive: false });
+  const mzi = document.getElementById('mobile-zoom-in'), mzo = document.getElementById('mobile-zoom-out');
+  if (mzi) mzi.onclick = () => { tween = null; zoomBy(Math.exp(-200 * 0.0012)); requestRender(); };
+  if (mzo) mzo.onclick = () => { tween = null; zoomBy(Math.exp(200 * 0.0012)); requestRender(); };
+
+  window.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target && e.target.closest && e.target.closest('input,select,textarea,[contenteditable="true"]')) return;
+    const dlg = document.getElementById('site-records'); if (dlg && dlg.open) return;
+    const k = e.key, lk = k.toLowerCase();
+    if (k === 'Escape') { if (selected >= 0) { select(-1); e.preventDefault(); } return; }
+    if (!e.shiftKey && k >= '1' && k <= '9') {
+      const idx = +k - 1; if (idx < camNames.length) { const c = T.cameras[camNames[idx]]; setCam(c.eye, c.target, 900); if (typeof camSelect !== 'undefined' && camSelect) camSelect.value = camNames[idx]; e.preventDefault(); }
+      return;
+    }
+    if (k === '+' || k === '=') { tween = null; zoomBy(1 / 1.15); requestRender(); e.preventDefault(); return; }
+    if (k === '-' || k === '_') { tween = null; zoomBy(1.15); requestRender(); e.preventDefault(); return; }
+    const mv = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1], a: [-1, 0], d: [1, 0], w: [0, -1], s: [0, 1] }[lk];
+    if (mv) {
+      tween = null;
+      if (e.shiftKey) panBy(-mv[0] * 36, -mv[1] * 36);
+      else orbitBy(mv[0] * 24, -mv[1] * 24);
+      requestRender(); e.preventDefault();
+    }
+  });
+
+  let VP = null;
+  function pick(x, y) { if (!VP) return; const inv = M.inv(VP), nx = x / cv.clientWidth * 2 - 1, ny = 1 - y / cv.clientHeight * 2; const o = M.xf(inv, [nx, ny, -1]), d = norm(sub(M.xf(inv, [nx, ny, 1]), o));
+    let best = -1, bt = 1e9;
+    T.parts.forEach((p, i) => { const t = T.types[p[0]]; if (!layerOn[t.layer] || t.alpha < 0.5 || t.info.nopick) return;
+      const t0 = TwinModel.rayHit(p, o, d, clipY);
+      if (t0 < bt) { bt = t0; best = i; } });
+    select(best); }
+  function select(i) { selected = i; const el = document.getElementById('sel'); if (i < 0) { el.className = 'sub'; el.textContent = 'Nothing selected.'; updateDynamic(); return; }
+    const p = T.parts[i], t = T.types[p[0]]; let s = [p[4], p[5], p[6]]; const rows = [['Layer', layerLabel[t.layer] || t.layer], ['In this twin', (T.counts[t.key] || 0).toLocaleString() + ' x']];
+    if (p[9] >= 0) rows.push(['Location', T.groups[p[9]]]);
+    rows.push(['Size (m)', p[8] >= 0 ? 'dia ' + s[0].toFixed(2) + ' x ' + s[1].toFixed(2) : s.map(v => v.toFixed(2)).join(' x ')]);
+    const names = { vendors: 'Suppliers', unit_kw: 'Unit power (kW)', unit_cost_usd: 'Unit cost (USD)', spec: 'Spec', confidence: 'Confidence', source: 'Source', note: 'Note', bom: 'BOM line' };
+    for (const [k, v] of Object.entries(t.info)) { if (k === 'nopick') continue; rows.push([names[k] || k, typeof v === 'number' ? v.toLocaleString() : String(v)]); }
+    if (noiseHome[i] != null) rows.push(['Noise here', noiseHome[i].toFixed(1) + ' dB(A), ' + NO.caseLabel]);
+    el.className = ''; el.innerHTML = '<b>' + t.label + '</b><table>' + rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>'; updateDynamic(); }
+
+  // ---------- interactive lumped energy model (catalog cooling and water scenarios) ----------
+  const escHtml = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const TM = window.THERMAL_MODELS;
+  const TM_TWIN = (TM && TM.twins && TM.twins[TWIN_ID]) || null;
+  const basisCls = b => b === 'confirmed' ? 'b-known' : b === 'reported' ? 'b-reported' : 'b-estimated';
+  let onModelUpdate = null;
+  function renderWaterBox(itKw, facKw) {
+    const wb = document.getElementById('waterbox');
+    if (!wb || !TM_TWIN) { if (wb) wb.style.display = 'none'; return; }
+    const wOn = TM_TWIN.wue_onsite || { value: 0, basis: 'estimate' };
+    const wGr = TM_TWIN.wue_grid || (TM && TM.meta && TM.meta.wue_grid_default) || { value: 1.8, basis: 'estimate' };
+    const onSiteL = itKw * 8760 * (wOn.value || 0);
+    const gridIntensity = Number.isFinite(wGr.value) ? wGr.value : null;
+    const gridFraction = TM_TWIN.electricity_supply?.grid_fraction;
+    const knownGrid = Number.isFinite(gridIntensity) && Number.isFinite(gridFraction);
+    const gridL = knownGrid ? facKw * 8760 * gridIntensity * gridFraction : null;
+    const L_PER_MGAL = 3785411.784;
+    const fmtG = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+    wb.style.display = '';
+    wb.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)">'
+      + '<span>Water footprint (annualized)</span><span class="basis ' + basisCls(wOn.basis) + '">' + escHtml(wOn.basis || 'estimate') + '</span></div>'
+      + '<div class="water-grid">'
+      + '<div class="water-card" title="' + escHtml(wOn.note || '') + '"><div class="wl">On-site cooling</div><div class="wv">' + fmtG(onSiteL / L_PER_MGAL) + ' M gal/yr</div><div class="ws">' + Number(wOn.value || 0).toFixed(2) + ' L/kWh IT</div></div>'
+      + '<div class="water-card" title="' + escHtml(wGr.note || wGr.source || '') + '"><div class="wl">Power-plant (grid)</div><div class="wv">' + (knownGrid ? fmtG(gridL / L_PER_MGAL) + ' M gal/yr' : 'Unknown supply mix') + '</div><div class="ws">' + (knownGrid ? gridIntensity.toFixed(2) + ' L/kWh grid electricity · ' + (TM_TWIN.electricity_supply?.scope === 'all-grid-scenario' ? 'all-grid assumption' : Math.round(gridFraction * 100) + '% grid') : 'On-site generation water is not modeled') + '</div></div>'
+      + '</div>';
+  }
+  const MD = T.meta.model;
+  if (MD) { document.getElementById('modelbox').style.display = ''; document.getElementById('modelnote').textContent = MD.note || '';
+    const $ = id => document.getElementById(id);
+    const upd = (init) => { const u = +$('sU').value / 100, Ts = +$('sT').value, Ta = +$('sA').value;
+      const state = TwinModel.cooling(MD, u, Ts, Ta);
+      const { rackKw, itKw, liqKw, airKw, lpm, dT, Tret, htSupply, freeL, freeA, loss, other } = state;
+      const fac = state.facKw;
+      $('vU').textContent = Math.round(u * 100) + '%'; $('vT').textContent = Ts + ' C'; $('vA').textContent = Ta + ' C';
+      const f = (v, d = 0) => v.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
+      const rows = [['Per compute rack', f(rackKw, 1) + ' kW'], ['Total IT load', f(itKw / 1000, 2) + ' MW'], ['Rack coolant flow', f(lpm) + ' L/min'], ['Rack coolant rise', f(dT, 1) + ' K'], ['Rack return temp', f(Tret, 1) + ' C'], ['Hall liquid loop flow', f(lpm * MD.compute_racks) + ' L/min'], ['Heat to liquid', f(liqKw / 1000, 2) + ' MW'], ['Heat to air', f(airKw / 1000, 2) + ' MW'], ['Liquid loop (' + f(htSupply) + ' C facility water)', freeL ? 'Free cooling' : 'Chillers running'], ['Air loop (' + f(MD.lt_supply_c) + ' C water)', freeA ? 'Free cooling' : 'Chillers running'], ['Cooling power', f(state.coolingKw / 1000, 2) + ' MW'], ['Electrical losses', f(loss / 1000, 2) + ' MW'], ['Facility power', f(fac / 1000, 2) + ' MW'], ['PUE', f(fac / itKw, 3)]];
+      $('model').innerHTML = rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('');
+      renderWaterBox(itKw, fac);
+      // tint return piping by return temperature
+      const k = Math.max(0, Math.min(1, (Tret - 35) / 30)); T.types.forEach((t, i) => { if (t.info.role === 'return') overrideColor[i] = [lerp(0.95, 0.85, k), lerp(0.55, 0.12, k), lerp(0.25, 0.1, k)]; });
+      window.__model = state;
+      if (onModelUpdate) onModelUpdate(window.__model, init);
+      if (init !== true) updateDynamic(); };
+    for (const id of ['sU', 'sT', 'sA']) $(id).oninput = () => upd(false);
+    if (MD.defaults) { $('sT').value = MD.defaults.supply_c; $('sA').value = MD.defaults.ambient_c; }
+    upd(true);
+  } else if (TM_TWIN) {
+    document.getElementById('modelbox').style.display = '';
+    const $ = id => document.getElementById(id);
+    $('modeltag').textContent = TM_TWIN.model_scope === 'design-sensitivity' ? 'design sensitivity' : 'screening estimate';
+    $('sU').value = String(Math.round(((TM_TWIN.annual_water_est && TM_TWIN.annual_water_est.load_factor) || 0.75) * 100));
+    $('sT').value = '35'; $('sA').value = '15';
+    const annual = TM_TWIN.annual_pue_design;
+    if (annual) {
+      const block = $('annual-pue-evidence');
+      block.hidden = false;
+      const heading = document.createElement('h3');
+      heading.textContent = 'Vendor annualized PUE · Max-Q design';
+      const list = document.createElement('ul');
+      for (const scenario of annual.scenarios) {
+        const item = document.createElement('li');
+        item.textContent = scenario.climate + ': ' + scenario.pue.toFixed(2);
+        list.append(item);
+      }
+      const note = document.createElement('p'); note.textContent = annual.note;
+      const source = document.createElement('a');
+      source.href = annual.source.url;
+      source.textContent = annual.source.document_ref + ' · ' + annual.source.locator;
+      block.append(heading, list, note, source);
+    }
+    const updGen = (init) => {
+      const u = +$('sU').value / 100, Ts = +$('sT').value, Ta = +$('sA').value;
+      const itMw = (TM_TWIN.it_mw || 0) * u, itKw = itMw * 1000;
+      const pueBase = TM_TWIN.pue_design || 1.25;
+      const ambPenalty = Math.max(0, Ta - 15) * 0.005;
+      const supPenalty = Math.max(0, 35 - Ts) * 0.003;
+      const partPenalty = Math.max(0, (0.75 - u) * 0.04);
+      const pue = Math.max(1.03, pueBase + ambPenalty + supPenalty + partPenalty);
+      const facMw = itMw * pue, facKw = facMw * 1000, coolMw = facMw - itMw;
+      $('vU').textContent = Math.round(u * 100) + '%'; $('vT').textContent = Ts + ' C'; $('vA').textContent = Ta + ' C';
+      const f = (v, d = 1) => v.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
+      const rows = [
+        ['Total IT load', f(itMw, itMw < 20 ? 2 : 1) + ' MW <span class="basis ' + basisCls(TM_TWIN.it_mw_basis) + '">' + escHtml(TM_TWIN.it_mw_basis || 'estimate') + '</span>'],
+        ['Facility power', f(facMw, facMw < 20 ? 2 : 1) + ' MW'],
+        ...(TM_TWIN.capacity_kind === 'facility' ? [['Facility capacity input', f(TM_TWIN.facility_capacity_mw) + ' MW · ' + escHtml(TM_TWIN.capacity_basis)]] : []),
+        ['Overhead (cool+elec)', f(coolMw, coolMw < 20 ? 2 : 1) + ' MW'],
+        ['PUE', f(pue, 3) + ' <span class="basis ' + basisCls(TM_TWIN.pue_basis) + '">' + escHtml(TM_TWIN.pue_basis || 'estimate') + '</span>'],
+        ['Topology', escHtml(TM_TWIN.topology || 'unknown') + ' <span class="basis ' + basisCls(TM_TWIN.topology_basis) + '">' + escHtml(TM_TWIN.topology_basis || 'estimate') + '</span>'],
+      ];
+      $('model').innerHTML = rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('');
+      renderWaterBox(itKw, facKw);
+      $('modelnote').textContent = (TM_TWIN.topology_label ? TM_TWIN.topology_label + '. ' : '') + (TM_TWIN.it_mw_note || '') + ' ' + (TM_TWIN.pue_note || '') + ' Screening estimate; not measured telemetry.';
+      window.__model = { u, Ts, Ta, itKw, facKw, pue, coolingKw: coolMw * 1000 };
+      if (onModelUpdate) onModelUpdate(window.__model, init);
+    };
+    for (const id of ['sU', 'sT', 'sA']) $(id).oninput = () => updGen(false);
+    updGen(true);
+  }
+
+  function draw() {
+    if (contextLost) return;
+    const w = Math.round(cv.clientWidth * devicePixelRatio), h = Math.round(cv.clientHeight * devicePixelRatio);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; dirty = true; }
+    if (tween) {
+      let k = Math.min(1, (performance.now() - tween.s) / tween.ms);
+      k = k * k * (3 - 2 * k);
+      cam.eye = tween.e0.map((v, i) => lerp(v, tween.e1[i], k));
+      cam.target = tween.t0.map((v, i) => lerp(v, tween.t1[i], k));
+      if (k >= 1) tween = null;
+      dirty = true;
+    }
+    if (!dirty || !w || !h) return;
+    dirty = false;
+    const dist = Math.hypot(...sub(cam.eye, cam.target));
+    const aspect = w / h, fov = 40 * Math.PI / 180;
+    const portraitFov = aspect < 1 ? 2 * Math.atan(Math.tan(fov / 2) * (16 / 9) / aspect) : fov;
+    const V = M.look(cam.eye, cam.target, [0, 1, 0]), Pm = M.persp(portraitFov, aspect, Math.max(0.05, dist * 0.02), Math.max(span * 4, dist * 6));
+    VP = M.mul(Pm, V);
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
+    if (shadowDirty) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, shFbo); gl.viewport(0, 0, SH, SH); gl.clear(gl.DEPTH_BUFFER_BIT);
+      if (batches[0].n || batches[1].n) {
+        gl.useProgram(PD); gl.uniformMatrix4fv(uPD.uVP, false, LVP); gl.uniform1f(uPD.uClipY, clipY);
+        for (let i = 0; i < 2; i++) { const b = batches[i]; if (b.n) { gl.bindVertexArray(b.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, b.mesh.n, b.n); } }
+      }
+      shadowDirty = false;
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clearColor(0.87, 0.9, 0.93, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(P);
+    gl.uniformMatrix4fv(uP.uVP, false, VP); gl.uniformMatrix4fv(uP.uLVP, false, LVP);
+    gl.uniform3fv(uP.uL, Ldir); gl.uniform3fv(uP.uCamPos, cam.eye);
+    gl.uniform1f(uP.uFog, 0.35 / Math.max(span * 2.5, dist * 4));
+    gl.uniform1f(uP.uShOn, (batches[0].n || batches[1].n) ? 1 : 0);
+    gl.uniform1f(uP.uShPx, 1 / SH);
+    gl.uniform1f(uP.uClipY, clipY);
+    gl.uniform1f(uP.uTime, flowTime);
+    gl.uniform1f(uP.uFlowOn, flowOn ? 1.0 : 0.0);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shTex); gl.uniform1i(uP.uSh, 0);
+    for (let i = 0; i < 2; i++) { const b = batches[i]; if (b.n) { gl.bindVertexArray(b.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, b.mesh.n, b.n); } }
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    if (SATG && SATG.on && SATG.ready) SATG.draw(VP);
+    if (NO && NO.tex) NO.draw(VP);
+    if (PODS && PODS.on && PODS.tex) PODS.draw(VP);
+    gl.useProgram(P);
+    for (let i = 2; i < 4; i++) { const b = batches[i]; if (b.n) { gl.bindVertexArray(b.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, b.mesh.n, b.n); } }
+    gl.depthMask(true); gl.bindVertexArray(null);
+  }
+  let tourActive = false, tourStep = 0, tourSimT = 0, tourClockEl = null;
+  function loop() {
+    rafId = 0;
+    const now = performance.now();
+    const dt = lastLoopT ? Math.min(0.1, (now - lastLoopT) * 0.001) : 0.016;
+    if (flowOn) {
+      flowTime += dt;
+      dirty = true;
+    }
+    if (tourActive) {
+      tourSimT += dt * 0.1;
+      if (tourClockEl) tourClockEl.textContent = 'Slow motion \u00d710 \u00b7 t+' + tourSimT.toFixed(1) + 's';
+    }
+    lastLoopT = now;
+    if (dirty || tween) draw();
+    if ((dirty || tween || flowOn || tourActive) && !rafId && !contextLost) rafId = requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize', requestRender);
+
+  cv.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    contextLost = true;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    errEl.textContent = 'WebGL context lost — waiting to restore…';
+  });
+  cv.addEventListener('webglcontextrestored', () => {
+    contextLost = false;
+    errEl.textContent = '';
+    initCoreGL();
+    // Allocate dynamic storage before overlays upload into the restored buffers.
+    rebuildStatic();
+    if (SATG && SATG.restore) SATG.restore();
+    if (NO && NO.restore) NO.restore();
+    if (PODS && PODS.restore) PODS.restore();
+  });
+
+  // ---------- power-train study (results of tools/loadflow.py, carried in the scene file) ----------
+  const PW = T.meta.power;
+  if (PW) { document.getElementById('powerbox').style.display = '';
+    const sel = document.getElementById('pcase'), heat = v => v > 100 ? [0.80, 0.16, 0.14] : v > 85 ? [0.93, 0.62, 0.12] : [0.30, 0.66, 0.36], css = c => 'rgb(' + c.map(v => Math.round(v * 255)).join(',') + ')';
+    sel.innerHTML = '<option value="-1">Off (design colours)</option>' + PW.cases.map((c, i) => '<option value="' + i + '">' + c.case + '</option>').join('');
+    const byGroup = {}; T.parts.forEach((p, i) => { if (p[9] >= 0 && T.types[p[0]].layer === 'power') (byGroup[T.groups[p[9]]] = byGroup[T.groups[p[9]]] || []).push(i); });
+    const show = (init) => { const c = PW.cases[+sel.value]; partTint = {}; const tb = document.getElementById('ptable'), note = document.getElementById('pnote');
+      if (!c) { tb.innerHTML = ''; note.textContent = 'Pick a case to colour each power train by transformer loading.'; if (init !== true) updateDynamic(); return; }
+      const rows = []; rows.push('<tr class="head"><td>Transformer loading</td><td></td></tr>');
+      for (const [name, group] of Object.entries(PW.groups)) { const r = c.trains.find(x => x.train === name), col = r ? heat(r.loading_pct) : [0.62, 0.64, 0.66];
+        (byGroup[group] || []).forEach(i => partTint[i] = col);
+        rows.push('<tr><td>' + name + '</td><td>' + (r ? '<span class="bar"><i style="width:' + Math.min(100, r.loading_pct) + '%;background:' + css(col) + '"></i></span>' + r.loading_pct.toFixed(0) + '%, ' + r.lv_voltage_pu.toFixed(3) + ' pu' : 'out of service') + '</td></tr>'); }
+      if (c.active_racks != null) rows.push('<tr><td>AI racks running</td><td>' + c.active_racks + ' of ' + c.racks + ', ' + c.it_kw.toLocaleString('en-US') + ' kW IT</td></tr>');
+      rows.push('<tr><td>UPS loading per train</td><td>' + c.ups_loading_pct.toFixed(0) + '% of ' + (c.ups_kw_per_train || 3000).toLocaleString('en-US') + ' kW</td></tr>', '<tr><td>Drawn from the utility</td><td>' + c.grid_mw.toFixed(2) + ' MW</td></tr>', '<tr><td>Transformer losses</td><td>' + c.loss_kw.toFixed(0) + ' kW</td></tr>');
+      const f = PW.fault && PW.fault[0]; if (f) { rows.push('<tr class="head"><td>Bolted fault on a main bus</td><td></td></tr>', '<tr><td>IT bus</td><td>' + f.it_bus_ka + ' kA (rated ' + f.rating_ka + ')</td></tr>'); if (f.mech_bus_ka != null) rows.push('<tr><td>Mechanical bus</td><td>' + f.mech_bus_ka + ' kA</td></tr>'); }
+      const rt = c.ride != null ? (PW.ride_through || [])[c.ride] : null;
+      if (rt) { rows.push('<tr class="head"><td>If the utility is lost</td><td></td></tr>', '<tr><td>UPS battery lasts</td><td>' + rt.battery_runtime_min + ' min</td></tr>', '<tr><td>Used before generators take over</td><td>' + rt.battery_used_pct + '%</td></tr>');
+        if (rt.tank_runtime_min != null) rows.push('<tr><td>Thermal storage lasts</td><td>' + rt.tank_runtime_min + ' min</td></tr>');
+        rows.push('<tr><td>Time without chillers</td><td>' + rt.time_without_chillers_min + ' min</td></tr>'); }
+      tb.innerHTML = rows.join(''); const a = PW.assumptions;
+      note.textContent = (c.note ? c.note + ' ' : '') + 'Green up to 85% of transformer rating, amber to 100%, red above. ' + PW.tool + '. Assumed, not from the reference design: ' + (PW.assumptions_text || (a.mv_kv + ' kV supply, ' + a.grid_fault_mva + ' MVA grid fault level, ' + (a.mech_peak_kw / 1000) + ' MW mechanical peak, ' + Math.round(a.ups_efficiency * 100) + '% UPS efficiency.'));
+      if (init !== true) updateDynamic(); };
+    sel.onchange = () => show(false); show(true); window.__power = i => { sel.value = i; show(false); draw(); }; }
+
+  // ---------- outdoor noise (results of tools/noise.py, data/noise-<twin>.js, loaded only when asked for) ----------
+  // Satellite ground: the site's newest Sentinel-2 frame laid on the ground in the scene's x/z metres (real sites only)
+  { const S = (window.SAT || {})[TWIN_ID];
+    if (S && S.frames.length) {
+      const kx = 111320 * Math.cos(S.lat * Math.PI / 180), b = S.bbox, a = -(S.rot || 0) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+      const R = (x, z) => [x * ca - z * sa, x * sa + z * ca], xw = (b[0] - S.lon) * kx, xe = (b[2] - S.lon) * kx, zs = (b[1] - S.lat) * 110540, zn = (b[3] - S.lat) * 110540;
+      const p0 = R(xw, zs), pu = R(xe, zs), pv = R(xw, zn), EX = [pu[0] - p0[0], pu[1] - p0[1]], EZ = [pv[0] - p0[0], pv[1] - p0[1]];
+      const VSS = `#version 300 es
+layout(location=0) in vec2 aUV; uniform mat4 uVP; uniform vec2 uP0, uEX, uEZ; uniform float uY; out vec2 vUV;
+void main(){ vUV = aUV; vec2 p = uP0 + aUV.x*uEX + aUV.y*uEZ; gl_Position = uVP*vec4(p.x, uY, p.y, 1.0); }`;
+      const FSS = `#version 300 es
+precision highp float; in vec2 vUV; uniform sampler2D uTex; uniform float uA; out vec4 o; void main(){ o = vec4(texture(uTex, vec2(vUV.x, 1.0 - vUV.y)).rgb, uA); }`;
+      const slab = Math.max(0, ...T.parts.filter(p => T.types[p[0]].info.nopick && p[8] < 0 && p[4] * p[6] > 400).map(p => p[2] + p[5] / 2));
+      let PS, uPS, buf, vao, tex, satReqId = 0, curSatIdx = S.frames.length - 1;
+      const initSatGL = () => {
+        PS = prog(VSS, FSS); uPS = locs(PS, ['uVP', 'uP0', 'uEX', 'uEZ', 'uY', 'uTex', 'uA']);
+        buf = gl.createBuffer(); vao = gl.createVertexArray(); tex = gl.createTexture();
+        gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
+      };
+      initSatGL();
+      const loadFrame = i => {
+        curSatIdx = i;
+        const req = ++satReqId, img = new Image();
+        img.onload = () => {
+          if (req !== satReqId || contextLost) return;
+          gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+          gl.activeTexture(gl.TEXTURE0); SATG.ready = true; requestRender();
+        };
+        img.src = '../' + S.frames[i].image;
+      };
+      SATG = { on: Q.get('sat') !== '0', ready: false, alpha: 0.9,
+        restore() { SATG.ready = false; initSatGL(); loadFrame(curSatIdx); },
+        draw(VPm) {
+          gl.useProgram(PS);
+          gl.uniformMatrix4fv(uPS.uVP, false, VPm); gl.uniform2f(uPS.uP0, p0[0], p0[1]); gl.uniform2f(uPS.uEX, EX[0], EX[1]); gl.uniform2f(uPS.uEZ, EZ[0], EZ[1]);
+          gl.uniform1f(uPS.uY, slab + 0.12); gl.uniform1f(uPS.uA, SATG.alpha);
+          gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(uPS.uTex, 2);
+          gl.bindVertexArray(vao); gl.drawArrays(gl.TRIANGLES, 0, 6); gl.activeTexture(gl.TEXTURE0);
+        } };
+      loadFrame(curSatIdx);
+      const row = document.getElementById('satrow');
+      row.innerHTML = '<label class="row"><input type="checkbox" id="saton"' + (SATG.on ? ' checked' : '') + '><span class="sw" style="background:#5d7a5a"></span>Satellite ground</label>'
+        + '<select id="satdate" aria-label="Imagery date">' + S.frames.map((f, i) => '<option value="' + i + '"' + (i === S.frames.length - 1 ? ' selected' : '') + '>Sentinel-2, ' + f.date + '</option>').join('') + '</select>';
+      document.getElementById('saton').onchange = e => { SATG.on = e.target.checked; requestRender(); };
+      document.getElementById('satdate').onchange = e => loadFrame(+e.target.value);
+    } }
+  // The grid is drawn on the ground in the scene's own x/z metres; homes take the colour of their computed level.
+  { const box = document.getElementById('noisebox'), $ = id => document.getElementById(id);
+    const STEPS = [35, 40, 45, 50, 55, 60, 65, 70], COLS = ['#f4f7fa', '#dbe8f3', '#bfdcd0', '#dbe8a2', '#f6dd7e', '#f4b265', '#e98152', '#d04a41', '#8d1d3b'];   // same bands as the noise page
+    const band = v => { let b = 0; while (b < STEPS.length && v >= STEPS[b]) b++; return b; };
+    const rgb = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
+    const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const NOISE_PAGE = '../viz/noise.html?twin=' + TWIN_ID;
+    box.style.display = '';
+    const VSN = `#version 300 es
+layout(location=0) in vec2 aXZ; uniform mat4 uVP; uniform vec4 uRect; uniform float uY; out vec2 vUV;
+void main(){ vUV = aXZ; gl_Position = uVP*vec4(uRect.x + aXZ.x*uRect.z, uY, uRect.y + aXZ.y*uRect.w, 1.0); }`;
+    const FSN = `#version 300 es
+precision highp float;
+in vec2 vUV;
+uniform sampler2D uTex;
+uniform float uLimitDb;
+out vec4 o;
+const vec3 PAL[9] = vec3[9](
+  vec3(0.957, 0.969, 0.980), vec3(0.859, 0.910, 0.953), vec3(0.749, 0.863, 0.816),
+  vec3(0.859, 0.910, 0.635), vec3(0.965, 0.867, 0.494), vec3(0.957, 0.698, 0.396),
+  vec3(0.914, 0.506, 0.322), vec3(0.816, 0.290, 0.255), vec3(0.553, 0.114, 0.231)
+);
+void main(){
+  vec2 tex = texture(uTex, vUV).rg;
+  float db = 20.0 + tex.r * 80.0;
+  float mask = tex.g;
+  float fwDb = fwidth(db);
+  float v = db / 5.0;
+  float fwV = fwidth(v);
+  float hasGrad = step(1e-5, fwDb);
+  float t = clamp((db - 32.5) * 0.2, 0.0, 8.0);
+  int idx = min(int(t), 7);
+  vec3 col = mix(PAL[idx], PAL[idx + 1], t - float(idx));
+  float fenceAlpha = smoothstep(0.35, 0.65, mask);
+  float alpha = 0.59 * smoothstep(32.5, 35.5, db);
+  float dist = abs(fract(v - 0.5) - 0.5) / max(fwV, 1e-4);
+  float minorRange = smoothstep(37.5, 39.5, db) * (1.0 - smoothstep(71.5, 73.5, db));
+  float minorLine = (1.0 - smoothstep(0.0, 1.35, dist)) * minorRange * hasGrad;
+  col = mix(col, col * 0.38, 0.65 * minorLine);
+  alpha = max(alpha, 0.76 * minorLine);
+  float limDist = abs(db - uLimitDb) / max(fwDb, 1e-4);
+  float limVis = smoothstep(30.0, 33.0, db) * hasGrad;
+  float limHalo = (1.0 - smoothstep(1.25, 2.55, limDist)) * limVis;
+  float limCore = (1.0 - smoothstep(0.35, 1.45, limDist)) * limVis;
+  col = mix(col, vec3(0.98, 0.99, 1.0), 0.88 * limHalo);
+  col = mix(col, vec3(0.08, 0.11, 0.15), 0.95 * limCore);
+  alpha = max(alpha, max(0.82 * limHalo, 0.95 * limCore));
+  o = vec4(col, alpha * fenceAlpha);
+}`;
+    function load() { $('nload').disabled = true; $('nload').textContent = 'Loading…';
+      const s = document.createElement('script'); s.src = '../data/noise-' + TWIN_ID + '.js';
+      s.onerror = () => { $('nload').textContent = 'No noise results for this twin yet'; };
+      s.onload = () => setup(window.NOISE);
+      document.head.appendChild(s); }
+    function setup(N) {
+      // Downloads can finish while graphics are lost; retain data until core recovery.
+      if (contextLost || gl.isContextLost()) {
+        $('nload').textContent = 'Waiting for graphics to recover…';
+        cv.addEventListener('webglcontextrestored', () => setup(N), { once: true });
+        return;
+      }
+      $('nload').style.display = 'none';
+      const G = N.grid, LUT = {}; for (let i = 0; i < G.chars.length; i++) LUT[G.chars[i]] = G.lo + i;
+      const grid = r => { if (typeof r.grid === 'string') r.grid = Array.from(r.grid, ch => LUT[ch]); return r.grid; };
+      const limitDb = N.default_limit?.dba || 45.0;
+      // just above the highest ground-level slab so it is not hidden by paving or pads, and under every building
+      const slab = Math.max(0, ...T.parts.filter(p => T.types[p[0]].info.nopick && p[8] < 0 && p[4] * p[6] > 400).map(p => p[2] + p[5] / 2));
+      let PN, uPN, quad, vao, tex;
+      const initNoiseGL = () => {
+        PN = prog(VSN, FSN); uPN = locs(PN, ['uVP', 'uRect', 'uY', 'uTex', 'uLimitDb']);
+        quad = gl.createBuffer(); vao = gl.createVertexArray();
+        gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
+        tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+        for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      };
+      initNoiseGL();
+      NO = { tex: null, caseLabel: '',
+        restore() { NO.tex = null; initNoiseGL(); show(); },
+        draw(VPm) {
+          gl.useProgram(PN); gl.uniformMatrix4fv(uPN.uVP, false, VPm);
+          gl.uniform4f(uPN.uRect, G.x0, G.z0, G.nx * G.cell, G.nz * G.cell); gl.uniform1f(uPN.uY, slab + 0.25);
+          gl.uniform1f(uPN.uLimitDb, limitDb);
+          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, NO.tex); gl.uniform1i(uPN.uTex, 1);
+          gl.bindVertexArray(vao); gl.drawArrays(gl.TRIANGLES, 0, 6); gl.activeTexture(gl.TEXTURE0);
+        } };
+      // mode and mitigation controls: results are keyed "mode|variant", combinations joined with + in the variants' order
+      const LAYS = N.layouts || [], VARS = N.variants.filter(v => v.id !== 'base' && !v.id.includes('+') && !LAYS.some(l => l.id === v.id));      // single measures; combinations are looked up by set
+      const KEY = {}; Object.keys(N.results).forEach(k => { const [m, v] = k.split('|'); if (!v.includes('@')) KEY[m + '|' + v.split('+').sort().join('+')] = k; });
+      $('nmode').innerHTML = '<option value="">Off</option>' + N.modes.map(m => '<option value="' + esc(m.id) + '">' + esc(m.label) + '</option>').join('');
+      $('nmode').value = N.modes.some(m => m.id === N.default_mode) ? N.default_mode : N.modes[0].id;
+      $('nvars').innerHTML = (LAYS.length ? '<select id="nlay" aria-label="Site layout"><option value="">Layout: ' + esc(N.base_label || 'as modelled') + '</option>' + LAYS.map(l => '<option value="' + esc(l.id) + '" title="' + esc(l.desc) + '">Layout: ' + esc(l.label) + '</option>').join('') + '</select>' : '') + VARS.map(v => '<label class="row" title="' + esc(v.desc) + '"><input type="checkbox" value="' + esc(v.id) + '">' + esc(v.label) + '</label>').join('');
+      $('nlegend').innerHTML = COLS.map((c, i) => '<span><i style="background:' + c + (i === 0 ? ';opacity:.4' : '') + '"></i>' + (i === 0 ? '&lt;' + STEPS[0] : i === STEPS.length ? STEPS[i - 1] + '+' : STEPS[i - 1] + '–' + STEPS[i]) + '</span>').join('') + '<span>dB(A)</span>';
+      // match each modelled home to its part in the scene by position
+      const homeType = T.types.findIndex(t => /^home/.test(t.key)), homeAt = {};
+      if (homeType >= 0) T.parts.forEach((p, i) => { if (p[0] === homeType) homeAt[Math.round(p[1]) + ',' + Math.round(p[3])] = i; });
+      const homeIdx = (N.homes || []).map(h => homeAt[Math.round(h.x) + ',' + Math.round(h.z)]);
+      const fz = N.site.fence;
+      function show() { const m = $('nmode').value; noiseTint = {}; noiseHome = {};
+        $('nvars').style.display = m ? '' : 'none';
+        if (!m) { NO.tex = null; $('nsum').innerHTML = ''; $('nlegend').style.display = 'none'; $('nnote').innerHTML = 'Pick an operating case to colour the ground by the modelled level. <a href="' + NOISE_PAGE + '">Full noise study</a>'; return done(); }
+        let picked = [...$('nvars').querySelectorAll('input:checked')].map(x => x.value).concat($('nlay') && $('nlay').value ? [$('nlay').value] : []), key = KEY[m + '|' + (picked.slice().sort().join('+') || 'base')];
+        if (!key && $('nlay') && $('nlay').value) {      // real sites: a moved layout is computed alone and with every mitigation; tick to match
+          const lay = $('nlay').value, all = VARS.map(x => x.id), pickAll = picked.length * 2 > all.length + 1;
+          $('nvars').querySelectorAll('input[type=checkbox]').forEach(c => { c.checked = pickAll; });
+          picked = (pickAll ? all : []).concat([lay]); key = KEY[m + '|' + picked.slice().sort().join('+')]; }
+        const R = key && N.results[key], v = key ? key.split('|')[1] : 'base';
+        if (!R) { NO.tex = null; $('nsum').innerHTML = ''; $('nnote').textContent = 'This combination was not computed.'; return done(); }
+        const g = grid(R), px = new Uint8Array(G.nx * G.nz * 2);
+        for (let j = 0; j < G.nz; j++) for (let i = 0; i < G.nx; i++) { const k = j * G.nx + i, lv = g[k];
+          const x = G.x0 + (i + 0.5) * G.cell, z = G.z0 + (j + 0.5) * G.cell, inside = x > fz[0] && x < fz[2] && z > fz[1] && z < fz[3];
+          px[k * 2] = Math.round(Math.max(0, Math.min(1, (lv - 20) / 80)) * 255);
+          px[k * 2 + 1] = inside ? 0 : 255; }      // .r encodes continuous 20..100 dB(A); .g encodes outside-fence mask (0 inside, 255 outside)
+        if (!contextLost) { gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, G.nx, G.nz, 0, gl.RG, gl.UNSIGNED_BYTE, px); NO.tex = tex; }
+        const mode = N.modes.find(x => x.id === m), byConf = {}, src = ((N.geometry[v] || N.geometry.base || {}).sources || {})[m];
+        new Set(src ? src.map(x => x[0]) : Object.keys(N.kinds)).forEach(id => { const k = N.kinds[id]; if (k) (byConf[k.confidence] = byConf[k.confidence] || []).push(k.name.match(/^(?:[^,(]|\([^)]*\))*/)[0].trim()); });
+        NO.caseLabel = mode.label + (v === 'base' ? '' : ' + ' + picked.map(id => (VARS.concat(LAYS).find(x => x.id === id) || { label: id }).label).join(' + '));
+        const lv = R.homes || [];
+        lv.forEach((d, n) => { const i = homeIdx[n]; if (i == null) return; noiseHome[i] = d; noiseTint[i] = rgb(COLS[band(d)]).map(c => c / 255); });
+        const rows = [];
+        if (lv.length) { const top = Math.max(...lv), over = (lim) => lv.filter(d => d > lim).length;
+          rows.push(['Homes modelled', lv.length.toLocaleString()], ['Loudest home', top.toFixed(1) + ' dB(A)'], ['Homes above 45 dB(A)', over(45).toLocaleString()], ['Homes above 55 dB(A)', over(55).toLocaleString()]); }
+        const r150 = R.receivers.filter(r => /150$/.test(r.id)); if (r150.length) rows.push(['150 m beyond the fence', Math.min(...r150.map(r => r.dba)).toFixed(0) + ' to ' + Math.max(...r150.map(r => r.dba)).toFixed(0) + ' dB(A)']);
+        $('nsum').innerHTML = rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join(''); $('nlegend').style.display = 'flex';
+        $('nnote').innerHTML = esc(mode.desc) + ' Ground colour: level 1.5 m above ground in each ' + G.cell + ' m square; homes take the colour of their own level; inside the fence is left clear. '
+          + 'Source levels: ' + ['confirmed', 'reported', 'estimate'].filter(c => byConf[c]).map(c => '<span class="basis b-' + (c === 'confirmed' ? 'known' : c === 'reported' ? 'reported' : 'assumed') + '">' + c + '</span> ' + esc(byConf[c].join('; '))).join(' ')
+          + '. A screening estimate, not a measurement. <a href="' + NOISE_PAGE + '&mode=' + encodeURIComponent(m) + '&variant=' + encodeURIComponent(v) + '">Full noise study</a>';
+        done(); }
+      function done() { if (selected >= 0) select(selected); else updateDynamic(); }      // the selected part's "Noise here" follows the case
+      $('nmode').onchange = show; $('nvars').onchange = show; $('nctl').style.display = ''; show(); }
+    $('nload').onclick = load;
+    if (Q.get('noise') === '1') { box.open = true; load(); } }
+
+  // ---------- Stage 6: Guided "Follow the Heat" 6-stop cutaway tour ----------
+  const TOUR_STOPS = (TM_TWIN && TM_TWIN.follow_the_heat && Array.isArray(TM_TWIN.follow_the_heat.stops)) ? TM_TWIN.follow_the_heat.stops : null;
+  const TOUR_CAMS = ['tray', 'rack', 'cdu-gallery', 'hall', 'cooling-yard', 'site'];
+  const TOUR_CLIPS = [0.48, 0.48, 0.48, 0.48, 1.0, 1.0];
+  const tourBtn = document.getElementById('tour-btn');
+  const tourHud = document.getElementById('tour-hud');
+  function tourMetricsFor(idx) {
+    const m = window.__model;
+    const st = TOUR_STOPS[idx];
+    if (!m || m.liqKw == null) {
+      return { temp: (st.temp_c ?? 0).toFixed(1) + ' \u00b0C', flow: Math.round(st.flow_lpm ?? 0).toLocaleString() + ' L/min', heat: ((st.heat_kw ?? 0) / 1000).toFixed(2) + ' MW', pue: (m ? m.pue : (st.pue ?? 1.09)).toFixed(3) };
+    }
+    const live = m.stops[idx];
+    return { temp: live.temp_c.toFixed(1) + ' \u00b0C', flow: Math.round(live.flow_lpm).toLocaleString() + ' L/min', heat: (live.heat_kw / 1000).toFixed(2) + ' MW', pue: m.pue.toFixed(3) };
+  }
+
+  function renderTourHud() {
+    if (!tourActive || !TOUR_STOPS) return;
+    const st = Object.assign({}, TOUR_STOPS[tourStep], window.__model && window.__model.stops && window.__model.stops[tourStep]), n = TOUR_STOPS.length, mt = tourMetricsFor(tourStep);
+    const dots = TOUR_STOPS.map((_, i) => '<button type="button" class="tour-dot' + (i === tourStep ? ' active' : '') + '" data-step="' + i + '" aria-label="Go to stop ' + (i + 1) + '"></button>').join('');
+    tourHud.innerHTML = '<div class="tour-head"><span class="tour-step">Stop ' + (tourStep + 1) + ' / ' + n + '</span><span class="tour-clock" id="tour-clock">Slow motion \u00d710 \u00b7 t+' + tourSimT.toFixed(1) + 's</span></div>'
+      + '<div class="tour-title">' + escHtml(st.name) + ' <span class="tag">' + escHtml(st.mode || (tourStep < 4 ? 'liquid loop' : tourStep === 4 ? 'heat rejection' : 'ambient')) + '</span></div>'
+      + '<p class="tour-desc">' + escHtml(st.note || '') + '</p>'
+      + '<div class="tour-metrics">'
+      + '<div class="tour-metric"><span>Temp</span><b>' + mt.temp + '</b></div>'
+      + '<div class="tour-metric"><span>Flow</span><b>' + mt.flow + '</b></div>'
+      + '<div class="tour-metric"><span>Heat</span><b>' + mt.heat + '</b></div>'
+      + '<div class="tour-metric"><span>PUE</span><b>' + mt.pue + '</b></div>'
+      + '</div>'
+      + '<div class="tour-actions"><div><button type="button" id="tour-prev"' + (tourStep <= 0 ? ' disabled' : '') + '>Prev</button> <button type="button" id="tour-next"' + (tourStep >= n - 1 ? ' disabled' : '') + '>Next</button></div>'
+      + '<div class="tour-dots">' + dots + '</div>'
+      + '<button type="button" id="tour-exit">Exit</button></div>';
+    tourClockEl = document.getElementById('tour-clock');
+    document.getElementById('tour-prev').onclick = () => startTour(tourStep - 1);
+    document.getElementById('tour-next').onclick = () => startTour(tourStep + 1);
+    document.getElementById('tour-exit').onclick = exitTour;
+    tourHud.querySelectorAll('.tour-dot').forEach(b => { b.onclick = () => startTour(+b.dataset.step); });
+  }
+  function startTour(idx = 0, durationMs = 900) {
+    if (!TOUR_STOPS || !TOUR_STOPS.length) return false;
+    tourStep = Math.max(0, Math.min(TOUR_STOPS.length - 1, Math.round(+idx || 0)));
+    if (!tourActive) { tourActive = true; tourSimT = 0; lastLoopT = performance.now(); }
+    tourHud.style.display = '';
+    setFlow(true);
+    const clip = TOUR_CLIPS[tourStep] != null ? TOUR_CLIPS[tourStep] : 1.0;
+    setClip(clip);
+    const camKey = TOUR_CAMS[tourStep];
+    if (camKey && T.cameras[camKey]) setCam(T.cameras[camKey].eye, T.cameras[camKey].target, durationMs);
+    renderTourHud();
+    requestRender();
+    return true;
+  }
+  function exitTour() {
+    tourActive = false;
+    tourClockEl = null;
+    tourHud.style.display = 'none';
+    setClip(1.0);
+    setFlow(false);
+    requestRender();
+    return true;
+  }
+  if (TOUR_STOPS && tourBtn) {
+    tourBtn.style.display = '';
+    tourBtn.onclick = () => tourActive ? exitTour() : startTour(0);
+  }
+
+  // ---------- Stage 7B: Live 3D POD Reduced-Order Thermal Slice ----------
+  const POD = (window.POD_THERMAL && window.POD_THERMAL.twin === TWIN_ID) ? window.POD_THERMAL : null;
+  if (POD) {
+    const podBox = document.getElementById('podbox'), podChk = document.getElementById('pod-chk'), podCtl = document.getElementById('pod-ctl');
+    const sPodY = document.getElementById('sPodY'), vPodY = document.getElementById('vPodY');
+    const [nx, ny, nz] = POD.dims, B = POD.bounds, K = POD.k_modes, NVOX = nx * ny * nz;
+    podBox.style.display = '';
+    sPodY.min = String(Math.round(B.y0 * 10)); sPodY.max = String(Math.round(B.y1 * 10));
+    const defY = Math.max(B.y0, Math.min(B.y1, 1.5));
+    sPodY.value = String(Math.round(defY * 10)); vPodY.textContent = defY.toFixed(1) + ' m';
+
+    let podMean = null, podModes = null, podSlicePx = new Uint8Array(nx * nz);
+    const b64ToBytes = b64 => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };
+    function decodePod() {
+      if (podMean) return;
+      const mb = b64ToBytes(POD.mean_i16_b64);
+      const mi16 = new Int16Array(mb.buffer, mb.byteOffset, NVOX);
+      podMean = new Float32Array(NVOX);
+      for (let i = 0; i < NVOX; i++) podMean[i] = mi16[i] * POD.mean_scale;
+      podModes = POD.modes_i8_b64.map((b64, k) => {
+        const rb = b64ToBytes(b64), ri8 = new Int8Array(rb.buffer, rb.byteOffset, NVOX);
+        const out = new Float32Array(NVOX), sc = POD.mode_scales[k];
+        for (let i = 0; i < NVOX; i++) out[i] = ri8[i] * sc;
+        return out;
+      });
+    }
+    function axisBracket(arr, val) {
+      const n = arr.length;
+      if (val <= arr[0]) return [0, 0, 0];
+      if (val >= arr[n - 1]) return [n - 1, n - 1, 0];
+      for (let i = 0; i < n - 1; i++) {
+        if (val <= arr[i + 1]) return [i, i + 1, (val - arr[i]) / (arr[i + 1] - arr[i])];
+      }
+      return [n - 1, n - 1, 0];
+    }
+    function interpWeights(uVal, tsVal, taVal) {
+      const [u0, u1, tu] = axisBracket(POD.axes.util, uVal);
+      const [s0, s1, ts] = axisBracket(POD.axes.ts, tsVal);
+      const [a0, a1, ta] = axisBracket(POD.axes.ta, taVal);
+      const nS = POD.axes.ts.length, nA = POD.axes.ta.length;
+      const W = POD.weights, out = new Float64Array(K);
+      const idx = (iu, is, ia) => (iu * nS + is) * nA + ia;
+      const w000 = W[idx(u0, s0, a0)], w001 = W[idx(u0, s0, a1)], w010 = W[idx(u0, s1, a0)], w011 = W[idx(u0, s1, a1)];
+      const w100 = W[idx(u1, s0, a0)], w101 = W[idx(u1, s0, a1)], w110 = W[idx(u1, s1, a0)], w111 = W[idx(u1, s1, a1)];
+      for (let k = 0; k < K; k++) {
+        const c00 = lerp(w000[k], w001[k], ta), c01 = lerp(w010[k], w011[k], ta);
+        const c10 = lerp(w100[k], w101[k], ta), c11 = lerp(w110[k], w111[k], ta);
+        out[k] = lerp(lerp(c00, c01, ts), lerp(c10, c11, ts), tu);
+      }
+      return out;
+    }
+    const VSP = `#version 300 es
+layout(location=0) in vec2 aXZ; uniform mat4 uVP; uniform vec4 uRect; uniform float uY; out vec2 vUV;
+void main(){ vUV = aXZ; gl_Position = uVP*vec4(uRect.x + aXZ.x*uRect.z, uY, uRect.y + aXZ.y*uRect.w, 1.0); }`;
+    const FSP = `#version 300 es
+precision highp float;
+in vec2 vUV;
+uniform sampler2D uTex;
+out vec4 o;
+vec3 inferno(float t){
+  const vec3 c0 = vec3(0.001, 0.000, 0.014);
+  const vec3 c1 = vec3(0.231, 0.059, 0.439);
+  const vec3 c2 = vec3(0.549, 0.161, 0.506);
+  const vec3 c3 = vec3(0.871, 0.286, 0.408);
+  const vec3 c4 = vec3(0.996, 0.624, 0.427);
+  const vec3 c5 = vec3(0.988, 0.992, 0.749);
+  float x = clamp(t, 0.0, 1.0) * 5.0;
+  if (x < 1.0) return mix(c0, c1, x);
+  if (x < 2.0) return mix(c1, c2, x - 1.0);
+  if (x < 3.0) return mix(c2, c3, x - 2.0);
+  if (x < 4.0) return mix(c3, c4, x - 3.0);
+  return mix(c4, c5, x - 4.0);
+}
+void main(){
+  float v = texture(uTex, vUV).r;
+  float tempC = 15.0 + v * 40.0;
+  vec3 col = inferno(v);
+  float iso = tempC / 2.0;
+  float fw = fwidth(iso);
+  float hasG = step(1e-5, fw);
+  float dist = abs(fract(iso - 0.5) - 0.5) / max(fw, 1e-4);
+  float line = (1.0 - smoothstep(0.0, 1.25, dist)) * hasG;
+  col = mix(col, vec3(1.0, 1.0, 1.0), line * 0.55);
+  o = vec4(col, mix(0.68, 0.92, line));
+}`;
+    let PP, uPP, pQuad, pVao, pTex;
+    const initPodGL = () => {
+      PP = prog(VSP, FSP); uPP = locs(PP, ['uVP', 'uRect', 'uY', 'uTex']);
+      pQuad = gl.createBuffer(); pVao = gl.createVertexArray();
+      gl.bindVertexArray(pVao); gl.bindBuffer(gl.ARRAY_BUFFER, pQuad);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.bindVertexArray(null);
+      pTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, pTex);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    };
+    initPodGL();
+    function updatePodSlice() {
+      if (!PODS.on) return;
+      decodePod();
+      const m = window.__model || { u: 1.0, Ts: 40, Ta: 12 };
+      const w = interpWeights(m.u ?? 1.0, m.Ts ?? 40, m.Ta ?? 12);
+      const yf = Math.max(0, Math.min(ny - 1, (PODS.y - B.y0) / Math.max(0.01, B.y1 - B.y0) * (ny - 1)));
+      const iy0 = Math.floor(yf), iy1 = Math.min(ny - 1, iy0 + 1), ty = yf - iy0;
+      for (let iz = 0; iz < nz; iz++) {
+        for (let ix = 0; ix < nx; ix++) {
+          const i0 = (ix * ny + iy0) * nz + iz, i1 = (ix * ny + iy1) * nz + iz;
+          let t0 = podMean[i0], t1 = podMean[i1];
+          for (let k = 0; k < K; k++) { const wk = w[k], mk = podModes[k]; t0 += wk * mk[i0]; t1 += wk * mk[i1]; }
+          const tC = lerp(t0, t1, ty);
+          podSlicePx[iz * nx + ix] = Math.round(Math.max(0, Math.min(1, (tC - 15.0) / 40.0)) * 255);
+        }
+      }
+      if (!contextLost) {
+        gl.bindTexture(gl.TEXTURE_2D, pTex);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, nx, nz, 0, gl.RED, gl.UNSIGNED_BYTE, podSlicePx);
+        PODS.tex = pTex;
+      }
+      requestRender();
+    }
+    PODS = {
+      on: false, y: defY, tex: null,
+      restore() { PODS.tex = null; initPodGL(); if (PODS.on) updatePodSlice(); },
+      draw(VPm) {
+        gl.useProgram(PP); gl.uniformMatrix4fv(uPP.uVP, false, VPm);
+        gl.uniform4f(uPP.uRect, B.x0, B.z0, B.x1 - B.x0, B.z1 - B.z0);
+        gl.uniform1f(uPP.uY, PODS.y);
+        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, PODS.tex); gl.uniform1i(uPP.uTex, 3);
+        gl.bindVertexArray(pVao); gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.activeTexture(gl.TEXTURE0);
+      }
+    };
+    const setThermalSlice = (on, y) => {
+      PODS.on = !!on;
+      if (y != null && Number.isFinite(+y)) PODS.y = Math.max(B.y0, Math.min(B.y1, +y));
+      podChk.checked = PODS.on;
+      podCtl.style.display = PODS.on ? '' : 'none';
+      sPodY.value = String(Math.round(PODS.y * 10));
+      vPodY.textContent = PODS.y.toFixed(1) + ' m';
+      if (PODS.on) updatePodSlice(); else requestRender();
+      return PODS.on;
+    };
+    podChk.onchange = e => setThermalSlice(e.target.checked);
+    sPodY.oninput = e => setThermalSlice(PODS.on, +e.target.value / 10);
+    PODS.setThermalSlice = setThermalSlice;
+    PODS.updateSlice = updatePodSlice;
+  }
+
+  onModelUpdate = () => {
+    if (tourActive) renderTourHud();
+    if (PODS && PODS.on) PODS.updateSlice();
+  };
+
+  rebuildStatic();
+  draw();
+
+  // ---------- automation hooks (used by tools/render.mjs) ----------
+  // highlight parts by BOM line (used by the supply-chain page, which embeds this viewer and posts {highlight: [bom ids]})
+  const highlight = ids => { partTint = {}; const set = new Set(ids || []);
+    if (set.size) T.parts.forEach((p, i) => { partTint[i] = set.has(T.types[p[0]].info.bom_id) ? [0.96, 0.42, 0.05] : [0.86, 0.87, 0.89]; });
+    updateDynamic(); draw(); return T.parts.filter(p => set.has(T.types[p[0]].info.bom_id)).length; };
+  window.addEventListener('message', e => {
+    const okOrigin = e.origin === location.origin || (location.protocol === 'file:' && e.origin === 'null');
+    if (!okOrigin || !e.data) return;
+    if (e.data.highlight) { const n = highlight(e.data.highlight); e.source && e.source.postMessage({ highlighted: n }, e.origin === 'null' ? '*' : e.origin); }
+    if (e.data.cam && T.cameras[e.data.cam]) { setCam(T.cameras[e.data.cam].eye, T.cameras[e.data.cam].target); draw(); }
+  });
+  window.__twin = { highlight, setCam: (n) => { const c = T.cameras[n]; if (c) { setCam(c.eye, c.target); draw(); } return !!c; }, cams: camNames,
+    getCam: () => ({ eye: cam.eye.slice(), target: cam.target.slice() }),
+    flyTo: (targetCam, durationMs = 900) => {
+      if (!targetCam || !targetCam.eye || !targetCam.target) return false;
+      setCam(targetCam.eye, targetCam.target, durationMs);
+      if (!durationMs) draw();
+      return true;
+    },
+    setClip: (frac) => { setClip(frac); draw(); return clipFrac; },
+    setFlow: (on) => { setFlow(on); draw(); return flowOn; },
+    startTour: (stepIdx = 0, durationMs = 900) => startTour(stepIdx, durationMs),
+    exitTour: () => exitTour(),
+    setThermalSlice: (on, y) => PODS ? PODS.setThermalSlice(on, y) : false,
+    setLayers: (list) => { layerNames.forEach(l => layerOn[l] = list.includes(l)); rebuildStatic(); draw(); },
+    fly: (u) => { const seq = T.meta.flythrough || camNames, n = seq.length - 1, x = Math.max(0, Math.min(0.9999, u)) * n, i = Math.floor(x); let k = x - i; k = k * k * (3 - 2 * k); const a = T.cameras[seq[i]], b = T.cameras[seq[i + 1]]; setCam(a.eye.map((v, j) => lerp(v, b.eye[j], k)), a.target.map((v, j) => lerp(v, b.target[j], k))); draw(); },
+    record: (seconds, mime) => new Promise((res, rej) => { const st = cv.captureStream(30), rec = new MediaRecorder(st, { mimeType: mime, videoBitsPerSecond: 5e6 }), chunks = []; rec.ondataavailable = e => chunks.push(e.data);
+      rec.onstop = async () => { const buf = new Uint8Array(await new Blob(chunks).arrayBuffer()); let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000)); res(btoa(s)); }; rec.onerror = rej; rec.start(200);
+      const t0 = performance.now(); (function step() { const u = (performance.now() - t0) / (seconds * 1000); window.__twin.fly(u); if (u < 1) requestAnimationFrame(step); else setTimeout(() => rec.stop(), 300); })(); }) };
+  window.__ready = true;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+{
+ "title": "AWS at Talen Susquehanna, Salem Township PA: a real site, estimated",
+ "subtitle": "The AWS building next to the Susquehanna nuclear plant (25,138 m2), roof fans at the Great Oak density and 109 permitted diesel generators.",
+ "height_m": 14,
+ "fence": [
+  240,
+  -123,
+  468,
+  180
+ ],
+ "roof_units": {
+  "count": 517,
+  "buildings": [
+   0
+  ]
+ },
+ "gens": [
+  {
+   "building": 0,
+   "side": "s",
+   "count": 109,
+   "offset": 10,
+   "label": "Generator yard"
+  }
+ ],
+ "kind_overrides": {
+  "chiller": {
+   "name": "Roof exhaust fan (AWS building, after the 2023 retrofit)",
+   "std": 91,
+   "quiet": 85,
+   "confidence": "estimate",
+   "basis": "91 dB(A) Lw per fan: upgraded roof exhaust fan filed for Chantilly Premier, Fairfax County (Ramboll 2023, confirmed), used as the closest sourced analogue. With 424 fans this gives about 47 dB(A) at the nearest Great Oak homes, against about 50 reported after AWS replaced all 424 fans in 2023 (Prince William Times, reported). The earlier 85 dB(A) had no source and gave about 41."
+  }
+ },
+ "notes": "Real site modelled from outside. Cooling type for the Amazon buildings is not published; roof fans at the AWS Great Oak density are assumed. The Nautilus bitcoin mine next door (about 100 MW) is not modelled and is likely the louder neighbour; it prompted the township noise work. Salem Township has no numeric noise ordinance (INCE 2025 abstract, reported).",
+ "config": [
+  {
+   "element": "Data center buildings",
+   "basis": "known",
+   "url": "https://www.openstreetmap.org/",
+   "source": "OpenStreetMap",
+   "count": 1,
+   "level": "",
+   "note": "Amazon AWS PHL, 25,138 m2 footprint"
+  },
+  {
+   "element": "Roof exhaust fans",
+   "count": 517,
+   "level": "91 dB(A) Lw each (Great Oak analogue)",
+   "basis": "assumed",
+   "note": "cooling type not published",
+   "url": "",
+   "source": ""
+  },
+  {
+   "element": "Diesel generators",
+   "count": 109,
+   "level": "2,750 kW class",
+   "basis": "known",
+   "note": "PA DEP plan approval 40-00158B; 86 more under 40-00158C",
+   "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-17/590a.html",
+   "source": "PA Bulletin"
+  },
+  {
+   "element": "Neighbouring bitcoin mine",
+   "count": 1,
+   "level": "",
+   "basis": "reported",
+   "note": "Nautilus Cryptomine, not modelled",
+   "url": "https://www.berkspa.gov/getmedia/f7f17aa6-2875-47bf-bbe6-2852391a3725/ppt-slides.pdf",
+   "source": "Berks County slides"
+  }
+ ],
+ "default_mode": "grid",
+ "default_limit": {
+  "dba": 55,
+  "preset": "county-night"
+ },
+ "ordinance": {
+  "text": "Salem Township, PA: no numeric noise ordinance found. Shown against 55 dB(A) at night for comparison only."
+ },
+ "buildings": [
+  {
+   "poly": [
+    [
+     400.9,
+     -78.9
+    ],
+    [
+     286.0,
+     -82.6
+    ],
+    [
+     279.8,
+     105.1
+    ],
+    [
+     298.7,
+     105.7
+    ],
+    [
+     297.7,
+     137.2
+    ],
+    [
+     391.4,
+     140.2
+    ],
+    [
+     391.9,
+     125.3
+    ],
+    [
+     427.0,
+     126.4
+    ],
+    [
+     427.5,
+     109.7
+    ],
+    [
+     394.8,
+     108.7
+    ],
+    [
+     400.9,
+     -78.9
+    ]
+   ]
+  }
+ ],
+ "check_notes": {
+  "screen": "the nearest OpenStreetMap data center campus is 217 m from the model centre and is the Nautilus crypto mine next door, not the AWS buildings."
+ }
+}

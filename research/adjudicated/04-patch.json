@@ -1,0 +1,177 @@
+{
+ "note": "Third review pass, 2026-11-16. Input: research/raw/15-supply-chain-verify-c.json (13 proposed updates, 12 not_found). Accepted 9 updates (7 confirmed, 2 reported) and rejected 4. Re-fetched the Hitachi Energy and Siemens Energy releases (hv-bushings), the Howmet FY2025 10-K (turbine-castings), the DIGITIMES ranking (abf-package-substrate), and the Cummins and Materion 10-Ks, Victaulic blog, Dow page, Mersen release and NVIDIA OCP post. The Cummins 10-K names Leroy Somer, Marathon Electric and Meccalte as alternator competitors, so those rows are verified rather than carried over; the Materion 10-K lists seven strip competitors, not four. Ownership changes found by search: Triton completed its Trench purchase on 2 April 2024 (Triton release fetched), Wieland bought Global Brass and Copper in July 2019, and WEG bought Regal Rexnord's Marathon generator business on 30 April 2024 (search results only). The Chemours 10-K is over the 10 MB fetch limit, so refrigerants stays reported. A vendor's own page is taken as confirming only that the vendor makes the product the page names.",
+ "sc_node_updates": [
+  {
+   "id": "generator-alternator",
+   "set": {
+    "companies": [
+     {"name": "Cummins Generator Technologies (Stamford, AvK)", "hq": "UK", "share_pct": null, "ticker": "CMI"},
+     {"name": "Nidec Leroy-Somer", "hq": "France", "share_pct": null, "ticker": "6594.T"},
+     {"name": "Marathon Electric (WEG since April 2024)", "hq": "US", "share_pct": null, "ticker": "WEGE3.SA"},
+     {"name": "Meccalte", "hq": "Italy", "share_pct": null, "ticker": null}
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.sec.gov/Archives/edgar/data/26172/000002617226000009/cmi-20251231.htm",
+     "https://www.weg.net/institutional/KZ/ru/news/stat-i/weg-acquires-industrial-electric-motors-and-generators-business-from-regal-rexnord"
+    ],
+    "chokepoint_note": "Cummins' FY2025 10-K says it sells alternators under the Stamford and AVK brands (7.5 to 11,200 kVA) and that the alternator business competes globally with Leroy Somer, Marathon Electric and Meccalte. No alternator shares are published. Regal Rexnord sold the Marathon generator business to WEG, closing 30 April 2024 (search results, not a fetched filing)."
+   },
+   "reason": "Cummins' FY2025 10-K names Stamford and AVK as its alternator brands and Leroy Somer, Marathon Electric and Meccalte as alternator competitors, so all rows are now sourced and Meccalte is added. Marathon's owner is changed from Regal Rexnord to WEG; no shares stated, data year 2025."
+  },
+  {
+   "id": "copper-alloy-strip",
+   "set": {
+    "companies": [
+     {"name": "Wieland (including Global Brass and Copper since 2019)", "hq": "Germany", "share_pct": null, "ticker": null},
+     {"name": "Materion", "hq": "US", "share_pct": null, "ticker": "MTRN"},
+     {"name": "NGK Insulators", "hq": "Japan", "share_pct": null, "ticker": "5333.T"},
+     {"name": "Aurubis (Stolberg)", "hq": "Germany", "share_pct": null, "ticker": "NDA.DE"},
+     {"name": "Diehl Metall", "hq": "Germany", "share_pct": null, "ticker": null},
+     {"name": "JX Advanced Metals (formerly Nippon Mining)", "hq": "Japan", "share_pct": null, "ticker": "5016.T"},
+     {"name": "PMX Industries", "hq": "US", "share_pct": null, "ticker": null},
+     {"name": "Mitsubishi Materials", "hq": "Japan", "share_pct": null, "ticker": "5711.T"}
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.sec.gov/Archives/edgar/data/1104657/000110465719000007/mtrn_2018123110k.htm",
+     "https://www.wieland.com/cn/about/news/wieland-group-and-global-brass-and-copper-complete-merger"
+    ],
+    "chokepoint_note": "Materion's FY2018 10-K (dated) names NGK Insulators, Global Brass and Copper, Wieland, Aurubis Stolberg, Diehl Metall, Nippon Mining and PMX Industries as key strip competitors and gives no shares. Wieland completed its purchase of Global Brass and Copper in July 2019, so the two are one row. Mitsubishi Materials is carried over from the old graph and not verified."
+   },
+   "reason": "Re-fetch of Materion's FY2018 10-K shows the full competitor list, so Diehl Metall, Nippon Mining (now JX Advanced Metals) and PMX Industries are added and Global Brass and Copper is folded into Wieland after its 2019 sale. No shares; data year 2018."
+  },
+  {
+   "id": "secondary-pumps",
+   "set": {
+    "companies": [
+     {"name": "Grundfos", "hq": "Denmark", "share_pct": null, "ticker": null}
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.grundfos.com/us/learn/research-and-insights/high-flow-and-head-in-a-compact-design-for-coolant-distribution-units"
+    ],
+    "chokepoint_note": "Grundfos's own page says its CME/CM pump range is a long-standing choice of OEMs for coolant distribution units. It names no competitors and gives no share. VFD suppliers are not covered."
+   },
+   "reason": "Grundfos's own page names its CME/CM range as a CDU pump, which meets the vendor-document rule, so confidence is raised from the researcher's reported to confirmed for Grundfos only. No share, no other suppliers; data year 2026."
+  },
+  {
+   "id": "hv-bushings",
+   "set": {
+    "companies": [
+     {"name": "Hitachi Energy", "hq": "Switzerland", "share_pct": null, "ticker": null},
+     {"name": "Trench Group (Triton, sold by Siemens Energy in 2024)", "hq": "Germany", "share_pct": null, "ticker": null},
+     {"name": "Reinhausen", "hq": "Germany", "share_pct": null, "ticker": null}
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.hitachienergy.com/jp/ja/news-and-events/press-releases/2025/08/hitachi-energy-invests-106-million-usd-to-expand-transformer-component-manufacturing-capacity-at-facility-in-alamo-tennessee",
+     "https://www.siemens-energy.com/global/en/home/press-releases/Siemens-Energy-sells-Trench-to-sharpen-portfolio.html",
+     "https://www.triton-partners.com/news/triton-completes-acquisition-of-trench"
+    ],
+    "chokepoint_note": "Hitachi Energy is spending 106 million USD so that its Alamo, Tennessee site becomes the largest bushings plant in North America, operational by mid-2027 (company claim). Trench, which makes HV bushings under the Trench and HSP brands, was sold by Siemens Energy to Triton; the sale was announced in October 2023 and completed on 2 April 2024. Reinhausen is carried over unverified; no bushing shares found."
+   },
+   "reason": "Hitachi Energy's and Siemens Energy's own releases confirm both as bushing makers, and Triton's release confirms it completed the Trench purchase on 2 April 2024, so the Trench row moves from Siemens Energy to Triton. No share anywhere; data year 2025."
+  },
+  {
+   "id": "pg25-coolant",
+   "set": {
+    "companies": [
+     {"name": "Dow (DOWFROST LC 25)", "hq": "US", "share_pct": null, "ticker": "DOW"}
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.dow.com/en-us/market/mkt-electronics/sub-elec-data-center-cooling/app-elec-data-center-immersion-cooling.html"
+    ],
+    "chokepoint_note": "Dow's own page sells DOWFROST LC 25, an inhibited propylene glycol direct-to-chip coolant, and says OCP recognizes PG25 coolants as the standard approach. The page does not claim Dow leads or is the sole supplier; no NVIDIA approved-fluid list was found and no share is published."
+   },
+   "reason": "Dow's own page, re-fetched, describes DOWFROST LC 25 as a propylene glycol data-center coolant, which confirms Dow as a PG25 supplier. It makes no market-position claim, so share stays null; data year 2026."
+  },
+  {
+   "id": "valves-fittings",
+   "set": {
+    "companies": [
+     {"name": "Victaulic", "hq": "US", "share_pct": null, "ticker": null}
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.victaulic.com/blog/liquid-cooling-the-thermal-frontier-other-markets-have-already-crossed/"
+    ],
+    "chokepoint_note": "Victaulic's own blog (July 2026) says its technology carries liquid from the main distribution down to the server inlet and comes factory-integrated into several leading CDUs. It names no CDU customers, does not name the product in that sentence, and does not cover valves. No competitor list or share found."
+   },
+   "reason": "Victaulic's own blog, re-fetched, contains the factory-integration and server-inlet statements, which confirm Victaulic as a data-center liquid-cooling piping supplier. Valves and other suppliers are not sourced; data year 2026."
+  },
+  {
+   "id": "turbine-castings",
+   "set": {
+    "companies": [
+     {"name": "Howmet Aerospace", "hq": "US", "share_pct": null, "ticker": "HWM"},
+     {"name": "Precision Castparts (Berkshire Hathaway)", "hq": "US", "share_pct": null, "ticker": "BRK-B"},
+     {"name": "Doncasters", "hq": "UK", "share_pct": null, "ticker": null},
+     {"name": "Consolidated Precision Products", "hq": "US", "share_pct": null, "ticker": null}
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm"
+    ],
+    "chokepoint_note": "Howmet's FY2025 10-K names Berkshire Hathaway (through Precision Castparts), Doncasters and Consolidated Precision Products as investment-casting competitors, says many other companies make superalloy castings, and says several of Howmet's largest customers have captive superalloy furnaces for airfoil castings. The competition text covers investment castings in general, not industrial gas turbines alone, and gives no shares; the earlier claim that PCC and Howmet hold about 80 percent is not supported by the filing."
+   },
+   "reason": "Re-fetch of Howmet's FY2025 10-K matches the researcher: it names PCC, Doncasters and CPP as investment-casting competitors and notes captive customer furnaces, but states no share. CPP is added and PCC Airfoils is renamed to its parent; data year 2025."
+  },
+  {
+   "id": "abf-package-substrate",
+   "set": {
+    "companies": [
+     {"name": "Unimicron", "hq": "Taiwan", "share_pct": null, "ticker": "3037.TW"},
+     {"name": "Samsung Electro-Mechanics", "hq": "South Korea", "share_pct": null, "ticker": "009150.KS"},
+     {"name": "Ibiden", "hq": "Japan", "share_pct": null, "ticker": "4062.T"},
+     {"name": "AT&S", "hq": "Austria", "share_pct": null, "ticker": "ATS.VI"},
+     {"name": "Nan Ya PCB", "hq": "Taiwan", "share_pct": null, "ticker": "8046.TW"},
+     {"name": "Shinko", "hq": "Japan", "share_pct": null, "ticker": null}
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://digitimes.com/news/a20240926PD212.html"
+    ],
+    "chokepoint_note": "DIGITIMES (September 2024) ranks the top five makers of all IC substrates as Unimicron 16.0, SEMCO 9.9, Ibiden 9.3, AT&S 9.1 and Nan Ya PCB 8.7 percent, with no year or source in the ranking sentence and no mention of ABF. Those figures are not ABF FC-BGA shares and are not entered as company shares. Shinko is absent from that ranking and is carried over unverified."
+   },
+   "reason": "Re-fetch confirms the DIGITIMES ranking covers all IC substrates, not ABF, and cites no year or source, so the five named companies are kept and the share figures are dropped. Shinko from the old list is kept as unverified; trade press, so reported."
+  },
+  {
+   "id": "refrigerants",
+   "set": {
+    "companies": [
+     {"name": "Chemours", "hq": "US", "share_pct": null, "ticker": "CC"},
+     {"name": "Solstice Advanced Materials", "hq": "US", "share_pct": null, "ticker": "SOLS"},
+     {"name": "Arkema", "hq": "France", "share_pct": null, "ticker": "AKE.PA"},
+     {"name": "Orbia", "hq": "Mexico", "share_pct": null, "ticker": "ORBIA.MX"},
+     {"name": "Daikin", "hq": "Japan", "share_pct": null, "ticker": "6367.T"}
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.sec.gov/Archives/edgar/data/1627223/000119312526065201/cc-20251231.htm"
+    ],
+    "chokepoint_note": "Chemours' FY2025 10-K competitor list (Solstice Advanced Materials, Arkema, Orbia, Daikin and Chinese F-gas producers) comes from a search summary; the filing exceeds the 10 MB fetch limit and could not be read by the researcher or in review. Solstice replaces the old Honeywell row. No shares."
+   },
+   "reason": "Snippet only: the Chemours 10-K is over the fetch limit, so the competitor list is unverified text and stays reported. Honeywell is replaced by Solstice Advanced Materials as named in the snippet; data year 2025."
+  }
+ ],
+ "sc_not_found": [
+  {"id": "vacuum-interrupters", "tried": "Searched vacuum interrupter market shares for Meidensha, Siemens, Eaton, ABB and Chinese makers; only paid report listings (top five about 46 percent of 2025 revenue, no company shares), no filing or company document fetched."},
+  {"id": "engine-blocks", "tried": "Searched Waupaca Foundry and engine-block casting supply for Caterpillar and Cummins; Waupaca's pages name John Deere but not Caterpillar or Cummins, and the Cummins 10-K does not describe block sourcing."},
+  {"id": "motors", "tried": "Searched Nidec and ebm-papst market-position statements; Nidec's No.1 page has no fan-motor share and ebm-papst only claims leadership in marketing text, no fetched filing with a figure."},
+  {"id": "wafer-300mm", "tried": "Searched SUMCO, Siltronic and market-report share splits; only research-site estimates that conflict (Shin-Etsu 27 to 32 percent, SUMCO about 25 percent) and Siltronic's H1 2025 report saying only that it maintained share; no SEMI or annual-report share fetched."},
+  {"id": "ccl-laminate", "tried": "Searched CCL makers' annual reports and shares; only paid-report pages quoting a top five (Kingboard, SYTECH, Nan Ya, EMC, ITEQ) around 45 to 51 percent, which disagree, and no company filing fetched."},
+  {"id": "copper-foil", "tried": "Not searched this pass for lack of budget."},
+  {"id": "propylene-glycol", "tried": "Not searched this pass for lack of budget; only Dow's PG25 coolant page was fetched (see pg25-coolant)."},
+  {"id": "cold-plate", "tried": "Not searched this pass for lack of budget."},
+  {"id": "quick-disconnects", "tried": "Not searched this pass for lack of budget."},
+  {"id": "mv-hv-cable", "tried": "Searched Prysmian 2025 annual report and Nexans/NKT shares; found only Prysmian's 'market leader' self-description and an aggregator claiming 20 to 25 percent HV share, no filing text fetched."},
+  {"id": "compressors", "tried": "Searched Danfoss Turbocor for data-center chillers; only Danfoss product and case-study pages, no share and no competitor (Johnson Controls, Daikin, Trane) document."},
+  {"id": "transformer-fluid", "tried": "Not searched this pass for lack of budget."},
+  {"id": "static-transfer-switch", "tried": "Rejected in review. Vertiv's FY2024 10-K lists competitors across its whole portfolio (Schneider, Eaton, Legrand, Huawei, Delta, Stulz, Johnson Controls, Socomec) and never mentions static transfer switches, so it does not show who makes STS units."},
+  {"id": "copper-busbar-stock", "tried": "Rejected in review. Mersen's 2018 release (re-fetched) calls it a leader in laminated bus bars, a finished product downstream of plated copper stock; no source for bar stock makers, and Mueller's 10-K text found has no bus bar disclosure."},
+  {"id": "busbar-1400a", "tried": "Rejected in review. NVIDIA's OCP post (re-fetched) confirms the 1,400 A rack busbar design but names no maker; Amphenol appears once, in a list of over 40 infrastructure partners, with no link to the busbar."},
+  {"id": "nvlink-backplane-cartridge", "tried": "Rejected in review. NVIDIA's OCP post (re-fetched) says the NVLink cartridges hold over 5,000 active copper cables but names no supplier; the Amphenol and TE Connectivity attributions are search snippets from blogs and analyst tables with no URL given."}
+ ]
+}
