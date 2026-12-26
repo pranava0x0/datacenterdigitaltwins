@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooling options and digital twins</title>
+<style>
+  :root { --bg:#eef1f4; --panel:#fff; --ink:#17212b; --mute:#5b6875; --line:#d5dbe1; --accent:#0b6bcb; --air:#5b8def; --liq:#0f9d8a; --hr:#c77d12; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+  main { max-width:1280px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:0 0 8px; }
+  h3 { font-size:16px; margin:0 0 6px; }
+  p { margin:0 0 10px; max-width:860px; }
+  a { color:var(--accent); }
+  .sub { color:var(--mute); }
+  .card { min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px; margin-top:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:12px; }
+  .two { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:14px; }
+  .two > *, .grid > * { min-width:0; }
+  @media (max-width:900px) { .two { grid-template-columns:minmax(0,1fr); } }
+  .plat { border:1px solid var(--line); border-radius:8px; padding:10px; font-size:13px; }
+  .plat b { display:block; margin-bottom:2px; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  th, td { padding:5px 7px; border-bottom:1px solid #edf0f3; text-align:left; vertical-align:top; }
+  th { font-size:11px; color:var(--mute); font-weight:600; }
+  td.n { text-align:right; white-space:nowrap; }
+  tr.opt { cursor:pointer; } tr.opt:hover td { background:#f6f9fc; } tr.sel td { background:#eaf2fb; font-weight:600; }
+  .tag { display:inline-block; font-size:10px; padding:0 6px; border-radius:8px; border:1px solid var(--line); color:var(--mute); white-space:nowrap; }
+  .tag.confirmed { border-color:#8cc8a0; color:#1f6b3a; } .tag.reported { border-color:#e8c27a; color:#7a5310; } .tag.estimate, .tag.vendor { border-color:#e5a3a3; color:#8a2b2b; } .tag.us { border-color:#7aa7e0; color:#174a8b; }
+  .kind { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; vertical-align:middle; }
+  .nf { color:#9aa5b1; font-style:italic; }
+  .choke { color:#b3261e; font-weight:700; }
+  .tw { display:inline-block; font-size:11px; background:#eef4fb; border:1px solid #cfe0f3; border-radius:10px; padding:0 7px; margin:0 3px 3px 0; }
+  ul { margin:0; padding-left:18px; } li { margin-bottom:4px; }
+  .scroll { overflow-x:auto; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; margin-bottom:10px; }
+  .seg button { font:inherit; font-size:13px; border:0; background:#fff; padding:5px 12px; cursor:pointer; color:var(--ink); }
+  .seg button.on { background:var(--accent); color:#fff; }
+  .classes { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 2px; }
+  .classes span { font-size:12px; border:1px solid var(--line); border-radius:6px; padding:2px 8px; background:#fafbfc; }
+  .note { font-size:12px; color:var(--mute); margin-top:8px; }
+  .pc { display:grid; grid-template-columns:1fr 1fr; gap:10px; } @media (max-width:600px) { .pc { grid-template-columns:1fr; } }
+  .stage td:first-child { font-weight:600; white-space:nowrap; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:12px; }
+  .tile { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .tile b { display:block; font-size:22px; line-height:1.2; } .tile span { font-size:12px; color:var(--mute); }
+  details.card > summary { cursor:pointer; font-size:13px; font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="../" style="display:inline-block;font-size:13px;margin-bottom:8px;color:#0b6bcb;text-decoration:none">&larr; All models</a>
+  <h1>Cooling: what do AI racks need, and what does it cost in power and water?</h1>
+  <div class="tiles" id="ans"></div>
+
+  <div class="card">
+    <div class="seg" id="seg"><button data-s="rack" class="on">Taking heat off the racks</button><button data-s="heat-rejection">Getting heat out of the building</button></div>
+    <div class="scroll"><table id="opts"></table></div>
+    <div class="note">Click a row. Blank means no source found, not zero. ASHRAE water classes: <span id="classes" class="classes"></span></div>
+  </div>
+
+  <div class="two">
+    <div class="card" id="detail"></div>
+    <div class="card"><h2>Who makes it, and where it is tight</h2><div id="sc"></div></div>
+  </div>
+
+  <details class="card"><summary>What the four twins use</summary>
+    <div class="scroll" style="margin-top:8px"><table id="twins"></table></div>
+  </details>
+  <details class="card"><summary>How are digital twins used to plan data centers?</summary>
+    <div class="scroll" style="margin-top:8px"><table id="life"></table></div>
+    <h3 style="margin-top:14px">The tools</h3>
+    <div class="grid" id="plats"></div>
+    <div class="two" style="margin-top:14px">
+      <div><h3>What the public evidence shows</h3><ul id="limits"></ul></div>
+      <div><h3>Where this project stands</h3><p style="margin-bottom:4px"><b>Already models</b></p><ul id="does"></ul><p style="margin:8px 0 4px"><b>Most useful next additions</b></p><ul id="next"></ul></div>
+    </div>
+  </details>
+</main>
+<script src="../data/cooling.js"></script>
+<script>
+'use strict';
+const D = window.COOLING, $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const tag = t => { const k = /vendor/.test(t) ? 'vendor' : /confirm/.test(t) ? 'confirmed' : /report/.test(t) ? 'reported' : 'estimate'; return '<span class="tag ' + k + '">' + esc(t || 'estimate') + '</span>'; };
+const link = (u, t) => u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t || 'source') + '</a>' : '';
+const nf = '<span class="nf">&ndash;</span>';
+const FIELD = { density_kw_max: 'Max kW per rack', pue_range: 'Facility PUE', wue_l_per_kwh: 'Water use, L/kWh', supply_temp_c: 'Supply temperature, C', return_temp_c: 'Return temperature, C', capex: 'Capital cost', opex: 'Operating cost or energy', lead_time: 'Lead time', adoption: 'Adoption', kw_per_ton: 'Chiller efficiency', economiser_hours: 'Economiser hours' };
+const rng = (r, u) => !r || r.every(v => v == null) ? nf : (r[0] == null ? 'up to ' + r[1] : r[1] == null ? r[0] + ' or more' : r[0] === r[1] ? r[0] : r[0] + ' to ' + r[1]) + (u ? ' ' + u : '');
+const KC = id => /^hr-/.test(id) ? 'var(--hr)' : /^air|^rdhx/.test(id) ? 'var(--air)' : 'var(--liq)';
+const P = D.practice;
+
+$('life').innerHTML = '<tr><th>Stage</th><th>What the twin contains</th><th>Decisions it informs</th><th>Evidence</th></tr>' + P.lifecycle.map(r =>
+  '<tr class="stage"><td>' + esc(r.stage) + '</td><td>' + esc(r.content) + '</td><td>' + esc(r.decision) + '</td><td>' + esc(r.evidence) + ' ' + tag(r.tag) + '</td></tr>').join('');
+$('plats').innerHTML = P.platforms.map(p => '<div class="plat"><b>' + esc(p.name) + ' ' + tag(p.tag) + '</b>' + esc(p.models) + ' ' + link(p.url) + '</div>').join('');
+$('limits').innerHTML = P.limits.map(t => '<li>' + esc(t) + '</li>').join('');
+$('does').innerHTML = P.this_project.does.map(t => '<li>' + esc(t) + '</li>').join('');
+$('next').innerHTML = P.this_project.next.map(t => '<li>' + esc(t) + '</li>').join('');
+const cls = D.meta.ashrae_classes || {};
+$('classes').innerHTML = Object.entries(cls).filter(([k]) => k !== 'source').map(([k, v]) => '<span><b>' + esc(k) + '</b> ' + esc(v) + '</span>').join('') + ' ' + link(cls.source);
+
+let side = 'rack', sel = null;
+function table() {
+  const rows = D.options.filter(o => o.side === side);
+  if (!sel || !rows.find(o => o.id === sel)) sel = (rows.find(o => (o.used_by_twins || []).length) || rows[0]).id;
+  $('opts').innerHTML = '<tr><th>Option</th>' + (side === 'rack' ? '<th class="n">Max kW per rack</th>' : '') + '<th class="n">PUE</th><th class="n">Water, L/kWh</th><th class="n">Supply &deg;C</th><th>Maturity</th><th>Used by</th></tr>' + rows.map(o =>
+    '<tr class="opt' + (o.id === sel ? ' sel' : '') + '" data-id="' + o.id + '"><td><span class="kind" style="background:' + KC(o.id) + '"></span>' + esc(o.name) + '</td>' + (side === 'rack' ? '<td class="n">' + (o.density_kw_max ?? nf) + '</td>' : '') + '<td class="n">' + rng(o.pue_range) + '</td><td class="n">' + rng(o.wue_l_per_kwh) + '</td><td class="n">' + (o.supply_temp_c ?? nf) + '</td><td>' + esc(o.maturity || '') + '</td><td>' + (o.used_by_twins || []).map(t => '<span class="tw">' + t.replace('twin', '#') + '</span>').join('') + '</td></tr>').join('');
+  document.querySelectorAll('tr.opt').forEach(tr => tr.onclick = () => { sel = tr.dataset.id; table(); });
+  detail();
+}
+function detail() {
+  const o = D.options.find(x => x.id === sel);
+  const tw = (o.used_by_twins || []).map(t => D.twins[t] ? '<a href="' + D.twins[t].href + '">' + esc(D.twins[t].name) + '</a>' : t).join('; ');
+  $('detail').innerHTML = '<h2>' + (o.side === 'rack' ? 'Rack side' : 'Heat rejection') + '</h2><h3>' + esc(o.name) + '</h3>'
+    + (tw ? '<p class="sub">Used in ' + tw + '</p>' : '<p class="sub">Not used by any of the three twins.</p>')
+    + '<div class="pc"><div><b>For</b><ul>' + (o.pros || []).map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div><div><b>Against</b><ul>' + (o.cons || []).map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div></div>'
+    + ((o.metrics || []).length ? '<b style="display:block;margin-top:10px">Numbers and where they come from</b><div class="scroll"><table><tr><th>Measure</th><th class="n">Value</th><th>Source</th></tr>' + o.metrics.slice().sort((a, b) => (b.us_source === true) - (a.us_source === true)).map(m =>
+        '<tr><td>' + esc(FIELD[m.field] || m.field) + (m.note ? '<br><span class="sub" style="font-size:12px">' + esc(m.note) + '</span>' : '') + '</td><td class="n">' + esc(Array.isArray(m.value) ? m.value.join(' to ') : m.value) + ' ' + esc(m.unit || '') + '</td><td style="font-size:12px">' + (m.quote ? '&ldquo;' + esc(m.quote) + '&rdquo; ' : '') + link(m.url, m.publisher || 'source') + ' ' + (m.us_source ? '<span class="tag us">US</span>' : '<span class="tag">non-US</span>') + ' ' + tag(m.confidence) + '</td></tr>').join('') + '</table></div>' : '')
+    + '<b style="display:block;margin-top:10px">Sources</b>' + ((o.sources || []).length ? '<ul>' + o.sources.map(s => '<li>&ldquo;' + esc(s.quote) + '&rdquo; ' + tag(s.confidence) + ' ' + link(s.url, new URL(s.url).hostname.replace('www.', '')) + '</li>').join('') + '</ul>' : '<p class="nf">No sources found for this option.</p>');
+  const sc = o.supply_chain || [];
+  $('sc').innerHTML = sc.length ? '<table><tr><th>Component</th><th>Leading companies (HQ)</th><th>Notes</th></tr>' + sc.map(c =>
+    '<tr><td>' + esc(c.component) + (c.chokepoint ? '<br><span class="choke">chokepoint</span>' : '') + '</td><td>' + ((c.companies || []).map(m => esc(m.name) + (m.hq ? ' <span class="sub">(' + esc(m.hq) + ')</span>' : '')).join(', ') || nf) + '</td><td style="font-size:12px">' + esc(c.note || '') + ' ' + tag(c.confidence) + '</td></tr>').join('') + '</table>'
+    + '<div class="note">Company headquarters are from general knowledge, not sourced in this research. Market shares are given only where a source states one. Some quotes come from search summaries and are not verified word for word; conflicts and gaps are listed in the research notes.</div>'
+    : '<p class="nf">No supply-chain research for this option yet.</p>';
+}
+$('seg').onclick = e => { const b = e.target.closest('button'); if (!b) return; side = b.dataset.s; document.querySelectorAll('#seg button').forEach(x => x.classList.toggle('on', x === b)); table(); };
+$('twins').innerHTML = '<tr><th>Twin</th><th>Cooling as modelled</th><th>Options used</th></tr>' + Object.entries(D.twins).map(([k, t]) =>
+  '<tr><td><a href="' + t.href + '">' + esc(t.name) + '</a></td><td>' + esc(t.loops) + '</td><td>' + D.options.filter(o => (o.used_by_twins || []).includes(k)).map(o => '<span class="tw">' + esc(o.name) + '</span>').join('') + '</td></tr>').join('');
+{ const O = id => D.options.find(o => o.id === id) || {}, air = Math.max(...D.options.filter(o => /^air|^rdhx/.test(o.id)).map(o => o.density_kw_max || 0)), liq = Math.max(...D.options.filter(o => /^dtc|^immersion/.test(o.id)).map(o => o.density_kw_max || 0));
+  const tw = O('hr-water-chiller-tower').wue_l_per_kwh, chokes = D.options.reduce((n, o) => n + (o.supply_chain || []).filter(c => c.chokepoint).length, 0);
+  $('ans').innerHTML = '<div class="tile"><span>Air cooling tops out around</span><b>' + air + ' kW</b><span>per rack (with rear-door heat exchangers)</span></div>'
+    + '<div class="tile"><span>Liquid to the chip reaches</span><b>' + liq + ' kW</b><span>per rack; AI racks are 120 to 250 kW</span></div>'
+    + '<div class="tile"><span>Cooling towers use about</span><b>' + (tw && tw[0] != null ? tw[0] : '?') + ' L/kWh</b><span>of water; dry coolers and air-cooled chillers about 0 on site</span></div>'
+    + '<div class="tile"><span>Supply chokepoints flagged</span><b>' + chokes + '</b><span>components, e.g. quick disconnects, chillers, EC fans</span></div>'; }
+table();
+window.__ready = true;
+</script>
+</body>
+</html>

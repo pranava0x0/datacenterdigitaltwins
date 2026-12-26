@@ -1,0 +1,25 @@
+{
+ "design": "NVIDIA GB300 NVL72 AI data hall, 2,512 kW IT (Vertiv 360AI reference design #027, thermal option 1)",
+ "racks": 16,
+ "it_mw": 2.512,
+ "building_sqft": 11625,
+ "network_scale": 0.3333,
+ "network_note": "scaled from twin #1 by rack count (16 of 48); #027 is two DGX SuperPOD scalable units, so the true count may differ",
+ "facility": {
+  "cdu-inrow-1350kw": {"qty": "cdu", "name": "Vertiv XDU1350 liquid-to-liquid CDU (2 per pod, N+1)", "note": "count from the twin, confirmed by the datasheet"},
+  "crah-fan-wall": {"qty": "crah", "name": "Vertiv CW205 perimeter chilled-water air unit (3 per pod, N+2 across both pods)", "note": "count from the twin, confirmed by the datasheet; unit price not public", "drop_price": true},
+  "ups-1000kva": {"qty": "ups", "name": "IT UPS, 1,000 kVA (4, 4 to make 3)", "price_qty": [2.512, "MW of IT load"], "note": "count from the twin, confirmed by the datasheet"},
+  "facility-ups-240kva": {"qty": "fups", "name": "Facility UPS, 240 kVA, 2N (CDUs and air units)", "price_qty": [480, "kW of facility UPS"], "note": "count from the twin, confirmed by the datasheet"},
+  "pdu-rpp-500kva": {"qty": "pdu", "name": "PDU, 500 kVA (8 for the two pods)", "kind": "part", "note": "count from the twin, confirmed by the datasheet"},
+  "busway-tapoff": {"qty": "busway", "name": "Busbar, 400 A 240/415 V (8 per pod), with 60 A tap-offs", "price_qty": [96, "metres of row busbar from the twin (16 x 6 m), feeders excluded"], "note": "count confirmed by the datasheet; lengths from the twin. The catalogue price is for 800 A busway, so this overstates a 400 A run", "confidence": "estimate"},
+  "lv-switchgear": {"qty": "msb", "name": "Main switchboards, 1,800 A (4, IT and facility)", "note": "count from the twin, confirmed by the datasheet"},
+  "chiller-air-cooled-3mw": {"qty": "chiller", "name": "Vertiv FF3135 free-cooling chiller, about 1,319 kW (3, N+1)", "price_qty": [3957, "kW of installed chiller capacity (3 x 1,319 kW, reported rating)"], "note": "count from the twin, confirmed by the datasheet"},
+  "diesel-gensets-2p5mw": {"qty": "gen", "name": "Diesel standby generator, about 1.5 MW (one per power source; not in the datasheet)", "price_qty": [6000, "kW of standby generation (4 x 1.5 MW, estimate)"], "note": "not in the datasheet; one per switchboard assumed", "confidence": "estimate"},
+  "padmount-transformers": {"qty": "xfmr", "name": "MV/LV transformer, about 1.5 MVA (one per power source; not in the datasheet)", "price_qty": [6.0, "MVA (4 x 1.5 MVA, estimate)"], "note": "not in the datasheet; sized from 1,800 A at 480 V", "confidence": "estimate"},
+  "thermal-storage-water-tank": {"kind": "option", "note": "the datasheet describes no thermal storage"},
+  "building-shell-core": {"price_qty": [11625, "sq ft (36 x 30 m building from the twin, an estimate)"], "confidence": "estimate"},
+  "fire-suppression": {"price_qty": [11625, "sq ft (estimate)"]},
+  "land-acquisition": {"kind": "option", "note": "no site in the datasheet"},
+  "thermal-storage": {"kind": "option"}
+ }
+}

@@ -1,0 +1,687 @@
+{
+ "twin": "schneider-rd115-rapidscale",
+ "basis": "Schneider Electric RapidScale Reference Design 115 (ANSI): four 3.75 MW prefabricated RapidScale IT powertrains in 3+1 distributed redundancy, each a 5,000 A / 65 kA QED-2 switchboard with three 1,250 kW Galaxy VXL UPS (5 minutes), and two 2.5 MW mechanical powertrains (2N, 2,500 A / 42 kA) with a 750 kW cooling UPS. All 56 AI racks run at Max-Q (188 kW) on all four trains by using the redundant train; up to 46 run at Max-P (227 kW). With one IT train down the design runs 50 racks at Max-Q or 42 at Max-P.",
+ "confirmed": "rack counts and Max-P / Max-Q power, active racks in each operating state (56 / 46 normally, 50 / 42 with an IT train down), 880 kW of network racks, powertrain count and ratings, 3 x 1,250 kW UPS per IT train with 5 minutes, 65 kA IT switchboards, 13,250 kW facility peak, 5 minutes of thermal storage",
+ "tool": "pandapower 3.5.6",
+ "assumptions": {
+  "ups_efficiency": 0.97,
+  "it_power_factor": 0.99,
+  "mech_peak_kw": 1840.0,
+  "mech_power_factor": 0.9,
+  "mv_kv": 13.2,
+  "grid_fault_mva": 500.0,
+  "grid_rx": 0.1,
+  "transformer_vk_percent": {
+   "3.75": 6.5,
+   "2.5": 5.75
+  },
+  "transformer_vkr_percent": 1.0,
+  "generator_on_load_s": 60.0,
+  "chiller_restart_s": 180.0,
+  "notes": "Transformers are not in the datasheet; ratings taken from the powertrain ratings. Network racks are spread evenly (880 kW / 32). Mechanical peak = 13,250 kW facility peak (confirmed) less 11,408 kW IT at Max-Q. Tank volumes are this twin's estimate (79 m3 fluid-cooler loop over 10 K, 12 m3 chilled loop over 7.8 K), sized for the stated 5 minutes."
+ },
+ "cases": [
+  {
+   "case": "Normal",
+   "out": null,
+   "rack_kw": 188.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 2940,
+     "loading_pct": 80.7,
+     "lv_voltage_pu": 0.9834,
+     "loss_kw": 28.4
+    },
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 2940,
+     "loading_pct": 80.7,
+     "lv_voltage_pu": 0.9834,
+     "loss_kw": 28.4
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 2940,
+     "loading_pct": 80.7,
+     "lv_voltage_pu": 0.9834,
+     "loss_kw": 28.4
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 2940,
+     "loading_pct": 80.7,
+     "lv_voltage_pu": 0.9834,
+     "loss_kw": 28.4
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    }
+   ],
+   "active_racks": 56,
+   "racks": 56,
+   "it_kw": 11408,
+   "grid_mw": 13.729,
+   "loss_kw": 127.8,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 2852,
+   "ups_loading_pct": 76.1,
+   "ride": 0
+  },
+  {
+   "case": "IT-A out",
+   "out": "IT-A",
+   "rack_kw": 188.0,
+   "trains": [
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 3533,
+     "loading_pct": 97.3,
+     "lv_voltage_pu": 0.9797,
+     "loss_kw": 39.5
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 3533,
+     "loading_pct": 97.3,
+     "lv_voltage_pu": 0.9797,
+     "loss_kw": 39.5
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 3533,
+     "loading_pct": 97.3,
+     "lv_voltage_pu": 0.9797,
+     "loss_kw": 39.5
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    }
+   ],
+   "active_racks": 50,
+   "racks": 56,
+   "it_kw": 10280,
+   "note": "50 of 56 AI racks running, as the design states for this case. RD115 datasheet: Max-Q runs with 'N+1 equipment active' at 11.4 MW; with redundant powertrain or cooling down, 'up to forty-two AI racks at Max-P or up to fifty of the AI racks at Max-Q'.",
+   "grid_mw": 12.57,
+   "loss_kw": 132.5,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 3427,
+   "ups_loading_pct": 91.4,
+   "ride": 1
+  },
+  {
+   "case": "IT-B out",
+   "out": "IT-B",
+   "rack_kw": 188.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 3533,
+     "loading_pct": 97.3,
+     "lv_voltage_pu": 0.9797,
+     "loss_kw": 39.5
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 3533,
+     "loading_pct": 97.3,
+     "lv_voltage_pu": 0.9797,
+     "loss_kw": 39.5
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 3533,
+     "loading_pct": 97.3,
+     "lv_voltage_pu": 0.9797,
+     "loss_kw": 39.5
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    }
+   ],
+   "active_racks": 50,
+   "racks": 56,
+   "it_kw": 10280,
+   "note": "50 of 56 AI racks running, as the design states for this case. RD115 datasheet: Max-Q runs with 'N+1 equipment active' at 11.4 MW; with redundant powertrain or cooling down, 'up to forty-two AI racks at Max-P or up to fifty of the AI racks at Max-Q'.",
+   "grid_mw": 12.57,
+   "loss_kw": 132.5,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 3427,
+   "ups_loading_pct": 91.4,
+   "ride": 1
+  },
+  {
+   "case": "IT-C out",
+   "out": "IT-C",
+   "rack_kw": 188.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 3533,
+     "loading_pct": 97.3,
+     "lv_voltage_pu": 0.9797,
+     "loss_kw": 39.5
+    },
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 3533,
+     "loading_pct": 97.3,
+     "lv_voltage_pu": 0.9797,
+     "loss_kw": 39.5
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 3533,
+     "loading_pct": 97.3,
+     "lv_voltage_pu": 0.9797,
+     "loss_kw": 39.5
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    }
+   ],
+   "active_racks": 50,
+   "racks": 56,
+   "it_kw": 10280,
+   "note": "50 of 56 AI racks running, as the design states for this case. RD115 datasheet: Max-Q runs with 'N+1 equipment active' at 11.4 MW; with redundant powertrain or cooling down, 'up to forty-two AI racks at Max-P or up to fifty of the AI racks at Max-Q'.",
+   "grid_mw": 12.57,
+   "loss_kw": 132.5,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 3427,
+   "ups_loading_pct": 91.4,
+   "ride": 1
+  },
+  {
+   "case": "IT-D out",
+   "out": "IT-D",
+   "rack_kw": 188.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 3533,
+     "loading_pct": 97.3,
+     "lv_voltage_pu": 0.9797,
+     "loss_kw": 39.5
+    },
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 3533,
+     "loading_pct": 97.3,
+     "lv_voltage_pu": 0.9797,
+     "loss_kw": 39.5
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 3533,
+     "loading_pct": 97.3,
+     "lv_voltage_pu": 0.9797,
+     "loss_kw": 39.5
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    }
+   ],
+   "active_racks": 50,
+   "racks": 56,
+   "it_kw": 10280,
+   "note": "50 of 56 AI racks running, as the design states for this case. RD115 datasheet: Max-Q runs with 'N+1 equipment active' at 11.4 MW; with redundant powertrain or cooling down, 'up to forty-two AI racks at Max-P or up to fifty of the AI racks at Max-Q'.",
+   "grid_mw": 12.57,
+   "loss_kw": 132.5,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 3427,
+   "ups_loading_pct": 91.4,
+   "ride": 1
+  },
+  {
+   "case": "MECH-A out",
+   "out": "MECH-A",
+   "rack_kw": 188.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 2940,
+     "loading_pct": 80.7,
+     "lv_voltage_pu": 0.9834,
+     "loss_kw": 28.4
+    },
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 2940,
+     "loading_pct": 80.7,
+     "lv_voltage_pu": 0.9834,
+     "loss_kw": 28.4
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 2940,
+     "loading_pct": 80.7,
+     "lv_voltage_pu": 0.9834,
+     "loss_kw": 28.4
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 2940,
+     "loading_pct": 80.7,
+     "lv_voltage_pu": 0.9834,
+     "loss_kw": 28.4
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.5,
+     "load_kw": 1840,
+     "loading_pct": 84.5,
+     "lv_voltage_pu": 0.9708,
+     "loss_kw": 20.5
+    }
+   ],
+   "active_racks": 56,
+   "racks": 56,
+   "it_kw": 11408,
+   "grid_mw": 13.735,
+   "loss_kw": 134.1,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 2852,
+   "ups_loading_pct": 76.1,
+   "ride": 0
+  },
+  {
+   "case": "MECH-B out",
+   "out": "MECH-B",
+   "rack_kw": 188.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 2940,
+     "loading_pct": 80.7,
+     "lv_voltage_pu": 0.9834,
+     "loss_kw": 28.4
+    },
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 2940,
+     "loading_pct": 80.7,
+     "lv_voltage_pu": 0.9834,
+     "loss_kw": 28.4
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 2940,
+     "loading_pct": 80.7,
+     "lv_voltage_pu": 0.9834,
+     "loss_kw": 28.4
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 2940,
+     "loading_pct": 80.7,
+     "lv_voltage_pu": 0.9834,
+     "loss_kw": 28.4
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.5,
+     "load_kw": 1840,
+     "loading_pct": 84.5,
+     "lv_voltage_pu": 0.9708,
+     "loss_kw": 20.5
+    }
+   ],
+   "active_racks": 56,
+   "racks": 56,
+   "it_kw": 11408,
+   "grid_mw": 13.735,
+   "loss_kw": 134.1,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 2852,
+   "ups_loading_pct": 76.1,
+   "ride": 0
+  },
+  {
+   "case": "Rack power peak (227 kW)",
+   "out": null,
+   "rack_kw": 227.0,
+   "trains": [
+    {
+     "train": "IT-A",
+     "rating_mva": 3.75,
+     "load_kw": 2918,
+     "loading_pct": 80.1,
+     "lv_voltage_pu": 0.9835,
+     "loss_kw": 28.1
+    },
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 2918,
+     "loading_pct": 80.1,
+     "lv_voltage_pu": 0.9835,
+     "loss_kw": 28.1
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 2918,
+     "loading_pct": 80.1,
+     "lv_voltage_pu": 0.9835,
+     "loss_kw": 28.1
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 2918,
+     "loading_pct": 80.1,
+     "lv_voltage_pu": 0.9835,
+     "loss_kw": 28.1
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    }
+   ],
+   "active_racks": 46,
+   "racks": 56,
+   "it_kw": 11322,
+   "note": "46 of 56 AI racks running, as the design states for this case. RD115 datasheet: Max-Q runs with 'N+1 equipment active' at 11.4 MW; with redundant powertrain or cooling down, 'up to forty-two AI racks at Max-P or up to fifty of the AI racks at Max-Q'.",
+   "grid_mw": 13.638,
+   "loss_kw": 126.3,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 2830,
+   "ups_loading_pct": 75.5,
+   "ride": null
+  },
+  {
+   "case": "Rack power peak, IT-A out",
+   "out": "IT-A",
+   "rack_kw": 227.0,
+   "trains": [
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 3579,
+     "loading_pct": 98.6,
+     "lv_voltage_pu": 0.9794,
+     "loss_kw": 40.4
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 3579,
+     "loading_pct": 98.6,
+     "lv_voltage_pu": 0.9794,
+     "loss_kw": 40.4
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 3579,
+     "loading_pct": 98.6,
+     "lv_voltage_pu": 0.9794,
+     "loss_kw": 40.4
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    }
+   ],
+   "active_racks": 42,
+   "racks": 56,
+   "it_kw": 10414,
+   "note": "42 of 56 AI racks running, as the design states for this case. RD115 datasheet: Max-Q runs with 'N+1 equipment active' at 11.4 MW; with redundant powertrain or cooling down, 'up to forty-two AI racks at Max-P or up to fifty of the AI racks at Max-Q'.",
+   "grid_mw": 12.711,
+   "loss_kw": 135.3,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 3471,
+   "ups_loading_pct": 92.6,
+   "ride": 2
+  },
+  {
+   "case": "IT-A out, no racks curtailed (not the design)",
+   "out": "IT-A",
+   "rack_kw": 188.0,
+   "trains": [
+    {
+     "train": "IT-B",
+     "rating_mva": 3.75,
+     "load_kw": 3920,
+     "loading_pct": 108.2,
+     "lv_voltage_pu": 0.9772,
+     "loss_kw": 47.9
+    },
+    {
+     "train": "IT-C",
+     "rating_mva": 3.75,
+     "load_kw": 3920,
+     "loading_pct": 108.2,
+     "lv_voltage_pu": 0.9772,
+     "loss_kw": 47.9
+    },
+    {
+     "train": "IT-D",
+     "rating_mva": 3.75,
+     "load_kw": 3920,
+     "loading_pct": 108.2,
+     "lv_voltage_pu": 0.9772,
+     "loss_kw": 47.9
+    },
+    {
+     "train": "MECH-A",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    },
+    {
+     "train": "MECH-B",
+     "rating_mva": 2.5,
+     "load_kw": 920,
+     "loading_pct": 41.7,
+     "lv_voltage_pu": 0.9858,
+     "loss_kw": 7.0
+    }
+   ],
+   "active_racks": 56,
+   "racks": 56,
+   "it_kw": 11408,
+   "note": "All 56 AI racks kept running with one IT train out: the UPS go over rating, which is why the design curtails racks in this case.",
+   "grid_mw": 13.759,
+   "loss_kw": 157.7,
+   "ups_kw_per_train": 3750.0,
+   "ups_output_kw_per_train": 3803,
+   "ups_loading_pct": 101.4,
+   "ride": null
+  }
+ ],
+ "fault": [
+  {
+   "it_transformer_vk_percent": 6.5,
+   "it_bus_ka": 67.4,
+   "mech_bus_ka": 52.0,
+   "rating_ka": 65.0,
+   "it_within_rating": false
+  },
+  {
+   "it_transformer_vk_percent": 7.0,
+   "it_bus_ka": 63.2,
+   "mech_bus_ka": 52.0,
+   "rating_ka": 65.0,
+   "it_within_rating": true
+  }
+ ],
+ "ride_through": [
+  {
+   "case": "Normal",
+   "ups_output_kw_per_train": 2852,
+   "battery_kwh_per_train": 312,
+   "battery_runtime_min": 6.6,
+   "battery_used_pct": 15.2,
+   "tank_kwh_thermal": 1016,
+   "tank_runtime_min": 5.3,
+   "time_without_chillers_min": 4.0,
+   "tank_margin_min": 1.3
+  },
+  {
+   "case": "One IT train out",
+   "ups_output_kw_per_train": 3427,
+   "battery_kwh_per_train": 312,
+   "battery_runtime_min": 5.5,
+   "battery_used_pct": 18.3,
+   "tank_kwh_thermal": 1016,
+   "tank_runtime_min": 5.9,
+   "time_without_chillers_min": 4.0,
+   "tank_margin_min": 1.9
+  },
+  {
+   "case": "One IT train out at rack power peak",
+   "ups_output_kw_per_train": 3471,
+   "battery_kwh_per_train": 312,
+   "battery_runtime_min": 5.4,
+   "battery_used_pct": 18.5,
+   "tank_kwh_thermal": 1016,
+   "tank_runtime_min": 5.9,
+   "time_without_chillers_min": 4.0,
+   "tank_margin_min": 1.9
+  }
+ ],
+ "groups": {
+  "IT-A": "IT powertrain A module",
+  "IT-B": "IT powertrain B module",
+  "IT-C": "IT powertrain C module",
+  "IT-D": "IT powertrain D module",
+  "MECH-A": "Mechanical powertrain A module",
+  "MECH-B": "Mechanical powertrain B module"
+ },
+ "assumptions_text": "13.2 kV supply, 500 MVA grid fault level, transformer impedance 6.5% (3.75 MVA), 5.75% (2.5 MVA), 1.84 MW mechanical peak, 97% UPS efficiency, generators on load in 60 s, chillers back 180 s later. Transformers are not in the datasheet; ratings taken from the powertrain ratings. Network racks are spread evenly (880 kW / 32). Mechanical peak = 13,250 kW facility peak (confirmed) less 11,408 kW IT at Max-Q. Tank volumes are this twin's estimate (79 m3 fluid-cooler loop over 10 K, 12 m3 chilled loop over 7.8 K), sized for the stated 5 minutes.",
+ "timeline": [
+  {
+   "t_s": 0,
+   "event": "Utility lost. UPS batteries carry the IT load. Chillers stop."
+  },
+  {
+   "t_s": 60.0,
+   "event": "Generators on load (assumed). UPS batteries stop discharging."
+  },
+  {
+   "t_s": 240.0,
+   "event": "Chillers back at capacity (assumed)."
+  },
+  {
+   "t_s": 300.0,
+   "event": "Rated limit of the UPS batteries (5 minutes)."
+  }
+ ],
+ "note": "Screening study. Inputs under 'assumptions' are not from the reference design. Battery runtime is on an energy basis from 5 minutes at 3,750 kW per train. Tank runtime uses the full 91 m3 over a 9.6 K loop temperature difference against the whole IT load."
+}

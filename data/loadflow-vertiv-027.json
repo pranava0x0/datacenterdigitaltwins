@@ -1,0 +1,376 @@
+{
+ "twin": "vertiv-027",
+ "basis": "Vertiv 360AI reference design #027: four power sources, 4 to make 3, each with a 1,800 A main switchboard and a 1,000 kVA IT UPS, and each carrying a quarter of the IT and facility load in normal running. Transformers, MV level and switchboard fault rating are not in the datasheet.",
+ "confirmed": "rack counts and power, four sources in 4 to make 3, 1,800 A switchboards, one 1,000 kVA IT UPS per source, 184 kW of CDU and air-unit load on the facility UPS",
+ "tool": "pandapower 3.5.6",
+ "assumptions": {
+  "ups_efficiency": 0.97,
+  "it_power_factor": 0.99,
+  "mech_peak_kw": 1100.0,
+  "mech_power_factor": 0.9,
+  "mv_kv": 13.2,
+  "grid_fault_mva": 250.0,
+  "grid_rx": 0.1,
+  "transformer_vk_percent": {
+   "1.5": 5.75
+  },
+  "transformer_vkr_percent": 1.0,
+  "generator_on_load_s": 60.0,
+  "chiller_restart_s": 180.0,
+  "notes": "Transformer 1.5 MVA from 1,800 A at 480 V. UPS kW taken equal to kVA (unity output power factor). Battery runtime 5 minutes and switchboard rating 65 kA are typical values, not from the datasheet. Mechanical peak = 184 kW CDUs and air units (datasheet) + two FF3135 chillers running at about 440 kW each + 40 kW pumps (estimates). No thermal storage is described, so ride-through gives no tank figures."
+ },
+ "cases": [
+  {
+   "case": "Normal",
+   "out": null,
+   "rack_kw": 142.0,
+   "trains": [
+    {
+     "train": "SRC-A",
+     "rating_mva": 1.5,
+     "load_kw": 922,
+     "loading_pct": 64.5,
+     "lv_voltage_pu": 0.9845,
+     "loss_kw": 7.8
+    },
+    {
+     "train": "SRC-B",
+     "rating_mva": 1.5,
+     "load_kw": 922,
+     "loading_pct": 64.5,
+     "lv_voltage_pu": 0.9845,
+     "loss_kw": 7.8
+    },
+    {
+     "train": "SRC-C",
+     "rating_mva": 1.5,
+     "load_kw": 922,
+     "loading_pct": 64.5,
+     "lv_voltage_pu": 0.9845,
+     "loss_kw": 7.8
+    },
+    {
+     "train": "SRC-D",
+     "rating_mva": 1.5,
+     "load_kw": 922,
+     "loading_pct": 64.5,
+     "lv_voltage_pu": 0.9845,
+     "loss_kw": 7.8
+    }
+   ],
+   "grid_mw": 3.721,
+   "loss_kw": 31.4,
+   "ups_kw_per_train": 1000.0,
+   "ups_output_kw_per_train": 628,
+   "ups_loading_pct": 62.8,
+   "ride": 0
+  },
+  {
+   "case": "SRC-A out",
+   "out": "SRC-A",
+   "rack_kw": 142.0,
+   "trains": [
+    {
+     "train": "SRC-B",
+     "rating_mva": 1.5,
+     "load_kw": 1230,
+     "loading_pct": 86.4,
+     "lv_voltage_pu": 0.9789,
+     "loss_kw": 12.8
+    },
+    {
+     "train": "SRC-C",
+     "rating_mva": 1.5,
+     "load_kw": 1230,
+     "loading_pct": 86.4,
+     "lv_voltage_pu": 0.9789,
+     "loss_kw": 12.8
+    },
+    {
+     "train": "SRC-D",
+     "rating_mva": 1.5,
+     "load_kw": 1230,
+     "loading_pct": 86.4,
+     "lv_voltage_pu": 0.9789,
+     "loss_kw": 12.8
+    }
+   ],
+   "grid_mw": 3.728,
+   "loss_kw": 38.4,
+   "ups_kw_per_train": 1000.0,
+   "ups_output_kw_per_train": 837,
+   "ups_loading_pct": 83.7,
+   "ride": 1
+  },
+  {
+   "case": "SRC-B out",
+   "out": "SRC-B",
+   "rack_kw": 142.0,
+   "trains": [
+    {
+     "train": "SRC-A",
+     "rating_mva": 1.5,
+     "load_kw": 1230,
+     "loading_pct": 86.4,
+     "lv_voltage_pu": 0.9789,
+     "loss_kw": 12.8
+    },
+    {
+     "train": "SRC-C",
+     "rating_mva": 1.5,
+     "load_kw": 1230,
+     "loading_pct": 86.4,
+     "lv_voltage_pu": 0.9789,
+     "loss_kw": 12.8
+    },
+    {
+     "train": "SRC-D",
+     "rating_mva": 1.5,
+     "load_kw": 1230,
+     "loading_pct": 86.4,
+     "lv_voltage_pu": 0.9789,
+     "loss_kw": 12.8
+    }
+   ],
+   "grid_mw": 3.728,
+   "loss_kw": 38.4,
+   "ups_kw_per_train": 1000.0,
+   "ups_output_kw_per_train": 837,
+   "ups_loading_pct": 83.7,
+   "ride": 1
+  },
+  {
+   "case": "SRC-C out",
+   "out": "SRC-C",
+   "rack_kw": 142.0,
+   "trains": [
+    {
+     "train": "SRC-A",
+     "rating_mva": 1.5,
+     "load_kw": 1230,
+     "loading_pct": 86.4,
+     "lv_voltage_pu": 0.9789,
+     "loss_kw": 12.8
+    },
+    {
+     "train": "SRC-B",
+     "rating_mva": 1.5,
+     "load_kw": 1230,
+     "loading_pct": 86.4,
+     "lv_voltage_pu": 0.9789,
+     "loss_kw": 12.8
+    },
+    {
+     "train": "SRC-D",
+     "rating_mva": 1.5,
+     "load_kw": 1230,
+     "loading_pct": 86.4,
+     "lv_voltage_pu": 0.9789,
+     "loss_kw": 12.8
+    }
+   ],
+   "grid_mw": 3.728,
+   "loss_kw": 38.4,
+   "ups_kw_per_train": 1000.0,
+   "ups_output_kw_per_train": 837,
+   "ups_loading_pct": 83.7,
+   "ride": 1
+  },
+  {
+   "case": "SRC-D out",
+   "out": "SRC-D",
+   "rack_kw": 142.0,
+   "trains": [
+    {
+     "train": "SRC-A",
+     "rating_mva": 1.5,
+     "load_kw": 1230,
+     "loading_pct": 86.4,
+     "lv_voltage_pu": 0.9789,
+     "loss_kw": 12.8
+    },
+    {
+     "train": "SRC-B",
+     "rating_mva": 1.5,
+     "load_kw": 1230,
+     "loading_pct": 86.4,
+     "lv_voltage_pu": 0.9789,
+     "loss_kw": 12.8
+    },
+    {
+     "train": "SRC-C",
+     "rating_mva": 1.5,
+     "load_kw": 1230,
+     "loading_pct": 86.4,
+     "lv_voltage_pu": 0.9789,
+     "loss_kw": 12.8
+    }
+   ],
+   "grid_mw": 3.728,
+   "loss_kw": 38.4,
+   "ups_kw_per_train": 1000.0,
+   "ups_output_kw_per_train": 837,
+   "ups_loading_pct": 83.7,
+   "ride": 1
+  },
+  {
+   "case": "Rack power peak (155 kW)",
+   "out": null,
+   "rack_kw": 155.0,
+   "trains": [
+    {
+     "train": "SRC-A",
+     "rating_mva": 1.5,
+     "load_kw": 976,
+     "loading_pct": 68.2,
+     "lv_voltage_pu": 0.9837,
+     "loss_kw": 8.6
+    },
+    {
+     "train": "SRC-B",
+     "rating_mva": 1.5,
+     "load_kw": 976,
+     "loading_pct": 68.2,
+     "lv_voltage_pu": 0.9837,
+     "loss_kw": 8.6
+    },
+    {
+     "train": "SRC-C",
+     "rating_mva": 1.5,
+     "load_kw": 976,
+     "loading_pct": 68.2,
+     "lv_voltage_pu": 0.9837,
+     "loss_kw": 8.6
+    },
+    {
+     "train": "SRC-D",
+     "rating_mva": 1.5,
+     "load_kw": 976,
+     "loading_pct": 68.2,
+     "lv_voltage_pu": 0.9837,
+     "loss_kw": 8.6
+    }
+   ],
+   "grid_mw": 3.938,
+   "loss_kw": 34.3,
+   "ups_kw_per_train": 1000.0,
+   "ups_output_kw_per_train": 680,
+   "ups_loading_pct": 68.0,
+   "ride": null
+  },
+  {
+   "case": "Rack power peak, SRC-A out",
+   "out": "SRC-A",
+   "rack_kw": 155.0,
+   "trains": [
+    {
+     "train": "SRC-B",
+     "rating_mva": 1.5,
+     "load_kw": 1301,
+     "loading_pct": 91.4,
+     "lv_voltage_pu": 0.9779,
+     "loss_kw": 14.1
+    },
+    {
+     "train": "SRC-C",
+     "rating_mva": 1.5,
+     "load_kw": 1301,
+     "loading_pct": 91.4,
+     "lv_voltage_pu": 0.9779,
+     "loss_kw": 14.1
+    },
+    {
+     "train": "SRC-D",
+     "rating_mva": 1.5,
+     "load_kw": 1301,
+     "loading_pct": 91.4,
+     "lv_voltage_pu": 0.9779,
+     "loss_kw": 14.1
+    }
+   ],
+   "grid_mw": 3.946,
+   "loss_kw": 42.4,
+   "ups_kw_per_train": 1000.0,
+   "ups_output_kw_per_train": 907,
+   "ups_loading_pct": 90.7,
+   "ride": 2
+  }
+ ],
+ "fault": [
+  {
+   "it_transformer_vk_percent": 5.75,
+   "it_bus_ka": 30.7,
+   "mech_bus_ka": null,
+   "rating_ka": 65.0,
+   "it_within_rating": true
+  },
+  {
+   "it_transformer_vk_percent": 5.0,
+   "it_bus_ka": 34.6,
+   "mech_bus_ka": null,
+   "rating_ka": 65.0,
+   "it_within_rating": true
+  }
+ ],
+ "ride_through": [
+  {
+   "case": "Normal",
+   "ups_output_kw_per_train": 628,
+   "battery_kwh_per_train": 83,
+   "battery_runtime_min": 8.0,
+   "battery_used_pct": 12.6,
+   "tank_kwh_thermal": null,
+   "tank_runtime_min": null,
+   "time_without_chillers_min": 4.0,
+   "tank_margin_min": null
+  },
+  {
+   "case": "One IT train out",
+   "ups_output_kw_per_train": 837,
+   "battery_kwh_per_train": 83,
+   "battery_runtime_min": 6.0,
+   "battery_used_pct": 16.7,
+   "tank_kwh_thermal": null,
+   "tank_runtime_min": null,
+   "time_without_chillers_min": 4.0,
+   "tank_margin_min": null
+  },
+  {
+   "case": "One IT train out at rack power peak",
+   "ups_output_kw_per_train": 907,
+   "battery_kwh_per_train": 83,
+   "battery_runtime_min": 5.5,
+   "battery_used_pct": 18.1,
+   "tank_kwh_thermal": null,
+   "tank_runtime_min": null,
+   "time_without_chillers_min": 4.0,
+   "tank_margin_min": null
+  }
+ ],
+ "groups": {
+  "SRC-A": "Power source A",
+  "SRC-B": "Power source B",
+  "SRC-C": "Power source C",
+  "SRC-D": "Power source D"
+ },
+ "assumptions_text": "13.2 kV supply, 250 MVA grid fault level, transformer impedance 5.75% (1.5 MVA), 1.1 MW mechanical peak, 97% UPS efficiency, generators on load in 60 s, chillers back 180 s later. Transformer 1.5 MVA from 1,800 A at 480 V. UPS kW taken equal to kVA (unity output power factor). Battery runtime 5 minutes and switchboard rating 65 kA are typical values, not from the datasheet. Mechanical peak = 184 kW CDUs and air units (datasheet) + two FF3135 chillers running at about 440 kW each + 40 kW pumps (estimates). No thermal storage is described, so ride-through gives no tank figures.",
+ "timeline": [
+  {
+   "t_s": 0,
+   "event": "Utility lost. UPS batteries carry the IT load. Chillers stop."
+  },
+  {
+   "t_s": 60.0,
+   "event": "Generators on load (assumed). UPS batteries stop discharging."
+  },
+  {
+   "t_s": 240.0,
+   "event": "Chillers back at capacity (assumed)."
+  },
+  {
+   "t_s": 300.0,
+   "event": "Rated limit of the UPS batteries (5 minutes)."
+  }
+ ],
+ "note": "Screening study. Inputs under 'assumptions' are not from the reference design. Battery runtime is on an energy basis from 5 minutes at 1,000 kW per train. No thermal storage is described for this design."
+}

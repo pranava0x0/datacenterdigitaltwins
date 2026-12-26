@@ -1,0 +1,116 @@
+{
+ "design": "NVIDIA Vera Rubin NVL72 modular AI hall, 10,414 to 11,408 kW IT (Schneider Electric RapidScale Reference Design 115)",
+ "racks": 56,
+ "it_mw": 11.408,
+ "rack_note": "No public Vera Rubin NVL72 rack price was found, so rack and network lines borrow the GB300 NVL72 prices from the Schneider RD110 reference design (twin #1), per rack and scaled by rack count. A placeholder of the right order, not a Vera Rubin quote. Facility benchmarks are per MW of conventional build; RapidScale prefabrication may shift cost between factory and site, which no public source quantifies.",
+ "network_scale": 1.1667,
+ "network_note": "Network counts scaled from twin #1 by AI rack count (56 of 48); a proxy",
+ "facility": {
+  "cdu-inrow-1350kw": {
+   "qty": "cdu",
+   "name": "RapidScale skidded Motivair MCDU (6, N+1)",
+   "note": "count from the twin, confirmed by the datasheet text and diagram; catalogue price is for a 1.35 MW class unit"
+  },
+  "crah-fan-wall": {
+   "qty": "fanwall",
+   "name": "Uniflair FWCV chilled-water fan wall (4, N+1)",
+   "note": "count from the twin, confirmed by the datasheet"
+  },
+  "ups-1000kva": {
+   "qty": "ups",
+   "name": "Galaxy VXL UPS, 1,250 kW (3 per IT powertrain module)",
+   "price_qty": [
+    11.408,
+    "MW of IT load at Max-Q"
+   ],
+   "note": "count from the twin, confirmed by the datasheet"
+  },
+  "facility-ups-240kva": {
+   "qty": "mups",
+   "name": "Galaxy VXL cooling UPS, 750 kW, 2N (two units)",
+   "price_qty": [
+    1500,
+    "kW of facility UPS (2 x 750 kW, 2N per the datasheet)"
+   ],
+   "note": "capacity and 2N redundancy confirmed by the datasheet (Dallas case)"
+  },
+  "lv-switchgear": {
+   "qty": "ptmod",
+   "name": "RapidScale IT powertrain modules: 5,000 A QED-2 main and distribution switchboards (4); priced inside the electrical benchmark",
+   "note": "count from the twin, confirmed by the datasheet"
+  },
+  "chiller-air-cooled-3mw": {
+   "qty": "chiller",
+   "name": "Uniflair XCAF free-cooling chiller (2, one needed)",
+   "price_qty": [
+    3200,
+    "kW of installed chiller capacity (2 x 1.6 MW, estimate)"
+   ],
+   "confidence": "estimate"
+  },
+  "dry-adiabatic-coolers": {
+   "qty": "drycooler",
+   "kind": "part",
+   "name": "Guntner GFD V-shape fluid cooler with adiabatic assist (11 x 1.1 MW is an estimate)",
+   "confidence": "estimate"
+  },
+  "diesel-gensets-2p5mw": {
+   "qty": [
+    "gen",
+    "mgen"
+   ],
+   "name": "Diesel generators: 4 x 3.75 MW IT, 2 x 2.5 MW mechanical (ratings estimated)",
+   "price_qty": [
+    20000,
+    "kW of standby generation (estimate)"
+   ],
+   "note": "redundancy confirmed (distributed redundant IT, 2N mechanical); ratings and counts estimated",
+   "confidence": "estimate"
+  },
+  "padmount-transformers": {
+   "qty": [
+    "xfmr",
+    "mxfmr"
+   ],
+   "name": "MV/LV transformers: 4 x 3.75 MVA IT, 2 x 2.5 MVA mechanical (not in the datasheet)",
+   "price_qty": [
+    20.0,
+    "MVA (estimate)"
+   ],
+   "note": "not in the datasheet; sized to the powertrains",
+   "confidence": "estimate"
+  },
+  "thermal-storage-water-tank": {
+   "qty": "tank",
+   "name": "Thermal storage, 5 minutes (about 79 + 12 m3, volumes estimated)",
+   "note": "ride-through confirmed; volumes estimated"
+  },
+  "busway-tapoff": {
+   "kind": "option",
+   "note": "this design feeds racks by cable from RPPs, not busway"
+  },
+  "pdu-rpp-500kva": {
+   "qty": "pdu",
+   "kind": "part",
+   "name": "Galaxy PDU 500 kVA for the network pod (2)",
+   "note": "count confirmed by the datasheet"
+  },
+  "building-shell-core": {
+   "price_qty": [
+    33518,
+    "sq ft, deployment unit total (confirmed): 15,756 white space + 17,762 utilities"
+   ]
+  },
+  "fire-suppression": {
+   "price_qty": [
+    15756,
+    "sq ft white space (confirmed)"
+   ]
+  },
+  "land-acquisition": {
+   "kind": "option",
+   "note": "no site in the datasheet"
+  }
+ },
+ "rack_proxy_label": "Vera Rubin NVL72 racks (56), priced as GB300 NVL72 (proxy)"
+}

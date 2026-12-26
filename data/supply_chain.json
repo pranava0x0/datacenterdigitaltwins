@@ -1,0 +1,5841 @@
+{
+ "nodes": [
+  {
+   "id": "copper-ore",
+   "tier": 0,
+   "name": "Copper ore / concentrate",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Codelco",
+     "hq": "Chile",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Freeport-McMoRan",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "FCX"
+    },
+    {
+     "name": "BHP",
+     "hq": "Australia",
+     "share_pct": null,
+     "ticker": "BHP"
+    },
+    {
+     "name": "Glencore",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": "GLEN"
+    }
+   ],
+   "countries": [
+    {
+     "country": "Chile",
+     "share_pct": 23,
+     "stage": "mining"
+    },
+    {
+     "country": "DR Congo",
+     "share_pct": 14,
+     "stage": "mining"
+    },
+    {
+     "country": "Peru",
+     "share_pct": 11,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/copper-facts"
+   ]
+  },
+  {
+   "id": "bauxite",
+   "tier": 0,
+   "name": "Bauxite",
+   "domain": "structure",
+   "companies": [
+    {
+     "name": "Alcoa",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "AA"
+    },
+    {
+     "name": "Rio Tinto",
+     "hq": "UK/Australia",
+     "share_pct": null,
+     "ticker": "RIO"
+    },
+    {
+     "name": "Chalco",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "2600.HK"
+    }
+   ],
+   "countries": [
+    {
+     "country": "Guinea",
+     "share_pct": 28.9,
+     "stage": "mining"
+    },
+    {
+     "country": "Australia",
+     "share_pct": 22.2,
+     "stage": "mining"
+    },
+    {
+     "country": "China",
+     "share_pct": 20.6,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/aluminum-facts"
+   ]
+  },
+  {
+   "id": "quartz-hp",
+   "tier": 0,
+   "name": "High-purity quartz (Spruce Pine, NC)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Sibelco",
+     "hq": "Belgium",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "The Quartz Corp",
+     "hq": "Norway/US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "United States",
+     "share_pct": 80,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "Spruce Pine, NC supplies roughly 70-90% of high-purity quartz for semiconductor crucibles from two operators (Sibelco, The Quartz Corp); Hurricane Helene halted it in Sep 2024.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://ceramics.org/ceramic-tech-today/strategic-silica-sourcing"
+   ]
+  },
+  {
+   "id": "gallium",
+   "tier": 0,
+   "name": "Gallium (alumina/zinc by-product)",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "Chinalco",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "2600.HK"
+    },
+    {
+     "name": "Zhuzhou Smelter",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 99,
+     "stage": "refining"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "China produced 99% of primary gallium in 2024 (USGS). Export licensing since Aug 2023; the Dec 2024 US-specific ban is suspended only until 27 Nov 2026.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china",
+    "https://compoundsemiconductor.net/article/122926/China_suspends_US_export_ban_on_Ga_and_Ge_and_Sb"
+   ]
+  },
+  {
+   "id": "germanium",
+   "tier": 0,
+   "name": "Germanium (zinc/coal by-product)",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "Teck",
+     "hq": "Canada",
+     "share_pct": null,
+     "ticker": "TECK"
+    },
+    {
+     "name": "Umicore",
+     "hq": "Belgium",
+     "share_pct": null,
+     "ticker": "UMI"
+    },
+    {
+     "name": "Yunnan Chihong",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 60,
+     "stage": "refining"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "China held nearly 60% of refined germanium in 2023 (Project Blue via Mining.com); other estimates run 68-83%. Export licensing since Aug 2023; US ban suspended until 27 Nov 2026.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://compoundsemiconductor.net/article/122926/China_suspends_US_export_ban_on_Ga_and_Ge_and_Sb"
+   ]
+  },
+  {
+   "id": "indium",
+   "tier": 0,
+   "name": "Indium (zinc by-product)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Korea Zinc",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "010130.KS"
+    },
+    {
+     "name": "Nyrstar",
+     "hq": "Belgium",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Indium Corporation",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 70,
+     "stage": "refining"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "China refined 70% of indium in 2024 (USGS); indium was among the metals China placed under export control in Feb 2025 (not re-checked here). Needed for InP lasers and indium TIM.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china"
+   ]
+  },
+  {
+   "id": "tantalum",
+   "tier": 0,
+   "name": "Tantalum ore (coltan)",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Global Advanced Metals",
+     "hq": "Australia/US",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Ningxia Orient",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "000962.SZ"
+    }
+   ],
+   "countries": [
+    {
+     "country": "DR Congo",
+     "share_pct": 51,
+     "stage": "mining"
+    },
+    {
+     "country": "Nigeria",
+     "share_pct": 16,
+     "stage": "mining"
+    },
+    {
+     "country": "Rwanda",
+     "share_pct": 15,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/congo-kinshasa",
+    "https://www.usgs.gov/centers/national-minerals-information-center/nigeria",
+    "https://www.usgs.gov/centers/national-minerals-information-center/rwanda"
+   ]
+  },
+  {
+   "id": "cobalt",
+   "tier": 0,
+   "name": "Cobalt",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "CMOC",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "603993.SS"
+    },
+    {
+     "name": "Glencore",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": "GLEN"
+    },
+    {
+     "name": "ERG",
+     "hq": "Luxembourg",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "DR Congo",
+     "share_pct": 70,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "DR Congo mines more than 70% of cobalt (USGS via Fastmarkets; ~73% in 2025 per secondary summaries). Export ban Feb-Oct 2025, then quotas to end-2027: 87,000 t contained cobalt for 2026 plus a 9,600 t discretionary strategic quota.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.fastmarkets.com/insights/drc-may-reduce-cobalt-quota-if-market-needs-rebalancing-arecoms-says-exclusive/"
+   ]
+  },
+  {
+   "id": "tungsten",
+   "tier": 0,
+   "name": "Tungsten",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "China Minmetals",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Xiamen Tungsten",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "600549.SS"
+    },
+    {
+     "name": "Almonty",
+     "hq": "Canada",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 82,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "China mined ~82% of tungsten in 2024 (USGS est.); export controls since Feb 2025 (not re-checked here).",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china"
+   ]
+  },
+  {
+   "id": "gold",
+   "tier": 0,
+   "name": "Gold",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Newmont",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "NEM"
+    },
+    {
+     "name": "Barrick",
+     "hq": "Canada",
+     "share_pct": null,
+     "ticker": "GOLD"
+    },
+    {
+     "name": "Zijin Mining",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "2899.HK"
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 11.5,
+     "stage": "mining"
+    },
+    {
+     "country": "Russia",
+     "share_pct": 9.4,
+     "stage": "mining"
+    },
+    {
+     "country": "Australia",
+     "share_pct": 8.8,
+     "stage": "mining"
+    },
+    {
+     "country": "Canada",
+     "share_pct": 6.1,
+     "stage": "mining"
+    },
+    {
+     "country": "United States",
+     "share_pct": 4.8,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/gold-facts",
+    "https://www.gold.org/goldhub/data/gold-production-by-country"
+   ]
+  },
+  {
+   "id": "silver",
+   "tier": 0,
+   "name": "Silver",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Fresnillo",
+     "hq": "Mexico",
+     "share_pct": null,
+     "ticker": "FRES.L"
+    },
+    {
+     "name": "Pan American Silver",
+     "hq": "Canada",
+     "share_pct": null,
+     "ticker": "PAAS"
+    }
+   ],
+   "countries": [
+    {
+     "country": "Mexico",
+     "share_pct": 22.8,
+     "stage": "mining"
+    },
+    {
+     "country": "Peru",
+     "share_pct": 14,
+     "stage": "mining"
+    },
+    {
+     "country": "China",
+     "share_pct": 14,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/mexico",
+    "https://www.usgs.gov/centers/national-minerals-information-center/peru",
+    "https://www.usgs.gov/centers/national-minerals-information-center/china"
+   ]
+  },
+  {
+   "id": "tin",
+   "tier": 0,
+   "name": "Tin",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "PT Timah",
+     "hq": "Indonesia",
+     "share_pct": null,
+     "ticker": "TINS.JK"
+    },
+    {
+     "name": "Yunnan Tin",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "000960.SZ"
+    },
+    {
+     "name": "Minsur",
+     "hq": "Peru",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 24,
+     "stage": "mining"
+    },
+    {
+     "country": "Indonesia",
+     "share_pct": 19,
+     "stage": "mining"
+    },
+    {
+     "country": "Peru",
+     "share_pct": 11,
+     "stage": "mining"
+    },
+    {
+     "country": "Myanmar",
+     "share_pct": 6.8,
+     "stage": "mining"
+    },
+    {
+     "country": "China",
+     "share_pct": 52.3,
+     "stage": "refining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china",
+    "https://www.usgs.gov/centers/national-minerals-information-center/indonesia",
+    "https://www.usgs.gov/centers/national-minerals-information-center/peru",
+    "https://www.usgs.gov/centers/national-minerals-information-center/burma",
+    "https://www.internationaltin.org/global-tin-production-falls-in-2024-on-supply-disruptions/"
+   ]
+  },
+  {
+   "id": "rare-earth-ore",
+   "tier": 0,
+   "name": "Rare-earth ore (Nd, Pr, Dy, Tb)",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "China Northern Rare Earth",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "600111.SS"
+    },
+    {
+     "name": "Lynas",
+     "hq": "Australia",
+     "share_pct": null,
+     "ticker": "LYC.AX"
+    },
+    {
+     "name": "MP Materials",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "MP"
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 71,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china"
+   ]
+  },
+  {
+   "id": "lithium",
+   "tier": 0,
+   "name": "Lithium",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Albemarle",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "ALB"
+    },
+    {
+     "name": "SQM",
+     "hq": "Chile",
+     "share_pct": null,
+     "ticker": "SQM"
+    },
+    {
+     "name": "Pilbara Minerals",
+     "hq": "Australia",
+     "share_pct": null,
+     "ticker": "PLS.AX"
+    },
+    {
+     "name": "Ganfeng",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "002460.SZ"
+    }
+   ],
+   "countries": [
+    {
+     "country": "Australia",
+     "share_pct": 37.1,
+     "stage": "mining"
+    },
+    {
+     "country": "Chile",
+     "share_pct": 20.7,
+     "stage": "mining"
+    },
+    {
+     "country": "China",
+     "share_pct": 17.3,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/lithium-facts"
+   ]
+  },
+  {
+   "id": "graphite",
+   "tier": 0,
+   "name": "Natural graphite",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Syrah Resources",
+     "hq": "Australia",
+     "share_pct": null,
+     "ticker": "SYR.AX"
+    },
+    {
+     "name": "Nouveau Monde",
+     "hq": "Canada",
+     "share_pct": null,
+     "ticker": "NMG"
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 82,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "China mined 82% of natural graphite in 2024 (USGS) and dominates anode processing; export licences since Dec 2023.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china"
+   ]
+  },
+  {
+   "id": "nickel",
+   "tier": 0,
+   "name": "Nickel",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Tsingshan",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Vale",
+     "hq": "Brazil",
+     "share_pct": null,
+     "ticker": "VALE"
+    },
+    {
+     "name": "Norilsk Nickel",
+     "hq": "Russia",
+     "share_pct": null,
+     "ticker": "GMKN.ME"
+    }
+   ],
+   "countries": [
+    {
+     "country": "Indonesia",
+     "share_pct": 61.3,
+     "stage": "mining"
+    },
+    {
+     "country": "Philippines",
+     "share_pct": 9.2,
+     "stage": "mining"
+    },
+    {
+     "country": "Russia",
+     "share_pct": 5.8,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/nickel-facts",
+    "https://www.usgs.gov/centers/national-minerals-information-center/indonesia"
+   ]
+  },
+  {
+   "id": "iron-ore",
+   "tier": 0,
+   "name": "Iron ore (and coking coal)",
+   "domain": "structure",
+   "companies": [
+    {
+     "name": "Vale",
+     "hq": "Brazil",
+     "share_pct": null,
+     "ticker": "VALE"
+    },
+    {
+     "name": "Rio Tinto",
+     "hq": "UK/Australia",
+     "share_pct": null,
+     "ticker": "RIO"
+    },
+    {
+     "name": "BHP",
+     "hq": "Australia",
+     "share_pct": null,
+     "ticker": "BHP"
+    },
+    {
+     "name": "Fortescue",
+     "hq": "Australia",
+     "share_pct": null,
+     "ticker": "FMG.AX"
+    }
+   ],
+   "countries": [
+    {
+     "country": "Australia",
+     "share_pct": 37.2,
+     "stage": "mining"
+    },
+    {
+     "country": "Brazil",
+     "share_pct": 17.6,
+     "stage": "mining"
+    },
+    {
+     "country": "China",
+     "share_pct": 10.8,
+     "stage": "mining"
+    },
+    {
+     "country": "India",
+     "share_pct": 10.8,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/iron-ore-facts"
+   ]
+  },
+  {
+   "id": "fluorspar",
+   "tier": 0,
+   "name": "Fluorspar (CaF2)",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Mongolrostsvetmet",
+     "hq": "Mongolia",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Orbia Fluor",
+     "hq": "Mexico",
+     "share_pct": null,
+     "ticker": "ORBIA.MX"
+    },
+    {
+     "name": "Minersa",
+     "hq": "Spain",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 58,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china"
+   ]
+  },
+  {
+   "id": "helium",
+   "tier": 0,
+   "name": "Helium",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Linde",
+     "hq": "Ireland/UK",
+     "share_pct": null,
+     "ticker": "LIN"
+    },
+    {
+     "name": "Air Products",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "APD"
+    },
+    {
+     "name": "QatarEnergy",
+     "hq": "Qatar",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "United States",
+     "share_pct": 43,
+     "stage": "mining"
+    },
+    {
+     "country": "Qatar",
+     "share_pct": 33,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-helium.pdf"
+   ]
+  },
+  {
+   "id": "natural-gas",
+   "tier": 0,
+   "name": "Natural gas",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "ExxonMobil",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "XOM"
+    },
+    {
+     "name": "Gazprom",
+     "hq": "Russia",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "QatarEnergy",
+     "hq": "Qatar",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "United States",
+     "share_pct": 25.6,
+     "stage": "production"
+    },
+    {
+     "country": "Russia",
+     "share_pct": 14.5,
+     "stage": "production"
+    },
+    {
+     "country": "Iran",
+     "share_pct": 6.3,
+     "stage": "production"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.rigzone.com/news/which_countries_produce_and_consume_the_most_natural_gas-02-jul-2026-184041-article/"
+   ]
+  },
+  {
+   "id": "limestone",
+   "tier": 0,
+   "name": "Limestone / aggregate / sand",
+   "domain": "structure",
+   "companies": [
+    {
+     "name": "Holcim",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": "HOLN.SW"
+    },
+    {
+     "name": "Heidelberg Materials",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": "HEI.DE"
+    },
+    {
+     "name": "Vulcan Materials",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "VMC"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "crude-oil",
+   "tier": 0,
+   "name": "Crude oil",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Saudi Aramco",
+     "hq": "Saudi Arabia",
+     "share_pct": null,
+     "ticker": "2222.SR"
+    },
+    {
+     "name": "ExxonMobil",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "XOM"
+    },
+    {
+     "name": "Rosneft",
+     "hq": "Russia",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "United States",
+     "share_pct": 22,
+     "stage": "production"
+    },
+    {
+     "country": "Saudi Arabia",
+     "share_pct": 11,
+     "stage": "production"
+    },
+    {
+     "country": "Russia",
+     "share_pct": 11,
+     "stage": "production"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.eia.gov/tools/faqs/faq.php?id=709&t=6"
+   ]
+  },
+  {
+   "id": "chromium-ore",
+   "tier": 0,
+   "name": "Chromite / chromium",
+   "domain": "structure",
+   "companies": [
+    {
+     "name": "Samancor",
+     "hq": "South Africa",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Eti Krom",
+     "hq": "Turkey",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "South Africa",
+     "share_pct": 46,
+     "stage": "mining"
+    },
+    {
+     "country": "Turkey",
+     "share_pct": 19,
+     "stage": "mining"
+    },
+    {
+     "country": "Kazakhstan",
+     "share_pct": 12,
+     "stage": "mining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/south-africa",
+    "https://www.usgs.gov/centers/national-minerals-information-center/turkey",
+    "https://www.usgs.gov/centers/national-minerals-information-center/kazakhstan"
+   ]
+  },
+  {
+   "id": "cu-cathode-rod",
+   "tier": 1,
+   "name": "Refined copper cathode, rod and OFC",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Codelco",
+     "hq": "Chile",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Jiangxi Copper",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "0358.HK"
+    },
+    {
+     "name": "Aurubis",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": "NDA.DE"
+    },
+    {
+     "name": "Southwire",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 45,
+     "stage": "refining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china"
+   ]
+  },
+  {
+   "id": "copper-foil",
+   "tier": 1,
+   "name": "Electrodeposited copper foil (HVLP, battery foil)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Mitsui Kinzoku",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5706.T"
+    },
+    {
+     "name": "Furukawa Electric",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5801.T"
+    },
+    {
+     "name": "Co-Tech",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": "8358.TWO"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "polysilicon",
+   "tier": 1,
+   "name": "Electronic-grade polysilicon",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Wacker Chemie",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": "WCH.DE"
+    },
+    {
+     "name": "Hemlock Semiconductor",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Tokuyama",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4043.T"
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 94,
+     "stage": "manufacturing"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china"
+   ]
+  },
+  {
+   "id": "quartz-crucible",
+   "tier": 1,
+   "name": "Fused-quartz crucibles and quartz parts",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Momentive Technologies",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Heraeus Covantics",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Shin-Etsu Quartz",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "wafer-300mm",
+   "tier": 1,
+   "name": "300 mm silicon wafers",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Shin-Etsu Chemical",
+     "hq": "Japan",
+     "share_pct": 28,
+     "ticker": "4063.T"
+    },
+    {
+     "name": "SUMCO",
+     "hq": "Japan",
+     "share_pct": 25,
+     "ticker": "3436.T"
+    },
+    {
+     "name": "GlobalWafers",
+     "hq": "Taiwan",
+     "share_pct": 15,
+     "ticker": "6488.TWO"
+    },
+    {
+     "name": "Siltronic",
+     "hq": "Germany",
+     "share_pct": 12,
+     "ticker": "WAF.DE"
+    },
+    {
+     "name": "SK Siltron",
+     "hq": "South Korea",
+     "share_pct": 11,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "photoresist",
+   "tier": 1,
+   "name": "Photoresists (EUV, ArF, KrF)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "JSR",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Tokyo Ohka Kogyo",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4186.T"
+    },
+    {
+     "name": "Shin-Etsu Chemical",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4063.T"
+    },
+    {
+     "name": "DuPont",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "DD"
+    }
+   ],
+   "countries": [
+    {
+     "country": "Japan",
+     "share_pct": 90,
+     "stage": "company share (EUV photoresist: TOK, JSR, Shin-Etsu, all Japan HQ)"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.digitaltoday.co.kr/en/view/34628/japans-materials-grip-strengthens-in-2-nanometre-era"
+   ]
+  },
+  {
+   "id": "euv-blank-pellicle",
+   "tier": 1,
+   "name": "EUV mask blanks and pellicles",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Hoya",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "7741.T"
+    },
+    {
+     "name": "AGC",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5201.T"
+    },
+    {
+     "name": "Mitsui Chemicals",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4183.T"
+    }
+   ],
+   "countries": [
+    {
+     "country": "Japan",
+     "share_pct": 90,
+     "stage": "company share (photoresist and blank masks combined, no separate blank or pellicle figure)"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.digitaltoday.co.kr/en/view/34628/japans-materials-grip-strengthens-in-2-nanometre-era"
+   ]
+  },
+  {
+   "id": "specialty-gases",
+   "tier": 1,
+   "name": "Electronic specialty and bulk gases",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Linde",
+     "hq": "Ireland/UK",
+     "share_pct": null,
+     "ticker": "LIN"
+    },
+    {
+     "name": "Air Liquide",
+     "hq": "France",
+     "share_pct": null,
+     "ticker": "AI.PA"
+    },
+    {
+     "name": "Air Products",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "APD"
+    },
+    {
+     "name": "Resonac",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4004.T"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "fluorine-process-gases",
+   "tier": 1,
+   "name": "Fluorine process gases (NF3, WF6, HF)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "SK Specialty",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Kanto Denka",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4047.T"
+    },
+    {
+     "name": "Resonac",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4004.T"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "abf-film",
+   "tier": 1,
+   "name": "ABF build-up film",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Ajinomoto Fine-Techno",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "Japan",
+     "share_pct": 95,
+     "stage": "company share (Ajinomoto, Japan HQ)"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "Ajinomoto is effectively the sole supplier of ABF film for large FC-BGA substrates.",
+   "lead_time": null,
+   "bom_ids": [
+    "abf-film"
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.ajinomoto.com/stories/the-ajinomoto-groups-unexpected-role-in-semiconductor-manufacturing-the-insulating-film-abf-born-from-aminoscience",
+    "https://www.ajinomoto.com/innovation/rd-organizations-and-facilities/bioscience_chemicals/technology"
+   ]
+  },
+  {
+   "id": "t-glass-cloth",
+   "tier": 1,
+   "name": "T-glass / low-CTE glass cloth",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Nittobo",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": true,
+   "chokepoint_note": "Nittobo has a near-monopoly on production-grade T-glass (TrendForce); search reports put its share at ~70-90%. Shortage expected through 2026, with tripled capacity not due until about 2027.",
+   "lead_time": null,
+   "bom_ids": [
+    "t-glass-cloth"
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.trendforce.com/news/2025/11/24/news-what-is-glass-fiber-fabric-and-why-is-t-glass-critical-for-ai-servers-a-deep-dive/"
+   ]
+  },
+  {
+   "id": "ccl-laminate",
+   "tier": 1,
+   "name": "Copper-clad laminate (M7/M8 class)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Elite Material (EMC)",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Doosan Electronics",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "TUC",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Panasonic",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "ccl-laminate"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "sputter-targets",
+   "tier": 1,
+   "name": "Sputtering targets and metal precursors (Ta, Co, W, Cu)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "JX Advanced Metals",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5016.T"
+    },
+    {
+     "name": "Honeywell",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "HON"
+    },
+    {
+     "name": "Tosoh",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4042.T"
+    }
+   ],
+   "countries": [
+    {
+     "country": "Japan",
+     "share_pct": 65,
+     "stage": "company share (JX Advanced Metals, Japan HQ, semiconductor sputtering targets)"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://wwwcdn.furuchi.co.jp/english/company/glance/"
+   ]
+  },
+  {
+   "id": "solder-bump-materials",
+   "tier": 1,
+   "name": "Solder and bump alloys (Sn, Ag, In) and plating",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Senju Metal",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "7241.T"
+    },
+    {
+     "name": "MacDermid Alpha",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Indium Corporation",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "compound-substrates",
+   "tier": 1,
+   "name": "InP, GaAs and Ge substrates",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "Sumitomo Electric",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5802.T"
+    },
+    {
+     "name": "AXT",
+     "hq": "US/China",
+     "share_pct": null,
+     "ticker": "AXTI"
+    },
+    {
+     "name": "JX Advanced Metals",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5016.T"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "sic-substrate",
+   "tier": 1,
+   "name": "SiC substrates and epi",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Wolfspeed",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "WOLF"
+    },
+    {
+     "name": "Coherent",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "COHR"
+    },
+    {
+     "name": "SICC",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "688234.SS"
+    },
+    {
+     "name": "Resonac",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4004.T"
+    }
+   ],
+   "countries": [
+    {
+     "country": "United States (Wolfspeed)",
+     "share_pct": 33.7,
+     "stage": "company share"
+    },
+    {
+     "country": "China (TanKeBlue)",
+     "share_pct": 17.3,
+     "stage": "company share"
+    },
+    {
+     "country": "China (SICC)",
+     "share_pct": 17.1,
+     "stage": "company share"
+    },
+    {
+     "country": "United States (Coherent)",
+     "share_pct": 13.9,
+     "stage": "company share"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://compoundsemiconductor.net/article/121723/SiC_substrate_revenue_down_9_in_2024"
+   ]
+  },
+  {
+   "id": "ndpr-oxide-metal",
+   "tier": 1,
+   "name": "Separated NdPr/Dy/Tb oxides and metal",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "China Northern Rare Earth",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "600111.SS"
+    },
+    {
+     "name": "Lynas",
+     "hq": "Australia",
+     "share_pct": null,
+     "ticker": "LYC.AX"
+    },
+    {
+     "name": "MP Materials",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "MP"
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 87,
+     "stage": "refining"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "China does 87% of rare-earth processing (USGS); IEA puts separation at ~91%. Heavy rare earths export-licensed since Apr 2025.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china",
+    "https://www.iea.org/reports/rare-earth-elements/executive-summary"
+   ]
+  },
+  {
+   "id": "ndfeb-magnets",
+   "tier": 1,
+   "name": "Sintered NdFeB magnets",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "JL Mag",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "300748.SZ"
+    },
+    {
+     "name": "Zhong Ke San Huan",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "000970.SZ"
+    },
+    {
+     "name": "Proterial",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Shin-Etsu Chemical",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4063.T"
+    },
+    {
+     "name": "VAC",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 94,
+     "stage": "manufacturing"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "China made ~94% of sintered permanent magnets in 2024 (IEA); heavy REE magnets export-controlled since Apr 2025.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.iea.org/reports/rare-earth-elements/executive-summary"
+   ]
+  },
+  {
+   "id": "battery-cathode",
+   "tier": 1,
+   "name": "Battery cathode materials (LFP/NMC)",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Hunan Yuneng",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "301358.SZ"
+    },
+    {
+     "name": "Umicore",
+     "hq": "Belgium",
+     "share_pct": null,
+     "ticker": "UMI"
+    },
+    {
+     "name": "LG Chem",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "051910.KS"
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 85,
+     "stage": "manufacturing"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.electrive.com/2025/06/03/iea-report-dimensions-and-trends-of-the-global-battery-market"
+   ]
+  },
+  {
+   "id": "battery-anode",
+   "tier": 1,
+   "name": "Battery anode graphite",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "BTR New Material",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Shanshan",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "600884.SS"
+    },
+    {
+     "name": "POSCO Future M",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "003670.KS"
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 90,
+     "stage": "manufacturing"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.electrive.com/2025/06/03/iea-report-dimensions-and-trends-of-the-global-battery-market"
+   ]
+  },
+  {
+   "id": "aluminium",
+   "tier": 1,
+   "name": "Primary aluminium, sheet and extrusions",
+   "domain": "structure",
+   "companies": [
+    {
+     "name": "Chalco",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "2600.HK"
+    },
+    {
+     "name": "Hongqiao",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "1378.HK"
+    },
+    {
+     "name": "Rusal",
+     "hq": "Russia",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Alcoa",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "AA"
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 60,
+     "stage": "refining"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china"
+   ]
+  },
+  {
+   "id": "stainless-steel",
+   "tier": 1,
+   "name": "Stainless steel (304L/316L)",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Tsingshan",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Outokumpu",
+     "hq": "Finland",
+     "share_pct": null,
+     "ticker": "OUT1V.HE"
+    },
+    {
+     "name": "Acerinox",
+     "hq": "Spain",
+     "share_pct": null,
+     "ticker": "ACX.MC"
+    },
+    {
+     "name": "POSCO",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "005490.KS"
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 63.0,
+     "stage": "production"
+    },
+    {
+     "country": "Europe",
+     "share_pct": 9.7,
+     "stage": "production"
+    },
+    {
+     "country": "United States",
+     "share_pct": 3.1,
+     "stage": "production"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://worldstainless.org/media/press-releases/stainless-steel-melt-shop-production-increases-by-7-in-2024/"
+   ]
+  },
+  {
+   "id": "structural-steel",
+   "tier": 1,
+   "name": "Structural steel, rebar and plate",
+   "domain": "structure",
+   "companies": [
+    {
+     "name": "Nucor",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "NUE"
+    },
+    {
+     "name": "Steel Dynamics",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "STLD"
+    },
+    {
+     "name": "ArcelorMittal",
+     "hq": "Luxembourg",
+     "share_pct": null,
+     "ticker": "MT"
+    },
+    {
+     "name": "Baowu",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 54,
+     "stage": "manufacturing"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china"
+   ]
+  },
+  {
+   "id": "goes-steel",
+   "tier": 1,
+   "name": "Grain-oriented electrical steel (GOES)",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Cleveland-Cliffs",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "CLF"
+    },
+    {
+     "name": "Nippon Steel",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5401.T"
+    },
+    {
+     "name": "POSCO",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "005490.KS"
+    },
+    {
+     "name": "Baowu",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 56,
+     "stage": "manufacturing"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.fastmarkets.com/insights/electrical-steel-now-chinas-star-product-amid-global-decarbonization-drive/",
+    "https://powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/"
+   ]
+  },
+  {
+   "id": "cement-concrete",
+   "tier": 1,
+   "name": "Cement and ready-mix concrete",
+   "domain": "structure",
+   "companies": [
+    {
+     "name": "Heidelberg Materials",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": "HEI.DE"
+    },
+    {
+     "name": "Holcim",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": "HOLN.SW"
+    },
+    {
+     "name": "Cemex",
+     "hq": "Mexico",
+     "share_pct": null,
+     "ticker": "CX"
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 46,
+     "stage": "production"
+    },
+    {
+     "country": "India",
+     "share_pct": 11,
+     "stage": "production"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.usgs.gov/centers/national-minerals-information-center/china",
+    "https://www.usgs.gov/centers/national-minerals-information-center/india"
+   ]
+  },
+  {
+   "id": "transformer-fluid",
+   "tier": 1,
+   "name": "Transformer insulating oil / ester fluid",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Nynas",
+     "hq": "Sweden",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Hyrax",
+     "hq": "Finland",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Cargill",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "propylene-glycol",
+   "tier": 1,
+   "name": "Propylene glycol and coolant inhibitors",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Dow",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "DOW"
+    },
+    {
+     "name": "LyondellBasell",
+     "hq": "Netherlands",
+     "share_pct": null,
+     "ticker": "LYB"
+    },
+    {
+     "name": "Ineos",
+     "hq": "UK",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "refrigerants",
+   "tier": 1,
+   "name": "Refrigerants (HFC/HFO)",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Chemours",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "CC"
+    },
+    {
+     "name": "Solstice Advanced Materials",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "SOLS"
+    },
+    {
+     "name": "Arkema",
+     "hq": "France",
+     "share_pct": null,
+     "ticker": "AKE.PA"
+    },
+    {
+     "name": "Orbia",
+     "hq": "Mexico",
+     "share_pct": null,
+     "ticker": "ORBIA.MX"
+    },
+    {
+     "name": "Daikin",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "6367.T"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": "Chemours' FY2025 10-K competitor list (Solstice Advanced Materials, Arkema, Orbia, Daikin and Chinese F-gas producers) comes from a search summary; the filing exceeds the 10 MB fetch limit and could not be read by the researcher or in review. Solstice replaces the old Honeywell row. No shares.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.sec.gov/Archives/edgar/data/1627223/000119312526065201/cc-20251231.htm"
+   ]
+  },
+  {
+   "id": "sf6-alternatives",
+   "tier": 1,
+   "name": "SF6 and SF6-free insulating gases",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Kanto Denka",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4047.T"
+    },
+    {
+     "name": "Solvay",
+     "hq": "Belgium",
+     "share_pct": null,
+     "ticker": "SOLB.BR"
+    },
+    {
+     "name": "Chemours",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "CC"
+    },
+    {
+     "name": "Honeywell",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "HON"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": "EU F-gas rules are phasing SF6 out of switchgear, shifting demand to alternatives.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "optical-fibre-glass",
+   "tier": 1,
+   "name": "Optical preform and fibre glass",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "Corning",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "GLW"
+    },
+    {
+     "name": "YOFC",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "6869.HK"
+    },
+    {
+     "name": "Prysmian",
+     "hq": "Italy",
+     "share_pct": null,
+     "ticker": "PRY.MI"
+    },
+    {
+     "name": "Sumitomo Electric",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5802.T"
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 56.3,
+     "stage": "production (optical fibre shipment volume)"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://eu.36kr.com/en/p/3818705706599558"
+   ]
+  },
+  {
+   "id": "emc-underfill",
+   "tier": 1,
+   "name": "Epoxy molding compound, underfill and silica filler",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Sumitomo Bakelite",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4203.T"
+    },
+    {
+     "name": "Resonac",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4004.T"
+    },
+    {
+     "name": "Namics",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4971.T"
+    }
+   ],
+   "countries": [
+    {
+     "country": "Japan",
+     "share_pct": 40,
+     "stage": "company share (Sumitomo Bakelite, Japan HQ, epoxy molding compound)"
+    }
+   ],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://aei.dempa.net/archives/11088"
+   ]
+  },
+  {
+   "id": "magnet-wire",
+   "tier": 1,
+   "name": "Enamelled winding wire",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Essex Furukawa",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Elektrisola",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Sumitomo Electric",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5802.T"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "superalloy-ingot",
+   "tier": 1,
+   "name": "Nickel superalloy VIM/VAR ingot",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "ATI",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "ATI"
+    },
+    {
+     "name": "Carpenter Technology",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "CRS"
+    },
+    {
+     "name": "Haynes International",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "HAYN"
+    },
+    {
+     "name": "VDM Metals",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "asml-euv",
+   "tier": 2,
+   "name": "EUV lithography scanners",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "ASML",
+     "hq": "Netherlands",
+     "share_pct": null,
+     "ticker": "ASML"
+    },
+    {
+     "name": "Carl Zeiss SMT",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [
+    {
+     "country": "Netherlands",
+     "share_pct": 100,
+     "stage": "manufacturing"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "ASML is the only EUV scanner maker ('unique to ASML'); Dutch and US export controls bar sales to China.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.asml.com/en/products/euv-lithography-systems"
+   ]
+  },
+  {
+   "id": "wfe-process",
+   "tier": 2,
+   "name": "Wafer-fab process equipment (deposition, etch, metrology)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Applied Materials",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "AMAT"
+    },
+    {
+     "name": "Lam Research",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "LRCX"
+    },
+    {
+     "name": "Tokyo Electron",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "8035.T"
+    },
+    {
+     "name": "KLA",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "KLAC"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://techinsights.com/blog/top-ic-manufacturing-equipment-suppliers-2025"
+   ]
+  },
+  {
+   "id": "b300-die-tsmc-n4p",
+   "tier": 2,
+   "name": "TSMC 4NP wafer fabrication (Blackwell Ultra, Grace, NVSwitch dies)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "TSMC",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": "TSM"
+    }
+   ],
+   "countries": [
+    {
+     "country": "Taiwan",
+     "share_pct": 90,
+     "stage": "manufacturing"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "NVIDIA states Blackwell GPUs are made on a custom TSMC 4NP process. NVIDIA's FY2026 10-K lists TSMC and Samsung as its wafer foundries in general and does not say TSMC is the sole foundry for Grace or NVSwitch dies; the Taiwan concentration of 90 percent is not sourced here.",
+   "lead_time": null,
+   "bom_ids": [
+    "b300-die-tsmc-n4p"
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+   ]
+  },
+  {
+   "id": "cowos-l-packaging",
+   "tier": 2,
+   "name": "CoWoS-L 2.5D packaging",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "TSMC",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": "TSM"
+    },
+    {
+     "name": "ASE/SPIL",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": "3711.TW"
+    },
+    {
+     "name": "Amkor",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "AMKR"
+    }
+   ],
+   "countries": [
+    {
+     "country": "Taiwan",
+     "share_pct": 90,
+     "stage": "manufacturing"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "TSMC alone does the CoWoS-L front end; 2026 capacity 120-140k wafers/month with OSATs adding 50-60k for back-end steps. Supply-demand gap ~20%, seen narrowing to ~10% by end-2026.",
+   "lead_time": null,
+   "bom_ids": [
+    "cowos-l-packaging"
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands"
+   ]
+  },
+  {
+   "id": "hbm3e-12hi-stack",
+   "tier": 2,
+   "name": "HBM3E 12-high stacks",
+   "domain": "memory",
+   "companies": [
+    {
+     "name": "SK hynix",
+     "hq": "South Korea",
+     "share_pct": 57,
+     "ticker": "000660.KS"
+    },
+    {
+     "name": "Samsung",
+     "hq": "South Korea",
+     "share_pct": 22,
+     "ticker": "005930.KS"
+    },
+    {
+     "name": "Micron",
+     "hq": "US",
+     "share_pct": 21,
+     "ticker": "MU"
+    }
+   ],
+   "countries": [
+    {
+     "country": "South Korea",
+     "share_pct": 79,
+     "stage": "manufacturing"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "Three qualified suppliers; Q3 2025 HBM sales share SK hynix 57%, Samsung 22%, Micron 21% (Counterpoint). Korean firms ~79%. US export controls cover HBM sales to China.",
+   "lead_time": null,
+   "bom_ids": [
+    "hbm3e-12hi-stack"
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://marklapedus.substack.com/p/sk-hynix-lead-shrinks-in-dram-hbm"
+   ]
+  },
+  {
+   "id": "hbm-bonders",
+   "tier": 2,
+   "name": "HBM TC bonders and TSV equipment",
+   "domain": "memory",
+   "companies": [
+    {
+     "name": "Hanmi Semiconductor",
+     "hq": "South Korea",
+     "share_pct": 71.2,
+     "ticker": "042700.KS"
+    },
+    {
+     "name": "SEMES",
+     "hq": "South Korea",
+     "share_pct": 13.1,
+     "ticker": null
+    },
+    {
+     "name": "ASMPT",
+     "hq": "Hong Kong",
+     "share_pct": 5.6,
+     "ticker": "0522.HK"
+    },
+    {
+     "name": "Yamaha Robotics",
+     "hq": "Japan",
+     "share_pct": 5.6,
+     "ticker": null
+    },
+    {
+     "name": "Besi",
+     "hq": "Netherlands",
+     "share_pct": null,
+     "ticker": "BESI.AS"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://view.asiae.co.kr/en/article/2025122209224722092"
+   ]
+  },
+  {
+   "id": "dram-lpddr5x-dies",
+   "tier": 2,
+   "name": "DRAM wafers (HBM core dies and LPDDR5X)",
+   "domain": "memory",
+   "companies": [
+    {
+     "name": "SK hynix",
+     "hq": "South Korea",
+     "share_pct": 33.2,
+     "ticker": "000660.KS"
+    },
+    {
+     "name": "Samsung",
+     "hq": "South Korea",
+     "share_pct": 32.6,
+     "ticker": "005930.KS"
+    },
+    {
+     "name": "Micron",
+     "hq": "US",
+     "share_pct": 25.7,
+     "ticker": "MU"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.trendforce.com/presscenter/news/20251126-12802.html"
+   ]
+  },
+  {
+   "id": "nand-flash",
+   "tier": 2,
+   "name": "3D NAND dies for enterprise SSD",
+   "domain": "memory",
+   "companies": [
+    {
+     "name": "Samsung",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "005930.KS"
+    },
+    {
+     "name": "SK hynix / Solidigm",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "000660.KS"
+    },
+    {
+     "name": "Kioxia",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "285A.T"
+    },
+    {
+     "name": "Micron",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "MU"
+    },
+    {
+     "name": "SanDisk",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "SNDK"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.trendforce.com/presscenter/news/20251203-12813.html"
+   ]
+  },
+  {
+   "id": "abf-package-substrate",
+   "tier": 2,
+   "name": "Large-body ABF FC-BGA package substrates",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Unimicron",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": "3037.TW"
+    },
+    {
+     "name": "Samsung Electro-Mechanics",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "009150.KS"
+    },
+    {
+     "name": "Ibiden",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "4062.T"
+    },
+    {
+     "name": "AT&S",
+     "hq": "Austria",
+     "share_pct": null,
+     "ticker": "ATS.VI"
+    },
+    {
+     "name": "Nan Ya PCB",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": "8046.TW"
+    },
+    {
+     "name": "Shinko",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": "DIGITIMES (September 2024) ranks the top five makers of all IC substrates as Unimicron 16.0, SEMCO 9.9, Ibiden 9.3, AT&S 9.1 and Nan Ya PCB 8.7 percent, with no year or source in the ranking sentence and no mention of ABF. Those figures are not ABF FC-BGA shares and are not entered as company shares. Shinko is absent from that ranking and is carried over unverified.",
+   "lead_time": null,
+   "bom_ids": [
+    "abf-package-substrate"
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://digitimes.com/news/a20240926PD212.html"
+   ]
+  },
+  {
+   "id": "gpu-test-osat",
+   "tier": 2,
+   "name": "Final test, burn-in and OSAT",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "ASE/SPIL",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": "3711.TW"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "gpu-test-osat"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "ate-test",
+   "tier": 2,
+   "name": "ATE test systems (SoC and HBM)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Advantest",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "6857.T"
+    },
+    {
+     "name": "Teradyne",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "TER"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://counterpointresearch.com/en/insights/semiconductor-test-equipment-makers-revenue-grows-18-yoy-in-2024-on-strong-ai-compute-hbm-dram-demand"
+   ]
+  },
+  {
+   "id": "bianca-board-pcb",
+   "tier": 2,
+   "name": "Server PCBs (compute and switch tray)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Victory Giant",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "bianca-board-pcb",
+    "nvlink-switch-tray-pcb"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "mlcc",
+   "tier": 2,
+   "name": "MLCCs",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Murata",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "6981.T"
+    },
+    {
+     "name": "Samsung Electro-Mechanics",
+     "hq": "South Korea",
+     "share_pct": 24,
+     "ticker": "009150.KS"
+    },
+    {
+     "name": "Taiyo Yuden",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "6976.T"
+    },
+    {
+     "name": "Yageo",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": "2327.TW"
+    },
+    {
+     "name": "TDK",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "6762.T"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "mlcc"
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://apps.digitimes.com/news/a20250612PD224.html"
+   ]
+  },
+  {
+   "id": "power-semis",
+   "tier": 2,
+   "name": "Power semiconductors (Si, SiC, GaN)",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Infineon",
+     "hq": "Germany",
+     "share_pct": 17.4,
+     "ticker": "IFX.DE"
+    },
+    {
+     "name": "onsemi",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "ON"
+    },
+    {
+     "name": "STMicroelectronics",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": "STM"
+    },
+    {
+     "name": "Navitas",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "NVTS"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.infineon.com/assets/row/public/documents/corporate/2025-flyer-about-infineon-en.pdf"
+   ]
+  },
+  {
+   "id": "laser-eml-vcsel",
+   "tier": 2,
+   "name": "EML / CW lasers and VCSELs",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "Lumentum",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "LITE"
+    },
+    {
+     "name": "Broadcom",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "AVGO"
+    },
+    {
+     "name": "Mitsubishi Electric",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "6503.T"
+    },
+    {
+     "name": "Sumitomo Electric",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5802.T"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "laser-eml-vcsel"
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.trendforce.com/presscenter/news/20260603-13077.html"
+   ]
+  },
+  {
+   "id": "optical-dsp",
+   "tier": 2,
+   "name": "Optical DSP / driver chips",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "Marvell",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "MRVL"
+    },
+    {
+     "name": "Broadcom",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "AVGO"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "optical-dsp"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "battery-cells",
+   "tier": 2,
+   "name": "Li-ion cells (LFP / NMC)",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "CATL",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "300750.SZ"
+    },
+    {
+     "name": "BYD",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "002594.SZ"
+    },
+    {
+     "name": "LG Energy Solution",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "373220.KS"
+    },
+    {
+     "name": "Saft",
+     "hq": "France",
+     "share_pct": null,
+     "ticker": "TTE"
+    }
+   ],
+   "countries": [
+    {
+     "country": "China",
+     "share_pct": 80,
+     "stage": "manufacturing"
+    }
+   ],
+   "chokepoint": true,
+   "chokepoint_note": "China made 80% of battery cells in 2024 (IEA via electrive); US tariffs and FEOC rules constrain UPS and BESS sourcing.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.electrive.com/2025/06/03/iea-report-dimensions-and-trends-of-the-global-battery-market"
+   ]
+  },
+  {
+   "id": "compressors",
+   "tier": 2,
+   "name": "Oil-free magnetic-bearing compressors",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Danfoss Turbocor",
+     "hq": "Denmark",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Copeland",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "motors",
+   "tier": 2,
+   "name": "Permanent-magnet and EC motors",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "ebm-papst",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Nidec",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "6594.T"
+    },
+    {
+     "name": "Grundfos",
+     "hq": "Denmark",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Delta Electronics",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": "2308.TW"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "transformer-core-coil",
+   "tier": 2,
+   "name": "Transformer cores and windings",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Hitachi Energy",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Siemens Energy",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": "ENR.DE"
+    },
+    {
+     "name": "GE Vernova (Prolec GE)",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "GEV"
+    },
+    {
+     "name": "Hyundai Electric",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "267260.KS"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": "128 weeks (power), 144 weeks (GSU) per Wood Mackenzie 2025",
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/"
+   ]
+  },
+  {
+   "id": "hv-bushings",
+   "tier": 2,
+   "name": "HV bushings",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Hitachi Energy",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Trench Group (Triton, sold by Siemens Energy in 2024)",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Reinhausen",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": "Hitachi Energy is spending 106 million USD so that its Alamo, Tennessee site becomes the largest bushings plant in North America, operational by mid-2027 (company claim). Trench, which makes HV bushings under the Trench and HSP brands, was sold by Siemens Energy to Triton; the sale was announced in October 2023 and completed on 2 April 2024. Reinhausen is carried over unverified; no bushing shares found.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.hitachienergy.com/jp/ja/news-and-events/press-releases/2025/08/hitachi-energy-invests-106-million-usd-to-expand-transformer-component-manufacturing-capacity-at-facility-in-alamo-tennessee",
+    "https://www.siemens-energy.com/global/en/home/press-releases/Siemens-Energy-sells-Trench-to-sharpen-portfolio.html",
+    "https://www.triton-partners.com/news/triton-completes-acquisition-of-trench"
+   ]
+  },
+  {
+   "id": "vacuum-interrupters",
+   "tier": 2,
+   "name": "Vacuum interrupters (CuCr contacts)",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Meidensha",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "6508.T"
+    },
+    {
+     "name": "Siemens",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": "SIE.DE"
+    },
+    {
+     "name": "Eaton",
+     "hq": "Ireland",
+     "share_pct": null,
+     "ticker": "ETN"
+    },
+    {
+     "name": "ABB",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": "ABBN.SW"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "turbine-castings",
+   "tier": 2,
+   "name": "Gas-turbine blade and vane castings",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Howmet Aerospace",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "HWM"
+    },
+    {
+     "name": "Precision Castparts (Berkshire Hathaway)",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "BRK-B"
+    },
+    {
+     "name": "Doncasters",
+     "hq": "UK",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Consolidated Precision Products",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": "Howmet's FY2025 10-K names Berkshire Hathaway (through Precision Castparts), Doncasters and Consolidated Precision Products as investment-casting competitors, says many other companies make superalloy castings, and says several of Howmet's largest customers have captive superalloy furnaces for airfoil castings. The competition text covers investment castings in general, not industrial gas turbines alone, and gives no shares; the earlier claim that PCC and Howmet hold about 80 percent is not supported by the filing.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm"
+   ]
+  },
+  {
+   "id": "engine-blocks",
+   "tier": 2,
+   "name": "Engine blocks, heads and crankshafts",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Caterpillar",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "CAT"
+    },
+    {
+     "name": "Cummins",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "CMI"
+    },
+    {
+     "name": "Rolls-Royce Power Systems (MTU)",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Wartsila",
+     "hq": "Finland",
+     "share_pct": null,
+     "ticker": "WRT1V.HE"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "copper-busbar-stock",
+   "tier": 2,
+   "name": "Plated copper busbar and conductor stock",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Mersen",
+     "hq": "France",
+     "share_pct": null,
+     "ticker": "MRN.PA"
+    },
+    {
+     "name": "Wieland",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Mueller Industries",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "MLI"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "copper-alloy-strip",
+   "tier": 2,
+   "name": "Copper-alloy contact strip (CuBe, bronze, brass)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Wieland (including Global Brass and Copper since 2019)",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Materion",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "MTRN"
+    },
+    {
+     "name": "NGK Insulators",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5333.T"
+    },
+    {
+     "name": "Aurubis (Stolberg)",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": "NDA.DE"
+    },
+    {
+     "name": "Diehl Metall",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "JX Advanced Metals (formerly Nippon Mining)",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5016.T"
+    },
+    {
+     "name": "PMX Industries",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Mitsubishi Materials",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "5711.T"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": "Materion's FY2018 10-K (dated) names NGK Insulators, Global Brass and Copper, Wieland, Aurubis Stolberg, Diehl Metall, Nippon Mining and PMX Industries as key strip competitors and gives no shares. Wieland completed its purchase of Global Brass and Copper in July 2019, so the two are one row. Mitsubishi Materials is carried over from the old graph and not verified.",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.sec.gov/Archives/edgar/data/1104657/000110465719000007/mtrn_2018123110k.htm",
+    "https://www.wieland.com/cn/about/news/wieland-group-and-global-brass-and-copper-complete-merger"
+   ]
+  },
+  {
+   "id": "b300-gpu-module",
+   "tier": 3,
+   "name": "B300 GPU module",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "NVIDIA",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "NVDA"
+    }
+   ],
+   "countries": [],
+   "chokepoint": true,
+   "chokepoint_note": "Single-vendor part gated by TSMC dies, CoWoS-L and HBM supply.",
+   "lead_time": null,
+   "bom_ids": [
+    "b300-gpu-module"
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
+   ]
+  },
+  {
+   "id": "grace-cpu",
+   "tier": 3,
+   "name": "Grace CPU",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "NVIDIA",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "NVDA"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "grace-cpu"
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
+   ]
+  },
+  {
+   "id": "nvswitch-asic",
+   "tier": 3,
+   "name": "NVLink 5 NVSwitch ASIC",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "NVIDIA",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "NVDA"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "nvswitch-asic"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "connectx-8-supernic",
+   "tier": 3,
+   "name": "ConnectX-8 SuperNIC",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "NVIDIA",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "NVDA"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "connectx-8-supernic"
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
+   ]
+  },
+  {
+   "id": "bluefield-3-dpu",
+   "tier": 3,
+   "name": "BlueField-3 DPU",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "NVIDIA",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "NVDA"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "bluefield-3-dpu"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "lpddr5x-grace",
+   "tier": 3,
+   "name": "LPDDR5X modules for Grace",
+   "domain": "memory",
+   "companies": [
+    {
+     "name": "Micron",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "MU"
+    },
+    {
+     "name": "SK hynix",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "000660.KS"
+    },
+    {
+     "name": "Samsung",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "005930.KS"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "lpddr5x-grace"
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+   ]
+  },
+  {
+   "id": "e1s-ssd",
+   "tier": 3,
+   "name": "E1.S NVMe SSDs",
+   "domain": "memory",
+   "companies": [
+    {
+     "name": "Samsung",
+     "hq": "South Korea",
+     "share_pct": 32.3,
+     "ticker": "005930.KS"
+    },
+    {
+     "name": "SK hynix / Solidigm",
+     "hq": "South Korea",
+     "share_pct": null,
+     "ticker": "000660.KS"
+    },
+    {
+     "name": "Micron",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "MU"
+    },
+    {
+     "name": "Kioxia",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "285A.T"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "e1s-ssd"
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.trendforce.com/presscenter/news/20251203-12813.html",
+    "https://www.trendforce.com/presscenter/news/20251205-12819.html"
+   ]
+  },
+  {
+   "id": "vrm-power-stages",
+   "tier": 3,
+   "name": "VRMs and power stages",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Monolithic Power Systems",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "MPWR"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "vrm-power-stages"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "osfp-800g-transceiver",
+   "tier": 3,
+   "name": "800G / 1.6T OSFP transceivers",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "InnoLight",
+     "hq": "China",
+     "share_pct": 27,
+     "ticker": "300308.SZ"
+    },
+    {
+     "name": "Coherent",
+     "hq": "US",
+     "share_pct": 17,
+     "ticker": "COHR"
+    },
+    {
+     "name": "Eoptolink",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": "300502.SZ"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "osfp-800g-transceiver",
+    "osfp-1p6t-transceiver"
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://counterpointresearch.com/en/insights/fcc-china-ban-ai-component"
+   ]
+  },
+  {
+   "id": "mpo-fiber-trunks",
+   "tier": 3,
+   "name": "MPO/MTP fibre trunks",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "Corning",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "GLW"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "mpo-fiber-trunks",
+    "fiber-connectors-ferrules"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "cold-plate",
+   "tier": 3,
+   "name": "GPU/CPU cold plates",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "AVC (Asia Vital Components)",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "cold-plate"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "quick-disconnects",
+   "tier": 3,
+   "name": "Quick disconnects (UQD, blind-mate)",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Staubli",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "quick-disconnects"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "busbar-1400a",
+   "tier": 3,
+   "name": "Rack 50 VDC busbar",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Amphenol",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "APH"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "busbar-1400a"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "nvlink-backplane-cartridge",
+   "tier": 3,
+   "name": "NVLink copper backplane / cable cartridge",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "Amphenol",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "APH"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "nvlink-backplane-cartridge",
+    "nvlink-compute-cables"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "psu-power-modules",
+   "tier": 3,
+   "name": "PSU modules for power shelf",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Delta Electronics",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": "2308.TW"
+    },
+    {
+     "name": "Lite-On",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": "2301.TW"
+    },
+    {
+     "name": "Huawei",
+     "hq": "China",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Advanced Energy",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "AEIS"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.yolegroup.com/product/report/power-electronics-for-datacenters-2025/"
+   ]
+  },
+  {
+   "id": "pg25-coolant",
+   "tier": 3,
+   "name": "PG25 coolant",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Dow (DOWFROST LC 25)",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "DOW"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": "Dow's own page sells DOWFROST LC 25, an inhibited propylene glycol direct-to-chip coolant, and says OCP recognizes PG25 coolants as the standard approach. The page does not claim Dow leads or is the sole supplier; no NVIDIA approved-fluid list was found and no share is published.",
+   "lead_time": null,
+   "bom_ids": [
+    "pg25-coolant"
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.dow.com/en-us/market/mkt-electronics/sub-elec-data-center-cooling/app-elec-data-center-immersion-cooling.html"
+   ]
+  },
+  {
+   "id": "secondary-pumps",
+   "tier": 3,
+   "name": "TCS secondary pumps and VFDs",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Grundfos",
+     "hq": "Denmark",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": "Grundfos's own page says its CME/CM pump range is a long-standing choice of OEMs for coolant distribution units. It names no competitors and gives no share. VFD suppliers are not covered.",
+   "lead_time": null,
+   "bom_ids": [
+    "secondary-pumps",
+    "primary-chw-pumps"
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.grundfos.com/us/learn/research-and-insights/high-flow-and-head-in-a-compact-design-for-coolant-distribution-units"
+   ]
+  },
+  {
+   "id": "valves-fittings",
+   "tier": 3,
+   "name": "Valves and couplings",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Victaulic",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": "Victaulic's own blog (July 2026) says its technology carries liquid from the main distribution down to the server inlet and comes factory-integrated into several leading CDUs. It names no CDU customers, does not name the product in that sentence, and does not cover valves. No competitor list or share found.",
+   "lead_time": null,
+   "bom_ids": [
+    "valves-fittings"
+   ],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.victaulic.com/blog/liquid-cooling-the-thermal-frontier-other-markets-have-already-crossed/"
+   ]
+  },
+  {
+   "id": "plate-heat-exchangers",
+   "tier": 3,
+   "name": "Plate heat exchangers",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Alfa Laval",
+     "hq": "Sweden",
+     "share_pct": null,
+     "ticker": "ALFA.ST"
+    },
+    {
+     "name": "SWEP",
+     "hq": "Sweden",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Kelvion",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "ups-battery-strings",
+   "tier": 3,
+   "name": "UPS Li-ion battery strings",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Saft",
+     "hq": "France",
+     "share_pct": null,
+     "ticker": "TTE"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "ups-battery-strings",
+    "bbu-supercap"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "hv-circuit-breaker",
+   "tier": 3,
+   "name": "HV circuit breakers (GIS, 69-230 kV)",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Hitachi Energy",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": null
+    },
+    {
+     "name": "Siemens Energy",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": "ENR.DE"
+    },
+    {
+     "name": "GE Vernova",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "GEV"
+    },
+    {
+     "name": "Mitsubishi Electric",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": "6503.T"
+    }
+   ],
+   "countries": [],
+   "chokepoint": true,
+   "chokepoint_note": "Few OEMs and HV breaker lead times have grown sharply since 2023.",
+   "lead_time": "125 weeks in 2H 2025 vs 77 weeks in 2023 (Reuters via Rystad coverage)",
+   "bom_ids": [],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.pv-magazine.com/2026/06/06/global-grid-capex-to-surpass-650-billion-in-2026-says-rystad-energy/"
+   ]
+  },
+  {
+   "id": "lv-circuit-breakers",
+   "tier": 3,
+   "name": "LV and MV breakers and switching devices",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Eaton",
+     "hq": "Ireland",
+     "share_pct": null,
+     "ticker": "ETN"
+    },
+    {
+     "name": "Schneider Electric",
+     "hq": "France",
+     "share_pct": null,
+     "ticker": "SU.PA"
+    },
+    {
+     "name": "ABB",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": "ABBN.SW"
+    },
+    {
+     "name": "Siemens",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": "SIE.DE"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "static-transfer-switch",
+   "tier": 3,
+   "name": "Static transfer switches",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Vertiv",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "VRT"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "static-transfer-switch"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "mv-hv-cable",
+   "tier": 3,
+   "name": "MV and HV power cable",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Southwire",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "mv-hv-cable"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "generator-alternator",
+   "tier": 3,
+   "name": "Alternators for gensets and turbines",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Cummins Generator Technologies (Stamford, AvK)",
+     "hq": "UK",
+     "share_pct": null,
+     "ticker": "CMI"
+    },
+    {
+     "name": "Nidec Leroy-Somer",
+     "hq": "France",
+     "share_pct": null,
+     "ticker": "6594.T"
+    },
+    {
+     "name": "Marathon Electric (WEG since April 2024)",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "WEGE3.SA"
+    },
+    {
+     "name": "Meccalte",
+     "hq": "Italy",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": "Cummins' FY2025 10-K says it sells alternators under the Stamford and AVK brands (7.5 to 11,200 kVA) and that the alternator business competes globally with Leroy Somer, Marathon Electric and Meccalte. No alternator shares are published. Regal Rexnord sold the Marathon generator business to WEG, closing 30 April 2024 (search results, not a fetched filing).",
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "confirmed",
+   "source_urls": [
+    "https://www.sec.gov/Archives/edgar/data/26172/000002617226000009/cmi-20251231.htm",
+    "https://www.weg.net/institutional/KZ/ru/news/stat-i/weg-acquires-industrial-electric-motors-and-generators-business-from-regal-rexnord"
+   ]
+  },
+  {
+   "id": "tray-integration-assembly",
+   "tier": 4,
+   "name": "Compute tray (GB300 superchip tray)",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Foxconn/Hon Hai",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "tray-integration-assembly",
+    "tray-chassis",
+    "tray-fans-air-path",
+    "tray-power-connectors",
+    "tray-hoses-fittings",
+    "tim-materials",
+    "bmc-mgmt-controller",
+    "pcie-retimers"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "nvlink-switch-tray",
+   "tier": 4,
+   "name": "NVLink switch tray",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "NVIDIA",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "NVDA"
+    },
+    {
+     "name": "Foxconn/Hon Hai",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "power-shelf-33kw",
+   "tier": 4,
+   "name": "33 kW power shelf",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Delta Electronics",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": "2308.TW"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "power-shelf-33kw"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "rack-manifold",
+   "tier": 4,
+   "name": "Rack coolant manifold",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "AVC (Asia Vital Components)",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "rack-manifold"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "quantum-x800-q3400",
+   "tier": 4,
+   "name": "Quantum-X800 InfiniBand switch",
+   "domain": "network",
+   "companies": [
+    {
+     "name": "NVIDIA",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "NVDA"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "quantum-x800-q3400",
+    "spectrum-x-ethernet"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "cdu-inrow-1350kw",
+   "tier": 4,
+   "name": "In-row CDU (about 1.35 MW)",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Vertiv",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "VRT"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "cdu-inrow-1350kw",
+    "in-rack-cdu-250kw"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "ups-1000kva",
+   "tier": 4,
+   "name": "1,000 kVA UPS",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Vertiv",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "VRT"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "ups-1000kva",
+    "facility-ups-240kva"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "busway-tapoff",
+   "tier": 4,
+   "name": "Busway and tap-offs",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Legrand (Starline)",
+     "hq": "France",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "busway-tapoff",
+    "pdu-rpp-500kva"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "lv-switchgear",
+   "tier": 4,
+   "name": "LV switchgear",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Eaton",
+     "hq": "Ireland",
+     "share_pct": null,
+     "ticker": "ETN"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "lv-switchgear"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "mv-switchgear-15kv",
+   "tier": 4,
+   "name": "MV switchgear (15 kV class)",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Eaton",
+     "hq": "Ireland",
+     "share_pct": null,
+     "ticker": "ETN"
+    }
+   ],
+   "countries": [],
+   "chokepoint": true,
+   "chokepoint_note": "15 kV switchgear lead times of 52-80 weeks (38 kV: 78-104 weeks).",
+   "lead_time": "52-80 weeks (15 kV), Terrapin 2026",
+   "bom_ids": [
+    "mv-switchgear-15kv"
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026"
+   ]
+  },
+  {
+   "id": "site-main-transformer",
+   "tier": 4,
+   "name": "Utility step-down / main transformer",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Hitachi Energy",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": true,
+   "chokepoint_note": "Large power transformer delivery is measured in years and gated by core steel and bushings.",
+   "lead_time": "128 weeks (power), 144 weeks (GSU) per Wood Mackenzie 2025; newer reports cite 2-4+ years",
+   "bom_ids": [
+    "site-main-transformer",
+    "padmount-transformers"
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://pv-magazine-usa.com/2026/05/11/u-s-transformer-market-faces-severe-supply-constraints-as-lead-times-extend-to-four-years/",
+    "https://powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/"
+   ]
+  },
+  {
+   "id": "diesel-gensets-2p5mw",
+   "tier": 4,
+   "name": "Diesel standby gensets (2-3 MW)",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Caterpillar",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "CAT"
+    }
+   ],
+   "countries": [],
+   "chokepoint": true,
+   "chokepoint_note": "Lead times for 2-3 MW standby sets of 52-104 weeks; the hall cannot be energised for critical load without them.",
+   "lead_time": "52-104 weeks (Terrapin 2026; enki), secondary sources",
+   "bom_ids": [
+    "diesel-gensets-2p5mw",
+    "fuel-tanks"
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+    "https://enkiai.com/data-center/backup-generators-hyperscale-market/"
+   ]
+  },
+  {
+   "id": "onsite-gas-turbine",
+   "tier": 4,
+   "name": "On-site gas turbine",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "GE Vernova",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "GEV"
+    },
+    {
+     "name": "Siemens Energy",
+     "hq": "Germany",
+     "share_pct": null,
+     "ticker": "ENR.DE"
+    },
+    {
+     "name": "Mitsubishi Power",
+     "hq": "Japan",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": true,
+   "chokepoint_note": "Big three supply over 75% of large turbines; GE Vernova reported 116 GW backlog at Q2 2026.",
+   "lead_time": "Heavy-duty turbine ordered now delivers around 2031 (GE Vernova Q2 2026 call)",
+   "bom_ids": [
+    "onsite-gas-turbine"
+   ],
+   "confidence": "reported",
+   "source_urls": [
+    "https://www.powermag.com/ansaldo-us-gas-turbine-market-equipment-crunch/",
+    "https://www.turbomachinerymag.com/view/gigawatt-era-ai-power-demand-reshaping-turbomachinery-industry"
+   ]
+  },
+  {
+   "id": "onsite-recip-engines",
+   "tier": 4,
+   "name": "On-site gas reciprocating engines",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Wartsila",
+     "hq": "Finland",
+     "share_pct": null,
+     "ticker": "WRT1V.HE"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "onsite-recip-engines"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "chiller-air-cooled-3mw",
+   "tier": 4,
+   "name": "Air-cooled chillers",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Trane",
+     "hq": "Ireland",
+     "share_pct": null,
+     "ticker": "TT"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "chiller-air-cooled-3mw"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "dry-adiabatic-coolers",
+   "tier": 4,
+   "name": "Dry / adiabatic fluid coolers",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Baltimore Aircoil",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "dry-adiabatic-coolers"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "crah-fan-wall",
+   "tier": 4,
+   "name": "CRAH / fan wall",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Vertiv",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "VRT"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "crah-fan-wall",
+    "rear-door-hx"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "utility-substation",
+   "tier": 4,
+   "name": "Utility interconnection substation",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Hitachi Energy",
+     "hq": "Switzerland",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "utility-substation"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "bess-site",
+   "tier": 4,
+   "name": "Grid BESS",
+   "domain": "power",
+   "companies": [
+    {
+     "name": "Tesla",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "TSLA"
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "bess-site"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "building-shell-core",
+   "tier": 4,
+   "name": "Building shell and core",
+   "domain": "structure",
+   "companies": [
+    {
+     "name": "Nucor (steel)",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": "NUE"
+    },
+    {
+     "name": "Carlisle Companies",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "building-shell-core",
+    "roofing"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "slab-foundations",
+   "tier": 4,
+   "name": "Foundations and slab",
+   "domain": "structure",
+   "companies": [],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "slab-foundations",
+    "raised-floor-or-slab"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "secondary-loop-piping",
+   "tier": 4,
+   "name": "TCS secondary-loop piping",
+   "domain": "cooling",
+   "companies": [
+    {
+     "name": "Victaulic",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "secondary-loop-piping",
+    "yard-underground-piping"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "gb300-nvl72-rack-complete",
+   "tier": 5,
+   "name": "GB300 NVL72 rack",
+   "domain": "compute",
+   "companies": [
+    {
+     "name": "Foxconn/Hon Hai",
+     "hq": "Taiwan",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "gb300-nvl72-rack-complete",
+    "mgx-rack-frame",
+    "nvlink-compute-cables"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "data-hall",
+   "tier": 5,
+   "name": "Liquid-cooled AI data hall",
+   "domain": "structure",
+   "companies": [
+    {
+     "name": "DPR Construction",
+     "hq": "US",
+     "share_pct": null,
+     "ticker": null
+    }
+   ],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "egc-general-contractor",
+    "design-engineering",
+    "facility-allin-benchmark"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  },
+  {
+   "id": "ai-campus-site",
+   "tier": 5,
+   "name": "AI data-center campus / site",
+   "domain": "structure",
+   "companies": [],
+   "countries": [],
+   "chokepoint": false,
+   "chokepoint_note": null,
+   "lead_time": null,
+   "bom_ids": [
+    "land-acquisition"
+   ],
+   "confidence": "estimate",
+   "source_urls": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "abf-film",
+   "to": "abf-package-substrate"
+  },
+  {
+   "from": "abf-package-substrate",
+   "to": "b300-gpu-module"
+  },
+  {
+   "from": "abf-package-substrate",
+   "to": "connectx-8-supernic"
+  },
+  {
+   "from": "abf-package-substrate",
+   "to": "grace-cpu"
+  },
+  {
+   "from": "abf-package-substrate",
+   "to": "nvswitch-asic"
+  },
+  {
+   "from": "aluminium",
+   "to": "battery-cells"
+  },
+  {
+   "from": "aluminium",
+   "to": "compressors"
+  },
+  {
+   "from": "aluminium",
+   "to": "crah-fan-wall"
+  },
+  {
+   "from": "aluminium",
+   "to": "dry-adiabatic-coolers"
+  },
+  {
+   "from": "aluminium",
+   "to": "gb300-nvl72-rack-complete"
+  },
+  {
+   "from": "aluminium",
+   "to": "hbm-bonders"
+  },
+  {
+   "from": "aluminium",
+   "to": "hv-bushings"
+  },
+  {
+   "from": "aluminium",
+   "to": "mv-hv-cable"
+  },
+  {
+   "from": "aluminium",
+   "to": "plate-heat-exchangers"
+  },
+  {
+   "from": "aluminium",
+   "to": "transformer-core-coil"
+  },
+  {
+   "from": "aluminium",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "aluminium",
+   "to": "wfe-process"
+  },
+  {
+   "from": "b300-die-tsmc-n4p",
+   "to": "bluefield-3-dpu"
+  },
+  {
+   "from": "b300-die-tsmc-n4p",
+   "to": "connectx-8-supernic"
+  },
+  {
+   "from": "b300-die-tsmc-n4p",
+   "to": "grace-cpu"
+  },
+  {
+   "from": "b300-die-tsmc-n4p",
+   "to": "nvswitch-asic"
+  },
+  {
+   "from": "b300-die-tsmc-n4p",
+   "to": "quantum-x800-q3400"
+  },
+  {
+   "from": "b300-gpu-module",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "battery-anode",
+   "to": "battery-cells"
+  },
+  {
+   "from": "battery-cathode",
+   "to": "battery-cells"
+  },
+  {
+   "from": "battery-cells",
+   "to": "bess-site"
+  },
+  {
+   "from": "battery-cells",
+   "to": "ups-battery-strings"
+  },
+  {
+   "from": "bauxite",
+   "to": "aluminium"
+  },
+  {
+   "from": "bess-site",
+   "to": "ai-campus-site"
+  },
+  {
+   "from": "bianca-board-pcb",
+   "to": "nvlink-switch-tray"
+  },
+  {
+   "from": "bianca-board-pcb",
+   "to": "quantum-x800-q3400"
+  },
+  {
+   "from": "bianca-board-pcb",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "bluefield-3-dpu",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "building-shell-core",
+   "to": "data-hall"
+  },
+  {
+   "from": "busbar-1400a",
+   "to": "gb300-nvl72-rack-complete"
+  },
+  {
+   "from": "busway-tapoff",
+   "to": "data-hall"
+  },
+  {
+   "from": "ccl-laminate",
+   "to": "abf-package-substrate"
+  },
+  {
+   "from": "ccl-laminate",
+   "to": "bianca-board-pcb"
+  },
+  {
+   "from": "cdu-inrow-1350kw",
+   "to": "data-hall"
+  },
+  {
+   "from": "cement-concrete",
+   "to": "building-shell-core"
+  },
+  {
+   "from": "cement-concrete",
+   "to": "slab-foundations"
+  },
+  {
+   "from": "chiller-air-cooled-3mw",
+   "to": "data-hall"
+  },
+  {
+   "from": "chromium-ore",
+   "to": "stainless-steel"
+  },
+  {
+   "from": "chromium-ore",
+   "to": "superalloy-ingot"
+  },
+  {
+   "from": "chromium-ore",
+   "to": "vacuum-interrupters"
+  },
+  {
+   "from": "cobalt",
+   "to": "battery-cathode"
+  },
+  {
+   "from": "cobalt",
+   "to": "sputter-targets"
+  },
+  {
+   "from": "cobalt",
+   "to": "superalloy-ingot"
+  },
+  {
+   "from": "cold-plate",
+   "to": "nvlink-switch-tray"
+  },
+  {
+   "from": "cold-plate",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "compound-substrates",
+   "to": "laser-eml-vcsel"
+  },
+  {
+   "from": "compound-substrates",
+   "to": "osfp-800g-transceiver"
+  },
+  {
+   "from": "compressors",
+   "to": "chiller-air-cooled-3mw"
+  },
+  {
+   "from": "connectx-8-supernic",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "copper-alloy-strip",
+   "to": "nvlink-backplane-cartridge"
+  },
+  {
+   "from": "copper-alloy-strip",
+   "to": "quick-disconnects"
+  },
+  {
+   "from": "copper-alloy-strip",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "copper-busbar-stock",
+   "to": "busbar-1400a"
+  },
+  {
+   "from": "copper-busbar-stock",
+   "to": "busway-tapoff"
+  },
+  {
+   "from": "copper-busbar-stock",
+   "to": "hv-circuit-breaker"
+  },
+  {
+   "from": "copper-busbar-stock",
+   "to": "lv-circuit-breakers"
+  },
+  {
+   "from": "copper-busbar-stock",
+   "to": "lv-switchgear"
+  },
+  {
+   "from": "copper-busbar-stock",
+   "to": "mv-switchgear-15kv"
+  },
+  {
+   "from": "copper-busbar-stock",
+   "to": "static-transfer-switch"
+  },
+  {
+   "from": "copper-foil",
+   "to": "abf-package-substrate"
+  },
+  {
+   "from": "copper-foil",
+   "to": "battery-cells"
+  },
+  {
+   "from": "copper-foil",
+   "to": "bianca-board-pcb"
+  },
+  {
+   "from": "copper-ore",
+   "to": "cu-cathode-rod"
+  },
+  {
+   "from": "crah-fan-wall",
+   "to": "data-hall"
+  },
+  {
+   "from": "crude-oil",
+   "to": "abf-film"
+  },
+  {
+   "from": "crude-oil",
+   "to": "diesel-gensets-2p5mw"
+  },
+  {
+   "from": "crude-oil",
+   "to": "emc-underfill"
+  },
+  {
+   "from": "crude-oil",
+   "to": "photoresist"
+  },
+  {
+   "from": "crude-oil",
+   "to": "propylene-glycol"
+  },
+  {
+   "from": "crude-oil",
+   "to": "transformer-fluid"
+  },
+  {
+   "from": "cu-cathode-rod",
+   "to": "cold-plate"
+  },
+  {
+   "from": "cu-cathode-rod",
+   "to": "copper-alloy-strip"
+  },
+  {
+   "from": "cu-cathode-rod",
+   "to": "copper-busbar-stock"
+  },
+  {
+   "from": "cu-cathode-rod",
+   "to": "crah-fan-wall"
+  },
+  {
+   "from": "cu-cathode-rod",
+   "to": "dry-adiabatic-coolers"
+  },
+  {
+   "from": "cu-cathode-rod",
+   "to": "hv-bushings"
+  },
+  {
+   "from": "cu-cathode-rod",
+   "to": "mv-hv-cable"
+  },
+  {
+   "from": "cu-cathode-rod",
+   "to": "nvlink-backplane-cartridge"
+  },
+  {
+   "from": "cu-cathode-rod",
+   "to": "vacuum-interrupters"
+  },
+  {
+   "from": "cu-cathode-rod",
+   "to": "valves-fittings"
+  },
+  {
+   "from": "diesel-gensets-2p5mw",
+   "to": "ai-campus-site"
+  },
+  {
+   "from": "dram-lpddr5x-dies",
+   "to": "lpddr5x-grace"
+  },
+  {
+   "from": "dry-adiabatic-coolers",
+   "to": "data-hall"
+  },
+  {
+   "from": "e1s-ssd",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "emc-underfill",
+   "to": "cowos-l-packaging"
+  },
+  {
+   "from": "emc-underfill",
+   "to": "hbm3e-12hi-stack"
+  },
+  {
+   "from": "engine-blocks",
+   "to": "diesel-gensets-2p5mw"
+  },
+  {
+   "from": "engine-blocks",
+   "to": "onsite-recip-engines"
+  },
+  {
+   "from": "euv-blank-pellicle",
+   "to": "b300-die-tsmc-n4p"
+  },
+  {
+   "from": "fluorine-process-gases",
+   "to": "b300-die-tsmc-n4p"
+  },
+  {
+   "from": "fluorine-process-gases",
+   "to": "dram-lpddr5x-dies"
+  },
+  {
+   "from": "fluorine-process-gases",
+   "to": "nand-flash"
+  },
+  {
+   "from": "fluorspar",
+   "to": "fluorine-process-gases"
+  },
+  {
+   "from": "fluorspar",
+   "to": "refrigerants"
+  },
+  {
+   "from": "fluorspar",
+   "to": "sf6-alternatives"
+  },
+  {
+   "from": "gallium",
+   "to": "compound-substrates"
+  },
+  {
+   "from": "gallium",
+   "to": "power-semis"
+  },
+  {
+   "from": "generator-alternator",
+   "to": "diesel-gensets-2p5mw"
+  },
+  {
+   "from": "generator-alternator",
+   "to": "onsite-gas-turbine"
+  },
+  {
+   "from": "generator-alternator",
+   "to": "onsite-recip-engines"
+  },
+  {
+   "from": "germanium",
+   "to": "compound-substrates"
+  },
+  {
+   "from": "germanium",
+   "to": "optical-fibre-glass"
+  },
+  {
+   "from": "goes-steel",
+   "to": "generator-alternator"
+  },
+  {
+   "from": "goes-steel",
+   "to": "transformer-core-coil"
+  },
+  {
+   "from": "gold",
+   "to": "solder-bump-materials"
+  },
+  {
+   "from": "gold",
+   "to": "sputter-targets"
+  },
+  {
+   "from": "gpu-test-osat",
+   "to": "b300-gpu-module"
+  },
+  {
+   "from": "grace-cpu",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "graphite",
+   "to": "battery-anode"
+  },
+  {
+   "from": "graphite",
+   "to": "sic-substrate"
+  },
+  {
+   "from": "hbm3e-12hi-stack",
+   "to": "b300-gpu-module"
+  },
+  {
+   "from": "helium",
+   "to": "specialty-gases"
+  },
+  {
+   "from": "hv-bushings",
+   "to": "site-main-transformer"
+  },
+  {
+   "from": "hv-circuit-breaker",
+   "to": "utility-substation"
+  },
+  {
+   "from": "indium",
+   "to": "compound-substrates"
+  },
+  {
+   "from": "indium",
+   "to": "solder-bump-materials"
+  },
+  {
+   "from": "iron-ore",
+   "to": "goes-steel"
+  },
+  {
+   "from": "iron-ore",
+   "to": "stainless-steel"
+  },
+  {
+   "from": "iron-ore",
+   "to": "structural-steel"
+  },
+  {
+   "from": "laser-eml-vcsel",
+   "to": "osfp-800g-transceiver"
+  },
+  {
+   "from": "limestone",
+   "to": "cement-concrete"
+  },
+  {
+   "from": "lithium",
+   "to": "battery-cathode"
+  },
+  {
+   "from": "lpddr5x-grace",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "lv-circuit-breakers",
+   "to": "busway-tapoff"
+  },
+  {
+   "from": "lv-circuit-breakers",
+   "to": "lv-switchgear"
+  },
+  {
+   "from": "lv-circuit-breakers",
+   "to": "mv-switchgear-15kv"
+  },
+  {
+   "from": "lv-switchgear",
+   "to": "data-hall"
+  },
+  {
+   "from": "magnet-wire",
+   "to": "generator-alternator"
+  },
+  {
+   "from": "magnet-wire",
+   "to": "motors"
+  },
+  {
+   "from": "magnet-wire",
+   "to": "transformer-core-coil"
+  },
+  {
+   "from": "mlcc",
+   "to": "nvlink-switch-tray"
+  },
+  {
+   "from": "mlcc",
+   "to": "psu-power-modules"
+  },
+  {
+   "from": "mlcc",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "mlcc",
+   "to": "vrm-power-stages"
+  },
+  {
+   "from": "motors",
+   "to": "chiller-air-cooled-3mw"
+  },
+  {
+   "from": "motors",
+   "to": "crah-fan-wall"
+  },
+  {
+   "from": "motors",
+   "to": "dry-adiabatic-coolers"
+  },
+  {
+   "from": "motors",
+   "to": "secondary-pumps"
+  },
+  {
+   "from": "motors",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "mpo-fiber-trunks",
+   "to": "data-hall"
+  },
+  {
+   "from": "mv-hv-cable",
+   "to": "mv-switchgear-15kv"
+  },
+  {
+   "from": "mv-hv-cable",
+   "to": "utility-substation"
+  },
+  {
+   "from": "mv-switchgear-15kv",
+   "to": "data-hall"
+  },
+  {
+   "from": "nand-flash",
+   "to": "e1s-ssd"
+  },
+  {
+   "from": "natural-gas",
+   "to": "onsite-gas-turbine"
+  },
+  {
+   "from": "natural-gas",
+   "to": "onsite-recip-engines"
+  },
+  {
+   "from": "natural-gas",
+   "to": "propylene-glycol"
+  },
+  {
+   "from": "natural-gas",
+   "to": "specialty-gases"
+  },
+  {
+   "from": "ndfeb-magnets",
+   "to": "compressors"
+  },
+  {
+   "from": "ndfeb-magnets",
+   "to": "motors"
+  },
+  {
+   "from": "nickel",
+   "to": "battery-cathode"
+  },
+  {
+   "from": "nickel",
+   "to": "mlcc"
+  },
+  {
+   "from": "nickel",
+   "to": "stainless-steel"
+  },
+  {
+   "from": "nickel",
+   "to": "superalloy-ingot"
+  },
+  {
+   "from": "nvlink-backplane-cartridge",
+   "to": "gb300-nvl72-rack-complete"
+  },
+  {
+   "from": "nvlink-switch-tray",
+   "to": "gb300-nvl72-rack-complete"
+  },
+  {
+   "from": "nvswitch-asic",
+   "to": "nvlink-switch-tray"
+  },
+  {
+   "from": "onsite-gas-turbine",
+   "to": "ai-campus-site"
+  },
+  {
+   "from": "onsite-recip-engines",
+   "to": "ai-campus-site"
+  },
+  {
+   "from": "optical-dsp",
+   "to": "osfp-800g-transceiver"
+  },
+  {
+   "from": "optical-fibre-glass",
+   "to": "mpo-fiber-trunks"
+  },
+  {
+   "from": "osfp-800g-transceiver",
+   "to": "quantum-x800-q3400"
+  },
+  {
+   "from": "osfp-800g-transceiver",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "pg25-coolant",
+   "to": "cdu-inrow-1350kw"
+  },
+  {
+   "from": "pg25-coolant",
+   "to": "secondary-loop-piping"
+  },
+  {
+   "from": "photoresist",
+   "to": "b300-die-tsmc-n4p"
+  },
+  {
+   "from": "photoresist",
+   "to": "dram-lpddr5x-dies"
+  },
+  {
+   "from": "photoresist",
+   "to": "nand-flash"
+  },
+  {
+   "from": "plate-heat-exchangers",
+   "to": "cdu-inrow-1350kw"
+  },
+  {
+   "from": "plate-heat-exchangers",
+   "to": "chiller-air-cooled-3mw"
+  },
+  {
+   "from": "power-semis",
+   "to": "bess-site"
+  },
+  {
+   "from": "power-semis",
+   "to": "lv-circuit-breakers"
+  },
+  {
+   "from": "power-semis",
+   "to": "psu-power-modules"
+  },
+  {
+   "from": "power-semis",
+   "to": "static-transfer-switch"
+  },
+  {
+   "from": "power-semis",
+   "to": "ups-1000kva"
+  },
+  {
+   "from": "power-semis",
+   "to": "vrm-power-stages"
+  },
+  {
+   "from": "power-shelf-33kw",
+   "to": "gb300-nvl72-rack-complete"
+  },
+  {
+   "from": "propylene-glycol",
+   "to": "pg25-coolant"
+  },
+  {
+   "from": "psu-power-modules",
+   "to": "power-shelf-33kw"
+  },
+  {
+   "from": "quantum-x800-q3400",
+   "to": "data-hall"
+  },
+  {
+   "from": "quartz-hp",
+   "to": "asml-euv"
+  },
+  {
+   "from": "quartz-hp",
+   "to": "emc-underfill"
+  },
+  {
+   "from": "quartz-hp",
+   "to": "euv-blank-pellicle"
+  },
+  {
+   "from": "quartz-hp",
+   "to": "optical-fibre-glass"
+  },
+  {
+   "from": "quartz-hp",
+   "to": "polysilicon"
+  },
+  {
+   "from": "quartz-hp",
+   "to": "quartz-crucible"
+  },
+  {
+   "from": "quartz-hp",
+   "to": "t-glass-cloth"
+  },
+  {
+   "from": "quartz-hp",
+   "to": "wfe-process"
+  },
+  {
+   "from": "quick-disconnects",
+   "to": "rack-manifold"
+  },
+  {
+   "from": "quick-disconnects",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "rack-manifold",
+   "to": "gb300-nvl72-rack-complete"
+  },
+  {
+   "from": "rare-earth-ore",
+   "to": "ndpr-oxide-metal"
+  },
+  {
+   "from": "refrigerants",
+   "to": "chiller-air-cooled-3mw"
+  },
+  {
+   "from": "secondary-loop-piping",
+   "to": "data-hall"
+  },
+  {
+   "from": "secondary-pumps",
+   "to": "cdu-inrow-1350kw"
+  },
+  {
+   "from": "sf6-alternatives",
+   "to": "hv-circuit-breaker"
+  },
+  {
+   "from": "sf6-alternatives",
+   "to": "mv-switchgear-15kv"
+  },
+  {
+   "from": "sf6-alternatives",
+   "to": "utility-substation"
+  },
+  {
+   "from": "sic-substrate",
+   "to": "power-semis"
+  },
+  {
+   "from": "silver",
+   "to": "copper-busbar-stock"
+  },
+  {
+   "from": "silver",
+   "to": "mlcc"
+  },
+  {
+   "from": "silver",
+   "to": "solder-bump-materials"
+  },
+  {
+   "from": "site-main-transformer",
+   "to": "ai-campus-site"
+  },
+  {
+   "from": "slab-foundations",
+   "to": "data-hall"
+  },
+  {
+   "from": "solder-bump-materials",
+   "to": "bianca-board-pcb"
+  },
+  {
+   "from": "solder-bump-materials",
+   "to": "cowos-l-packaging"
+  },
+  {
+   "from": "solder-bump-materials",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "specialty-gases",
+   "to": "b300-die-tsmc-n4p"
+  },
+  {
+   "from": "specialty-gases",
+   "to": "dram-lpddr5x-dies"
+  },
+  {
+   "from": "specialty-gases",
+   "to": "nand-flash"
+  },
+  {
+   "from": "sputter-targets",
+   "to": "abf-package-substrate"
+  },
+  {
+   "from": "sputter-targets",
+   "to": "b300-die-tsmc-n4p"
+  },
+  {
+   "from": "sputter-targets",
+   "to": "dram-lpddr5x-dies"
+  },
+  {
+   "from": "stainless-steel",
+   "to": "plate-heat-exchangers"
+  },
+  {
+   "from": "stainless-steel",
+   "to": "quick-disconnects"
+  },
+  {
+   "from": "stainless-steel",
+   "to": "rack-manifold"
+  },
+  {
+   "from": "stainless-steel",
+   "to": "secondary-loop-piping"
+  },
+  {
+   "from": "stainless-steel",
+   "to": "secondary-pumps"
+  },
+  {
+   "from": "stainless-steel",
+   "to": "valves-fittings"
+  },
+  {
+   "from": "stainless-steel",
+   "to": "wfe-process"
+  },
+  {
+   "from": "static-transfer-switch",
+   "to": "ups-1000kva"
+  },
+  {
+   "from": "structural-steel",
+   "to": "building-shell-core"
+  },
+  {
+   "from": "structural-steel",
+   "to": "engine-blocks"
+  },
+  {
+   "from": "structural-steel",
+   "to": "gb300-nvl72-rack-complete"
+  },
+  {
+   "from": "structural-steel",
+   "to": "lv-switchgear"
+  },
+  {
+   "from": "structural-steel",
+   "to": "slab-foundations"
+  },
+  {
+   "from": "structural-steel",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "superalloy-ingot",
+   "to": "turbine-castings"
+  },
+  {
+   "from": "t-glass-cloth",
+   "to": "abf-package-substrate"
+  },
+  {
+   "from": "tantalum",
+   "to": "sputter-targets"
+  },
+  {
+   "from": "tin",
+   "to": "asml-euv"
+  },
+  {
+   "from": "tin",
+   "to": "copper-alloy-strip"
+  },
+  {
+   "from": "tin",
+   "to": "solder-bump-materials"
+  },
+  {
+   "from": "transformer-core-coil",
+   "to": "site-main-transformer"
+  },
+  {
+   "from": "transformer-fluid",
+   "to": "site-main-transformer"
+  },
+  {
+   "from": "tray-integration-assembly",
+   "to": "gb300-nvl72-rack-complete"
+  },
+  {
+   "from": "tungsten",
+   "to": "fluorine-process-gases"
+  },
+  {
+   "from": "tungsten",
+   "to": "sputter-targets"
+  },
+  {
+   "from": "turbine-castings",
+   "to": "onsite-gas-turbine"
+  },
+  {
+   "from": "ups-1000kva",
+   "to": "data-hall"
+  },
+  {
+   "from": "ups-battery-strings",
+   "to": "power-shelf-33kw"
+  },
+  {
+   "from": "ups-battery-strings",
+   "to": "ups-1000kva"
+  },
+  {
+   "from": "utility-substation",
+   "to": "ai-campus-site"
+  },
+  {
+   "from": "vacuum-interrupters",
+   "to": "mv-switchgear-15kv"
+  },
+  {
+   "from": "valves-fittings",
+   "to": "cdu-inrow-1350kw"
+  },
+  {
+   "from": "valves-fittings",
+   "to": "rack-manifold"
+  },
+  {
+   "from": "valves-fittings",
+   "to": "secondary-loop-piping"
+  },
+  {
+   "from": "vrm-power-stages",
+   "to": "nvlink-switch-tray"
+  },
+  {
+   "from": "vrm-power-stages",
+   "to": "tray-integration-assembly"
+  },
+  {
+   "from": "wafer-300mm",
+   "to": "b300-die-tsmc-n4p"
+  },
+  {
+   "from": "wafer-300mm",
+   "to": "dram-lpddr5x-dies"
+  },
+  {
+   "from": "wafer-300mm",
+   "to": "nand-flash"
+  },
+  {
+   "from": "wafer-300mm",
+   "to": "power-semis"
+  }
+ ]
+}

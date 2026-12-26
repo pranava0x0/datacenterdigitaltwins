@@ -1,0 +1,48 @@
+{
+  "title": "NorthTown Data Center, San Jos\u00e9 CA",
+  "subtitle": "Unpublished candidate: Proposed; CEC project page lists Under Review at retrieval",
+  "height_m": null,
+  "fence": null,
+  "buildings": [],
+  "roof_units": {
+    "count": null
+  },
+  "gens": [],
+  "turbines": [],
+  "screens": [],
+  "transformers": [],
+  "config": [],
+  "sources": [],
+  "notes": [
+    "Unknown geometry/equipment inputs remain null or unimplemented; empty arrays do not assert absence."
+  ],
+  "candidate_facts": [
+    {
+      "parameter": "generators",
+      "value": 42,
+      "unit": "sets",
+      "phase": "proposed",
+      "source_id": "northtown",
+      "locator": "Project Description",
+      "note": "Forty 3MW sets (eight redundant), two up-to-1.75MW house sets."
+    },
+    {
+      "parameter": "backup_delivery",
+      "value": 97.3,
+      "unit": "MW",
+      "phase": "proposed",
+      "source_id": "northtown",
+      "locator": "Capacity / Project Description",
+      "note": "Backup emergency supply; neither IT load nor nameplate sum."
+    },
+    {
+      "parameter": "transformers",
+      "value": 2,
+      "unit": "105 MVA units",
+      "phase": "proposed",
+      "source_id": "northtown",
+      "locator": "Project Description",
+      "note": "2-to-make-1; page separately labels project substation 110MVA, reconcile before power modeling."
+    }
+  ]
+}

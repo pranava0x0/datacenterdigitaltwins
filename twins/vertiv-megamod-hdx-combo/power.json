@@ -1,0 +1,32 @@
+{
+ "basis": "Vertiv MegaMod HDX Combo Reference Design 2: four Power Modules, each with LV switchgear and four Liebert APM2 600 kW UPS (4 to make 3), one per IT block in normal running. The brochure describes four diverse power paths per module feeding dedicated busways; this screening study treats each Power Module as one train with its own transformer, and the transformers, MV level and switchboard rating are not in the brochure.",
+ "racks": [{"n": 32, "kw": 142.0}, {"n": 40, "kw": 16.4}],
+ "lv_kv": 0.48,
+ "trains": [
+  {"name": "PM-A", "mva": 2.5, "carries": ["it", "mech"], "group": "Power Module A"},
+  {"name": "PM-B", "mva": 2.5, "carries": ["it", "mech"], "group": "Power Module B"},
+  {"name": "PM-C", "mva": 2.5, "carries": ["it", "mech"], "group": "Power Module C"},
+  {"name": "PM-D", "mva": 2.5, "carries": ["it", "mech"], "group": "Power Module D"}
+ ],
+ "ups_kw_per_train": 2400.0,
+ "ups_runtime_min": 5.0,
+ "swbd_ka": 65.0,
+ "tank_m3": 28.0,
+ "loop_dt_k": 8.0,
+ "confirmed": "5.2 MW IT, 72 racks (32 compute), four Power Modules with four 600 kW UPS each (16 in all), 5 minutes electrical and 3 minutes thermal backup",
+ "assumptions": {
+  "ups_efficiency": 0.97,
+  "it_power_factor": 0.99,
+  "mech_peak_kw": 900.0,
+  "mech_power_factor": 0.90,
+  "mv_kv": 13.2,
+  "grid_fault_mva": 250.0,
+  "grid_rx": 0.1,
+  "transformer_vk_percent": {"2.5": 5.75},
+  "transformer_vkr_percent": 1.0,
+  "generator_on_load_s": 60.0,
+  "chiller_restart_s": 120.0,
+  "notes": "Rack power split (142 kW compute, 16.4 kW support) is derived so the total is the stated 5.2 MW. Each Power Module is modelled as one 2.5 MVA train carrying a quarter of IT and mechanical load (estimate); UPS kW per train = 4 x 600 kW. Mechanical peak of 0.9 MW is an estimate (Trim Coolers, FIZ chillers, pumps, CRAHs). Buffer tanks hold 3 minutes (confirmed); 28 m3 over 8 K is this twin's sizing of that."
+ },
+ "fault_vk_cases": [5.75, 5.0]
+}

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost and supply chain</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page:#f4f4f1; --surface:#fcfcfb; --line:#e3e2dc; --grid:#ecebe6;
+    --text:#0b0b0b; --text2:#52514e; --muted:#7c7b76;
+    --d-compute:#2a78d6; --d-memory:#eb6834; --d-network:#1baf7a; --d-power:#eda100; --d-cooling:#e87ba4; --d-structure:#008300;
+    --seq:#2a78d6; --seq-light:#b7d3f6; --edge:#9a9992; --hi:#0b0b0b;
+    --serious:#ec835a; --critical:#d03b3b; --good:#0ca30c;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page:#111110; --surface:#1a1a19; --line:#33332f; --grid:#262624;
+    --text:#f0efec; --text2:#c3c2b7; --muted:#8f8e86;
+    --d-compute:#3987e5; --d-memory:#d95926; --d-network:#199e70; --d-power:#c98500; --d-cooling:#d55181; --d-structure:#008300;
+    --seq:#3987e5; --seq-light:#184f95; --edge:#6b6a64; --hi:#f0efec;
+  } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--text); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+  main { max-width:1560px; margin:0 auto; padding:28px 16px 60px; }
+  h1 { font-size:26px; margin:0 0 4px; letter-spacing:-.01em; }
+  h2 { font-size:18px; margin:0 0 2px; }
+  p.lede { color:var(--text2); margin:0 0 20px; max-width:80ch; }
+  p.sub { color:var(--text2); margin:0 0 14px; font-size:13px; max-width:95ch; }
+  section { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:0 0 18px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:0 0 18px; }
+  .tile { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .tile .v { font-size:24px; font-weight:650; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .tile .k { color:var(--text2); font-size:12.5px; }
+  .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } @media (max-width:900px) { .two { grid-template-columns:minmax(0,1fr); } }
+  .two > *, .graphwrap > * { min-width:0; }
+  .bars { display:grid; grid-template-columns:minmax(150px,230px) 1fr minmax(96px,auto); gap:7px 12px; align-items:center; font-size:13px; }
+  .bars .lab { color:var(--text); } .bars .val { color:var(--text2); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+  @media (max-width:640px) { .bars { grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:7px 8px; } .bars .lab { overflow-wrap:anywhere; } }
+  .track { position:relative; height:18px; border-left:1px solid var(--line); }
+  .track i { position:absolute; left:0; top:1px; height:16px; border-radius:0 4px 4px 0; }
+  .track i.hi { background:var(--seq-light); } .track i.lo { background:var(--seq); }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--text2); margin:8px 0 10px; align-items:center; }
+  .legend span.sw, .chip span.sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+  .chip { border:1px solid var(--line); background:transparent; color:var(--text); border-radius:14px; padding:3px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  .chip[aria-pressed="false"] { opacity:.45; }
+  .graphwrap { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; align-items:start; } @media (max-width:1100px) { .graphwrap { grid-template-columns:minmax(0,1fr); } }
+  .scroll { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+  svg text { font:11px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; fill:var(--text); }
+  svg .colhead { font-size:11.5px; font-weight:600; fill:var(--text2); }
+  .node rect.bg { fill:var(--surface); stroke:var(--line); }
+  .node { cursor:pointer; } .node:hover rect.bg { stroke:var(--hi); }
+  .node.sel rect.bg { stroke:var(--hi); stroke-width:1.6; }
+  .node.dim { opacity:.18; } .edge { fill:none; stroke:var(--edge); stroke-width:1; opacity:.28; } .edge.dim { opacity:.04; } .edge.on { stroke:var(--hi); opacity:.75; stroke-width:1.3; }
+  .themes { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:8px; }
+  .theme { text-align:left; font:inherit; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer; color:var(--text); }
+  .theme:hover, .theme.on { border-color:#e8590c; box-shadow:0 0 0 1px #e8590c inset; }
+  .theme b { display:block; font-size:13px; } .theme .num2 { display:block; font-size:12px; color:var(--text2); margin-top:2px; } .theme .ar { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; } .seg button { font:inherit; font-size:12px; border:0; background:var(--surface); padding:4px 10px; cursor:pointer; color:var(--text); } .seg button.on { background:#17212b; color:#fff; }
+  .ichip { font:inherit; font-size:11px; border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:2px 9px; cursor:pointer; color:var(--text); } .ichip.on { background:#17212b; color:#fff; }
+  details.fold { margin:22px 0 0; border-top:1px solid var(--line); padding-top:10px; } details.fold > summary { cursor:pointer; font-weight:600; font-size:14px; }
+  .pol-restricts { fill:#c62828; } .pol-promotes { fill:#2e7d32; } .pol-protects { fill:#1565c0; } .pol-gap { fill:#9e9e9e; } .pol-none { fill:#e3e2dc; }
+  .node .ck { fill:var(--critical); font-size:10px; font-weight:700; }
+  #detail { border:1px solid var(--line); border-radius:8px; padding:14px; font-size:13px; position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto; }
+  #detail h3 { margin:0 0 2px; font-size:15px; } #detail h4 { margin:12px 0 4px; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  .flag { display:inline-block; font-size:11.5px; border:1px solid var(--critical); border-radius:10px; padding:0 7px; margin-left:4px; white-space:nowrap; }
+  .conf { display:inline-block; font-size:11px; border:1px solid var(--line); border-radius:10px; padding:0 7px; color:var(--text2); white-space:nowrap; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600; padding:6px 8px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--surface); }
+  td { padding:6px 8px; border-bottom:1px solid var(--grid); vertical-align:top; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .mini { display:grid; grid-template-columns:auto 1fr auto; gap:3px 8px; align-items:center; }
+  .mini .t { height:8px; background:var(--seq); border-radius:0 3px 3px 0; min-width:1px; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; align-items:center; }
+  input[type=search], select { min-width:0; max-width:100%; font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--text); }
+  .tablewrap { max-height:560px; overflow:auto; border:1px solid var(--line); border-radius:8px; }
+  .layers { white-space:nowrap; } .layers i { display:inline-block; width:9px; height:9px; margin-right:2px; border-radius:2px; border:1px solid var(--line); } .layers i.on { background:var(--seq); border-color:var(--seq); }
+  a { color:inherit; } .mut { color:var(--muted); } .small { font-size:12px; }
+  #tip { position:fixed; pointer-events:none; background:var(--text); color:var(--surface); padding:6px 9px; border-radius:6px; font-size:12px; max-width:320px; display:none; z-index:9; }
+  tr.rollup td { color:var(--text2); font-style:italic; }
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="../" style="display:inline-block;font-size:13px;margin-bottom:8px;color:#0b6bcb;text-decoration:none">&larr; All models</a>
+  <h1>GB300 NVL72 data hall: what it is made of, who makes it, what it costs</h1>
+  <p class="lede" id="lede"></p>
+  <div class="tiles" id="tiles"></div>
+
+  <section>
+    <div class="two">
+      <div><h2>Where the money goes</h2><p class="sub" id="costsub"></p><div class="bars" id="costbars"></div></div>
+      <div><h2>Inside one NVL72 rack</h2><p class="sub" id="racksub"></p><div class="bars" id="rackbars"></div></div>
+    </div>
+    <div class="legend"><span><span class="sw" style="background:var(--seq)"></span>Low estimate</span><span><span class="sw" style="background:var(--seq-light)"></span>Up to the high estimate</span></div>
+  </section>
+
+  <section>
+    <h2>Where are the bottlenecks?</h2>
+    <p class="sub">What buyers, investors and engineers are watching. Click one to light up its parts in the 3D model below.</p>
+    <div class="themes" id="themes"></div>
+  </section>
+  <section>
+    <h2>Where it sits in the hall</h2>
+    <p class="sub" id="threesub">Click a bottleneck, a supply-chain step or a bill-of-materials line and its parts light up. Drag to orbit.</p>
+    <iframe id="three" title="3D model of the data hall" loading="lazy" style="width:100%;height:480px;border:1px solid #e3e2dc;border-radius:8px;background:#fff"></iframe>
+    <p class="sub small" id="threenote"></p>
+  </section>
+  <section>
+    <h2>Where does US policy push, restrict, or leave gaps?</h2>
+    <p class="sub">Each box is a step from mine to data hall. Colour by policy to see where the US restricts trade, promotes supply, or has no policy at all. Click a policy to see what it touches.</p>
+    <div class="controls"><span class="seg" id="cmode"><button data-m="policy" class="on">Colour by US policy</button><button data-m="domain">Colour by type</button></span>
+      <span class="small" id="plegend"></span></div>
+    <div class="controls" id="instr"></div>
+    <div class="controls" id="domains"></div>
+    <div class="graphwrap">
+      <div class="scroll"><svg id="graph" role="img" aria-label="Supply chain layers from raw materials to the data hall"></svg></div>
+      <div id="detail"><span class="mut">Select a box in the diagram.</span></div>
+    </div>
+    <h4 style="margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)">Chokepoints</h4>
+    <div class="controls" id="chokes"></div>
+  </section>
+
+  <details class="fold"><summary>Companies by layer</summary>
+    <p class="sub">Every company named in the supply chain or the bill of materials, with the layers it appears in (raw material on the left, system on the right).</p>
+    <div class="controls"><input type="search" id="cq" placeholder="Search company or country" aria-label="Search companies"><span class="mut small" id="ccount"></span></div>
+    <div class="tablewrap"><table id="ctable"></table></div>
+  </details>
+
+  <details class="fold"><summary>Bill of materials</summary>
+    <p class="sub">Quantities are for the whole hall unless a row says per rack. Italic rows are roll-ups or benchmarks that restate other rows and are never added to them. A blank price means no public source was found, not zero.</p>
+    <div class="controls"><select id="btier" aria-label="Filter by tier"></select><input type="search" id="bq" placeholder="Search item or supplier" aria-label="Search bill of materials"><label class="small"><input type="checkbox" id="bpriced"> Priced only</label><span class="mut small" id="bcount"></span></div>
+    <div class="tablewrap"><table id="btable"></table></div>
+  </details>
+
+  <details class="fold"><summary>How to read this</summary>
+    <p class="sub" id="method"></p>
+  </details>
+</main>
+<div id="tip"></div>
+<script src="../data/supply_chain.js"></script>
+<script src="../data/sc_policy.js"></script>
+<script>
+// ?twin=<id> loads that twin's BOM (data/bom-<id>.js, from tools/build_bom_twin.py); the default is twin #1's data/bom.js
+const TWIN_Q = (new URLSearchParams(location.search).get('twin') || '').replace(/[^a-z0-9-]/gi, '');
+(function () {
+  const s = document.createElement('script');
+  s.src = '../data/' + (TWIN_Q && TWIN_Q !== 'gb300-nvl72-hall' ? 'bom-' + TWIN_Q : 'bom') + '.js';
+  s.onload = initSupplyChain;
+  s.onerror = () => { console.error('Failed to load BOM script:', s.src); };
+  document.head.appendChild(s);
+})();
+function initSupplyChain() {
+'use strict';
+const BOM = window.BOM, SC = window.SC || { nodes: [], edges: [] };
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const money = v => v == null ? '' : v >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e8 ? 0 : 1) + 'M' : v >= 1e4 ? '$' + Math.round(v / 1e3) + 'K' : '$' + Math.round(v).toLocaleString();
+const range = (lo, hi) => lo == null ? '' : (hi == null || Math.abs(hi - lo) < lo * 0.005) ? money(lo) : money(lo) + ' to ' + money(hi);
+const tip = $('tip');
+function hover(el, html) { el.addEventListener('mousemove', e => { tip.innerHTML = html(); tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 340) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }); el.addEventListener('mouseleave', () => tip.style.display = 'none'); }
+const item = id => BOM.items.find(i => i.id === id);
+
+// ---------- cost buckets ----------
+function fallbackBuckets() {
+  const g = id => item(id) || {}, x = (id, k) => g(id)[k] || 0;
+  const elec = g('elec-benchmark-rollup'), mech = g('mech-benchmark-rollup'), all = g('facility-allin-benchmark');
+  return [
+    { label: 'NVL72 racks (48)', low_usd: x('gb300-nvl72-rack-complete', 'ext_low'), high_usd: x('gb300-nvl72-rack-complete', 'ext_high'), method: 'Analyst and purchase-order rack prices x 48' },
+    { label: 'Network switches and optics', low_usd: x('quantum-x800-q3400', 'ext_low') + x('osfp-800g-transceiver', 'ext_low'), high_usd: x('quantum-x800-q3400', 'ext_high') + x('osfp-800g-transceiver', 'ext_high'), method: 'Switch and transceiver listings x estimated counts' },
+    { label: 'Electrical plant', low_usd: elec.ext_low, high_usd: elec.ext_high, method: 'Per-MW benchmark x 7.536 MW' },
+    { label: 'Cooling plant', low_usd: mech.ext_low, high_usd: mech.ext_high, method: 'Per-MW benchmark x 7.536 MW' },
+    { label: 'Building, site, fees', low_usd: Math.max(0, all.ext_low - elec.ext_low - mech.ext_low), high_usd: Math.max(0, all.ext_high - elec.ext_high - mech.ext_high), method: 'All-in facility benchmark minus electrical and cooling' },
+    { label: 'Land', low_usd: x('land-acquisition', 'ext_low'), high_usd: x('land-acquisition', 'ext_high'), method: 'Acres x price per acre; varies widely by market' },
+  ].filter(b => b.high_usd);
+}
+function fallbackRack() {
+  const per = id => { const i = item(id); return i && i.ext_low != null ? [i.ext_low / 48, i.ext_high / 48] : null; };
+  const rows = [['GPU modules (72), incl. HBM and packaging', 'b300-gpu-module'], ['Grace CPU memory (LPDDR5X)', 'lpddr5x-grace'], ['SuperNICs and DPUs', null], ['Power shelves (8)', 'power-shelf-33kw'], ['Liquid cooling in the rack', 'rack-cooling-rollup'], ['Boards (PCBs)', 'bianca-board-pcb'], ['NVLink copper backplane', 'nvlink-backplane-cartridge']];
+  const out = []; let sl = 0, sh = 0;
+  for (const [label, id] of rows) { let p = id ? per(id) : null; if (!id) { const a = per('connectx-8-supernic'), b = per('bluefield-3-dpu'); if (a && b) p = [a[0] + b[0], a[1] + b[1]]; } if (p) { out.push({ label, low_usd: p[0], high_usd: p[1] }); sl += p[0]; sh += p[1]; } }
+  const r = per('gb300-nvl72-rack-complete'); if (r) out.push({ label: 'Everything else: CPUs, switch chips, assembly, margin', low_usd: Math.max(0, r[0] - sl), high_usd: Math.max(0, r[1] - sl), note: 'Residual against the whole-rack price' });
+  return out;
+}
+const CR = BOM.cost_rollup || {};
+const buckets = (CR.buckets && CR.buckets.length) ? CR.buckets : fallbackBuckets();
+const rackRows = (CR.rack_breakdown && CR.rack_breakdown.length) ? CR.rack_breakdown : fallbackRack();
+function bars(el, rows) { const max = Math.max(...rows.map(r => r.high_usd || r.low_usd || 0)); el.innerHTML = '';
+  for (const r of rows) { const lo = Math.min(r.low_usd || 0, r.high_usd ?? Infinity), hi = Math.max(r.low_usd || 0, r.high_usd || 0); const a = document.createElement('div'); a.className = 'lab'; a.textContent = r.label;
+    const t = document.createElement('div'); t.className = 'track'; t.innerHTML = '<i class="hi" style="width:' + (hi / max * 100).toFixed(2) + '%"></i><i class="lo" style="width:' + (lo / max * 100).toFixed(2) + '%"></i>';
+    const v = document.createElement('div'); v.className = 'val'; v.textContent = range(lo, hi);
+    hover(t, () => '<b>' + esc(r.label) + '</b><br>' + range(lo, hi) + (r.method ? '<br>' + esc(r.method) : '') + (r.note ? '<br>' + esc(r.note) : '') + (r.confidence ? '<br>Confidence: ' + esc(r.confidence) : ''));
+    el.append(a, t, v); } }
+bars($('costbars'), buckets); bars($('rackbars'), rackRows);
+const totLo = buckets.reduce((s, b) => s + (b.low_usd || 0), 0), totHi = buckets.reduce((s, b) => s + (b.high_usd || b.low_usd || 0), 0);
+$('costsub').textContent = 'Capital cost of the whole hall by category, low and high estimates. Total ' + range(totLo, totHi) + '.';
+const rk = item('gb300-nvl72-rack-complete');
+$('racksub').textContent = 'One rack costs about ' + (rk ? range(rk.unit_cost_usd_low, rk.unit_cost_usd_high) : 'unknown') + '. The GPUs are most of it.';
+
+// ---------- tiles and lede ----------
+const chokeN = SC.nodes.filter(n => n.chokepoint).length;
+$('lede').textContent = BOM.meta.design + '. Prices are tagged by how well they are sourced.';
+const tiles = [[range(totLo, totHi), 'Hall capital cost, before on-site generation'], [range(totLo / BOM.meta.it_mw, totHi / BOM.meta.it_mw), 'Per MW of IT load'],
+  [buckets[0] ? (() => { const a = Math.round(buckets[0].low_usd / totLo * 100), b = Math.round((buckets[0].high_usd || buckets[0].low_usd) / totHi * 100); return a === b ? a + '%' : Math.min(a, b) + ' to ' + Math.max(a, b) + '%'; })() : '', 'Share of cost that is the racks'],
+  [SC.nodes.length ? String(chokeN) + ' of ' + SC.nodes.length : 'pending', 'Supply-chain steps that are chokepoints'],
+  [String((window.POL ? Object.values(POL.nodes).filter(n => n.effect === 'gap').length : 0)), 'Steps where the US has a gap (no capacity or no policy)'],
+  [String((window.POL ? Object.values(POL.nodes).filter(n => n.effect === 'restricts').length : 0)), 'Steps under US or foreign trade restrictions']];
+$('tiles').innerHTML = tiles.map(t => '<div class="tile"><div class="v">' + esc(t[0]) + '</div><div class="k">' + esc(t[1]) + '</div></div>').join('');
+
+// ---------- supply chain graph ----------
+const DOM = ['compute', 'memory', 'network', 'power', 'cooling', 'structure'];
+const DLAB = { compute: 'Compute', memory: 'Memory and storage', network: 'Network and optics', power: 'Power', cooling: 'Cooling', structure: 'Structure and site' };
+const TIER = ['Raw materials', 'Processed materials', 'Fabs and sub-components', 'Components', 'Subsystems', 'Systems'];
+const domOn = Object.fromEntries(DOM.map(d => [d, true])); let selId = null;
+const nodeById = Object.fromEntries(SC.nodes.map(n => [n.id, n]));
+const down = {}, up = {}; for (const e of SC.edges) { (down[e.from] = down[e.from] || []).push(e.to); (up[e.to] = up[e.to] || []).push(e.from); }
+const reach = (id, adj) => { const seen = new Set(), st = [id]; while (st.length) { const x = st.pop(); for (const y of (adj[x] || [])) if (!seen.has(y)) { seen.add(y); st.push(y); } } return seen; };
+$('domains').innerHTML = DOM.map(d => '<button class="chip" aria-pressed="true" data-d="' + d + '"><span class="sw" style="background:var(--d-' + d + ')"></span>' + DLAB[d] + '</button>').join('') + '<span class="mut small">Click to show or hide a domain. <span style="color:var(--critical);font-weight:700">!</span> marks a chokepoint.</span>';
+$('domains').querySelectorAll('button').forEach(b => b.onclick = () => { const d = b.dataset.d; domOn[d] = !domOn[d]; b.setAttribute('aria-pressed', domOn[d]); drawGraph(); });
+let CMODE = 'policy', SELI = null;
+$('plegend').innerHTML = '<span style="color:#c62828">&#9632;</span> restricts &nbsp;<span style="color:#2e7d32">&#9632;</span> promotes US supply &nbsp;<span style="color:#9e9e9e">&#9633;</span> gap: no US policy or capacity &nbsp;<span style="color:#e3e2dc">&#9632;</span> not mapped';
+$('cmode').onclick = e => { const b = e.target.closest('button'); if (!b) return; CMODE = b.dataset.m; $('cmode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('plegend').style.visibility = CMODE === 'policy' ? 'visible' : 'hidden'; drawGraph(); };
+if (window.POL) { $('instr').innerHTML = '<span class="small mut">Policies:</span> ' + POL.instruments.map(i => '<button class="ichip" data-i="' + i.id + '" title="' + esc((i.agency || '') + ' ' + (i.date || '') + ': ' + (i.summary || '')) + '">' + esc(i.name.length > 46 ? i.name.slice(0, 45) + '…' : i.name) + '</button>').join(' ');
+  $('instr').onclick = e => { const b = e.target.closest('.ichip'); if (!b) return; SELI = SELI === b.dataset.i ? null : b.dataset.i; $('instr').querySelectorAll('.ichip').forEach(x => x.classList.toggle('on', x.dataset.i === SELI)); drawGraph(); }; }
+const NS = 'http://www.w3.org/2000/svg', mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+function drawGraph() { const svg = $('graph'); svg.innerHTML = ''; if (!SC.nodes.length) { svg.setAttribute('width', 600); svg.setAttribute('height', 60); const t = mk('text', { x: 16, y: 34 }); t.textContent = 'Supply chain data has not been built yet (run tools/build_data.py).'; svg.append(t); return; }
+  const CW = 191, NW = 166, NH = 19, GAP = 4, TOP = 30; const cols = TIER.map(() => []);
+  for (const n of SC.nodes) if (domOn[n.domain]) cols[n.tier].push(n);
+  cols.forEach(c => c.sort((a, b) => DOM.indexOf(a.domain) - DOM.indexOf(b.domain) || a.name.localeCompare(b.name)));
+  const H = TOP + Math.max(...cols.map(c => c.length)) * (NH + GAP) + 14, W = CW * 6 + 8; svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const pos = {}; cols.forEach((c, ci) => { const off = TOP; c.forEach((n, i) => pos[n.id] = { x: 8 + ci * CW, y: off + i * (NH + GAP) }); const h = mk('text', { x: 8 + ci * CW, y: 16, class: 'colhead' }); h.textContent = TIER[ci] + ' (' + c.length + ')'; svg.append(h); });
+  const ups = selId ? reach(selId, up) : null, dns = selId ? reach(selId, down) : null, chain = selId ? new Set([selId, ...ups, ...dns]) : null;
+  const ge = mk('g', {}), gn = mk('g', {}); svg.append(ge, gn);
+  for (const e of SC.edges) { const a = pos[e.from], b = pos[e.to]; if (!a || !b) continue; const x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x, y2 = b.y + NH / 2, mx = (x1 + x2) / 2;
+    const on = chain && chain.has(e.from) && chain.has(e.to) && ((ups.has(e.from) || e.from === selId) && (ups.has(e.to) || e.to === selId) || (dns.has(e.from) || e.from === selId) && (dns.has(e.to) || e.to === selId));
+    ge.append(mk('path', { d: 'M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2, class: 'edge' + (chain ? (on ? ' on' : ' dim') : '') })); }
+  for (const n of SC.nodes) { const p = pos[n.id]; if (!p) continue; const g = mk('g', { class: 'node' + (n.id === selId ? ' sel' : '') + (chain && !chain.has(n.id) ? ' dim' : ''), transform: 'translate(' + p.x + ',' + p.y + ')', tabindex: 0, role: 'button', 'aria-label': n.name });
+    const pn = (window.POL && POL.nodes[n.id]) || null, pe = pn ? pn.effect : 'none', stripe = CMODE === 'policy' ? { width: 7, height: NH, rx: 2, class: 'pol-' + pe } : { width: 5, height: NH, rx: 2, fill: 'var(--d-' + n.domain + ')' };
+    if (SELI && !(pn && pn.policy.some(q => q.instrument_id === SELI))) g.setAttribute('class', g.getAttribute('class') + ' dim');
+    g.append(mk('rect', { class: 'bg', width: NW, height: NH, rx: 3 }), mk('rect', stripe));
+    if (CMODE === 'policy' && pe === 'gap') g.append(mk('rect', { x: 0.5, y: 0.5, width: NW - 1, height: NH - 1, rx: 3, fill: 'none', stroke: '#757575', 'stroke-dasharray': '3 2' }));
+    const t = mk('text', { x: 10, y: 13 }); const room = n.chokepoint ? 24 : 26; t.textContent = n.name.length > room ? n.name.slice(0, room - 1) + '…' : n.name; g.append(t);
+    if (n.chokepoint) { const c = mk('text', { x: NW - 9, y: 13.5, class: 'ck' }); c.textContent = '!'; g.append(c); }
+    g.onclick = () => { selId = selId === n.id ? null : n.id; drawGraph(); showDetail(); show3d(selId ? (n.bom_ids || []) : [], selId ? n.name : ''); }; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.onclick(); } };
+    const top = (n.countries || []).slice().sort((a, b) => (b.share_pct || 0) - (a.share_pct || 0))[0];
+    hover(g, () => '<b>' + esc(n.name) + '</b><br>' + DLAB[n.domain] + ' · ' + TIER[n.tier] + '<br>' + (n.companies || []).length + ' companies' + (top && top.share_pct ? '<br>Largest: ' + esc(top.country) + ' ' + top.share_pct + '% (' + esc(top.stage) + ')' : '') + (n.chokepoint ? '<br>Chokepoint' : '') + (window.POL && POL.nodes[n.id] ? '<br>US policy: ' + POL.nodes[n.id].effect + (POL.nodes[n.id].gap ? '<br>Gap: ' + esc(POL.nodes[n.id].gap) : '') : ''));
+    gn.append(g); } }
+function showDetail() { const el = $('detail'), n = nodeById[selId]; if (!n) { el.innerHTML = '<span class="mut">Select a box in the diagram.</span>'; return; }
+  let h = '<h3>' + esc(n.name) + '</h3><div class="mut small">' + DLAB[n.domain] + ' · ' + TIER[n.tier] + ' <span class="conf">' + esc(n.confidence || 'unrated') + '</span>' + (n.chokepoint ? '<span class="flag">! Chokepoint</span>' : '') + '</div>';
+  if (n.chokepoint_note) h += '<p style="margin:8px 0 0">' + esc(n.chokepoint_note) + '</p>';
+  const pn = window.POL && POL.nodes[n.id];
+  if (pn) { h += '<h4>US policy</h4>' + (pn.gap ? '<p style="margin:4px 0"><b>Gap:</b> ' + esc(pn.gap) + '</p>' : '') + (pn.us_share_pct != null ? '<p class="small" style="margin:2px 0">US share: ' + pn.us_share_pct + '%' + (pn.leader && pn.leader.country ? '; leader ' + esc(pn.leader.country) + (pn.leader.share_pct != null ? ' ' + pn.leader.share_pct + '%' : '') : '') + '</p>' : '')
+    + (pn.bottleneck && pn.bottleneck.note ? '<p class="small" style="margin:2px 0"><b>Bottleneck:</b> ' + esc(pn.bottleneck.note) + (pn.bottleneck.number ? ' (' + esc(pn.bottleneck.number) + ')' : '') + '</p>' : '')
+    + pn.policy.map(q => '<div class="small" style="margin:4px 0"><span class="flag" style="background:' + ({ restricts: '#c62828', promotes: '#2e7d32', protects: '#1565c0' }[q.effect] || '#757575') + ';color:#fff;border:0">' + esc(q.effect || '') + '</span> <b>' + esc(q.instrument) + '</b> <span class="mut">' + esc(q.agency || '') + '</span><br>' + esc(q.note || '') + ' ' + (q.url ? '<a href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">source</a>' : '') + ' <span class="conf">' + esc(q.confidence || '') + '</span></div>').join(''); }
+  if (n.lead_time) h += '<p style="margin:6px 0 0"><span class="mut">Lead time:</span> ' + esc(n.lead_time) + '</p>';
+  if ((n.companies || []).length) h += '<h4>Companies</h4><table>' + n.companies.map(c => '<tr><td>' + esc(c.name) + (c.ticker ? ' <span class="mut">' + esc(c.ticker) + '</span>' : '') + '</td><td class="mut">' + esc(c.hq || '') + '</td><td class="num">' + (c.share_pct != null ? c.share_pct + '%' : '') + '</td></tr>').join('') + '</table>';
+  if ((n.countries || []).length) h += '<h4>Where it is concentrated</h4><div class="mini">' + n.countries.slice().sort((a, b) => (b.share_pct || 0) - (a.share_pct || 0)).map(c => '<span>' + esc(c.country) + ' <span class="mut">' + esc(c.stage || '') + '</span></span><span><span class="t" style="display:block;width:' + Math.max(1, c.share_pct || 0) + '%"></span></span><span class="num">' + (c.share_pct != null ? c.share_pct + '%' : '') + '</span>').join('') + '</div>';
+  const bi = (n.bom_ids || []).map(item).filter(Boolean); if (bi.length) h += '<h4>In the bill of materials</h4>' + bi.map(i => '<div>' + esc(i.name) + (i.unit_cost_usd_low != null ? ' <span class="mut">' + range(i.unit_cost_usd_low, i.unit_cost_usd_high) + (i.price_unit !== 'each' ? ' ' + esc(i.price_unit) : '') + '</span>' : '') + '</div>').join('');
+  const nm = ids => [...ids].map(i => nodeById[i]).filter(Boolean).sort((a, b) => a.tier - b.tier).map(x => esc(x.name)).join(', ');
+  const u = reach(n.id, up), d = reach(n.id, down); if (u.size) h += '<h4>Upstream (' + u.size + ')</h4><div class="small">' + nm(u) + '</div>'; if (d.size) h += '<h4>Downstream (' + d.size + ')</h4><div class="small">' + nm(d) + '</div>';
+  if ((n.source_urls || []).length) h += '<h4>Sources</h4>' + n.source_urls.map(s => '<div class="small" style="overflow-wrap:anywhere"><a href="' + esc(s) + '" target="_blank" rel="noopener">' + esc(s.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70)) + '</a></div>').join(''); else h += '<h4>Sources</h4><div class="small mut">None opened for this step. Shares here are from general knowledge and should be checked.</div>';
+  el.innerHTML = h; }
+drawGraph();
+$('chokes').innerHTML = SC.nodes.filter(n => n.chokepoint).sort((a, b) => a.tier - b.tier).map(n => '<button class="chip" data-id="' + esc(n.id) + '"><span class="sw" style="background:var(--d-' + n.domain + ')"></span>' + esc(n.name) + '</button>').join('') || '<span class="mut small">None loaded.</span>';
+$('chokes').querySelectorAll('button').forEach(b => b.onclick = () => { selId = b.dataset.id; domOn[nodeById[selId].domain] = true; $('domains').querySelector('[data-d="' + nodeById[selId].domain + '"]').setAttribute('aria-pressed', true); drawGraph(); showDetail(); $('graph').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+
+// ---------- companies ----------
+const BT = { chip: 3, tray: 3, rack: 4, network: 4, 'hall-mechanical': 4, 'hall-electrical': 4, yard: 4, 'building-site': 5 };
+const cos = new Map(); const key = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const addCo = (c, tier, what) => { if (!c || !c.name) return; const k = key(c.name); const o = cos.get(k) || { name: c.name, hq: c.hq || '', ticker: c.ticker || '', tiers: new Set(), what: new Set() }; if (!o.hq && c.hq) o.hq = c.hq; if (!o.ticker && c.ticker) o.ticker = c.ticker; o.tiers.add(tier); o.what.add(what); cos.set(k, o); };
+for (const n of SC.nodes) for (const c of (n.companies || [])) addCo(c, n.tier, n.name);
+for (const i of BOM.items) for (const s of (i.suppliers || [])) addCo(s, BT[i.tier] ?? 4, i.name);
+const coList = [...cos.values()].sort((a, b) => b.what.size - a.what.size || a.name.localeCompare(b.name));
+function drawCos() { const q = $('cq').value.toLowerCase(); const rows = coList.filter(c => !q || (c.name + ' ' + c.hq + ' ' + c.ticker + ' ' + [...c.what].join(' ')).toLowerCase().includes(q));
+  $('ccount').textContent = rows.length + ' of ' + coList.length + ' companies';
+  $('ctable').innerHTML = '<thead><tr><th>Company</th><th>Based in</th><th>Layers</th><th class="num">Steps</th><th>Appears in</th></tr></thead><tbody>' + rows.map(c => '<tr><td>' + esc(c.name) + (c.ticker ? ' <span class="mut">' + esc(c.ticker) + '</span>' : '') + '</td><td>' + esc(c.hq) + '</td><td class="layers" title="' + [...c.tiers].sort().map(t => TIER[t]).join(', ') + '">' + TIER.map((_, t) => '<i class="' + (c.tiers.has(t) ? 'on' : '') + '"></i>').join('') + '</td><td class="num">' + c.what.size + '</td><td class="small">' + esc([...c.what].slice(0, 6).join('; ')) + (c.what.size > 6 ? ' <span class="mut">and ' + (c.what.size - 6) + ' more</span>' : '') + '</td></tr>').join('') + '</tbody>'; }
+$('cq').oninput = drawCos; drawCos();
+
+// ---------- BOM table ----------
+const TL = { chip: 'Chip and package', tray: 'Tray', rack: 'Rack', network: 'Network', 'hall-mechanical': 'Hall cooling', 'hall-electrical': 'Hall electrical', yard: 'Yard', 'building-site': 'Building and site' };
+$('btier').innerHTML = '<option value="">All tiers</option>' + Object.entries(TL).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('');
+function drawBom() { const q = $('bq').value.toLowerCase(), tr = $('btier').value, po = $('bpriced').checked;
+  const rows = BOM.items.filter(i => (!tr || i.tier === tr) && (!po || i.unit_cost_usd_low != null) && (!q || (i.name + ' ' + (i.suppliers || []).map(s => s.name).join(' ') + ' ' + (i.category || '')).toLowerCase().includes(q)));
+  $('bcount').textContent = rows.length + ' of ' + BOM.items.length + ' items';
+  $('btable').innerHTML = '<thead><tr><th>Item</th><th>Tier</th><th class="num">Quantity</th><th class="num">Unit price</th><th class="num">Hall cost</th><th>Suppliers</th><th>Sourcing</th></tr></thead><tbody>' + rows.map(i => { const c = i.price_confidence || i.confidence; const src = (i.source_urls || [])[0];
+    const qty = i.kind === 'option' ? 'Option' : i.qty == null ? '' : Number(i.qty).toLocaleString() + ' <span class="mut">' + esc(i.qty_basis.replace('per MW IT', 'per MW')) + '</span>';
+    const note = [i.qty_note, i.ext_note, i.kind === 'rollup' ? 'Roll-up or benchmark: restates other rows' : ''].filter(Boolean).join('. ');
+    return '<tr data-id="' + esc(i.id) + '" style="cursor:pointer" class="' + (i.kind === 'rollup' ? 'rollup' : '') + '"><td>' + esc(i.name) + (note ? '<div class="mut small">' + esc(note) + '</div>' : '') + '</td><td class="small">' + TL[i.tier] + '</td><td class="num">' + qty + '</td><td class="num">' + (i.unit_cost_usd_low != null ? range(i.unit_cost_usd_low, i.unit_cost_usd_high) + (i.price_unit !== 'each' ? '<div class="mut small">' + esc(i.price_unit) + '</div>' : '') : '') + '</td><td class="num">' + range(i.ext_low, i.ext_high) + '</td><td class="small">' + esc((i.suppliers || []).map(s => s.name).join(', ')) + '</td><td><span class="conf">' + esc(c) + '</span>' + (src ? ' <a class="small" href="' + esc(src) + '" target="_blank" rel="noopener">source</a>' : '') + '</td></tr>'; }).join('') + '</tbody>'; }
+$('bq').oninput = $('btier').onchange = $('bpriced').onchange = drawBom; drawBom();
+
+$('method').innerHTML = 'Confidence tags: <b>confirmed</b> means a vendor or primary document states it; <b>reported</b> means trade press or an analyst report; <b>estimate</b> means derived, taken from a search-result snippet, or from general knowledge. '
+  + 'Rack prices are analyst and purchase-order figures, not list prices. Most facility equipment has no public unit price, so the facility categories use per-MW cost benchmarks instead of summing parts. '
+  + 'Supplier names for many parts come from industry knowledge and were not all verified against a source. Country shares in the supply chain should be checked against USGS and IEA figures before being relied on. '
+  + (CR.notes ? esc(CR.notes) : '') + ' Built ' + esc(BOM.meta.built) + '.';
+
+// ---------- bottlenecks people are watching ----------
+const AREA = { power_yard: 'Power yard', electrical_room: 'Electrical room', cooling_plant: 'Cooling plant', rack: 'Rack', network: 'Network', building: 'Policy and building' };
+let litTheme = null;
+if (window.POL) { $('themes').innerHTML = POL.themes.map(t => '<button class="theme" data-t="' + t.id + '"><span class="ar">' + esc(AREA[t.hall_area] || t.hall_area || '') + (t.sentiment ? ' · ' + esc(t.sentiment) : '') + '</span><b>' + esc(t.title) + '</b><span class="num2">' + esc(t.number || '') + '</span></button>').join('');
+  $('themes').onclick = e => { const b = e.target.closest('.theme'); if (!b) return; litTheme = litTheme === b.dataset.t ? null : b.dataset.t; const t = POL.themes.find(x => x.id === litTheme);
+    $('themes').querySelectorAll('.theme').forEach(x => x.classList.toggle('on', x.dataset.t === litTheme));
+    show3d(t ? t.bom : [], t ? t.title + (t.why ? ': ' + t.why : '') : ''); if (t) $('three').scrollIntoView({ behavior: 'smooth', block: 'center' }); }; }
+// ---------- 3D: the twin's viewer, embedded; parts are lit by BOM line ----------
+document.querySelector('h1').textContent = (BOM.meta.design || '').split(',')[0] + ': what it is made of, who makes it, what it costs';
+document.title = 'Cost and supply chain: ' + (BOM.meta.design || '').split(',')[0];
+const rackH = [...document.querySelectorAll('h2')].find(h => /Inside one/.test(h.textContent));
+if (rackH && BOM.meta.twin === 'amd-helios-rd121') rackH.textContent = 'Inside one rack (GB300 NVL72 prices, used as a proxy for Helios)';
+const TWIN3D = (typeof TWIN_Q === 'string' && TWIN_Q) || (BOM.meta && BOM.meta.twin) || 'gb300-nvl72-hall';
+$('three').src = '../viewer/?twin=' + encodeURIComponent(TWIN3D) + '&ui=0';
+let litId = null;
+let pending = null;
+function send3d() { const w = $('three').contentWindow; if (!pending || !w || !w.__ready) return false; w.postMessage(pending, location.origin); pending = null; return true; }
+function show3d(ids, label) {
+  pending = { highlight: ids, cam: ids.length ? 'building' : undefined };
+  $('three').loading = 'eager';
+  $('threenote').textContent = ids.length ? 'Showing: ' + label + '.' : '';
+  if (!send3d()) { let n = 0; const t = setInterval(() => { if (send3d() || ++n > 60) clearInterval(t); }, 150); }
+}
+window.addEventListener('message', e => { if (e.origin !== location.origin || !e.data || e.data.highlighted == null) return;
+  if ($('threenote').textContent) $('threenote').textContent = $('threenote').textContent.replace(/ \(\d[\d,]* parts in the model\)\.$| \(not drawn in the 3D model.*$/, '').replace(/\.$/, '') + (e.data.highlighted ? ' (' + e.data.highlighted.toLocaleString('en-US') + ' parts in the model).' : ' (not drawn in the 3D model: it sits inside a part, or upstream of the hall).'); });
+$('btable').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (!tr) return; litId = litId === tr.dataset.id ? null : tr.dataset.id;
+  document.querySelectorAll('#btable tr[data-id]').forEach(r => r.style.background = r.dataset.id === litId ? '#fff1e6' : '');
+  show3d(litId ? [litId] : [], litId ? (item(litId) || {}).name : ''); $('three').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+{
+ "title": "Marathon (MARA) bitcoin mine, Granbury TX: a crypto-mine analogue, estimated",
+ "subtitle": "Two open fan-wall structures next to the Wolf Hollow gas plant, with nearby homes from OpenStreetMap. A crypto mine, shown as a noise analogue for data centers.",
+ "height_m": 6,
+ "fence": [
+  140,
+  90,
+  262,
+  290
+ ],
+ "buildings": [
+  {
+   "poly": [
+    [
+     154.0,
+     187.6
+    ],
+    [
+     241.0,
+     187.6
+    ],
+    [
+     241.6,
+     102.6
+    ],
+    [
+     154.5,
+     102.6
+    ],
+    [
+     154.0,
+     187.6
+    ]
+   ],
+   "h": 6
+  },
+  {
+   "poly": [
+    [
+     161.5,
+     276.2
+    ],
+    [
+     248.6,
+     276.2
+    ],
+    [
+     249.2,
+     191.1
+    ],
+    [
+     162.1,
+     191.1
+    ],
+    [
+     161.5,
+     276.2
+    ]
+   ],
+   "h": 6
+  }
+ ],
+ "roof_units": {
+  "count": 300,
+  "buildings": [
+   0,
+   1
+  ]
+ },
+ "gens": [],
+ "kind_overrides": {
+  "chiller": {
+   "name": "Mining fan bank",
+   "std": 92,
+   "quiet": 84,
+   "confidence": "estimate",
+   "basis": "Thousands of fans reported; modelled as 300 fan banks on the two structures at an estimated 92 dB(A) each."
+  }
+ },
+ "mode_labels": {
+  "grid": {
+   "label": "Normal operation: fans running",
+   "desc": "Mining fans running day and night."
+  }
+ },
+ "notes": "A bitcoin mine, not a data center: an analogue for constant fan noise. Residents report levels from the 50s to 85 dB (reported, conflicting). Fan counts and sound levels are estimates.",
+ "config": [
+  {
+   "element": "Mining structures",
+   "count": 2,
+   "level": "",
+   "basis": "known",
+   "note": "footprints in OpenStreetMap; 250+ MW reported",
+   "url": "https://www.openstreetmap.org/",
+   "source": "OpenStreetMap"
+  },
+  {
+   "element": "Fan banks",
+   "count": 300,
+   "level": "92 dB(A) Lw each",
+   "basis": "assumed",
+   "note": "thousands of fans reported; count and level assumed"
+  },
+  {
+   "element": "Transformers and substation",
+   "count": "",
+   "level": "",
+   "basis": "assumed",
+   "note": "Not modelled: positions and ratings not published. Large transformers add a 120 Hz hum close to the substation."
+  },
+  {
+   "element": "Homes",
+   "count": 47,
+   "level": "",
+   "basis": "known",
+   "note": "Building outlines from OpenStreetMap or Microsoft footprints; 47 within about 780 m are in the model",
+   "url": "https://www.openstreetmap.org/",
+   "source": "OpenStreetMap"
+  }
+ ],
+ "default_mode": "grid",
+ "default_limit": {
+  "dba": 55,
+  "preset": "county-night"
+ },
+ "ordinance": {
+  "text": "Hood County and Granbury: no adopted numeric limit found (Texas counties have limited noise powers). 55 dB(A) shown for reference.",
+  "url": "",
+  "citation": ""
+ },
+ "check_notes": {
+  "screen": "the MARA campus is mapped in OpenStreetMap only as a property line, so the screen does not score it."
+ }
+}

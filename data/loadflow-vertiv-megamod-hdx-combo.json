@@ -1,0 +1,283 @@
+{
+ "twin": "vertiv-megamod-hdx-combo",
+ "basis": "Vertiv MegaMod HDX Combo Reference Design 2: four Power Modules, each with LV switchgear and four Liebert APM2 600 kW UPS (4 to make 3), one per IT block in normal running. The brochure describes four diverse power paths per module feeding dedicated busways; this screening study treats each Power Module as one train with its own transformer, and the transformers, MV level and switchboard rating are not in the brochure.",
+ "confirmed": "5.2 MW IT, 72 racks (32 compute), four Power Modules with four 600 kW UPS each (16 in all), 5 minutes electrical and 3 minutes thermal backup",
+ "tool": "pandapower 3.5.6",
+ "assumptions": {
+  "ups_efficiency": 0.97,
+  "it_power_factor": 0.99,
+  "mech_peak_kw": 900.0,
+  "mech_power_factor": 0.9,
+  "mv_kv": 13.2,
+  "grid_fault_mva": 250.0,
+  "grid_rx": 0.1,
+  "transformer_vk_percent": {
+   "2.5": 5.75
+  },
+  "transformer_vkr_percent": 1.0,
+  "generator_on_load_s": 60.0,
+  "chiller_restart_s": 120.0,
+  "notes": "Rack power split (142 kW compute, 16.4 kW support) is derived so the total is the stated 5.2 MW. Each Power Module is modelled as one 2.5 MVA train carrying a quarter of IT and mechanical load (estimate); UPS kW per train = 4 x 600 kW. Mechanical peak of 0.9 MW is an estimate (Trim Coolers, FIZ chillers, pumps, CRAHs). Buffer tanks hold 3 minutes (confirmed); 28 m3 over 8 K is this twin's sizing of that."
+ },
+ "cases": [
+  {
+   "case": "Normal",
+   "out": null,
+   "rack_kw": 142.0,
+   "trains": [
+    {
+     "train": "PM-A",
+     "rating_mva": 2.5,
+     "load_kw": 1565,
+     "loading_pct": 64.8,
+     "lv_voltage_pu": 0.9861,
+     "loss_kw": 13.2
+    },
+    {
+     "train": "PM-B",
+     "rating_mva": 2.5,
+     "load_kw": 1565,
+     "loading_pct": 64.8,
+     "lv_voltage_pu": 0.9861,
+     "loss_kw": 13.2
+    },
+    {
+     "train": "PM-C",
+     "rating_mva": 2.5,
+     "load_kw": 1565,
+     "loading_pct": 64.8,
+     "lv_voltage_pu": 0.9861,
+     "loss_kw": 13.2
+    },
+    {
+     "train": "PM-D",
+     "rating_mva": 2.5,
+     "load_kw": 1565,
+     "loading_pct": 64.8,
+     "lv_voltage_pu": 0.9861,
+     "loss_kw": 13.2
+    }
+   ],
+   "grid_mw": 6.314,
+   "loss_kw": 52.7,
+   "ups_kw_per_train": 2400.0,
+   "ups_output_kw_per_train": 1300,
+   "ups_loading_pct": 54.2,
+   "ride": 0
+  },
+  {
+   "case": "PM-A out",
+   "out": "PM-A",
+   "rack_kw": 142.0,
+   "trains": [
+    {
+     "train": "PM-B",
+     "rating_mva": 2.5,
+     "load_kw": 2087,
+     "loading_pct": 86.8,
+     "lv_voltage_pu": 0.9811,
+     "loss_kw": 21.5
+    },
+    {
+     "train": "PM-C",
+     "rating_mva": 2.5,
+     "load_kw": 2087,
+     "loading_pct": 86.8,
+     "lv_voltage_pu": 0.9811,
+     "loss_kw": 21.5
+    },
+    {
+     "train": "PM-D",
+     "rating_mva": 2.5,
+     "load_kw": 2087,
+     "loading_pct": 86.8,
+     "lv_voltage_pu": 0.9811,
+     "loss_kw": 21.5
+    }
+   ],
+   "grid_mw": 6.325,
+   "loss_kw": 64.5,
+   "ups_kw_per_train": 2400.0,
+   "ups_output_kw_per_train": 1733,
+   "ups_loading_pct": 72.2,
+   "ride": 1
+  },
+  {
+   "case": "PM-B out",
+   "out": "PM-B",
+   "rack_kw": 142.0,
+   "trains": [
+    {
+     "train": "PM-A",
+     "rating_mva": 2.5,
+     "load_kw": 2087,
+     "loading_pct": 86.8,
+     "lv_voltage_pu": 0.9811,
+     "loss_kw": 21.5
+    },
+    {
+     "train": "PM-C",
+     "rating_mva": 2.5,
+     "load_kw": 2087,
+     "loading_pct": 86.8,
+     "lv_voltage_pu": 0.9811,
+     "loss_kw": 21.5
+    },
+    {
+     "train": "PM-D",
+     "rating_mva": 2.5,
+     "load_kw": 2087,
+     "loading_pct": 86.8,
+     "lv_voltage_pu": 0.9811,
+     "loss_kw": 21.5
+    }
+   ],
+   "grid_mw": 6.325,
+   "loss_kw": 64.5,
+   "ups_kw_per_train": 2400.0,
+   "ups_output_kw_per_train": 1733,
+   "ups_loading_pct": 72.2,
+   "ride": 1
+  },
+  {
+   "case": "PM-C out",
+   "out": "PM-C",
+   "rack_kw": 142.0,
+   "trains": [
+    {
+     "train": "PM-A",
+     "rating_mva": 2.5,
+     "load_kw": 2087,
+     "loading_pct": 86.8,
+     "lv_voltage_pu": 0.9811,
+     "loss_kw": 21.5
+    },
+    {
+     "train": "PM-B",
+     "rating_mva": 2.5,
+     "load_kw": 2087,
+     "loading_pct": 86.8,
+     "lv_voltage_pu": 0.9811,
+     "loss_kw": 21.5
+    },
+    {
+     "train": "PM-D",
+     "rating_mva": 2.5,
+     "load_kw": 2087,
+     "loading_pct": 86.8,
+     "lv_voltage_pu": 0.9811,
+     "loss_kw": 21.5
+    }
+   ],
+   "grid_mw": 6.325,
+   "loss_kw": 64.5,
+   "ups_kw_per_train": 2400.0,
+   "ups_output_kw_per_train": 1733,
+   "ups_loading_pct": 72.2,
+   "ride": 1
+  },
+  {
+   "case": "PM-D out",
+   "out": "PM-D",
+   "rack_kw": 142.0,
+   "trains": [
+    {
+     "train": "PM-A",
+     "rating_mva": 2.5,
+     "load_kw": 2087,
+     "loading_pct": 86.8,
+     "lv_voltage_pu": 0.9811,
+     "loss_kw": 21.5
+    },
+    {
+     "train": "PM-B",
+     "rating_mva": 2.5,
+     "load_kw": 2087,
+     "loading_pct": 86.8,
+     "lv_voltage_pu": 0.9811,
+     "loss_kw": 21.5
+    },
+    {
+     "train": "PM-C",
+     "rating_mva": 2.5,
+     "load_kw": 2087,
+     "loading_pct": 86.8,
+     "lv_voltage_pu": 0.9811,
+     "loss_kw": 21.5
+    }
+   ],
+   "grid_mw": 6.325,
+   "loss_kw": 64.5,
+   "ups_kw_per_train": 2400.0,
+   "ups_output_kw_per_train": 1733,
+   "ups_loading_pct": 72.2,
+   "ride": 1
+  }
+ ],
+ "fault": [
+  {
+   "it_transformer_vk_percent": 5.75,
+   "it_bus_ka": 47.9,
+   "mech_bus_ka": null,
+   "rating_ka": 65.0,
+   "it_within_rating": true
+  },
+  {
+   "it_transformer_vk_percent": 5.0,
+   "it_bus_ka": 53.6,
+   "mech_bus_ka": null,
+   "rating_ka": 65.0,
+   "it_within_rating": true
+  }
+ ],
+ "ride_through": [
+  {
+   "case": "Normal",
+   "ups_output_kw_per_train": 1300,
+   "battery_kwh_per_train": 200,
+   "battery_runtime_min": 9.2,
+   "battery_used_pct": 10.8,
+   "tank_kwh_thermal": 260,
+   "tank_runtime_min": 3.0,
+   "time_without_chillers_min": 3.0,
+   "tank_margin_min": 0.0
+  },
+  {
+   "case": "One IT train out",
+   "ups_output_kw_per_train": 1733,
+   "battery_kwh_per_train": 200,
+   "battery_runtime_min": 6.9,
+   "battery_used_pct": 14.4,
+   "tank_kwh_thermal": 260,
+   "tank_runtime_min": 3.0,
+   "time_without_chillers_min": 3.0,
+   "tank_margin_min": 0.0
+  }
+ ],
+ "groups": {
+  "PM-A": "Power Module A",
+  "PM-B": "Power Module B",
+  "PM-C": "Power Module C",
+  "PM-D": "Power Module D"
+ },
+ "assumptions_text": "13.2 kV supply, 250 MVA grid fault level, transformer impedance 5.75% (2.5 MVA), 0.9 MW mechanical peak, 97% UPS efficiency, generators on load in 60 s, chillers back 120 s later. Rack power split (142 kW compute, 16.4 kW support) is derived so the total is the stated 5.2 MW. Each Power Module is modelled as one 2.5 MVA train carrying a quarter of IT and mechanical load (estimate); UPS kW per train = 4 x 600 kW. Mechanical peak of 0.9 MW is an estimate (Trim Coolers, FIZ chillers, pumps, CRAHs). Buffer tanks hold 3 minutes (confirmed); 28 m3 over 8 K is this twin's sizing of that.",
+ "timeline": [
+  {
+   "t_s": 0,
+   "event": "Utility lost. UPS batteries carry the IT load. Chillers stop."
+  },
+  {
+   "t_s": 60.0,
+   "event": "Generators on load (assumed). UPS batteries stop discharging."
+  },
+  {
+   "t_s": 180.0,
+   "event": "Chillers back at capacity (assumed)."
+  },
+  {
+   "t_s": 300.0,
+   "event": "Rated limit of the UPS batteries (5 minutes)."
+  }
+ ],
+ "note": "Screening study. Inputs under 'assumptions' are not from the reference design. Battery runtime is on an energy basis from 5 minutes at 2,400 kW per train. Tank runtime uses the full 28 m3 over a 8 K loop temperature difference against the whole IT load."
+}
