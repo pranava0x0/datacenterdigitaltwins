@@ -20,3 +20,9 @@ jobs:
           node-version: '22'
       - name: Component regression tests
         run: python3 -S -m unittest discover -s tests
+      - name: Rebuild public model data without private research
+        run: |
+          python3 tools/build_data.py
+          python3 tools/build_cooling.py
+          python3 tools/build_policy.py
+          git diff --exit-code -- data/
