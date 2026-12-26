@@ -1,0 +1,11 @@
+type,label,layer,shape,instances,info_json
+ground,Ground,site,box,1,"{""confidence"": ""estimate"", ""spec"": ""Flat-ground screening assumption"", ""nopick"": 1}"
+wall,Proposed four-story hall,structure,box,5,"{""confidence"": ""estimate"", ""spec"": ""Approximate plan rectangle; filed roof elevation""}"
+fence,Approximate parcel envelope,site,box,4,"{""confidence"": ""estimate"", ""spec"": ""Bounding rectangle, not surveyed boundary""}"
+chiller,York YVFA0459 design chiller,liquid,box,48,"{""confidence"": ""estimate"", ""spec"": ""48 proposed; position and drawn enclosure size approximate""}"
+gen,CAT 3516E design generator,power,box,44,"{""confidence"": ""estimate"", ""spec"": ""44 proposed in 22 stacked pairs; approximate placement""}"
+xfmr,100 MVA substation transformer,power,box,2,"{""confidence"": ""estimate"", ""spec"": ""Two units in 2-to-make-1 design; drawn envelope approximate""}"
+roofscreen,Filed roof equipment screen,structure,box,4,"{""confidence"": ""estimate"", ""spec"": ""Visual only: no acoustic insertion loss credited""}"
+genframe,Stacked generator support frame,structure,box,22,"{""confidence"": ""estimate"", ""spec"": ""Schematic structure; not structural engineering""}"
+home,OSM-tagged apartment,site,box,1,"{""confidence"": ""estimate"", ""spec"": ""OSM residential tag; incomplete receiver inventory""}"
+road,OpenStreetMap road,site,box,2613,"{""confidence"": ""estimate"", ""spec"": ""Frozen OSM geometry; approximate width"", ""nopick"": 1}"

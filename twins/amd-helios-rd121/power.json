@@ -1,0 +1,34 @@
+{
+ "basis": "Schneider Electric Reference Design 121 (greenfield, ANSI): four 3.75 MW IT powertrains in 4 makes 3, each a 5,000 A / 65 kA switchboard with three 1,250 kW Galaxy VXL UPS (5 minutes), and two 2 MW mechanical powertrains in 2N.",
+ "racks": [{"n": 40, "kw": 246.0}, {"n": 22, "kw": 27.27}],
+ "lv_kv": 0.48,
+ "trains": [
+  {"name": "IT-A", "mva": 3.75, "carries": ["it"], "group": "IT powertrain A"},
+  {"name": "IT-B", "mva": 3.75, "carries": ["it"], "group": "IT powertrain B"},
+  {"name": "IT-C", "mva": 3.75, "carries": ["it"], "group": "IT powertrain C"},
+  {"name": "IT-D", "mva": 3.75, "carries": ["it"], "group": "IT powertrain D"},
+  {"name": "MECH-A", "mva": 2.0, "carries": ["mech"], "group": "Mechanical powertrain A"},
+  {"name": "MECH-B", "mva": 2.0, "carries": ["mech"], "group": "Mechanical powertrain B"}
+ ],
+ "ups_kw_per_train": 3750.0,
+ "ups_runtime_min": 5.0,
+ "swbd_ka": 65.0,
+ "tank_m3": 94.6,
+ "loop_dt_k": 11.6,
+ "confirmed": "rack counts and power, powertrain count and ratings, 3 x 1,250 kW UPS per IT train with 5 minutes at rated load, 65 kA switchboards, 20,000 + 5,000 gal storage",
+ "assumptions": {
+  "ups_efficiency": 0.97,
+  "it_power_factor": 0.99,
+  "mech_peak_kw": 1200.0,
+  "mech_power_factor": 0.90,
+  "mv_kv": 13.2,
+  "grid_fault_mva": 500.0,
+  "grid_rx": 0.1,
+  "transformer_vk_percent": {"3.75": 6.5, "2.0": 5.75},
+  "transformer_vkr_percent": 1.0,
+  "generator_on_load_s": 60.0,
+  "chiller_restart_s": 180.0,
+  "notes": "Transformer ratings taken from the powertrain ratings. Mechanical peak of about 1.2 MW is derived from the datasheet's 11,614 kW total facility peak (San Francisco) less the 10,440 kW IT load. Storage is the two tanks combined (75.7 + 18.9 m3) over a weighted 11.6 K loop difference (12 K high-temperature, 10 K low-temperature)."
+ },
+ "fault_vk_cases": [6.5, 5.75]
+}

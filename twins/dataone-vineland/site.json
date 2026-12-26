@@ -1,0 +1,224 @@
+{
+ "title": "DataOne (Nebius) Vineland, NJ: a real site, estimated",
+ "subtitle": "One building and 62 diesel generators reported operating without permits, with the homes around it (probable homes from untagged OpenStreetMap buildings).",
+ "height_m": 12,
+ "fence": [
+  -60,
+  -95,
+  60,
+  112
+ ],
+ "buildings": [
+  {
+   "poly": [
+    [
+     -37.4,
+     -51.1
+    ],
+    [
+     -37.4,
+     -6.3
+    ],
+    [
+     -32.5,
+     -6.2
+    ],
+    [
+     -32.6,
+     49.2
+    ],
+    [
+     -37.5,
+     49.2
+    ],
+    [
+     -37.5,
+     69.5
+    ],
+    [
+     -25.6,
+     69.5
+    ],
+    [
+     -25.6,
+     89.4
+    ],
+    [
+     1.0,
+     89.6
+    ],
+    [
+     1.0,
+     69.7
+    ],
+    [
+     8.5,
+     69.8
+    ],
+    [
+     8.5,
+     89.7
+    ],
+    [
+     27.4,
+     89.8
+    ],
+    [
+     27.4,
+     67.6
+    ],
+    [
+     37.7,
+     67.7
+    ],
+    [
+     37.7,
+     -50.5
+    ],
+    [
+     27.4,
+     -50.6
+    ],
+    [
+     27.3,
+     -72.9
+    ],
+    [
+     8.5,
+     -73.1
+    ],
+    [
+     8.6,
+     -50.7
+    ],
+    [
+     0.9,
+     -50.8
+    ],
+    [
+     1.0,
+     -73.1
+    ],
+    [
+     -25.5,
+     -73.4
+    ],
+    [
+     -25.5,
+     -51.0
+    ],
+    [
+     -37.4,
+     -51.1
+    ]
+   ],
+   "h": 12
+  }
+ ],
+ "roof_units": {
+  "count": 0
+ },
+ "gens": [
+  {
+   "building": 0,
+   "side": "e",
+   "count": 31,
+   "offset": 10,
+   "label": "Generator row"
+  },
+  {
+   "building": 0,
+   "side": "w",
+   "count": 31,
+   "offset": 10,
+   "label": "Generator row"
+  }
+ ],
+ "mode_labels": {
+  "outage": {
+   "label": "As reported: 62 gas engine generators running",
+   "desc": "All 62 generator sets running as the site's power supply, as the state order describes."
+  },
+  "grid": {
+   "label": "Grid power, generators off",
+   "desc": "No cooling units are modelled: none were identified."
+  }
+ },
+ "notes": "Real site modelled from outside. The county cited 62 generators running without permits and the state fined the operator (reported). Generator ratings and positions are estimates; homes are untagged small buildings in OpenStreetMap, labelled probable homes.",
+ "kind_overrides": {
+  "diesel": {
+   "name": "Gas engine generator set (Caterpillar G3516H class, reported)",
+   "std": 108,
+   "quiet": 98,
+   "confidence": "reported",
+   "basis": "Units reported as Caterpillar G3516H natural-gas generator sets (about 2 MW). Sound power taken as a containerised gas engine at 75 dB(A) at 10 m (Jenbacher catalogue option, confirmed page), 65 dB(A) quiet."
+  }
+ },
+ "config": [
+  {
+   "element": "Data center building",
+   "count": 1,
+   "level": "",
+   "basis": "known",
+   "note": "footprint in OpenStreetMap",
+   "url": "https://www.openstreetmap.org/",
+   "source": "OpenStreetMap"
+  },
+  {
+   "element": "Natural-gas generator sets",
+   "count": 62,
+   "level": "108 dB(A) Lw each",
+   "basis": "known",
+   "note": "count from the NJDEP order and $1.07M fine (confirmed); model G3516H reported; sound level assumed from a containerised gas engine; positions assumed",
+   "url": "https://njbiz.com/vineland-dataone-data-center-fine/",
+   "source": "NJDEP / Governor's statement"
+  },
+  {
+   "element": "Woodland",
+   "count": "2.4 km2",
+   "level": "ISO 9613-2 Annex A",
+   "basis": "known",
+   "note": "OpenStreetMap woodland",
+   "url": "https://www.openstreetmap.org/",
+   "source": "OpenStreetMap"
+  },
+  {
+   "element": "Transformers and substation",
+   "count": "",
+   "level": "",
+   "basis": "assumed",
+   "note": "Not modelled: positions and ratings not published. Large transformers add a 120 Hz hum close to the substation."
+  },
+  {
+   "element": "Cooling units",
+   "count": 0,
+   "level": "",
+   "basis": "assumed",
+   "note": "None identified on imagery, so none modelled."
+  },
+  {
+   "element": "Homes",
+   "count": 184,
+   "level": "",
+   "basis": "assumed",
+   "note": "untagged small buildings in OpenStreetMap, labelled probable homes; 184 within about 780 m are in the model"
+  }
+ ],
+ "default_mode": "outage",
+ "default_limit": {
+  "dba": 50,
+  "preset": "state-night-50"
+ },
+ "ordinance": {
+  "text": "New Jersey N.J.A.C. 7:29: 65 dB(A) by day and 50 at night at a residential property line (state rule; Vineland's own code not read).",
+  "url": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-29-1-2",
+  "citation": "N.J.A.C. 7:29-1.2"
+ },
+ "modes": [
+  "outage",
+  "test"
+ ],
+ "check_notes": {
+  "screen": "the model has generators and no cooling-only case (cooling units 0 in the records), so there is no normal-running level to compare."
+ }
+}

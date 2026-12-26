@@ -1,0 +1,36 @@
+{
+ "basis": "Schneider Electric RapidScale Reference Design 115 (ANSI): four 3.75 MW prefabricated RapidScale IT powertrains in 3+1 distributed redundancy, each a 5,000 A / 65 kA QED-2 switchboard with three 1,250 kW Galaxy VXL UPS (5 minutes), and two 2.5 MW mechanical powertrains (2N, 2,500 A / 42 kA) with a 750 kW cooling UPS. All 56 AI racks run at Max-Q (188 kW) on all four trains by using the redundant train; up to 46 run at Max-P (227 kW). With one IT train down the design runs 50 racks at Max-Q or 42 at Max-P.",
+ "racks": [{"n": 56, "kw": 188.0, "peak_kw": 227.0}, {"n": 32, "kw": 27.5}],
+ "operating_states": {"normal": 56, "normal_peak": 46, "train_out": 50, "train_out_peak": 42,
+  "source": "RD115 datasheet: Max-Q runs with 'N+1 equipment active' at 11.4 MW; with redundant powertrain or cooling down, 'up to forty-two AI racks at Max-P or up to fifty of the AI racks at Max-Q'."},
+ "lv_kv": 0.48,
+ "trains": [
+  {"name": "IT-A", "mva": 3.75, "carries": ["it"], "group": "IT powertrain A module"},
+  {"name": "IT-B", "mva": 3.75, "carries": ["it"], "group": "IT powertrain B module"},
+  {"name": "IT-C", "mva": 3.75, "carries": ["it"], "group": "IT powertrain C module"},
+  {"name": "IT-D", "mva": 3.75, "carries": ["it"], "group": "IT powertrain D module"},
+  {"name": "MECH-A", "mva": 2.5, "carries": ["mech"], "group": "Mechanical powertrain A module"},
+  {"name": "MECH-B", "mva": 2.5, "carries": ["mech"], "group": "Mechanical powertrain B module"}
+ ],
+ "ups_kw_per_train": 3750.0,
+ "ups_runtime_min": 5.0,
+ "swbd_ka": 65.0,
+ "tank_m3": 91.0,
+ "loop_dt_k": 9.6,
+ "confirmed": "rack counts and Max-P / Max-Q power, active racks in each operating state (56 / 46 normally, 50 / 42 with an IT train down), 880 kW of network racks, powertrain count and ratings, 3 x 1,250 kW UPS per IT train with 5 minutes, 65 kA IT switchboards, 13,250 kW facility peak, 5 minutes of thermal storage",
+ "assumptions": {
+  "ups_efficiency": 0.97,
+  "it_power_factor": 0.99,
+  "mech_peak_kw": 1840.0,
+  "mech_power_factor": 0.90,
+  "mv_kv": 13.2,
+  "grid_fault_mva": 500.0,
+  "grid_rx": 0.1,
+  "transformer_vk_percent": {"3.75": 6.5, "2.5": 5.75},
+  "transformer_vkr_percent": 1.0,
+  "generator_on_load_s": 60.0,
+  "chiller_restart_s": 180.0,
+  "notes": "Transformers are not in the datasheet; ratings taken from the powertrain ratings. Network racks are spread evenly (880 kW / 32). Mechanical peak = 13,250 kW facility peak (confirmed) less 11,408 kW IT at Max-Q. Tank volumes are this twin's estimate (79 m3 fluid-cooler loop over 10 K, 12 m3 chilled loop over 7.8 K), sized for the stated 5 minutes."
+ },
+ "fault_vk_cases": [6.5, 7.0]
+}

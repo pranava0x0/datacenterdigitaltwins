@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "twin": "charcot-san-jose-ca",
+  "status": "draft",
+  "purpose": "Candidate research only; model inputs not ready.",
+  "limitations": [
+    "Resolve source summary reference to SCDC within Charcot record",
+    "Georeferenced phase-specific building and equipment footprints, elevations and verified receptors",
+    "Whole-unit acoustic spectra and operating counts for every radiating group",
+    "Dated permits/utility records and reviewed imagery",
+    "Full build and strict readiness checks"
+  ],
+  "sources": [
+    {
+      "id": "charcot",
+      "title": "CEC Charcot Avenue Backup Generating Facility",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/charcot-avenue-backup-generating-facility",
+      "primary": true,
+      "accessed": "2026-12-25",
+      "document_date": null,
+      "reading_scope": "Project metadata and complete project description",
+      "claim_support": "supported within stated phase",
+      "locator": "Project Description; Docket 26-SPPE-03",
+      "sha256": "a96708cbec2d8880c509b302c095cea038c880b06bc371ff98c84a2ce47e7827",
+      "archive": "research/raw/site-candidates/2026-12-25/charcot.html",
+      "access_outcome": "original-downloaded"
+    }
+  ],
+  "claims": [],
+  "candidate_record": "research/datasets/site-candidates-2026-12-25.json#charcot-san-jose-ca"
+}

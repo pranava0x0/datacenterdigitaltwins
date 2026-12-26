@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "catalog_entry": {
+    "id": "cyrusone-chandler-az",
+    "title": "CyrusOne Chandler campus, AZ (next to Brittany Heights): a real site, estimated",
+    "viewer_title": "CyrusOne Chandler AZ (Brittany Heights): real site, estimated",
+    "description": "Six CyrusOne buildings, 24 outdoor chillers (reported to the city) and about 80 generators in north-side yards counted on imagery, with Brittany Heights homes from OpenStreetMap. Residents of Brittany Heights petitioned the city over chiller noise; Chandler's Ordinance 5033 now caps data center sound at the measured pre-construction level (confirmed).",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  "through": "full",
+  "python": "3.14.2 (main, Jan 14 2026, 23:37:46) [Clang 21.1.4 ]",
+  "evidence": "legacy-unmigrated",
+  "inputs": {
+    "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
+    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
+    "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
+    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
+    "tools/realsite.py": "e366101d00d0365c04438c5fbf3ec91f7352dba043b9455e529debd1cf3a6a0b",
+    "tools/site_check.py": "427e32598eb8bb0d220970ec1272182f68c4ff0d4e175270bf3da2f5bc7efb39",
+    "tools/twin_catalog.py": "489b4c334b4628696e3bdba17cbc348133b4956363a48410f661ab8ae09e4d30",
+    "tools/twinlib.py": "d84c3458f3d3a457818126a89cc0a0042c62c53427f7b584e4e6e5de8b3fe492",
+    "tools/validate_data.py": "39a82f9eff6f84dae440adfd3b976fb8ba3310da3469aaf66e6ab3f94d5b70aa",
+    "twins/cyrusone-chandler-az/design.py": "dfd1f6d15b24dae73ea6adf47d5a174aae8b954e8133f37e3551d258c475c788",
+    "twins/cyrusone-chandler-az/osm_geom.json": "a4a1e99a08795a756f92f33cf6e94a4c3f218c6db4774f8c39a370b9fb8fd4e8",
+    "twins/cyrusone-chandler-az/site.json": "6726be2cf290c5e9dc2d2c65b5be9f9757e973b22eeb727bed7e009b3006eb5b"
+  },
+  "outputs": {
+    "data/noise-cyrusone-chandler-az.js": "9aebf6a26ccd46439d365c404f01903403f4b786f964f89d1426f64d94fba43e",
+    "twins/cyrusone-chandler-az/noise.json": "38d78a48b1cdba86c39f3438f2a55d420bb4ea313f375d3656b6dcc42f621c48",
+    "twins/cyrusone-chandler-az/out/cyrusone-chandler-az.glb": "a92de24ae35005c6810fd63879357185b780671f38acd7f7a5e408ea29b99d82",
+    "twins/cyrusone-chandler-az/out/cyrusone-chandler-az.usda": "8f705d01462e77e8a3fc53bd7afa74bd31cd5da03b9a0fae199431718f3676f3",
+    "twins/cyrusone-chandler-az/out/parts.csv": "acbbf910392156e0c22291337db9676f8862786712e3e94126834c5e85d8adb0",
+    "twins/cyrusone-chandler-az/out/scene.js": "335541ed733603175f03c3897620e77f3d92cbcfc281fbee76853b0842456fea"
+  },
+  "steps": [
+    [
+      "geometry",
+      "tools/realsite.py",
+      "build",
+      "cyrusone-chandler-az"
+    ],
+    [
+      "noise",
+      "tools/noise.py",
+      "cyrusone-chandler-az"
+    ],
+    [
+      "site-check",
+      "tools/site_check.py",
+      "cyrusone-chandler-az"
+    ],
+    [
+      "data-check",
+      "tools/validate_data.py"
+    ],
+    [
+      "page-scripts",
+      "tools/check_scripts.py",
+      "."
+    ]
+  ]
+}

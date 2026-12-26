@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "catalog_entry": {
+    "id": "martin-santa-clara-ca",
+    "title": "Martin Data Center, Santa Clara CA (2024 proposed design)",
+    "viewer_title": "Martin Data Center, Santa Clara CA (2024 proposed design)",
+    "description": "2024 proposed design: 48 rooftop chillers, 44 stacked backup generators; approximate geometry and screening acoustics.",
+    "kind": "real-site",
+    "builder": "design",
+    "published": true
+  },
+  "through": "full",
+  "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "evidence": "structured-inputs-only",
+  "inputs": {
+    "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
+    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
+    "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
+    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
+    "tools/realsite.py": "e366101d00d0365c04438c5fbf3ec91f7352dba043b9455e529debd1cf3a6a0b",
+    "tools/site_check.py": "427e32598eb8bb0d220970ec1272182f68c4ff0d4e175270bf3da2f5bc7efb39",
+    "tools/twin_catalog.py": "489b4c334b4628696e3bdba17cbc348133b4956363a48410f661ab8ae09e4d30",
+    "tools/twinlib.py": "d84c3458f3d3a457818126a89cc0a0042c62c53427f7b584e4e6e5de8b3fe492",
+    "tools/validate_data.py": "39a82f9eff6f84dae440adfd3b976fb8ba3310da3469aaf66e6ab3f94d5b70aa",
+    "twins/martin-santa-clara-ca/design.py": "b89e1779666a754d238977e42fe64ea0aae2f9310be4c86d50ef0154729c1516",
+    "twins/martin-santa-clara-ca/evidence.json": "b437c4181d022562babf63a7afd16e9ac50de13c801bfed24cd62cc68b6ee1a5",
+    "twins/martin-santa-clara-ca/noise.json": "e2bbe3eec281b7d07d7afcb4b95cc7d97eb64e03caaed91084217c0e24e39f84",
+    "twins/martin-santa-clara-ca/osm_geom.json": "e692a84311fdb933664878ca6e5b84dc80b5765b07eace58b3a9f997584254d0",
+    "twins/martin-santa-clara-ca/site.json": "a819f5ebf2f3ed1f937280602be415b3771adcb2c528736ac9593799c658e0fd"
+  },
+  "outputs": {
+    "data/noise-martin-santa-clara-ca.js": "851ea348df1eb2ed8aa6f4d1f79ff14fe841056addb54abe3137facf5ebcabc8",
+    "twins/martin-santa-clara-ca/out/martin-santa-clara-ca.glb": "3641eb655622370c2c528f65176fa0bebaee90e4b5fda59f01bc9a28b5400362",
+    "twins/martin-santa-clara-ca/out/martin-santa-clara-ca.usda": "1c62b019ec05de99859b34fb2c9a8d0c560d24704bb45ebfd5dccade34cdd5d4",
+    "twins/martin-santa-clara-ca/out/parts.csv": "8d8af0596261e7de9e5f98012af4d04eadda638010ff6d2ca6f3870c6db300d4",
+    "twins/martin-santa-clara-ca/out/scene.js": "22f962cfca945386a1a8958afcae86872e1b20122ca20e662a22d47f843d4bcd"
+  },
+  "steps": [
+    [
+      "geometry",
+      "twins/martin-santa-clara-ca/design.py"
+    ],
+    [
+      "noise",
+      "tools/noise.py",
+      "martin-santa-clara-ca"
+    ],
+    [
+      "site-check",
+      "tools/site_check.py",
+      "martin-santa-clara-ca"
+    ],
+    [
+      "data-check",
+      "tools/validate_data.py"
+    ],
+    [
+      "page-scripts",
+      "tools/check_scripts.py",
+      "."
+    ]
+  ]
+}

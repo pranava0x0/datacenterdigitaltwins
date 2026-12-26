@@ -1,0 +1,115 @@
+{
+ "design": "Prefabricated hybrid-built AI data center, 12.5 MW IT (Vertiv OneCore 12.5, Reference Design 1)",
+ "racks": 80,
+ "it_mw": 12.5,
+ "building_sqft": 16100,
+ "network_scale": 1.6667,
+ "network_note": "scaled from twin #1 by compute rack count (80 of 48); a proxy",
+ "rack_note": "GB200 NVL72 racks are priced as GB300 NVL72 from the Schneider RD110 reference design (a proxy; GB200 sold for less). Facility lines use per-MW benchmarks for conventional builds; Vertiv publishes no OneCore price.",
+ "rack_proxy_label": "GB200 NVL72 racks (80), priced as GB300 NVL72 (proxy)",
+ "facility": {
+  "cdu-inrow-1350kw": {
+   "qty": "cdu",
+   "name": "Vertiv CoolChip CDU1350 (9, N+1; count an estimate)",
+   "note": "type and N+1 confirmed; count an estimate",
+   "confidence": "estimate"
+  },
+  "crah-fan-wall": {
+   "qty": "crah",
+   "name": "Vertiv perimeter chilled-water units (12, estimate)",
+   "note": "type confirmed; count an estimate; unit price not public",
+   "drop_price": true
+  },
+  "ups-1000kva": {
+   "qty": "ups",
+   "name": "UPS in eight Vertiv Power Modules (4N/3; counts estimated)",
+   "price_qty": [
+    12.5,
+    "MW of IT load"
+   ],
+   "note": "topology confirmed; module count and ratings estimated"
+  },
+  "facility-ups-240kva": {
+   "kind": "option",
+   "note": "no separate facility UPS is described; mechanical loads share the Power Modules"
+  },
+  "pdu-rpp-500kva": {
+   "kind": "option",
+   "note": "busway feeds racks; RPPs sit in the Service Modules"
+  },
+  "busway-tapoff": {
+   "qty": "busway",
+   "name": "Vertiv PowerBar track busway in SmartRun (4 per compute row, 2 per support row)",
+   "price_qty": [
+    384,
+    "metres of row busway from the twin (8 x 4 x 6 m + 16 x 2 x 6 m)"
+   ],
+   "note": "topology confirmed; lengths from the twin; catalogue price is for 800 A busway",
+   "confidence": "estimate"
+  },
+  "lv-switchgear": {
+   "qty": "pmod",
+   "name": "Vertiv Power Modules: UPS, Li-ion, LV switchboards, cooling and fire in one enclosure (8, estimate)",
+   "note": "contents confirmed; count an estimate"
+  },
+  "chiller-air-cooled-3mw": {
+   "qty": [
+    "chiller",
+    "fiz"
+   ],
+   "name": "Vertiv CoolLoop Trim Coolers (5 x about 2.5 MW) and Liebert FIZ chillers (3 x about 1.3 MW), counts and sizes estimates",
+   "price_qty": [
+    16400,
+    "kW of installed heat-rejection capacity (estimate)"
+   ],
+   "note": "types confirmed; counts and sizes estimates",
+   "confidence": "estimate"
+  },
+  "diesel-gensets-2p5mw": {
+   "qty": "gen",
+   "name": "Diesel generators, 2.5 MW (8, estimate; not in the brochure)",
+   "price_qty": [
+    20000,
+    "kW of standby generation (estimate)"
+   ],
+   "note": "not in the datasheet; one per switchboard assumed",
+   "confidence": "estimate"
+  },
+  "padmount-transformers": {
+   "qty": "xfmr",
+   "name": "Vertiv MV skids: 24 kV / 480 V transformers, 2.5 MVA (8, estimate)",
+   "price_qty": [
+    20.0,
+    "MVA (estimate)"
+   ],
+   "note": "not in the datasheet; sized from 1,800 A at 480 V",
+   "confidence": "estimate"
+  },
+  "thermal-storage-water-tank": {
+   "kind": "part",
+   "note": "ride-through confirmed; volume and frame count estimated",
+   "qty": "hydro",
+   "name": "Buffer tanks and Hydro module, 3 minutes (confirmed); about 70 m3 (estimate)"
+  },
+  "building-shell-core": {
+   "price_qty": [
+    16100,
+    "sq ft (34 x 44 m OneCore steel shell from the twin, an estimate)"
+   ],
+   "confidence": "estimate"
+  },
+  "fire-suppression": {
+   "price_qty": [
+    16100,
+    "sq ft (estimate)"
+   ]
+  },
+  "land-acquisition": {
+   "kind": "option",
+   "note": "no site in the datasheet"
+  },
+  "thermal-storage": {
+   "kind": "option"
+  }
+ }
+}

@@ -1,0 +1,304 @@
+{
+ "schema_version": 1,
+ "twin": "aws-wilmington-oh",
+ "status": "ready",
+ "purpose": "Outdoor noise screening of the proposed AWS CMH165 campus against Wilmington Ordinance O-24-70 (55 dB(A) night, 60 dB(A) day at residential land), and comparison with the developer's own CadnaA contours.",
+ "limitations": [
+  "The campus is proposed, not built: the layout is traced from AWS's own noise-study figures and every position is an estimate (about +/-50 m).",
+  "No equipment list, cooling type, unit count, sound power, building height or generator kW has been published. Roof fan count and level are analogues from other AWS sites.",
+  "The AWS study gives no receiver points or tabulated levels, only 55 and 60 dB(A) contours; the comparison is against contour extent, not points.",
+  "Another model (AWS's CadnaA study) is not a measurement. No measured sound exists because nothing is operating.",
+  "Substation, transformers, support buildings and terrain are not modelled. Most subdivision homes are traced from imagery, not mapped.",
+  "Ohio EPA permit-to-install not found; generator counts are from a news-blog summary of the Planning Commission staff report."
+ ],
+ "sources": [
+  {
+   "id": "aws_noise_study",
+   "title": "AWS CMH165 Environmental Noise Assessment, Union Township, Clinton County, Ohio (2026-01-06)",
+   "url": "https://docs.google.com/document/d/17an9mwbFO8mDP-YYXKlt1eTTtSsFyERj/export?format=pdf",
+   "accessed": "2026-11-30",
+   "primary": true
+  },
+  {
+   "id": "port_authority_deck",
+   "title": "Clinton County Port Authority, Proposed Investment by Amazon Data Services, Inc., to Wilmington City Council (2025-11-25)",
+   "url": "https://www.chooseclintoncountyoh.org/media/userfiles/subsite_172/files/Proposed%20Investment%20by%20Amazon%20Data%20Services%20-%20Wilmington%20City%20Council%20-%20November%2025,%202025.pdf",
+   "accessed": "2026-11-30",
+   "primary": true
+  },
+  {
+   "id": "obedio_staff_report",
+   "title": "Obedio blog summary of the Wilmington Planning Commission staff report (2026-11-06)",
+   "url": "https://hs.getobedio.com/blog/amazons-wilmington-oh-data-center-heads-to-a-planning-commission-vote-on-november-10th-as-ohio-weighs-a-ban",
+   "accessed": "2026-11-30",
+   "primary": false
+  },
+  {
+   "id": "osm",
+   "title": "OpenStreetMap streets and homes via Overpass API, fetched 2026-11-30",
+   "url": "https://www.openstreetmap.org/",
+   "accessed": "2026-11-30",
+   "primary": false
+  }
+ ],
+ "claims": [
+  {
+   "parameter": "buildings.count",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/buildings",
+   "value": 9,
+   "unit": "buildings drawn",
+   "confidence": "estimate",
+   "source_ids": [
+    "aws_noise_study"
+   ],
+   "rationale": "Nine rectangles are drawn in AWS's figures. The staff report counts 12 principal buildings (9 server, 3 support); the three support buildings are not drawn in the study and are not modelled. Estimate because the layout is a plan, not a built site.",
+   "uncertainty": "Layout may change before construction; support buildings omitted (small noise sources unless they carry cooling plant: unknown).",
+   "validation": "not-validated",
+   "source_locator": "Figures 1 to 3 (pp. 6, 8, 9)"
+  },
+  {
+   "parameter": "buildings.footprints",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/buildings/*/poly",
+   "value": 20700,
+   "unit": "m2 per long hall",
+   "confidence": "estimate",
+   "source_ids": [
+    "aws_noise_study",
+    "obedio_staff_report",
+    "osm"
+   ],
+   "rationale": "Rectangles traced from Figure 3 and scaled with OpenStreetMap streets (2.25 m per pixel). Traced halls come to about 20,700 m2, matching 219,689 sq ft (20,410 m2) reported.",
+   "uncertainty": "Position about +/-50 m; the scale agrees with the reported floor area to about 1.5%, which supports the scale but not the position.",
+   "validation": "not-validated",
+   "source_locator": "Figure 3 pixel traces; staff report project summary"
+  },
+  {
+   "parameter": "buildings.nearest_to_timber_glen",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/buildings",
+   "value": 210,
+   "unit": "m from Timber Glen Dr end to nearest hall",
+   "confidence": "reported",
+   "source_ids": [
+    "obedio_staff_report"
+   ],
+   "rationale": "Reported as about 650 ft (198 m). Our traced layout gives 210 m (690 ft). Used as a check on the georeference, not forced.",
+   "uncertainty": "Blog summary of the staff report, not the report itself; 'about'.",
+   "validation": "not-validated",
+   "source_locator": "Staff report summary, setbacks paragraph"
+  },
+  {
+   "parameter": "height_m",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/height_m",
+   "value": 12,
+   "unit": "m",
+   "confidence": "estimate",
+   "source_ids": [],
+   "rationale": "No height was found for Wilmington. 12 m is used for AWS single-storey halls at Great Oak (12 m) and New Carlisle (14 m, 35 to 39 ft reported). Stated as an assumption.",
+   "uncertainty": "Range 10 to 15 m. Height mainly changes barrier effect of the halls, a few tenths of a dB at homes.",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "fence",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/fence",
+   "value": [
+    -340,
+    -40,
+    1150,
+    420
+   ],
+   "unit": "local m [x0,z0,x1,z1]",
+   "confidence": "estimate",
+   "source_ids": [],
+   "rationale": "A rectangle 60 m beyond the traced halls and generator rows. The 472 acre parcel boundary is far larger; the fence only places the receiver ring.",
+   "uncertainty": "Fence line unknown. Homes are exact points and do not depend on the fence.",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "roof_units.count",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/roof_units/count",
+   "value": 3690,
+   "unit": "roof exhaust fans",
+   "confidence": "estimate",
+   "source_ids": [
+    "aws_noise_study"
+   ],
+   "rationale": "AWS names only cooling, ventilation and air conditioning equipment with intake sound attenuators. Cooling type and unit count are unpublished. Count scales the AWS Great Oak density (one fan per 49 m2 of roof) to 180,800 m2 of roof.",
+   "uncertainty": "Unknown. Reasonable range 0.5x to 2x the count (about -3 to +3 dB). If the halls use rooftop chillers or fan walls instead of exhaust fans the level could differ more.",
+   "validation": "not-validated",
+   "source_locator": "Executive Summary, p.3 (cooling, ventilation and air conditioning equipment)"
+  },
+  {
+   "parameter": "kind_overrides.chiller.std",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/kind_overrides/chiller/std",
+   "value": 91,
+   "unit": "dB(A) Lw per fan",
+   "confidence": "estimate",
+   "source_ids": [],
+   "rationale": "Closest sourced analogue: the upgraded AWS roof exhaust fan in the Chantilly Premier filing (91 dB(A)), as used for Great Oak and New Carlisle. No Wilmington unit data.",
+   "uncertainty": "Plus or minus 5 dB per fan; AWS says it uses intake attenuators and interior absorption, which this analogue may or may not include.",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "gens.count",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/gens",
+   "value": 244,
+   "unit": "diesel generator sets placed",
+   "confidence": "reported",
+   "source_ids": [
+    "obedio_staff_report"
+   ],
+   "rationale": "Reported about 250: 28 on each large server building, 20 on the smallest. 28 x 8 + 20 = 244 are placed on the nine drawn halls; about 6 are not placed.",
+   "uncertainty": "Counts come from a blog summary. Whether all sets are on site at once or phased is not stated (Phase 1 is three server buildings).",
+   "validation": "not-validated",
+   "source_locator": "Staff report summary, generators paragraph"
+  },
+  {
+   "parameter": "gens.position",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/gens/*",
+   "value": 10,
+   "unit": "m offset from hall sides",
+   "confidence": "estimate",
+   "source_ids": [
+    "aws_noise_study"
+   ],
+   "rationale": "Rows placed along the hall sides where AWS's figures show generator ticks.",
+   "uncertainty": "Row layout approximate; Phase 1 may be only three halls.",
+   "validation": "not-validated",
+   "source_locator": "Figures 2 and 3, generator tick marks between rows"
+  },
+  {
+   "parameter": "gens.rating",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/gens",
+   "value": "unknown",
+   "unit": "kW per set",
+   "confidence": "estimate",
+   "source_ids": [],
+   "rationale": "No Ohio EPA permit-to-install was found, so set size and model are unknown. The noise source uses the shared 2 to 3 MW enclosed diesel entry (111 dB(A) Lw standard, 101 with a critical-grade silencer). The city requires critical-grade silencers (reported).",
+   "uncertainty": "kW unknown; Lw range 101 to 111 dB(A). Generator noise is tested by day (about 10 h/yr each, reported) and is exempted in outages by O-26-43 (reported).",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "screens.berm_height",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/screens/*/h",
+   "value": 9.8,
+   "unit": "m",
+   "confidence": "reported",
+   "source_ids": [
+    "obedio_staff_report",
+    "port_authority_deck"
+   ],
+   "rationale": "Deck confirms an engineered berm on the northern boundary; the 32 ft height is from the blog summary. Position drawn along the boundary traced from Figure 1.",
+   "uncertainty": "Position +/-50 m, length and crest height as built unknown; berm shape simplified to a thin screen.",
+   "validation": "not-validated",
+   "source_locator": "Staff report summary (32 ft); deck slide 11 (engineered berm)"
+  },
+  {
+   "parameter": "transformers",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/transformers",
+   "value": 0,
+   "unit": "units modelled",
+   "confidence": "estimate",
+   "source_ids": [
+    "obedio_staff_report"
+   ],
+   "rationale": "An on-site substation is mentioned but no location or rating is published, so none is modelled. Stated as an omission, not an absence.",
+   "uncertainty": "A large transformer adds a 120 Hz hum close to the substation; effect on homes unknown.",
+   "validation": "not-validated",
+   "source_locator": "Staff report summary lists an electrical substation"
+  },
+  {
+   "parameter": "extra_homes",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/extra_homes",
+   "value": 27,
+   "unit": "homes traced",
+   "confidence": "estimate",
+   "source_ids": [
+    "aws_noise_study",
+    "osm"
+   ],
+   "rationale": "Timber Glen, Willow Bend, Meadow Ridge and Southwind subdivisions are not mapped as buildings in OpenStreetMap. Home positions were placed on the lot rows in AWS's aerial next to the site.",
+   "uncertainty": "About +/-50 m each; they are not surveyed home positions.",
+   "validation": "not-validated",
+   "source_locator": "Figures 1 to 3 lot lines; OpenStreetMap streets"
+  },
+  {
+   "parameter": "osm_homes.excluded_farmstead",
+   "target": "twins/aws-wilmington-oh/osm_geom.json",
+   "locator": "/homes",
+   "value": 1,
+   "unit": "OpenStreetMap house removed from the frozen acquisition",
+   "confidence": "estimate",
+   "source_ids": [
+    "aws_noise_study",
+    "osm"
+   ],
+   "rationale": "A tagged house at local (+1046, +437) m lies inside the AWS parcel in the study figures, beside the farmstead drawn there, 107 m from the nearest hall. Treated as on-site and left out of osm_geom.json. If it is occupied by a non-participating resident the model puts it near 59 dB(A) (standard equipment).",
+   "uncertainty": "Unknown whether it is occupied or demolished; position +/-50 m.",
+   "validation": "not-validated",
+   "source_locator": "Figures 1 to 3: red-roofed farm buildings inside the AWS boundary"
+  },
+  {
+   "parameter": "ordinance.limits",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/ordinance/text",
+   "value": {
+    "day_dBA": 60,
+    "night_dBA": 55
+   },
+   "unit": "dB(A) at receiving residential land",
+   "confidence": "confirmed",
+   "source_ids": [
+    "aws_noise_study",
+    "port_authority_deck"
+   ],
+   "rationale": "Ordinance O-24-70 Sec. 1.2.c as quoted by AWS and the Port Authority. The ordinance text itself was not read.",
+   "uncertainty": "O-26-43 (reported, not read) exempts emergency generators during outages. Whether other generator rules apply is unknown.",
+   "validation": "not-validated",
+   "source_locator": "Study Sec. 1.2.c (pp. 3, 5); deck slide 11"
+  },
+  {
+   "parameter": "default_limit.dba",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/default_limit/dba",
+   "value": 55,
+   "unit": "dB(A)",
+   "confidence": "confirmed",
+   "source_ids": [
+    "aws_noise_study",
+    "port_authority_deck"
+   ],
+   "rationale": "Night limit, the stricter of the two, used for the grid case.",
+   "uncertainty": "Day limit 60 dB(A).",
+   "validation": "not-validated",
+   "source_locator": "Study p.3; deck slide 11"
+  },
+  {
+   "parameter": "ordinance.setback",
+   "target": "twins/aws-wilmington-oh/site.json",
+   "locator": "/ordinance/text",
+   "value": 200,
+   "unit": "ft minimum from residential",
+   "confidence": "confirmed",
+   "source_ids": [
+    "port_authority_deck"
+   ],
+   "rationale": "Zoning use-specific standard for data centers; AWS says it will exceed this with at least 500 ft.",
+   "uncertainty": "500 ft is a company statement, not a permit condition read in this session.",
+   "validation": "not-validated",
+   "source_locator": "Slide 11"
+  }
+ ]
+}

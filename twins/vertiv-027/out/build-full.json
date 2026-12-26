@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "catalog_entry": {
+    "id": "vertiv-027",
+    "title": "Vertiv #027: GB300 NVL72, two pods",
+    "viewer_title": "Vertiv #027: GB300 NVL72, 2 pods, 2,512 kW",
+    "description": "2,512 kW IT. 16 NVL72 racks and 24 support racks, four sources in a 4-to-make-3 power chain, two CDUs per pod. Equipment counts from the datasheet; positions and the building are estimates.",
+    "kind": "reference",
+    "builder": "design",
+    "published": true
+  },
+  "through": "full",
+  "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "evidence": "legacy-unmigrated",
+  "inputs": {
+    "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
+    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
+    "tools/blocks.py": "e8f120defacd3cf795a1c9cc620cff756a33d02164bdc911981cc8a280667dbc",
+    "tools/build_bom_twin.py": "7e3debb9ba02172eeeab804eeeb5642a45737d0b8b9c0c5506cbff87f6aedca7",
+    "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
+    "tools/loadflow.py": "9daa0713be52c842693d99ac1b2196f59e8470c2a353bd7233cbd6390227537b",
+    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
+    "tools/twin_catalog.py": "489b4c334b4628696e3bdba17cbc348133b4956363a48410f661ab8ae09e4d30",
+    "tools/twinlib.py": "d84c3458f3d3a457818126a89cc0a0042c62c53427f7b584e4e6e5de8b3fe492",
+    "tools/validate_data.py": "39a82f9eff6f84dae440adfd3b976fb8ba3310da3469aaf66e6ab3f94d5b70aa",
+    "twins/vertiv-027/bom.json": "4ffa1eaeccacbf8062c7dad247ee90aa3ff5a29a16bd3d88bdacd0dbc04b08bc",
+    "twins/vertiv-027/design.py": "43e855719caef57952034da6764f562c8820ad0db35a40742ee9f9ccbc38828b",
+    "twins/vertiv-027/noise.json": "9a7737e6d535216365f18cc2f986e946d5ff1f7b2b6fc4066fb77d46edd138e9",
+    "twins/vertiv-027/power.json": "11f9fa3fb6306b11e652d2239c67777bae9b96ca6d7d74c89c5ab96aff170c3f"
+  },
+  "outputs": {
+    "data/bom-vertiv-027.js": "ff0e0d53c978887513d8289136e323beea7ed770f25c6ab11209617d2cd4ca68",
+    "data/bom-vertiv-027.json": "299d755160cbd349da2da0b9b4842a0d3b9296bf56f82863daee6a31f410dc83",
+    "data/loadflow-vertiv-027.json": "79c3b520152f641769b34e683f316b762c0eb95e1cb7ca5dadd7d455b6211112",
+    "data/noise-vertiv-027.js": "af780f06c2ccb49c8ed53a309e81db9febeff6dda880630c1efe21ac9869cfb4",
+    "twins/vertiv-027/out/parts.csv": "0a94ba160bdc1aeb2f701f753a016e0640fba3b6b56ac1bd607da04c44c0a135",
+    "twins/vertiv-027/out/scene.js": "0b9658ba57e6ae84979e1337e6520a9bf61d17f08f3b821e6e5d41f1ecd1a74d",
+    "twins/vertiv-027/out/vertiv-027.glb": "9778081bf9e62a0d8f1089a60b0092ed9076b917bd33603f8010ed10c5d34332",
+    "twins/vertiv-027/out/vertiv-027.usda": "7cf12a1b872d3771a238fa6be1d3470f900aa8d4179453826ca504a8b4f5735d"
+  },
+  "steps": [
+    [
+      "geometry",
+      "twins/vertiv-027/design.py"
+    ],
+    [
+      "bom",
+      "tools/build_bom_twin.py",
+      "vertiv-027"
+    ],
+    [
+      "power",
+      "tools/loadflow.py",
+      "vertiv-027"
+    ],
+    [
+      "geometry-with-studies",
+      "twins/vertiv-027/design.py"
+    ],
+    [
+      "noise",
+      "tools/noise.py",
+      "vertiv-027"
+    ],
+    [
+      "data-check",
+      "tools/validate_data.py"
+    ],
+    [
+      "page-scripts",
+      "tools/check_scripts.py",
+      "."
+    ]
+  ]
+}

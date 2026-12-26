@@ -1,0 +1,115 @@
+{
+ "design": "AMD Helios (MI455X) AI data hall, 10,440 kW IT (Schneider Electric Reference Design 121, greenfield)",
+ "racks": 40,
+ "it_mw": 10.44,
+ "rack_note": "No public Helios or MI455X rack price was found, so rack and network lines borrow the GB300 NVL72 prices from the Schneider RD110 reference design (twin #1), per rack and scaled by rack count. Treat the rack bucket as a placeholder of the right order, not a Helios quote.",
+ "network_scale": 0.8333,
+ "network_note": "Network counts scaled from twin #1 by rack count (40 of 48); a proxy, since the Helios scale-out network is not worked out",
+ "facility": {
+  "cdu-inrow-1350kw": {
+   "qty": "cdu",
+   "name": "Motivair MCDU-70 liquid-to-liquid CDU (3 per AI pod, N+1)",
+   "note": "count from the twin, confirmed by the datasheet; catalogue price is for a 1.35 MW class unit"
+  },
+  "crah-fan-wall": {
+   "qty": "fanwall",
+   "name": "Uniflair FWCV chilled-water fan wall (7, N+1)",
+   "note": "count from the twin, confirmed by the datasheet"
+  },
+  "ups-1000kva": {
+   "qty": "ups",
+   "name": "UPS, 1,250 kW Galaxy VXL (3 per IT powertrain)",
+   "price_qty": [
+    10.44,
+    "MW of IT load"
+   ],
+   "note": "count from the twin, confirmed by the datasheet"
+  },
+  "facility-ups-240kva": {
+   "qty": "mups",
+   "name": "Facility cooling UPS, 500 kW Galaxy VL (2N)",
+   "price_qty": [
+    1000,
+    "kW of facility UPS"
+   ],
+   "note": "count from the twin, confirmed by the datasheet"
+  },
+  "lv-switchgear": {
+   "qty": [
+    "swbd",
+    "mswbd"
+   ],
+   "name": "LV switchboards: 5,000 A main and distribution per IT powertrain, 2,500 A mechanical, 1,600 A RPPs",
+   "note": "count from the twin"
+  },
+  "chiller-air-cooled-3mw": {
+   "qty": "chiller",
+   "name": "Uniflair XCAF free-cooling chiller (N+1; 3 x 1.3 MW is an estimate)",
+   "price_qty": [
+    3900,
+    "kW of installed chiller capacity (estimate)"
+   ],
+   "confidence": "estimate"
+  },
+  "dry-adiabatic-coolers": {
+   "qty": "drycooler",
+   "kind": "part",
+   "name": "Guntner GFD V-shape adiabatic dry cooler (N+1; 10 x 1.1 MW is an estimate)",
+   "confidence": "estimate"
+  },
+  "diesel-gensets-2p5mw": {
+   "qty": [
+    "gen",
+    "mgen"
+   ],
+   "name": "Diesel generators: 4 x 3.75 MW IT, 2 x 2 MW mechanical",
+   "price_qty": [
+    19000,
+    "kW of standby generation"
+   ],
+   "note": "ratings confirmed by the datasheet"
+  },
+  "padmount-transformers": {
+   "qty": [
+    "xfmr",
+    "mxfmr"
+   ],
+   "name": "MV/LV transformers: 4 x 3.75 MVA IT, 2 x 2 MVA mechanical",
+   "price_qty": [
+    19.0,
+    "MVA"
+   ],
+   "note": "ratings from the powertrain ratings"
+  },
+  "thermal-storage-water-tank": {
+   "qty": "tank",
+   "name": "Thermal storage: 20,000 gal high-temperature and 5,000 gal low-temperature tanks",
+   "note": "confirmed by the datasheet"
+  },
+  "busway-tapoff": {
+   "kind": "option",
+   "note": "this design feeds racks by cable from RPPs, not busway"
+  },
+  "pdu-rpp-500kva": {
+   "kind": "option",
+   "note": "not used: RPPs are fed straight from the UPS distribution"
+  },
+  "building-shell-core": {
+   "price_qty": [
+    43251,
+    "sq ft overall (confirmed)"
+   ]
+  },
+  "fire-suppression": {
+   "price_qty": [
+    43251,
+    "sq ft overall"
+   ]
+  },
+  "land-acquisition": {
+   "kind": "option",
+   "note": "no site in the datasheet"
+  }
+ },
+ "rack_proxy_label": "AMD Helios racks (40), priced as GB300 NVL72 (proxy)"
+}

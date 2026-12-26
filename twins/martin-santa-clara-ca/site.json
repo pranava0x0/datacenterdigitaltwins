@@ -1,0 +1,191 @@
+{
+  "title": "Martin Data Center, Santa Clara CA \u2014 2024 proposed design",
+  "subtitle": "48 rooftop chillers and 44 stacked backup generators from the filed design. Approximate geometry; screening acoustics, no operational validation.",
+  "height_m": 25.8318,
+  "parapet_m": 26.67,
+  "roof_screen_top_m": 31.1658,
+  "fence": [
+    -65,
+    -123,
+    67,
+    122
+  ],
+  "buildings": [
+    {
+      "poly": [
+        [
+          -49,
+          -72
+        ],
+        [
+          29,
+          -72
+        ],
+        [
+          29,
+          73
+        ],
+        [
+          -49,
+          73
+        ],
+        [
+          -49,
+          -72
+        ]
+      ],
+      "h": 25.8318
+    }
+  ],
+  "roof_units": {
+    "count": 48
+  },
+  "gens": [
+    {
+      "count": 44,
+      "levels": 2
+    }
+  ],
+  "transformers": [
+    {
+      "x": -33,
+      "z": -98
+    },
+    {
+      "x": -9,
+      "z": -98
+    }
+  ],
+  "turbines": [],
+  "screens": [],
+  "notes": [
+    "Frozen proposed-design screening model from the May 2024 final EIR; neither exemption nor imagery proves installed equipment or current operation.",
+    "Approximate plan footprint and equipment positions are scaled from Figure 3-3 and the filed architectural plan, anchored to Martin Avenue and the railway. Estimated horizontal error \u00b115 m. Roof 84.75 ft; parapet 87.5 ft; screen top 102.25 ft. Schematized rectangular footprint omits small service projections.",
+    "48 York YVFA0459 chillers use the filed 104 dBA sound-power total. The complete York octave/part-load table is retained in the research dataset, but this solver uses a generic fan spectrum; frequency-specific results are not a reproduction of the consultant study.",
+    "44 CAT sets are drawn in 22 vertical pairs. Acoustic sources use an effective 8 m height for every set; individual upper/lower exhaust and enclosure paths are unresolved. 75 dBA at 23 ft is converted using a hemispherical free-field point-source approximation to 99.9 dBA Lw. The actual enclosure measurement surface is unknown.",
+    "Two 100 MVA substation transformers are modeled at assumed 95 dBA Lw each (unquantified; investigate at least \u00b110 dB). Other distribution transformers, ventilation, dunnage and roof-screen insertion loss are not quantified. The perforated generator screen and elevated roof screen are visual only; no unsupported insertion loss is credited.",
+    "Only the explicitly tagged OSM apartment receiver is shown, about 782 m from the modeled building. The final EIR identifies nearer residences about 1,400 ft (426.7 m) southwest of the project site, within light-industrial zoning (section 4.13, pp.4.13-4 to 4.13-6); their exact coordinates are not yet mapped here. These distances use different reference boundaries. All 82 untagged small footprints were excluded because industrial ancillary buildings cannot be classified as homes by size. The retained apartment is the nearest included OSM receiver, not the nearest residence; receiver coverage is incomplete.",
+    "Normal case runs all 48 chillers. The single-set test is a source-level sensitivity, not a reproduction of a filed duty cycle: the 2022 Salter report uses groups of two to three, the final EIR noise section uses three concurrent sets, and its air-quality section distinguishes up-to-three monthly sets at no more than 10% load from single-engine annual testing. The energy section separately says one set at a time. Outage runs all 44 sets as a bounding acoustic sensitivity including redundancy; final EIR Appendix A says they would never all operate at 100% capacity. No current operating schedule is established.",
+    "Capacity boundaries remain separate: final EIR section 3.3.2 describes up to 96 MW backup delivery, while Appendix A uses a 96.8 MW maximum facility load. The 44 \u00d7 2.75 MW = 121 MW standby nameplate sum includes redundant sets and is not delivered load. Section 3.3.10 uses 64 MW design IT load, 92.8 MW worst-day building demand and 80.7 MW average-design demand for assumed PUE values of 1.45 and 1.26. These are design estimates with unreconciled boundaries, not metered consumption. Normal electricity comes from SVP; the backup generators cannot export to the grid. Two 100 MVA transformers in a 2-to-make-1 arrangement do not establish 200 MW of usable supply.",
+    "No measured operating-site sound, electrical topology, energy, hydraulic or cost model is claimed. Preliminary sound-table standard deviations describe the OEM product sample, not total model uncertainty.",
+    "Flat-ground screening uses the shared soft-ground assumptions. Surrounding industrial building shielding, terrain and ground-cover variation are not modeled; a denser urban acoustic reconstruction could change receptor levels."
+  ],
+  "config": [
+    {
+      "element": "Phase",
+      "count": "2024 proposed design",
+      "basis": "known",
+      "note": "CEC exemption does not establish construction or operation.",
+      "level": "",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=92396&tn=256587",
+      "source": "Final EIR \u00a73"
+    },
+    {
+      "element": "Data center buildings",
+      "count": 1,
+      "basis": "known",
+      "note": "Four-story, 468,175 sq ft gross area; footprint positions approximate.",
+      "level": "",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=92396&tn=256587",
+      "source": "Final EIR \u00a73.3"
+    },
+    {
+      "element": "Building height",
+      "count": "25.83 m roof / 26.67 m parapet",
+      "basis": "known",
+      "note": "84 ft 9 in roof in filed section; 87.5 ft parapet in EIR.",
+      "level": "",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=81714&tn=247326",
+      "source": "Appendix B, PDF pp.26\u201328"
+    },
+    {
+      "element": "Air-cooled chillers",
+      "count": 48,
+      "basis": "known",
+      "note": "Filed York selection at full load; generic spectrum in solver. Detailed table retained as research.",
+      "level": "104 dBA Lw each",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=81714&tn=247326",
+      "source": "Salter p.12 and Appendix F, PDF p.55"
+    },
+    {
+      "element": "Diesel emergency generators",
+      "count": 44,
+      "basis": "known",
+      "note": "22 stacked pairs; 2.75 MW standby each; 40 suite and four house sets. The 121 MW nameplate sum includes redundancy, not usable facility load.",
+      "level": "",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=92396&tn=256587",
+      "source": "Final EIR \u00a73.3.2"
+    },
+    {
+      "element": "Generator sound power",
+      "count": "99.9 dBA",
+      "basis": "estimated",
+      "note": "75 dBA at 7.0104m + 10log10(2\u03c0r\u00b2); point-source approximation, enclosure surface unknown.",
+      "level": "",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=81714&tn=247326",
+      "source": "Salter p.13"
+    },
+    {
+      "element": "Transformers",
+      "count": 2,
+      "basis": "known",
+      "note": "Two 100 MVA units, 2-to-make-1; ratings are not summed usable demand.",
+      "level": "",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=92396&tn=256587",
+      "source": "Final EIR \u00a73.3.1"
+    },
+    {
+      "element": "Transformer sound power",
+      "count": "95 dBA each",
+      "basis": "assumed",
+      "note": "Engineering placeholder for large substation transformers; actual source data absent, investigate \u00b110dB.",
+      "level": ""
+    },
+    {
+      "element": "Homes",
+      "count": 1,
+      "basis": "reported",
+      "note": "One included OSM-tagged apartment (~782 m from modeled building). Final EIR also identifies nearer residences ~1,400 ft (426.7 m) southwest of project site, not yet mapped; boundaries differ. Receiver coverage incomplete.",
+      "level": "",
+      "url": "https://www.openstreetmap.org/",
+      "source": "Frozen OSM acquisition"
+    },
+    {
+      "element": "Acoustic source coverage",
+      "count": "partial",
+      "basis": "assumed",
+      "note": "Unquantified distribution transformer and ventilation paths; no credit for elevated/perforated screen insertion loss.",
+      "level": ""
+    }
+  ],
+  "sources": [
+    {
+      "what": "CEC Martin final EIR, TN 256587",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=92396&tn=256587",
+      "confidence": "known"
+    },
+    {
+      "what": "Martin application appendices F\u2013H, TN 247326; Salter noise report and York selection",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=81714&tn=247326",
+      "confidence": "known"
+    },
+    {
+      "what": "OpenStreetMap geometry acquired 2026-12-25",
+      "url": "https://www.openstreetmap.org/",
+      "confidence": "known"
+    }
+  ],
+  "check_notes": {
+    "screen": "Frozen proposed layout: national OSM footprint screen describes a different phase and is not a validation target.",
+    "homes": "Nearest means nearest included OSM receiver only. Final EIR \u00a74.13 pp.4.13-4 to -6 identifies nearer residences about 1,400 ft southwest of project site; exact coordinates remain unmapped. Distances from site boundary and modeled building are not interchangeable."
+  },
+  "ordinance": {
+    "text": "The filed EIR discusses 75 dBA at adjoining heavy-industrial land and 70 dBA at a light-industrial receptor, with lower residential criteria elsewhere. A uniform limit is not a site compliance test. No compliance conclusion is made by this model.",
+    "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=92396&tn=256587",
+    "citation": "Final EIR \u00a74.13; Salter Table 1"
+  },
+  "default_limit": {
+    "dba": 70,
+    "preset": "custom"
+  }
+}

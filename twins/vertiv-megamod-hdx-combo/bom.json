@@ -1,0 +1,114 @@
+{
+ "design": "Prefabricated AI data center, 5.2 MW IT (Vertiv MegaMod HDX Combo, Reference Design 2)",
+ "racks": 32,
+ "it_mw": 5.2,
+ "building_sqft": 5145,
+ "network_scale": 0.6667,
+ "network_note": "scaled from twin #1 by compute rack count (32 of 48); a proxy",
+ "rack_note": "Compute racks are priced as GB300 NVL72 from the Schneider RD110 reference design; the brochure does not fix the GPU platform. Facility lines use per-MW benchmarks for conventional builds: Vertiv claims up to 50% faster deployment and up to 25% better total cost of ownership for factory integration, but publishes no price.",
+ "rack_proxy_label": "Liquid-cooled compute racks (32), priced as GB300 NVL72 (proxy)",
+ "facility": {
+  "cdu-inrow-1350kw": {
+   "qty": "cdu",
+   "name": "Vertiv CoolChip CDU1350 (2 per IT block, N+1)",
+   "note": "count from the twin, confirmed by the brochure"
+  },
+  "crah-fan-wall": {
+   "qty": "crah",
+   "name": "Vertiv perimeter chilled-water units (2 per block, estimate)",
+   "note": "type confirmed; count an estimate; unit price not public",
+   "drop_price": true
+  },
+  "ups-1000kva": {
+   "qty": "ups",
+   "name": "Liebert APM2 600 kW UPS (4 per Power Module, 16 in all)",
+   "price_qty": [
+    5.2,
+    "MW of IT load"
+   ],
+   "note": "count from the twin, confirmed by the brochure"
+  },
+  "facility-ups-240kva": {
+   "kind": "option",
+   "note": "no separate facility UPS is described; mechanical loads share the Power Modules"
+  },
+  "pdu-rpp-500kva": {
+   "kind": "option",
+   "note": "busway feeds racks; RPPs sit in the Service Modules"
+  },
+  "busway-tapoff": {
+   "qty": "busway",
+   "name": "Vertiv PowerBar iMPB busway, four per row, with tap-offs",
+   "price_qty": [
+    179,
+    "metres of row busway from the twin (32 x 5.6 m)"
+   ],
+   "note": "topology confirmed; lengths from the twin; catalogue price is for 800 A busway",
+   "confidence": "estimate"
+  },
+  "lv-switchgear": {
+   "qty": "pmod",
+   "name": "Vertiv Power Modules: LV switchgear, UPS, Li-ion, LV distribution in one enclosure (4)",
+   "note": "count confirmed by the brochure; priced inside the electrical benchmark"
+  },
+  "chiller-air-cooled-3mw": {
+   "qty": [
+    "chiller",
+    "fiz"
+   ],
+   "name": "Vertiv CoolLoop Trim Coolers (3 x about 2.3 MW, estimate) and Liebert FIZ chillers (2 x 0.7 MW, estimate)",
+   "price_qty": [
+    8300,
+    "kW of installed heat-rejection capacity (estimate)"
+   ],
+   "note": "types confirmed; counts and sizes estimates",
+   "confidence": "estimate"
+  },
+  "diesel-gensets-2p5mw": {
+   "qty": "gen",
+   "name": "Diesel generators, about 2 MW (4, estimate; the brochure gives none)",
+   "price_qty": [
+    8000,
+    "kW of standby generation (estimate)"
+   ],
+   "note": "not in the datasheet; one per switchboard assumed",
+   "confidence": "estimate"
+  },
+  "padmount-transformers": {
+   "qty": "xfmr",
+   "name": "MV/LV transformers, 2.5 MVA (4, outside the stated site area; estimate)",
+   "price_qty": [
+    10.0,
+    "MVA (estimate)"
+   ],
+   "note": "not in the datasheet; sized from 1,800 A at 480 V",
+   "confidence": "estimate"
+  },
+  "thermal-storage-water-tank": {
+   "kind": "part",
+   "note": "ride-through confirmed; volume and frame count estimated",
+   "qty": "hydro",
+   "name": "Buffer tanks in pump frames, 3 minutes (confirmed); about 28 m3 (estimate)"
+  },
+  "building-shell-core": {
+   "price_qty": [
+    5145,
+    "sq ft of factory-built IT modules (hall area confirmed); priced at the shell rate as a proxy for module shells"
+   ],
+   "confidence": "estimate"
+  },
+  "fire-suppression": {
+   "price_qty": [
+    5145,
+    "sq ft (hall area confirmed)"
+   ]
+  },
+  "land-acquisition": {
+   "kind": "option",
+   "note": "no site in the datasheet"
+  },
+  "thermal-storage": {
+   "kind": "option"
+  }
+ }
+}
