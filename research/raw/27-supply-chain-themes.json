@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "as_of": "2026-11-16",
+    "author": "Claude Sonnet 5.5 (web research, synthesis)",
+    "confidence_key": "confirmed = company filing/release read in full-text fetch this session; reported = press/analyst/search-snippet, page not independently verified",
+    "caveat": "bom_ids_hint values are slug guesses, not IDs from the BOM; map them to real BOM ids. Where a quote is empty the page could not be fetched (403 or not opened); the figure came from a search-result summary."
+  },
+  "themes": [
+    {
+      "id": "gas-turbines-sold-out",
+      "rank": 1,
+      "title": "Large gas turbines: order books full into 2030+, prices rising",
+      "why": "Dispatchable firm power is the binding constraint on new AI campuses, and the three big OEMs are rationing slots years out at rising prices.",
+      "number": "GE Vernova gas backlog + slot reservations 122 GW (Q3 2026, up from 55 GW in Q3 2025); about 10 GW left across 2029-2030 combined (Apr 2026); now taking reservations for 2032 delivery; Q3 pricing >20% above Q4 2025.",
+      "companies": ["GE Vernova", "Siemens Energy", "Mitsubishi Heavy Industries", "Baker Hughes"],
+      "us_vs_non_us": "US (GE Vernova) and non-US (Siemens Energy DE, Mitsubishi JP); demand is US-led.",
+      "hall_area": "power_yard",
+      "bom_ids_hint": ["gas_turbine_generator", "onsite_generation", "gsu_transformer", "hrsg"],
+      "sentiment": "both",
+      "sources": [
+        {"url": "https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm", "quote": "Gas Power equipment backlog and slot reservation agreements grew from 116 to 122 GW", "date": "2026-10-28", "confidence": "confirmed"},
+        {"url": "https://www.utilitydive.com/news/ge-vernova-in-9b-deal-to-buy-high-voltage-manufacturer-as-gas-turbine-orde/873223/", "quote": "The company is now taking reservations for delivery in 2032", "date": "2026-10-29", "confidence": "reported"},
+        {"url": "https://www.power-eng.com/gas/turbines/data-centers-drive-record-surge-in-ge-vernova-power-equipment-orders-as-turbine-slots-tighten-through-2030/", "quote": "the company now has approximately 10 GW remaining across 2029 and 2030 combined.", "date": "2026-04-23", "confidence": "reported"},
+        {"url": "https://www.power-eng.com/gas/turbines/gas-turbine-prices-climb-195-as-supply-crunch-reshapes-power-development/", "quote": "expected to hit $600/kW by the end of 2027, nearly tripling from 2019 levels", "date": "2026-04-01", "confidence": "reported", "note": "Wood Mackenzie figure cited by Power Engineering; headline says +195%, body does not."},
+        {"url": "https://www.turbomachinerymag.com/view/siemens-energy-posts-record-backlog-joining-ge-vernova-and-baker-hughes-in-a-record-quarter-for-gas-turbines", "quote": "an all-time high of €162 billion.", "date": "2026-08-06", "confidence": "reported", "note": "Siemens Energy Q3 FY26 backlog; Gas Services orders EUR 9,967m record. A FY26 EUR 164bn figure appears only in an unread secondary source."}
+      ],
+      "watch": "Growth in contracted GW slowed to +6 GW in Q3 2026 vs double-digit earlier; GE Vernova says 2027 growth continues but slower. Mitsubishi large-frame backlog 35 GW and 2031 deliveries come from a search snippet only (unverified)."
+    },
+    {
+      "id": "transformers-hv-grid-equipment",
+      "rank": 2,
+      "title": "Power transformers and high-voltage equipment: multi-year lead times, import-dependent",
+      "why": "Every campus needs a utility substation and GSU or step-down transformers, and the US imports most large units so lead times set the energization date.",
+      "number": "Wood Mackenzie: 30% power-transformer and 10% distribution-transformer supply deficit in 2025; imports about 80% of US power-transformer supply; large units up to 3 years order-to-delivery (Utility Dive). GE Vernova Electrification equipment backlog $42.2B (+60% y/y).",
+      "companies": ["Hitachi Energy", "GE Vernova (Prolec GE, Trench)", "Siemens Energy", "Eaton", "Schneider Electric"],
+      "us_vs_non_us": "Mostly non-US supply (Hitachi Energy JP/CH, Siemens Energy DE, Prolec in Mexico); US reshoring plants arriving 2028.",
+      "hall_area": "power_yard",
+      "bom_ids_hint": ["substation_transformer", "gsu_transformer", "hv_switchgear", "circuit_breaker_hv"],
+      "sentiment": "worried",
+      "sources": [
+        {"url": "https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025", "quote": "with a supply shortage for power and distribution transformers to hit 30% and 10%, respectively, in 2025", "date": "2025-08-14", "confidence": "confirmed", "note": "Analyst press release read; not a company filing."},
+        {"url": "https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025", "quote": "imports will account for an estimated 80% of US power transformer supply and 50% of the distribution transformer supply", "date": "2025-08-14", "confidence": "confirmed"},
+        {"url": "https://www.utilitydive.com/news/hitachi-unveils-1b-grid-manufacturing-investment-including-virginia-trans/759219/", "quote": "can now take up to three years from order to delivery", "date": "2025-09-04", "confidence": "reported"},
+        {"url": "https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm", "quote": "to acquire Trench Group, a global leader in high-voltage grid equipment, for $9.0 billion USD equivalent", "date": "2026-10-28", "confidence": "confirmed"}
+      ],
+      "watch": "Q2 2025 survey lead times of about 128 weeks (power) and 144 weeks (GSU) came from a search summary of Wood Mackenzie, page not opened. Hitachi Virginia plant ($457M) operational 2028. GE Vernova Electrification orders fell 9% organically in Q3 2026 despite backlog growth."
+    },
+    {
+      "id": "behind-the-meter-gensets-recips-bess",
+      "rank": 3,
+      "title": "Behind-the-meter gas: reciprocating engines, gensets and battery storage as the bridge",
+      "why": "When grid interconnection and turbines are years away, operators self-supply with engines and batteries, which makes Caterpillar and Cummins capacity the near-term limiter.",
+      "number": "Caterpillar backlog $78B, nearly double a year earlier, power-generation sales +30% y/y (Q3 2026). Enverus: behind-the-meter about 40% of installed data-center capacity in forecast, falling to 26% by 2030. Cummins largest-ever BESS order for a US data center.",
+      "companies": ["Caterpillar", "Cummins", "Wartsila", "Rolls-Royce (mtu)", "Siemens Energy", "Meta (El Paso 366 MW)"],
+      "us_vs_non_us": "US (Caterpillar, Cummins) dominate gensets; Wartsila FI and Rolls-Royce UK are non-US peers (not researched).",
+      "hall_area": "power_yard",
+      "bom_ids_hint": ["recip_engine_genset", "diesel_backup_genset", "bess", "onsite_generation", "gas_pipeline_lateral"],
+      "sentiment": "both",
+      "sources": [
+        {"url": "https://www.utilitydive.com/news/caterpillar-posts-highest-sales-quarter-ever-data-centers-q3-2026/873586/", "quote": "The heavy machinery maker saw its backlog reach $78 billion, nearly double what it was a year ago.", "date": "2026-11-03", "confidence": "reported"},
+        {"url": "https://www.rermag.com/news-analysis/headline-news/article/55417416/cummins-revenues-rises-in-almost-all-segments-in-third-quarter", "quote": "Global demand for power generation equipment remains exceptionally strong, driven by data center buildout.", "date": "2026-11-09", "confidence": "reported"},
+        {"url": "https://www.rermag.com/news-analysis/headline-news/article/55417416/cummins-revenues-rises-in-almost-all-segments-in-third-quarter", "quote": "will be the company's largest BESS deployment to date.", "date": "2026-11-09", "confidence": "reported"},
+        {"url": "https://www.enverus.com/newsroom/off-the-grid-on-the-gas/", "quote": "", "date": "2026", "confidence": "reported", "note": "Page returned 403. 40% / 26% by 2030 behind-the-meter forecast comes from a search-result summary only."}
+      ],
+      "watch": "Cummins missed internal revenue expectations on supply-chain constraints and cut FY26 growth to about 10%; new generator capacity arrives from 2027 with most around 2028 (Zacks via search, unverified). Caterpillar tripling-of-engine-capacity claim not confirmed."
+    },
+    {
+      "id": "bloom-fuel-cells",
+      "rank": 4,
+      "title": "Bloom Energy solid-oxide fuel cells: fastest on-site power to deploy",
+      "why": "Fuel cells ship in months not years and avoid grid queues, so they became the market's favorite onsite-power equity, but cash conversion and undisclosed backlog worry investors.",
+      "number": "Q3 2026 revenue $1,235.8M, +138.1% y/y; FY2026 guidance $4.4-4.6B (+122% at midpoint); free cash flow about -$181M in the quarter.",
+      "companies": ["Bloom Energy", "Brookfield (JV partner)", "NTT DATA (900 MW agreement, headline only)"],
+      "us_vs_non_us": "US",
+      "hall_area": "power_yard",
+      "bom_ids_hint": ["fuel_cell_array", "onsite_generation", "bess"],
+      "sentiment": "both",
+      "sources": [
+        {"url": "https://bloomenergy.com/news/bloom-energy-reports-record-third-quarter-2026-financial-results-and-raises-full-year-2026-guidance/", "quote": "Achieved record quarterly revenue of $1,235.8 million, delivering 138.1% year-over-year growth", "date": "2026-10-22", "confidence": "confirmed"},
+        {"url": "https://bloomenergy.com/news/bloom-energy-reports-record-third-quarter-2026-financial-results-and-raises-full-year-2026-guidance/", "quote": "Raises full year 2026 revenue guidance to $4.4 billion – $4.6 billion", "date": "2026-10-22", "confidence": "confirmed"},
+        {"url": "https://www.renewable-energy-industry.com/news/world/article-7722-bloom-energy-posts-138-percent-revenue-growth-in-q3-profit-jumps-and-guidance-raised-shares-initially-under-pressure", "quote": "", "date": "2026-10-22", "confidence": "reported", "note": "Source of negative free cash flow (-$181M) and inventory build; backlog reporting reported to have been stopped, sources conflict."}
+      ],
+      "watch": "Oracle and AEP deals were not found in sources; do not claim them."
+    },
+    {
+      "id": "power-thermal-oem-backlogs",
+      "rank": 5,
+      "title": "Electrical and thermal equipment OEMs: record orders and backlog",
+      "why": "Switchgear, UPS, busway, PDUs and cooling plant are where hyperscaler capex lands first, and the order books show the spend is still accelerating.",
+      "number": "Vertiv Q3 2026 net sales $4,313M (+61%), organic orders growth >100%; Eaton Electrical Global backlog +121% y/y, Electrical Americas backlog +33%; Schneider data-center orders about 30% of total with triple-digit growth (reported).",
+      "companies": ["Vertiv", "Eaton", "Schneider Electric", "Siemens", "ABB", "Legrand"],
+      "us_vs_non_us": "US (Vertiv, Eaton-Ireland domiciled with US ops) and non-US (Schneider FR, Siemens DE, ABB CH).",
+      "hall_area": "electrical_room",
+      "bom_ids_hint": ["mv_switchgear", "lv_switchgear", "ups", "static_transfer_switch", "pdu", "busway", "rpp"],
+      "sentiment": "excited",
+      "sources": [
+        {"url": "https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-Third-Quarter-2026-with-Net-Sales-Growth-of-61-Organic-Orders-Growth-over-100-and-Diluted-EPS-Growth-of-91-Adjusted-Diluted-EPS-Growth-of-78-Raises-Full-Year-2026-Guidance-Across-All-Key-Metrics/", "quote": "Our more than 100% organic orders growth year over year and our overall performance are clear testaments to that.", "date": "2026-10-28", "confidence": "confirmed"},
+        {"url": "https://investors.vertiv.com/news/news-details/2025/Vertiv-Reports-Strong-Third-Quarter-Results-including-Organic-Orders-60-Diluted-EPS-122-Adjusted-EPS-63-Raises-2025-Guidance/", "quote": "Third quarter 2025 book-to-bill ratio was ~1.4x and backlog increased to $9.5 billion.", "date": "2025-10-22", "confidence": "confirmed", "note": "Vertiv stopped publishing dollar backlog after 2025 (reported)."},
+        {"url": "https://www.sec.gov/Archives/edgar/data/0001551182/000155118226000037/etn09302026exhibit99.htm", "quote": "Total backlog at the end of September was up 121% over September 2025.", "date": "2026-11-03", "confidence": "confirmed", "note": "Electrical Global segment."},
+        {"url": "https://www.arcweb.com/node/164524", "quote": "", "date": "2026-10", "confidence": "reported", "note": "Schneider page returned 403; 30% data-center share of orders and 12-14% organic outlook from search summary only."}
+      ],
+      "watch": "Eaton data-center sales growth of 54% and 65% figures come from search summaries; the 8-K itself did not state a data-center growth number. Eaton +65% includes acquired Boyd Thermal."
+    },
+    {
+      "id": "800vdc-solid-state-transformers",
+      "rank": 6,
+      "title": "800 VDC power distribution and solid-state transformers",
+      "why": "Megawatt racks cannot be fed efficiently at 54 V, so Nvidia is pushing an 800 V DC rack feed that cuts copper and may replace the LV transformer and UPS chain with solid-state power electronics.",
+      "number": "NVIDIA: up to 45% less copper and up to 5% better end-to-end efficiency vs 54 V; racks from 100 kW to over 1 MW; full-scale production tied to Kyber racks in 2027.",
+      "companies": ["NVIDIA", "Vertiv", "Eaton", "Schneider Electric", "Infineon", "Delta", "Flex Power", "STMicroelectronics", "Texas Instruments"],
+      "us_vs_non_us": "Mixed; Infineon (DE), Delta (TW) and STMicro (FR/IT) are non-US.",
+      "hall_area": "electrical_room",
+      "bom_ids_hint": ["sst", "dc_busway", "rectifier_800vdc", "rack_dc_dc_converter", "ups"],
+      "sentiment": "excited",
+      "sources": [
+        {"url": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/", "quote": "Full-scale production of 800 VDC data centers will coincide with NVIDIA Kyber rack-scale systems in 2027", "date": "2025-05-20", "confidence": "confirmed", "note": "Vendor blog, updated July 31 (year not stated)."},
+        {"url": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/", "quote": "reducing copper requirements by 45%", "date": "2025-05-20", "confidence": "confirmed"},
+        {"url": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/", "quote": "Improves end-to-end efficiency by up to 5% compared to current 54 V systems", "date": "2025-05-20", "confidence": "confirmed"}
+      ],
+      "watch": "SSTs are still being studied alongside conventional transformers per NVIDIA, not a settled default. Vertiv 800 VDC portfolio slated 2H 2026 (reported, unverified); the Vertiv Q3 2026 release did not mention 800 VDC."
+    },
+    {
+      "id": "liquid-cooling-at-scale",
+      "rank": 7,
+      "title": "Liquid cooling becomes the default; warm-water, chiller-light plant",
+      "why": "Nvidia's Rubin-generation reference design is fully liquid-cooled with warm inlet water, which reshapes the cooling plant from chillers and CRAHs to CDUs, dry coolers and cold plates.",
+      "number": "Rubin reference design: 100% liquid cooled with 45 C coolant inlet, no fans (reported); Creative Strategies counts more than $15B of disclosed and estimated liquid-cooling M&A.",
+      "companies": ["NVIDIA", "Vertiv", "Schneider Electric (Motivair)", "Eaton (Boyd Thermal)", "Modine", "Trane", "Cummins (cooling plant capacity)"],
+      "us_vs_non_us": "US and EU; Boyd Thermal now Eaton; Schneider owns Motivair.",
+      "hall_area": "cooling_plant",
+      "bom_ids_hint": ["cdu", "cold_plate_loop", "dry_cooler", "chiller", "manifold", "coolant_distribution_piping"],
+      "sentiment": "both",
+      "sources": [
+        {"url": "https://datacenter.news/story/nvidia-s-rubin-servers-ditch-fans-for-liquid-cooling", "quote": "", "date": "2026", "confidence": "reported", "note": "Not opened; claims from search summary (100% liquid cooled, 45 C inlet)."},
+        {"url": "https://www.compassdatacenters.com/in-the-news/nvidia-rubin-liquid-cooling-reality-vs-hype/", "quote": "", "date": "2026", "confidence": "reported", "note": "Not opened; operator view that Rubin is continuation not overnight shift."},
+        {"url": "https://www.sec.gov/Archives/edgar/data/0001551182/000155118226000037/etn09302026exhibit99.htm", "quote": "31% contribution from Boyd Thermal in its second full quarter post-acquisition.", "date": "2026-11-03", "confidence": "confirmed"}
+      ],
+      "watch": "Traditional HVAC names (Modine, Trane) sold off on the chiller-free claim (reported). Vertiv Q3 2026 release has no liquid-cooling detail."
+    },
+    {
+      "id": "optics-fiber-cpo",
+      "rank": 8,
+      "title": "Optical networking: fiber, connectors, lasers and co-packaged optics",
+      "why": "Scale-out and scale-up AI fabrics are moving from copper and pluggables to fiber and CPO, so glass, connectors and lasers are among the fastest-growing suppliers.",
+      "number": "Amphenol Q3 2026 sales +65%, record orders $12.2B (book-to-bill 1.19); Corning Optical Communications +44% to $2.38B, Enterprise +84%; Lumentum FQ3 revenue +90% to $808M; Prysmian best-ever quarter, EUR 6,417M revenue.",
+      "companies": ["Amphenol", "Corning", "Coherent", "Lumentum", "Prysmian", "NVIDIA", "Molex"],
+      "us_vs_non_us": "Mostly US (Amphenol, Corning, Coherent, Lumentum); Prysmian is Italian with Encore Wire in Texas.",
+      "hall_area": "network",
+      "bom_ids_hint": ["optical_transceiver", "cpo_switch", "fiber_trunk", "dac_aec_cable", "patch_panel", "spine_switch"],
+      "sentiment": "excited",
+      "sources": [
+        {"url": "https://iconnect007.com/article/152188/amphenol-reports-record-q3-results-raises-dividend/152185/aep", "quote": "Sales increased from prior year by 65%, driven by strong organic growth in most of our end markets.", "date": "2026-10-29", "confidence": "reported", "note": "Business Wire release as republished; $12.2B orders figure is from search summaries."},
+        {"url": "https://www.sec.gov/Archives/edgar/data/0000024741/000002474126000273/glw-20261027xex99xq32026.htm", "quote": "Optical Communications continued to drive powerful growth, with Q3 sales up 44% to $2.38 billion", "date": "2026-10-27", "confidence": "confirmed"},
+        {"url": "https://investor.lumentum.com/financial-news-releases/news-details/2026/Lumentum-Announces-Third-Quarter-of-Fiscal-Year-2026-Financial-Results/default.aspx", "quote": "revenue growing 90% year over year to a record $808 million.", "date": "2026-05-05", "confidence": "confirmed"},
+        {"url": "https://www.prysmian.com/en/media/press-releases/prysmian-to-exceed-2028-financial-targets-two-years-early-raises-2026-guidance-again-after-its-best-quarter-to-date", "quote": "Encore Wire's distinctive service model and data center demand power organic growth (+14.2%)", "date": "2026-10-29", "confidence": "confirmed"},
+        {"url": "https://optics.org/news/16/3/26", "quote": "reduce power consumption by 3.5 times, compared with the conventional pluggable transceiver approach.", "date": "2025-03-19", "confidence": "reported"}
+      ],
+      "watch": "Amphenol guided IT datacom to only mid-single-digit sequential growth in Q4 from elevated Q3 levels. A $2B-each Nvidia investment in Coherent and Lumentum (March 2026) is from one unverified secondary source; do not cite as fact."
+    },
+    {
+      "id": "hbm4-memory",
+      "rank": 9,
+      "title": "HBM4 and memory shortage",
+      "why": "GPU output is gated by stacked memory, and SK hynix says supply stays short of demand through 2030, making memory the quiet constraint inside the rack.",
+      "number": "SK hynix Q3 2026: revenue 104.6T won, operating profit 83.3T won, 80% operating margin; more than 50% of 2027 and 2028 capacity under long-term agreements; HBM4 to overtake HBM3E in Q4.",
+      "companies": ["SK hynix", "Samsung", "Micron", "NVIDIA", "TSMC"],
+      "us_vs_non_us": "Mostly non-US (KR, TW); Micron is US.",
+      "hall_area": "rack",
+      "bom_ids_hint": ["gpu_accelerator", "hbm_stack", "compute_tray", "nvl_rack"],
+      "sentiment": "both",
+      "sources": [
+        {"url": "https://www.koreatimes.co.kr/business/companies/20261028/sk-hynix-logs-record-q3-operating-profit-of-628-bil", "quote": "Currently, more than 50 percent of our production capacity for 2027 and 2028 is covered by long-term agreements.", "date": "2026-10-28", "confidence": "reported"},
+        {"url": "https://www.koreatimes.co.kr/business/companies/20261028/sk-hynix-logs-record-q3-operating-profit-of-628-bil", "quote": "we expect supply to continue falling short of demand through 2030.", "date": "2026-10-28", "confidence": "reported"},
+        {"url": "https://www.koreatimes.co.kr/business/companies/20261028/sk-hynix-logs-record-q3-operating-profit-of-628-bil", "quote": "It expects HBM4 to overtake the previous generation HBM3E in both shipment volume and revenue in the fourth quarter.", "date": "2026-10-28", "confidence": "reported", "note": "Press paraphrase of the company's outlook, not a direct company quote."}
+      ],
+      "watch": "Some outlets claim memory booked to 2029 across 14 customers; only the 'more than 50% for 2027-2028' statement was read in the fetched article. Net profit missed expectations."
+    },
+    {
+      "id": "firm-clean-power-nuclear-geothermal",
+      "rank": 10,
+      "title": "Firm clean power: nuclear restarts, SMRs and enhanced geothermal",
+      "why": "Hyperscalers want carbon-free 24/7 power and are paying for restarts and first-of-a-kind projects, but the megawatts mostly arrive 2027-2030+, after the near-term gas-led build.",
+      "number": "Crane (TMI-1) 835 MW restart targeted 2027 with 20-year Microsoft PPA; Palisades has no announced restart date (July 2026); Fervo 3 GW non-binding Google framework, Cape Phase I about 100 MW first power targeted Q4 2026.",
+      "companies": ["Constellation (Crane)", "Microsoft", "Holtec (Palisades)", "Kairos Power", "X-energy", "Oklo", "Fervo Energy", "Google", "Amazon"],
+      "us_vs_non_us": "US",
+      "hall_area": "power_yard",
+      "bom_ids_hint": ["offsite_nuclear_ppa", "smr_unit", "geothermal_plant", "interconnection_substation"],
+      "sentiment": "both",
+      "sources": [
+        {"url": "https://world-nuclear-news.org/articles/crane-clean-energy-centre-on-line-for-ahead-of-schedule-restart", "quote": "Unit 1 at the plant could restart as early as 2027.", "date": "2025-06-26", "confidence": "reported"},
+        {"url": "https://www.ans.org/news/article-8187/palisades-restart-projects-holtec-ipo-lawsuit-dismissal-but-no-restart-date/", "quote": "no firm start date for the Covert, Mich., facility has been announced.", "date": "2026-07-08", "confidence": "reported"},
+        {"url": "https://www.barchart.com/story/news/2579099/fervo-energy-reports-first-quarter-2026-results", "quote": "Fervo remains on track for first power in Q4 2026", "date": "2026-05", "confidence": "reported", "note": "Quote from search summary of Fervo Q1 2026 release; page not opened."}
+      ],
+      "watch": "PJM warned Crane could slip to 2031 over transmission; FERC approved a 760 MW interconnection-rights transfer in June 2026 (search summary). HALEU fuel is the cited SMR bottleneck; no SMR serves a data center before about 2028-2030."
+    },
+    {
+      "id": "policy-tariffs-feoc-export",
+      "rank": 11,
+      "title": "Policy: Section 232 metals tariffs, FEOC credit rules, chip export controls, reshoring",
+      "why": "Tariffs hit the copper, steel and transformer content of power gear, FEOC rules constrain storage credits, and export policy shapes the GPU market, so cost and sourcing risk sits in policy.",
+      "number": "Section 232 core metal rate 50% with 25/15/10% derivative tiers, applied to full customs value from April 6, 2026 (law-firm summaries); FEOC minimum non-prohibited-entity share for storage beginning construction in 2026 is 55%; H200-class exports to China moved to case-by-case, volume capped at 50% of US sales.",
+      "companies": ["Hitachi Energy (US plant $457M)", "GE Vernova (Prolec GE)", "Prysmian (Encore Wire)", "Tesla/Fluence/LG (BESS, not researched)", "NVIDIA", "AMD"],
+      "us_vs_non_us": "US policy; affects non-US suppliers of transformers, copper and Chinese battery cells.",
+      "hall_area": "building",
+      "bom_ids_hint": ["transformer_import_hts_8504", "copper_busbar_cable", "steel_structure", "bess"],
+      "sentiment": "worried",
+      "sources": [
+        {"url": "https://www.foleyhoag.com/news-and-insights/blogs/energy-and-climate-counsel/2026/july/the-prohibited-foreign-entity-%28or-feoc%29-rules-and-battery-storage/", "quote": "55 percent", "date": "2026-07-16", "confidence": "reported", "note": "Threshold for storage whose construction begins during calendar year 2026; Treasury Notice 2026-15 issued Feb 12, 2026 (search summary)."},
+        {"url": "https://www.whitecase.com/insight-alert/united-states-modifies-steel-aluminum-and-copper-section-232-tariffs", "quote": "", "date": "2026-04", "confidence": "reported", "note": "Page returned 403; rate tiers and April 6 effective date come from search summaries of law-firm alerts. Transformer-specific rate unresolved (sources conflict); do not assert a single transformer tariff."},
+        {"url": "https://introl.com/blog/bis-export-policy-h200-mi325x-china-case-by-case-2026", "quote": "", "date": "2026-01", "confidence": "reported", "note": "Vendor blog, not opened; verify against Federal Register. China reportedly blocked H200 entry at customs."}
+      ],
+      "watch": "Copper 50% tariff dates to August 2025. No GOES-specific tariff rate found. Reshoring: Hitachi $457M Virginia plant (2028), Prysmian second copper rod mill in Texas (confirmed in release), GE Vernova Trench purchase closes late 2027."
+    },
+    {
+      "id": "glass-substrates",
+      "rank": 12,
+      "title": "Glass-core substrates for advanced packaging",
+      "why": "Glass could allow larger, flatter AI-package substrates than organic materials, but commercial volume has not yet arrived so this is an option on the future, not a current bottleneck.",
+      "number": "No revenue figure found. Intel glass substrates in final qualification, pilot line only; SKC/Absolics Georgia plant targeting first commercial production by end of 2026 (TrendForce, reported).",
+      "companies": ["Intel", "SKC / Absolics", "Corning", "Samsung", "SCHOTT", "AGC", "TSMC"],
+      "us_vs_non_us": "US sites (Intel Chandler, Absolics Covington GA); suppliers mixed.",
+      "hall_area": "rack",
+      "bom_ids_hint": ["gpu_accelerator", "package_substrate"],
+      "sentiment": "excited",
+      "sources": [
+        {"url": "https://tomshardware.com/tech-industry/manufacturing/glass-substrate-roadmap-examined", "quote": "", "date": "2026", "confidence": "reported", "note": "Not opened; title says Absolics in final qualification and first product keeps slipping."},
+        {"url": "https://www.trendforce.com/news/2026/05/08/news-skc-said-to-speed-glass-substrate-mass-production-by-year-end-advances-new-non-embedding-tech-for-u-s-client/", "quote": "", "date": "2026-05-08", "confidence": "reported", "note": "Not opened; headline-level claim of year-end mass production."}
+      ],
+      "watch": "Several January 2026 articles claim a mass-produced glass-core CPU; they conflict with Tom's Hardware and TrendForce and look low quality."
+    }
+  ],
+  "not_covered": ["Wartsila and Rolls-Royce engine backlogs", "Hitachi Energy own financials", "Siemens Energy FY26 full-year release (primary)", "Schneider primary release", "Vertiv 800 VDC product dates (primary)", "Kairos/X-energy/TerraPower permit status (primary)", "Federal Register text for tariffs and BIS rule"]
+}

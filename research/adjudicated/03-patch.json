@@ -1,0 +1,1339 @@
+{
+ "note": "Second review pass, 2026-11-15. Inputs: research/raw/11-supply-chain-verify-a.json and 12-bom-price-fill-facility.json. Two supply-chain figures were re-fetched and matched (USGS tantalum, JX sputtering targets). Tier 2 and 3 company shares added from 11-supply-chain-verify-b.json; that pass left 13 nodes unsearched (marked in sc_not_found).",
+ "bom_updates": [
+  {
+   "id": "diesel-gensets-2p5mw",
+   "set": {
+    "unit_cost_usd_low": 540,
+    "unit_cost_usd_high": 580,
+    "price_unit": "per kW",
+    "price_confidence": "estimate",
+    "price_note": "New 2,500 kW Cummins standby sets at dealer asking prices of 1.35M to 1.45M USD (2025 to 2026), divided by 2,500 kW. The hall uses 3 MW and 2 MW sets, so this is a size-scaled figure. The high end was read on the listing; the low end is a search snippet.",
+    "source_urls": [
+     "https://enkiai.com/data-center/backup-generators-hyperscale-market/",
+     "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+     "https://surplusrecord.com/listing/2500-kw-cummins-dqkan-diesel-generator-set-277-480-volts-3640-hp-1800-rpm-qsk60-g19-nr2-engine-epa-tier-2-sound-attenuated-enclosure-3750-gal-sub-base-fuel-tank-2026-new-1105453/",
+     "https://www.powersystemstoday.com/listing/for-sale/253718667/2025-cummins-2500-kw-stationary-generators",
+     "https://datacenterscope.com/power/power-infrastructure-cost/"
+    ]
+   },
+   "reason": "Facility price pass (research/raw/12-bom-price-fill-facility.json), accepted in review."
+  },
+  {
+   "id": "ups-1000kva",
+   "set": {
+    "unit_cost_usd_low": 800000,
+    "unit_cost_usd_high": 800000,
+    "price_unit": "per MW IT",
+    "price_confidence": "estimate",
+    "price_note": "One benchmark, \"roughly $0.8 million/MW for UPS\", on an aggregator page that cites an Eaton slide citing BofA. Neither original was found. Read here as per MW of IT load; whether batteries are included is not stated.",
+    "source_urls": [
+     "https://www.vertiv.com/4986e3/globalassets/documents/brochures/vertiv-reference-design-027-ds-en-na-2025-sl-80148-web.pdf",
+     "https://datacenterscope.com/power/power-infrastructure-cost/"
+    ]
+   },
+   "reason": "Facility price pass (research/raw/12-bom-price-fill-facility.json), accepted in review."
+  },
+  {
+   "id": "facility-ups-240kva",
+   "set": {
+    "unit_cost_usd_low": 357,
+    "unit_cost_usd_high": 736,
+    "price_unit": "per kW",
+    "price_confidence": "estimate",
+    "price_note": "Reseller listings for an Eaton 93PM 250 kW UPS at about 89k to 184k USD, divided by 250 kW. Search snippets only, and a different make and size from the 200 kW unit in the design.",
+    "source_urls": [
+     "https://www.vertiv.com/4986e3/globalassets/documents/brochures/vertiv-reference-design-027-ds-en-na-2025-sl-80148-web.pdf",
+     "https://www.sabrepc.com/9P325D0027E20R2-Eaton-S1720926",
+     "https://www.compsource.com/pn/9P320D0029A00R2/1191",
+     "https://www.avendor.com/products/eaton-93pm-usp-480v-250kw-all-comm-cards-3-breaker-mbs"
+    ]
+   },
+   "reason": "Facility price pass (research/raw/12-bom-price-fill-facility.json), accepted in review."
+  },
+  {
+   "id": "ups-battery-strings",
+   "set": {
+    "unit_cost_usd_low": 1677,
+    "unit_cost_usd_high": 2547,
+    "price_unit": "per kWh",
+    "price_confidence": "estimate",
+    "price_note": "Retail prices for APC Galaxy lithium-ion cabinets of 26.5 kWh (44k sale to 68k list at CDW), search snippets only. Small-quantity retail; a hall-scale order would cost less per kWh. Cabinet count for the hall is not known, so no hall cost is shown.",
+    "source_urls": [
+     "https://www.cdw.com/product/apc-by-schneider-electric-galaxy-lithium-ion-battery-cabinet-ul-with-17-x-2/7895166",
+     "https://cdw.com/product/apc-by-schneider-electric-galaxy-lithium-ion-battery-cabinet-ul-with-13-x-2/6631375",
+     "https://www.ipsecuritydepot.com/galaxy-li-ion-battery-cabinet-ul-with-13-x-2-04-kwh-battery-modules/libsesmg13ul/"
+    ]
+   },
+   "reason": "Facility price pass (research/raw/12-bom-price-fill-facility.json), accepted in review."
+  },
+  {
+   "id": "fire-detection",
+   "set": {
+    "unit_cost_usd_low": 4771,
+    "unit_cost_usd_high": 6999,
+    "price_unit": "each",
+    "price_confidence": "estimate",
+    "price_note": "Per VESDA VLP aspirating detector at reseller prices, search snippets only. Sampling pipe, panel, installation and commissioning are excluded, and the detector count is not known, so no hall cost is shown.",
+    "source_urls": [
+     "https://firealarm.com/product/vesda-vlp-012/",
+     "https://iqelectro.com/products/vlp-002-vesda-laserplus-aspirating-smoke-detector-with-autolearn-and-4-pipe-sampling"
+    ]
+   },
+   "reason": "Facility price pass (research/raw/12-bom-price-fill-facility.json), accepted in review."
+  },
+  {
+   "id": "mv-hv-cable",
+   "set": {
+    "unit_cost_usd_low": 79.82,
+    "unit_cost_usd_high": 79.82,
+    "price_unit": "per metre",
+    "price_confidence": "estimate",
+    "price_note": "One distributor listing, 15 kV 500 kcmil MV-105 cable at 24,329 USD per 1,000 ft, search snippet only. Material only. Route lengths are not known, so no hall cost is shown.",
+    "source_urls": [
+     "https://iewc.com/product/000000000032120591"
+    ]
+   },
+   "reason": "Facility price pass (research/raw/12-bom-price-fill-facility.json), accepted in review."
+  }
+ ],
+ "bom_price_rejected": [
+  {
+   "id": "lv-switchgear",
+   "why": "Used 3,000 A, 480 V Square D unit at 54k USD. Used, North American, and smaller than the 5,000 A IEC boards in the design."
+  },
+  {
+   "id": "mv-switchgear-15kv",
+   "why": "Used line-ups at 60k to 178k USD with the number of sections not stated, so no per-panel price can be taken."
+  },
+  {
+   "id": "static-transfer-switch",
+   "why": "The price found (28k to 32k USD) is for a used 4,000 A automatic transfer switch, not a static transfer switch."
+  },
+  {
+   "id": "fuel-tanks",
+   "why": "One used 4,000 gallon tank at 5k USD. Far smaller than the storage 16 MW of generators need."
+  }
+ ],
+ "sc_node_updates": [
+  {
+   "id": "copper-ore",
+   "set": {
+    "countries": [
+     {
+      "country": "Chile",
+      "share_pct": 23,
+      "stage": "mining"
+     },
+     {
+      "country": "DR Congo",
+      "share_pct": 14,
+      "stage": "mining"
+     },
+     {
+      "country": "Peru",
+      "share_pct": 11,
+      "stage": "mining"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/copper-facts"
+    ]
+   },
+   "reason": "Existing shares match the Natural Resources Canada table, which restates USGS Mineral Commodity Summaries January 2025 (2024 preliminary); the node is now sourced. Quote is the table rows as the page presents them. Data year 2024. Source text: \"World mine production of copper, by country, 2024 (p): Chile 5,300 thousand tonnes 23 percent; Democratic Republic of Congo 3,300, 14; Peru 2,600, 11; Total 23,000\""
+  },
+  {
+   "id": "bauxite",
+   "set": {
+    "countries": [
+     {
+      "country": "Guinea",
+      "share_pct": 28.9,
+      "stage": "mining"
+     },
+     {
+      "country": "Australia",
+      "share_pct": 22.2,
+      "stage": "mining"
+     },
+     {
+      "country": "China",
+      "share_pct": 20.6,
+      "stage": "mining"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/aluminum-facts"
+    ]
+   },
+   "reason": "Natural Resources Canada table (source USGS, 2024 preliminary) gives Guinea 28.9, Australia 22.2, China 20.6 against the existing 30, 23, 22; all within 2 points. Data year 2024. Source text: \"World production of bauxite, by country, 2024 (p): Guinea 130,000 thousand tonnes 28.9 percent; Australia 100,000, 22.2; China 93,000, 20.6; Total 450,000\""
+  },
+  {
+   "id": "gold",
+   "set": {
+    "countries": [
+     {
+      "country": "China",
+      "share_pct": 11.5,
+      "stage": "mining"
+     },
+     {
+      "country": "Russia",
+      "share_pct": 9.4,
+      "stage": "mining"
+     },
+     {
+      "country": "Australia",
+      "share_pct": 8.8,
+      "stage": "mining"
+     },
+     {
+      "country": "Canada",
+      "share_pct": 6.1,
+      "stage": "mining"
+     },
+     {
+      "country": "United States",
+      "share_pct": 4.8,
+      "stage": "mining"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/gold-facts",
+     "https://www.gold.org/goldhub/data/gold-production-by-country"
+    ]
+   },
+   "reason": "The node had no country rows; the Natural Resources Canada table (USGS source, 2024 preliminary) supplies the top five. The World Gold Council page separately says China was the largest producer in 2025 with around 10 per cent. Data year 2024. Source text: \"World gold mine production, by country, 2024 (p): China 380 tonnes 11.5 percent; Russia 310, 9.4; Australia 290, 8.8; Canada 200, 6.1; United States 160, 4.8; World total 3,300\""
+  },
+  {
+   "id": "lithium",
+   "set": {
+    "countries": [
+     {
+      "country": "Australia",
+      "share_pct": 37.1,
+      "stage": "mining"
+     },
+     {
+      "country": "Chile",
+      "share_pct": 20.7,
+      "stage": "mining"
+     },
+     {
+      "country": "China",
+      "share_pct": 17.3,
+      "stage": "mining"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/lithium-facts"
+    ]
+   },
+   "reason": "Existing shares of 35, 22 and 18 are within 2 points of the Natural Resources Canada table (USGS MCS 2025 basis, shares computed by NRCan on the 237,000 t total). Data year 2024. Source text: \"World mine production of lithium by country, 2024: Australia 88,000 tonnes 37.1 percent; Chile 49,000, 20.7; China 41,000, 17.3; World total (rounded) 237,000. Source: United States Geological Survey, Mineral Commodity Summaries 2025\""
+  },
+  {
+   "id": "nickel",
+   "set": {
+    "countries": [
+     {
+      "country": "Indonesia",
+      "share_pct": 61.3,
+      "stage": "mining"
+     },
+     {
+      "country": "Philippines",
+      "share_pct": 9.2,
+      "stage": "mining"
+     },
+     {
+      "country": "Russia",
+      "share_pct": 5.8,
+      "stage": "mining"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/nickel-facts",
+     "https://www.usgs.gov/centers/national-minerals-information-center/indonesia"
+    ]
+   },
+   "reason": "Indonesia is 61.3 against the existing 60 (USGS Indonesia page also gives 62 percent); Philippines and Russia are added as the next two producers. Data year 2024. Source text: \"World nickel mine production, 2024 (p): Indonesia 2,200 thousand tonnes 61.3 percent; Philippines 330, 9.2; Russia 210, 5.8; Total (rounded) 3,590. Source: U.S. Geological Survey, Mineral Commodity Summaries, January 2025\""
+  },
+  {
+   "id": "iron-ore",
+   "set": {
+    "countries": [
+     {
+      "country": "Australia",
+      "share_pct": 37.2,
+      "stage": "mining"
+     },
+     {
+      "country": "Brazil",
+      "share_pct": 17.6,
+      "stage": "mining"
+     },
+     {
+      "country": "China",
+      "share_pct": 10.8,
+      "stage": "mining"
+     },
+     {
+      "country": "India",
+      "share_pct": 10.8,
+      "stage": "mining"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/iron-ore-facts"
+    ]
+   },
+   "reason": "Australia 37.2 and Brazil 17.6 match the existing 37 and 16 closely; China and India are added. The table covers iron ore only, not coking coal. Data year 2024. Source text: \"World mine production of iron ore, by country, 2024 (p): Australia 930 million tonnes 37.2 percent; Brazil 440, 17.6; China 270, 10.8; India 270, 10.8; Total 2,500\""
+  },
+  {
+   "id": "crude-oil",
+   "set": {
+    "countries": [
+     {
+      "country": "United States",
+      "share_pct": 22,
+      "stage": "production"
+     },
+     {
+      "country": "Saudi Arabia",
+      "share_pct": 11,
+      "stage": "production"
+     },
+     {
+      "country": "Russia",
+      "share_pct": 11,
+      "stage": "production"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.eia.gov/tools/faqs/faq.php?id=709&t=6"
+    ]
+   },
+   "reason": "The EIA FAQ table (2023) gives the United States 21.91 million b/d, 22 percent of 101.81 million b/d total oil (crude plus other liquids and biofuels), against the existing 21; Saudi Arabia 11.13 and Russia 10.75 are added. Data year 2023. Source text: \"Oil includes crude oil, all other petroleum liquids, and biofuels.\""
+  },
+  {
+   "id": "tin",
+   "set": {
+    "countries": [
+     {
+      "country": "China",
+      "share_pct": 24,
+      "stage": "mining"
+     },
+     {
+      "country": "Indonesia",
+      "share_pct": 19,
+      "stage": "mining"
+     },
+     {
+      "country": "Peru",
+      "share_pct": 11,
+      "stage": "mining"
+     },
+     {
+      "country": "Myanmar",
+      "share_pct": 6.8,
+      "stage": "mining"
+     },
+     {
+      "country": "China",
+      "share_pct": 52.3,
+      "stage": "refining"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china",
+     "https://www.usgs.gov/centers/national-minerals-information-center/indonesia",
+     "https://www.usgs.gov/centers/national-minerals-information-center/peru",
+     "https://www.usgs.gov/centers/national-minerals-information-center/burma",
+     "https://www.internationaltin.org/global-tin-production-falls-in-2024-on-supply-disruptions/"
+    ]
+   },
+   "reason": "USGS country pages give China 24, Indonesia 19, Peru 11 and Myanmar 6.8 for 2024 mining against the existing 23, 17 and 12 for Myanmar; China refining 52.3 percent is computed from tonnages (194,000 t of 371,200 t world refined tin, ITA). Data year 2024. Source text: \"Burma was sixth-ranked producer of tin, accounting for 6.8% of global production. Indonesia: the second-ranked producer of mined tin, 19%. China: mined tin (24%, estimated).\""
+  },
+  {
+   "id": "silver",
+   "set": {
+    "countries": [
+     {
+      "country": "Mexico",
+      "share_pct": 22.8,
+      "stage": "mining"
+     },
+     {
+      "country": "Peru",
+      "share_pct": 14,
+      "stage": "mining"
+     },
+     {
+      "country": "China",
+      "share_pct": 14,
+      "stage": "mining"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/mexico",
+     "https://www.usgs.gov/centers/national-minerals-information-center/peru",
+     "https://www.usgs.gov/centers/national-minerals-information-center/china"
+    ]
+   },
+   "reason": "Mexico is 22.8 against the existing 24; Peru 14 and China 14 are added from the USGS country pages (the Silver Institute ranks Mexico, China, Peru in the same order). Data year 2024. Source text: \"The country was the world's leading producer of silver, accounting for about 22.8% of world production.\""
+  },
+  {
+   "id": "tantalum",
+   "set": {
+    "countries": [
+     {
+      "country": "DR Congo",
+      "share_pct": 51,
+      "stage": "mining"
+     },
+     {
+      "country": "Nigeria",
+      "share_pct": 16,
+      "stage": "mining"
+     },
+     {
+      "country": "Rwanda",
+      "share_pct": 15,
+      "stage": "mining"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/congo-kinshasa",
+     "https://www.usgs.gov/centers/national-minerals-information-center/nigeria",
+     "https://www.usgs.gov/centers/national-minerals-information-center/rwanda"
+    ]
+   },
+   "reason": "USGS country pages give DR Congo 51 against the existing 40 (11 points low, after the USGS upward revision of Congo 2024 output); Nigeria 16 and Rwanda 15 are added. Data year 2024. Source text: \"The country was also the world's leading producer of tantalum, accounting for 51% of global output.\""
+  },
+  {
+   "id": "chromium-ore",
+   "set": {
+    "countries": [
+     {
+      "country": "South Africa",
+      "share_pct": 46,
+      "stage": "mining"
+     },
+     {
+      "country": "Turkey",
+      "share_pct": 19,
+      "stage": "mining"
+     },
+     {
+      "country": "Kazakhstan",
+      "share_pct": 12,
+      "stage": "mining"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/south-africa",
+     "https://www.usgs.gov/centers/national-minerals-information-center/turkey",
+     "https://www.usgs.gov/centers/national-minerals-information-center/kazakhstan"
+    ]
+   },
+   "reason": "South Africa is 46 against the existing 44; Turkey 19 and Kazakhstan 12 are added from the USGS country pages. Data year 2024. Source text: \"South Africa's estimated share of world mined platinum production by volume amounted to 70%; chromium, 46%;\""
+  },
+  {
+   "id": "natural-gas",
+   "set": {
+    "countries": [
+     {
+      "country": "United States",
+      "share_pct": 25.6,
+      "stage": "production"
+     },
+     {
+      "country": "Russia",
+      "share_pct": 14.5,
+      "stage": "production"
+     },
+     {
+      "country": "Iran",
+      "share_pct": 6.3,
+      "stage": "production"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.rigzone.com/news/which_countries_produce_and_consume_the_most_natural_gas-02-jul-2026-184041-article/"
+    ]
+   },
+   "reason": "Rigzone reports Energy Institute Statistical Review 2026 shares of US 25.6, Russia 14.5 and Iran 6.3 percent (US 1,073.7 bcm), against the existing 25 and 16; trade press, so tagged reported. Data year 2025. Source text: \"Total natural gas production in 2025 came in at 4,196.5 bcm.\""
+  },
+  {
+   "id": "stainless-steel",
+   "set": {
+    "countries": [
+     {
+      "country": "China",
+      "share_pct": 63.0,
+      "stage": "production"
+     },
+     {
+      "country": "Europe",
+      "share_pct": 9.7,
+      "stage": "production"
+     },
+     {
+      "country": "United States",
+      "share_pct": 3.1,
+      "stage": "production"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://worldstainless.org/media/press-releases/stainless-steel-melt-shop-production-increases-by-7-in-2024/"
+    ]
+   },
+   "reason": "Computed from tonnages: China 39,441, Europe 6,088 and USA 1,950 thousand tonnes of 62,621 thousand tonnes world melt shop output; China is 63.0 against the existing 60. Data year 2024. Source text: \"stainless steel melt shop production has increased from 2023 to 2024 by 7% to a total of 62.6 million metric tonnes.\""
+  },
+  {
+   "id": "cement-concrete",
+   "set": {
+    "countries": [
+     {
+      "country": "China",
+      "share_pct": 46,
+      "stage": "production"
+     },
+     {
+      "country": "India",
+      "share_pct": 11,
+      "stage": "production"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.usgs.gov/centers/national-minerals-information-center/china",
+     "https://www.usgs.gov/centers/national-minerals-information-center/india"
+    ]
+   },
+   "reason": "The node had no country rows; USGS country pages give China 46 percent (estimated) and India 11 percent (estimated, second-ranked) of 2024 world cement output. Data year 2024. Source text: \"cement (46%, estimated)\""
+  },
+  {
+   "id": "abf-film",
+   "set": {
+    "countries": [
+     {
+      "country": "Japan",
+      "share_pct": 95,
+      "stage": "company share (Ajinomoto, Japan HQ)"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.ajinomoto.com/stories/the-ajinomoto-groups-unexpected-role-in-semiconductor-manufacturing-the-insulating-film-abf-born-from-aminoscience",
+     "https://www.ajinomoto.com/innovation/rd-organizations-and-facilities/bioscience_chemicals/technology"
+    ]
+   },
+   "reason": "Ajinomoto's own pages give a share of about 95 percent (a company statement, year not dated on the page; its technology page says nearly 100 percent of the interlayer insulation market), so the sole-supplier chokepoint note holds. The share is the company's own claim. Data year 2025. Source text: \"More like 95% market share.\""
+  },
+  {
+   "id": "photoresist",
+   "set": {
+    "countries": [
+     {
+      "country": "Japan",
+      "share_pct": 90,
+      "stage": "company share (EUV photoresist: TOK, JSR, Shin-Etsu, all Japan HQ)"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.digitaltoday.co.kr/en/view/34628/japans-materials-grip-strengthens-in-2-nanometre-era"
+    ]
+   },
+   "reason": "Existing 90 percent for Japan matches a trade-press report citing QYResearch, but the figure covers EUV photoresist only, not ArF or KrF. Data year 2025. Source text: \"three Japanese companies - Tokyo Ohka Kogyo (TOK), JSR and Shin-Etsu Chemical - account for about 90% share\""
+  },
+  {
+   "id": "euv-blank-pellicle",
+   "set": {
+    "countries": [
+     {
+      "country": "Japan",
+      "share_pct": 90,
+      "stage": "company share (photoresist and blank masks combined, no separate blank or pellicle figure)"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.digitaltoday.co.kr/en/view/34628/japans-materials-grip-strengthens-in-2-nanometre-era"
+    ]
+   },
+   "reason": "The only figure found is a trade-press statement of over 90 percent for Japan in a combined photoresist and blank mask market; it names Hoya as the leading blank mask maker but gives no mask blank or pellicle share. Data year 2025. Source text: \"Japanese companies control more than 90 percent of this market\""
+  },
+  {
+   "id": "sic-substrate",
+   "set": {
+    "countries": [
+     {
+      "country": "United States (Wolfspeed)",
+      "share_pct": 33.7,
+      "stage": "company share"
+     },
+     {
+      "country": "China (TanKeBlue)",
+      "share_pct": 17.3,
+      "stage": "company share"
+     },
+     {
+      "country": "China (SICC)",
+      "share_pct": 17.1,
+      "stage": "company share"
+     },
+     {
+      "country": "United States (Coherent)",
+      "share_pct": 13.9,
+      "stage": "company share"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://compoundsemiconductor.net/article/121723/SiC_substrate_revenue_down_9_in_2024"
+    ]
+   },
+   "reason": "The node had no country rows; TrendForce 2024 n-type SiC substrate revenue shares, as reported by Compound Semiconductor, give these four companies; Resonac (Japan) is not in the top four. Data year 2024. Source text: \"Coherent, by contrast, dropped to fourth place with a share of 13.9 percent.\""
+  },
+  {
+   "id": "optical-fibre-glass",
+   "set": {
+    "countries": [
+     {
+      "country": "China",
+      "share_pct": 56.3,
+      "stage": "production (optical fibre shipment volume)"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://eu.36kr.com/en/p/3818705706599558"
+    ]
+   },
+   "reason": "The node had no country rows; trade press quoting CRU gives China 56.3 percent of 2025 fibre shipments (a Huatai Securities figure of 57 percent fibre and 59 percent preform appeared only in a search snippet). Data year 2025. Source text: \"According to CRU statistics, in 2025, China's optical fiber shipment volume accounted for about 56.3% of the global total.\""
+  },
+  {
+   "id": "sputter-targets",
+   "set": {
+    "countries": [
+     {
+      "country": "Japan",
+      "share_pct": 65,
+      "stage": "company share (JX Advanced Metals, Japan HQ, semiconductor sputtering targets)"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://wwwcdn.furuchi.co.jp/english/company/glance/"
+    ]
+   },
+   "reason": "The node had no country rows; JX Advanced Metals states about 65 percent of semiconductor sputtering targets (heading 'As of FY2026', company claim; underscores are page markup), and about 50 percent of high-purity tantalum powder; other makers' shares not found. Downgraded to reported in review: the page carries JX Advanced Metals content but is served from a host that is not the company domain. Data year 2026. Source text: \"Global market share: approx._65_\uff05\""
+  },
+  {
+   "id": "emc-underfill",
+   "set": {
+    "countries": [
+     {
+      "country": "Japan",
+      "share_pct": 40,
+      "stage": "company share (Sumitomo Bakelite, Japan HQ, epoxy molding compound)"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://aei.dempa.net/archives/11088"
+    ]
+   },
+   "reason": "Trade press (undated, likely 2022) gives Sumitomo Bakelite about 40 percent of EMC; the existing 75 percent for Japan as a whole is not verified and would need Resonac and Namics shares, which were not found. Data year not stated. Source text: \"Accordingly, they hold about 40 percent global market share.\""
+  },
+  {
+   "id": "b300-die-tsmc-n4p",
+   "set": {
+    "companies": [
+     {
+      "name": "TSMC",
+      "hq": "Taiwan",
+      "share_pct": null,
+      "ticker": "TSM"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+    ],
+    "chokepoint_note": "NVIDIA states Blackwell GPUs are made on a custom TSMC 4NP process. NVIDIA's FY2026 10-K lists TSMC and Samsung as its wafer foundries in general and does not say TSMC is the sole foundry for Grace or NVSwitch dies; the Taiwan concentration of 90 percent is not sourced here."
+   },
+   "reason": "NVIDIA's own page verifies TSMC 4NP for Blackwell GPUs; the 10-K names TSMC and Samsung as foundries without saying sole supplier, so share stays null and the old 'single foundry for all NVL72 logic dies' wording is not supported. Data year 2026. Source text: \"NVIDIA Blackwell-architecture GPUs pack 208 billion transistors and are manufactured using a custom-built TSMC 4NP process.\""
+  },
+  {
+   "id": "dram-lpddr5x-dies",
+   "set": {
+    "companies": [
+     {
+      "name": "SK hynix",
+      "hq": "South Korea",
+      "share_pct": 33.2,
+      "ticker": "000660.KS"
+     },
+     {
+      "name": "Samsung",
+      "hq": "South Korea",
+      "share_pct": 32.6,
+      "ticker": "005930.KS"
+     },
+     {
+      "name": "Micron",
+      "hq": "US",
+      "share_pct": 25.7,
+      "ticker": "MU"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.trendforce.com/presscenter/news/20251126-12802.html"
+    ]
+   },
+   "reason": "TrendForce's own 3Q25 DRAM release gives revenue shares of 33.2, 32.6 and 25.7 percent for the three companies, all three rows verified; this is total DRAM revenue share, not HBM or LPDDR5X only. Data year 2025. Source text: \"It retained its position as the second-largest player with a 32.6% market share.\""
+  },
+  {
+   "id": "nand-flash",
+   "set": {
+    "companies": [
+     {
+      "name": "Samsung",
+      "hq": "South Korea",
+      "share_pct": null,
+      "ticker": "005930.KS"
+     },
+     {
+      "name": "SK hynix / Solidigm",
+      "hq": "South Korea",
+      "share_pct": null,
+      "ticker": "000660.KS"
+     },
+     {
+      "name": "Kioxia",
+      "hq": "Japan",
+      "share_pct": null,
+      "ticker": "285A.T"
+     },
+     {
+      "name": "Micron",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "MU"
+     },
+     {
+      "name": "SanDisk",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "SNDK"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.trendforce.com/presscenter/news/20251203-12813.html"
+    ]
+   },
+   "reason": "TrendForce's 3Q25 NAND release verifies the rank order Samsung, SK Group, Kioxia, Micron, SanDisk (revenue $6.0B, $3.53B, $2.84B, $2.42B, $2.31B) but states no overall share percentages, so shares stay null; SanDisk added as fifth. Data year 2025. Source text: \"Samsung retained the top position with $6 billion in revenue.\""
+  },
+  {
+   "id": "hbm-bonders",
+   "set": {
+    "companies": [
+     {
+      "name": "Hanmi Semiconductor",
+      "hq": "South Korea",
+      "share_pct": 71.2,
+      "ticker": "042700.KS"
+     },
+     {
+      "name": "SEMES",
+      "hq": "South Korea",
+      "share_pct": 13.1,
+      "ticker": null
+     },
+     {
+      "name": "ASMPT",
+      "hq": "Hong Kong",
+      "share_pct": 5.6,
+      "ticker": "0522.HK"
+     },
+     {
+      "name": "Yamaha Robotics",
+      "hq": "Japan",
+      "share_pct": 5.6,
+      "ticker": null
+     },
+     {
+      "name": "Besi",
+      "hq": "Netherlands",
+      "share_pct": null,
+      "ticker": "BESI.AS"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://view.asiae.co.kr/en/article/2025122209224722092"
+    ]
+   },
+   "reason": "Asiae reports Hanmi's announcement of TechInsights' 2025 TC Bonder Market Report (Hanmi 71.2, SEMES 13.1, ASMPT 5.6, Yamaha Robotics 5.6 percent, revenue through Q3 2025); Besi is carried over unverified and these shares cover TC bonders only, not TSV equipment. Data year 2025. Source text: \"securing a 71.2% market share by revenue through the third quarter of this year\""
+  },
+  {
+   "id": "ate-test",
+   "set": {
+    "companies": [
+     {
+      "name": "Advantest",
+      "hq": "Japan",
+      "share_pct": null,
+      "ticker": "6857.T"
+     },
+     {
+      "name": "Teradyne",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "TER"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://counterpointresearch.com/en/insights/semiconductor-test-equipment-makers-revenue-grows-18-yoy-in-2024-on-strong-ai-compute-hbm-dram-demand"
+    ]
+   },
+   "reason": "Counterpoint's own release verifies Advantest and Teradyne together held more than 90 percent of test equipment revenue in 2024 but gives no split, so individual shares stay null. Data year 2024. Source text: \"The top two players in this segment \u2013 Advantest and Teradyne \u2013 accounted for more than 90%\""
+  },
+  {
+   "id": "mlcc",
+   "set": {
+    "companies": [
+     {
+      "name": "Murata",
+      "hq": "Japan",
+      "share_pct": null,
+      "ticker": "6981.T"
+     },
+     {
+      "name": "Samsung Electro-Mechanics",
+      "hq": "South Korea",
+      "share_pct": 24,
+      "ticker": "009150.KS"
+     },
+     {
+      "name": "Taiyo Yuden",
+      "hq": "Japan",
+      "share_pct": null,
+      "ticker": "6976.T"
+     },
+     {
+      "name": "Yageo",
+      "hq": "Taiwan",
+      "share_pct": null,
+      "ticker": "2327.TW"
+     },
+     {
+      "name": "TDK",
+      "hq": "Japan",
+      "share_pct": null,
+      "ticker": "6762.T"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://apps.digitimes.com/news/a20250612PD224.html"
+    ]
+   },
+   "reason": "DIGITIMES (trade press, no research firm named) says Murata leads with over 40 percent and Samsung Electro-Mechanics had 24 percent in 1H 2024; Murata's share stays null because only a floor is given, and TDK is added from the same article. Data year 2024. Source text: \"Murata leads with over 40% and others\u2014including Semco, TDK Corp., Yageo Group, and Taiyo Yuden\u2014hold between 10% and 20%.\""
+  },
+  {
+   "id": "power-semis",
+   "set": {
+    "companies": [
+     {
+      "name": "Infineon",
+      "hq": "Germany",
+      "share_pct": 17.4,
+      "ticker": "IFX.DE"
+     },
+     {
+      "name": "onsemi",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "ON"
+     },
+     {
+      "name": "STMicroelectronics",
+      "hq": "Switzerland",
+      "share_pct": null,
+      "ticker": "STM"
+     },
+     {
+      "name": "Navitas",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "NVTS"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.infineon.com/assets/row/public/documents/corporate/2025-flyer-about-infineon-en.pdf"
+    ]
+   },
+   "reason": "Snippet only: Infineon's FY2025 flyer cites Omdia for a 17.4 percent share in power discretes and modules (PDF text could not be read, pairing of figure and claim not confirmed); other rows carried over unverified and no share found for them. Data year 2024. Source text: \"Based on or includes research from Omdia: Power Semiconductor Market Share Database \u2013 2H25 (2024 Base Year)\""
+  },
+  {
+   "id": "laser-eml-vcsel",
+   "set": {
+    "companies": [
+     {
+      "name": "Lumentum",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "LITE"
+     },
+     {
+      "name": "Broadcom",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "AVGO"
+     },
+     {
+      "name": "Mitsubishi Electric",
+      "hq": "Japan",
+      "share_pct": null,
+      "ticker": "6503.T"
+     },
+     {
+      "name": "Sumitomo Electric",
+      "hq": "Japan",
+      "share_pct": null,
+      "ticker": "5802.T"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.trendforce.com/presscenter/news/20260603-13077.html"
+    ]
+   },
+   "reason": "TrendForce's own release verifies Lumentum, Broadcom and Mitsubishi Electric hold about 72 percent of EML supply combined (no individual shares), with Sumitomo Electric a top-three CW-DFB supplier; VCSEL suppliers were not checked. Data year 2026. Source text: \"the top three suppliers\u2014Lumentum, Broadcom, and Mitsubishi Electric\u2014collectively hold approximately 72% market share.\""
+  },
+  {
+   "id": "e1s-ssd",
+   "set": {
+    "companies": [
+     {
+      "name": "Samsung",
+      "hq": "South Korea",
+      "share_pct": 32.3,
+      "ticker": "005930.KS"
+     },
+     {
+      "name": "SK hynix / Solidigm",
+      "hq": "South Korea",
+      "share_pct": null,
+      "ticker": "000660.KS"
+     },
+     {
+      "name": "Micron",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "MU"
+     },
+     {
+      "name": "Kioxia",
+      "hq": "Japan",
+      "share_pct": null,
+      "ticker": "285A.T"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.trendforce.com/presscenter/news/20251203-12813.html",
+     "https://www.trendforce.com/presscenter/news/20251205-12819.html"
+    ]
+   },
+   "reason": "TrendForce 3Q25 releases rank enterprise SSD suppliers Samsung, SK Group, Micron, Kioxia and give Samsung 32.3 percent (the page reader said this is for enterprise SSD, wording ambiguous); this is all enterprise SSD, not E1.S form factor specifically. Data year 2025. Source text: \"securing a 32.3% market share\""
+  },
+  {
+   "id": "b300-gpu-module",
+   "set": {
+    "companies": [
+     {
+      "name": "NVIDIA",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "NVDA"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
+    ]
+   },
+   "reason": "NVIDIA's product page names NVIDIA as the maker of Blackwell Ultra GPUs; the page does not use the word sole supplier so share stays null. Data year 2026. Source text: \"integrates 72 NVIDIA Blackwell Ultra GPUs and 36 Arm\u00ae-based NVIDIA Grace\u2122 CPUs\""
+  },
+  {
+   "id": "grace-cpu",
+   "set": {
+    "companies": [
+     {
+      "name": "NVIDIA",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "NVDA"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
+    ]
+   },
+   "reason": "NVIDIA's GB300 NVL72 page verifies NVIDIA as the Grace CPU vendor; no share stated so null. Data year 2026. Source text: \"integrates 72 NVIDIA Blackwell Ultra GPUs and 36 Arm\u00ae-based NVIDIA Grace\u2122 CPUs\""
+  },
+  {
+   "id": "connectx-8-supernic",
+   "set": {
+    "companies": [
+     {
+      "name": "NVIDIA",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "NVDA"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
+    ]
+   },
+   "reason": "NVIDIA's GB300 NVL72 page verifies ConnectX-8 as an NVIDIA product in the rack; no share stated so null. Data year 2026. Source text: \"hosts two ConnectX-8 devices, providing 800 gigabits per second (Gb/s)\""
+  },
+  {
+   "id": "lpddr5x-grace",
+   "set": {
+    "companies": [
+     {
+      "name": "Micron",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "MU"
+     },
+     {
+      "name": "SK hynix",
+      "hq": "South Korea",
+      "share_pct": null,
+      "ticker": "000660.KS"
+     },
+     {
+      "name": "Samsung",
+      "hq": "South Korea",
+      "share_pct": null,
+      "ticker": "005930.KS"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+    ]
+   },
+   "reason": "NVIDIA's FY2026 10-K names three memory suppliers but does not say which supplies LPDDR5X for Grace, so the list is reported not confirmed and the old Micron-only row is widened; no shares stated. Data year 2026. Source text: \"We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung.\""
+  },
+  {
+   "id": "osfp-800g-transceiver",
+   "set": {
+    "companies": [
+     {
+      "name": "InnoLight",
+      "hq": "China",
+      "share_pct": 27,
+      "ticker": "300308.SZ"
+     },
+     {
+      "name": "Coherent",
+      "hq": "US",
+      "share_pct": 17,
+      "ticker": "COHR"
+     },
+     {
+      "name": "Eoptolink",
+      "hq": "China",
+      "share_pct": null,
+      "ticker": "300502.SZ"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://counterpointresearch.com/en/insights/fcc-china-ban-ai-component"
+    ]
+   },
+   "reason": "Counterpoint's own page verifies InnoLight about 27 percent and Coherent about 17 percent of 2025 datacom transceiver revenue with Eoptolink third and no percentage; shares cover all datacom transceivers, not 800G/1.6T OSFP only. Data year 2025. Source text: \"Zhongji Innolight leads the global data-center optical transceiver market with a ~27% revenue share\""
+  },
+  {
+   "id": "psu-power-modules",
+   "set": {
+    "companies": [
+     {
+      "name": "Delta Electronics",
+      "hq": "Taiwan",
+      "share_pct": null,
+      "ticker": "2308.TW"
+     },
+     {
+      "name": "Lite-On",
+      "hq": "Taiwan",
+      "share_pct": null,
+      "ticker": "2301.TW"
+     },
+     {
+      "name": "Huawei",
+      "hq": "China",
+      "share_pct": null,
+      "ticker": null
+     },
+     {
+      "name": "Advanced Energy",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "AEIS"
+     }
+    ],
+    "confidence": "reported",
+    "source_urls": [
+     "https://www.yolegroup.com/product/report/power-electronics-for-datacenters-2025/"
+    ]
+   },
+   "reason": "Snippet only: Yole's report page (fetch returned 403) says these four hold over 60 percent combined with Delta number one; no individual shares, Huawei and Advanced Energy added from that snippet. Data year 2025. Source text: \"Major PSU suppliers include Delta, Liteon, Huawei and Advanced Energy collectively holding over 60% market share.\""
+  },
+  {
+   "id": "wfe-process",
+   "set": {
+    "companies": [
+     {
+      "name": "Applied Materials",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "AMAT"
+     },
+     {
+      "name": "Lam Research",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "LRCX"
+     },
+     {
+      "name": "Tokyo Electron",
+      "hq": "Japan",
+      "share_pct": null,
+      "ticker": "8035.T"
+     },
+     {
+      "name": "KLA",
+      "hq": "US",
+      "share_pct": null,
+      "ticker": "KLAC"
+     }
+    ],
+    "confidence": "confirmed",
+    "source_urls": [
+     "https://techinsights.com/blog/top-ic-manufacturing-equipment-suppliers-2025"
+    ]
+   },
+   "reason": "TechInsights' own 2025 ranking verifies the four companies as top-five IC equipment suppliers alongside ASML (which has its own node) but states no share percentages, so shares stay null. Data year 2025. Source text: \"Applied Materials, Lam Research, Tokyo Electron, and KLA completed the top five\""
+  }
+ ],
+ "sc_not_found": [
+  {
+   "id": "limestone",
+   "tried": "No country-share source found for limestone/aggregate/sand; USGS blocked and no NRCan or other page covers it; global production is not tracked by country in a single series."
+  },
+  {
+   "id": "wafer-300mm",
+   "tried": "Searched Siltronic, SUMCO, Shin-Etsu, SEMI; Siltronic states its own share is about 14 percent in 2023 and the top five serve 75 to 80 percent, but no per-company 300 mm shares; Siltronic annual report PDF could not be text-extracted. Existing 28/25/15/12/11 company shares remain unverified."
+  },
+  {
+   "id": "ccl-laminate",
+   "tried": "Search only returned paid market-report teasers with conflicting Kingboard and Shengyi shares (14 to 21 percent); no fetched page states a number."
+  },
+  {
+   "id": "copper-foil",
+   "tried": "Search returned only paid market-report listings naming players without shares."
+  },
+  {
+   "id": "fluorine-process-gases",
+   "tried": "Market-report snippets conflict (China 40 percent vs 5 percent, Korea 30 vs 45 percent); no fetchable source."
+  },
+  {
+   "id": "specialty-gases",
+   "tried": "Only a market-research snippet (Linde 18.8 percent of high-purity specialty gases, 2025), not fetched and not electronic gases specifically."
+  },
+  {
+   "id": "refrigerants",
+   "tried": "China share of HFC production (over 70 to over 80 percent) seen in snippets from Oxford Energy, IGDP and China Development Brief; Oxford page returned 403, IGDP link 404, so nothing fetched."
+  },
+  {
+   "id": "magnet-wire",
+   "tried": "Search returned only paid report teasers with blank percentages."
+  },
+  {
+   "id": "compound-substrates",
+   "tried": "Search snippets give conflicting InP shares (AXT, Sumitomo, JX 30 to 40 percent each) and GaAs top three about 95 percent, all from low-quality pages; AXT 10-K filings contain no share numbers."
+  },
+  {
+   "id": "quartz-crucible",
+   "tried": "Only market-report snippets (top three about 75 percent, unnamed); Spruce Pine feedstock 70 to 90 percent already in the quartz-hp node; no fetched source."
+  },
+  {
+   "id": "solder-bump-materials",
+   "tried": "No search run returned a share for solder or bump alloys."
+  },
+  {
+   "id": "sf6-alternatives",
+   "tried": "No search run returned a country or company share."
+  },
+  {
+   "id": "transformer-fluid",
+   "tried": "No search run returned a country or company share."
+  },
+  {
+   "id": "propylene-glycol",
+   "tried": "IndexBox snippets give China 1.4M t, US 774 kt, India 478 kt in 2024 (52 percent combined) and a 30 percent China share in another; IndexBox is an AI-generated market site and was not used."
+  },
+  {
+   "id": "superalloy-ingot",
+   "tried": "Only paywalled market-report listings; no country capacity shares found."
+  },
+  {
+   "id": "turbine-castings",
+   "tried": "Searched Howmet/PCC/CPP shares; only news snippets (PCC and Howmet about 80 percent of capacity, some customers booked to 2031) with no filing or research firm named; Howmet 10-K not fetched."
+  },
+  {
+   "id": "mv-hv-cable",
+   "tried": "Searched Prysmian/Nexans/NKT/Southwire shares and lead times; only market-report sales pages and vendor blogs. Southwire appears only in key-player lists."
+  },
+  {
+   "id": "mpo-fiber-trunks",
+   "tried": "Searched Corning 10-K and NVIDIA-Corning May 2026 deal; SiliconANGLE says products at the new plants were not specified, no MPO share found."
+  },
+  {
+   "id": "cold-plate",
+   "tried": "Searched cold plate supplier shares (AVC, CoolIT, Boyd); only paywalled market-report listings."
+  },
+  {
+   "id": "quick-disconnects",
+   "tried": "Searched UQD supplier shares (Staubli, CPC, Parker); only paywalled market-report listings."
+  },
+  {
+   "id": "ups-battery-strings",
+   "tried": "Dell'Oro DCPI releases give no vendor shares for UPS or switchgear (Schneider and Vertiv tied overall in 1Q25 only); no Li-ion UPS string share found."
+  },
+  {
+   "id": "lv-circuit-breakers",
+   "tried": "Dell'Oro DCPI releases do not publish switchgear vendor shares; dell'oro vendor page returned 404."
+  },
+  {
+   "id": "plate-heat-exchangers",
+   "tried": "Searched Alfa Laval annual report and PHE shares; only market-report firms and a procurement blog, no stated shares."
+  },
+  {
+   "id": "vrm-power-stages",
+   "tried": "Searched MPS 10-K and press; only secondary news saying MPS is no longer sole supplier on B200 platform, no primary source or shares."
+  },
+  {
+   "id": "hv-bushings",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "vacuum-interrupters",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "engine-blocks",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "copper-busbar-stock",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "copper-alloy-strip",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "motors",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "busbar-1400a",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "nvlink-backplane-cartridge",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "pg25-coolant",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "secondary-pumps",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "valves-fittings",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "static-transfer-switch",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "generator-alternator",
+   "tried": "Not searched in depth for lack of time; no source found."
+  },
+  {
+   "id": "gpu-test-osat",
+   "tried": "NVIDIA FY2026 10-K names Hon Hai, Wistron and Fabrinet for assembly, test and packaging but not ASE/SPIL; no OSAT share source found."
+  },
+  {
+   "id": "bianca-board-pcb",
+   "tried": "Searched Prismark/TrendForce/Counterpoint for AI server PCB shares; only paid report listings and a Chinese news piece claiming Victory Giant is first by AI/HPC PCB revenue in Q1 2025, no research firm data."
+  },
+  {
+   "id": "optical-dsp",
+   "tried": "Searched LightCounting/Dell'Oro/Cignal for PAM4 DSP shares; only newsletters and substack posts claiming Marvell 60-80 percent, no research-firm release."
+  },
+  {
+   "id": "compressors",
+   "tried": "Searched Danfoss Turbocor and Copeland market share; only Danfoss product pages, no share data. Copeland not shown to make magnetic-bearing compressors."
+  },
+  {
+   "id": "nvswitch-asic",
+   "tried": "NVIDIA GB300 NVL72 page refers only to a 72-GPU NVLink domain and does not name NVSwitch; no NVIDIA document fetched that names it."
+  },
+  {
+   "id": "bluefield-3-dpu",
+   "tried": "NVIDIA GB300 NVL72 page does not mention BlueField-3; no other NVIDIA document fetched."
+  },
+  {
+   "id": "abf-package-substrate",
+   "tried": "Web search for ABF substrate company shares; only an unsourced blog (datagravity) gives Ibiden 35, Shinko 18, Unimicron 14, AT&S 10, and TPCA/ITRI gives Taiwan country share 41.3 percent (2025). Not usable under the source rules."
+  }
+ ]
+}
