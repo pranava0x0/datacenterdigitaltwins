@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "catalog_entry": {
+    "id": "aws-wilmington-oh",
+    "title": "AWS CMH165, Wilmington OH (proposed): a real site, estimated",
+    "viewer_title": "AWS CMH165 Wilmington OH: proposed, estimated",
+    "description": "Nine proposed Amazon halls traced from AWS's own noise study, about 250 diesel generators (reported) and roof fans assumed at the Great Oak density, with the Timber Glen and Southwind homes. AWS's CadnaA study predicts compliance with Wilmington's 55 dB(A) night limit but publishes no receiver levels; this model puts the loudest home near 56 dB(A) with standard fans (another model, not a measurement).",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  "through": "full",
+  "python": "3.14.2 (main, Jan 14 2026, 23:37:46) [Clang 21.1.4 ]",
+  "evidence": "structured-inputs-only",
+  "inputs": {
+    "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
+    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
+    "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
+    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
+    "tools/realsite.py": "e366101d00d0365c04438c5fbf3ec91f7352dba043b9455e529debd1cf3a6a0b",
+    "tools/site_check.py": "427e32598eb8bb0d220970ec1272182f68c4ff0d4e175270bf3da2f5bc7efb39",
+    "tools/twin_catalog.py": "489b4c334b4628696e3bdba17cbc348133b4956363a48410f661ab8ae09e4d30",
+    "tools/twinlib.py": "d84c3458f3d3a457818126a89cc0a0042c62c53427f7b584e4e6e5de8b3fe492",
+    "tools/validate_data.py": "39a82f9eff6f84dae440adfd3b976fb8ba3310da3469aaf66e6ab3f94d5b70aa",
+    "twins/aws-wilmington-oh/evidence.json": "3e07ea54c6b85280a0b22999d69a451669ed5838fccf2853afefb8f0a05a6391",
+    "twins/aws-wilmington-oh/osm_geom.json": "faa6d8789db4be8e50c887753a3eaa04a07d3518040a6bed2517935307053b6d",
+    "twins/aws-wilmington-oh/site.json": "4cfd1b81abfb214b1a61017065369b93e99959a7e85bb249c8faa78c7fe2b8b0"
+  },
+  "outputs": {
+    "data/noise-aws-wilmington-oh.js": "1ffb3ff360d87d272ec4fc57d5764221d6140816636e5cfd267819e697345e5a",
+    "twins/aws-wilmington-oh/noise.json": "0ef93b61ba3aeb52f3abbdb4e0f8e8dde0d124fb6513b330f64fffd0976394ec",
+    "twins/aws-wilmington-oh/out/aws-wilmington-oh.glb": "5bc5ecfb8a732560b276f8013775084f44e6b85ae9c7a0d4c7eb94a467930045",
+    "twins/aws-wilmington-oh/out/aws-wilmington-oh.usda": "49672f98afc3eed4a5ba09229fc1e05c3e36e83db69fac82f101b83952f93202",
+    "twins/aws-wilmington-oh/out/parts.csv": "171ab4d422849768b44b758f693b93930114721f2fb83061d3b4001f088cabab",
+    "twins/aws-wilmington-oh/out/scene.js": "51573ca7bbb46f41a81e93eee4b494d9edd7478c6fa49586c91de9eea8412c1c"
+  },
+  "steps": [
+    [
+      "geometry",
+      "tools/realsite.py",
+      "build",
+      "aws-wilmington-oh"
+    ],
+    [
+      "noise",
+      "tools/noise.py",
+      "aws-wilmington-oh"
+    ],
+    [
+      "site-check",
+      "tools/site_check.py",
+      "aws-wilmington-oh"
+    ],
+    [
+      "data-check",
+      "tools/validate_data.py"
+    ],
+    [
+      "page-scripts",
+      "tools/check_scripts.py",
+      "."
+    ]
+  ]
+}

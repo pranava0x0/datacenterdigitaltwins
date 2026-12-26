@@ -1,0 +1,218 @@
+[
+  {
+    "id": "gb300-nvl72-hall",
+    "title": "Schneider RD110: GB300 NVL72 hall",
+    "viewer_title": "Schneider RD110: GB300 NVL72 hall, 7,536 kW",
+    "description": "7,536 kW IT. 48 liquid-cooled NVL72 racks (3,456 GPUs) and 48 network racks in three pods, four 3,000 kW power trains, 8,315 kW of cooling. Laid out from the published reference design.",
+    "kind": "reference",
+    "builder": "design",
+    "published": true
+  },
+  {
+    "id": "vertiv-027",
+    "title": "Vertiv #027: GB300 NVL72, two pods",
+    "viewer_title": "Vertiv #027: GB300 NVL72, 2 pods, 2,512 kW",
+    "description": "2,512 kW IT. 16 NVL72 racks and 24 support racks, four sources in a 4-to-make-3 power chain, two CDUs per pod. Equipment counts from the datasheet; positions and the building are estimates.",
+    "kind": "reference",
+    "builder": "design",
+    "published": true
+  },
+  {
+    "id": "amd-helios-rd121",
+    "title": "Schneider RD121: AMD Helios MI455X hall",
+    "viewer_title": "Schneider RD121: AMD Helios MI455X, 10,440 kW",
+    "description": "10,440 kW IT. 40 AMD Helios racks at 246 kW (2,880 GPUs) and 22 support racks in two AI pods and a support pod. Four 3.75 MW powertrains (4 makes 3), CDUs in a west gallery, adiabatic dry coolers. Hall from the published layout; building, yard and cooling-plant counts are estimates. Racks are priced from the GB300 reference design as a proxy.",
+    "kind": "reference",
+    "builder": "design",
+    "published": true
+  },
+  {
+    "id": "vantage-va2",
+    "title": "Vantage VA2, Sterling, Loudoun County: a real site, estimated",
+    "viewer_title": "Vantage VA2, Sterling VA: a real site, estimated",
+    "description": "An operating campus modelled from outside: 8 gas turbines running as the main power supply (DEQ permit 74242). 51 diesel generators and about 78 roof units were counted on satellite imagery, with the 164 homes around it from OpenStreetMap. Neighbours have complained of noise. Sound levels are estimates; see the noise study.",
+    "kind": "real-site",
+    "builder": "design",
+    "published": true
+  },
+  {
+    "id": "great-oak-aws-manassas",
+    "title": "AWS Tanner Way campus, Manassas VA (near Great Oak): a real site, estimated",
+    "viewer_title": "AWS Tanner Way, Manassas VA (Great Oak): real site, estimated",
+    "description": "Four Amazon data center buildings, about 424 roof exhaust fans (reported) and about 120 generator enclosures counted on imagery, with the Great Oak and Amberleigh homes from OpenStreetMap. Residents measured 58 to 65 dB(A) about 180 m away before the 2023 fan retrofit and about 50 after (reported).",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  {
+    "id": "cyrusone-chandler-az",
+    "title": "CyrusOne Chandler campus, AZ (next to Brittany Heights): a real site, estimated",
+    "viewer_title": "CyrusOne Chandler AZ (Brittany Heights): real site, estimated",
+    "description": "Six CyrusOne buildings, 24 outdoor chillers (reported to the city) and about 80 generators in north-side yards counted on imagery, with Brittany Heights homes from OpenStreetMap. Residents of Brittany Heights petitioned the city over chiller noise; Chandler's Ordinance 5033 now caps data center sound at the measured pre-construction level (confirmed).",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  {
+    "id": "dataone-vineland",
+    "title": "DataOne (Nebius) Vineland, NJ: a real site, estimated",
+    "viewer_title": "DataOne Vineland NJ: real site, estimated",
+    "description": "One building and 62 natural-gas generators identified in NJDEP\u2019s September 2026 enforcement announcement, with probable homes from OpenStreetMap. Geometry and sound remain screening estimates; the gas-engine sound level still uses a borrowed diesel spectral shape.",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  {
+    "id": "marathon-granbury-tx",
+    "title": "Marathon (MARA) bitcoin mine, Granbury TX: a crypto-mine analogue, estimated",
+    "viewer_title": "MARA Granbury TX bitcoin mine: noise analogue, estimated",
+    "description": "Two open fan-wall structures next to the Wolf Hollow gas plant, with nearby homes from OpenStreetMap. A crypto mine, shown as a noise analogue for data centers. Residents report levels from the 50s to 85 dB (reported, conflicting).",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  {
+    "id": "xai-southaven-colonial-hills",
+    "title": "xAI / MZX Tech, Southaven MS (Colonial Hills): a real site, estimated",
+    "viewer_title": "xAI Southaven MS (Colonial Hills): real site, estimated",
+    "description": "The gas turbine plant for xAI Colossus 2 (41 turbines in Mississippi DEQ PSD permit 0680-00119), with reported sound walls and a berm, and Colonial Hills homes from Microsoft building footprints. Imagery predates the turbines, so their positions are assumed.",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  {
+    "id": "stargate-abilene-tx",
+    "title": "Crusoe / OpenAI Stargate, Abilene TX: a real site, estimated",
+    "viewer_title": "Stargate Abilene TX: real site, estimated",
+    "description": "Thirty-nine building outlines from OpenStreetMap, about 640 roof units (Epoch AI estimate), 10 gas turbines at the TCEQ permit point and 62 diesel generators. Taylor County has no numeric noise rule and the nearest homes are over 1 km away.",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  {
+    "id": "aws-new-carlisle-in",
+    "title": "AWS New Carlisle, St. Joseph County IN: a real site, estimated",
+    "viewer_title": "AWS New Carlisle IN: real site, estimated",
+    "description": "Amazon buildings from OpenStreetMap, roof fans at the Great Oak density and 234 diesel generators from the IDEM permit. An independent model for residents gives 46.4 dB(A) at 540 m (reported).",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  {
+    "id": "aws-salem-township-pa",
+    "title": "AWS at Talen Susquehanna, Salem Township PA: a real site, estimated",
+    "viewer_title": "AWS Salem Township PA (Susquehanna): real site, estimated",
+    "description": "The AWS building next to the Susquehanna nuclear plant, roof fans at the Great Oak density and 109 permitted diesel generators. The Nautilus bitcoin mine next door is not modelled.",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  {
+    "id": "cyrusone-aurora-il",
+    "title": "CyrusOne Aurora IL: a real site, estimated",
+    "viewer_title": "CyrusOne Aurora IL: real site, estimated",
+    "description": "Three CyrusOne buildings, about 104 air-cooled chillers and 38 generators counted on imagery. The city issued four noise citations in May 2025, CyrusOne built a 23-ft generator wall, and Aurora adopted data-center noise limits in March 2026 (reported).",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  {
+    "id": "dowagiac-mi",
+    "title": "Alliance Cloud Services, Dowagiac MI: a real site, estimated",
+    "viewer_title": "Alliance Cloud Services, Dowagiac MI: real site, estimated",
+    "description": "A 55,000 m2 former factory at about 30 MW, with homes across Louise Ave placed from imagery. The city fined the operator and residents filed a class action in May 2026 quoting 48 to 60 dB(A) outside their homes (reported).",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  {
+    "id": "schneider-rd115-rapidscale",
+    "title": "Modular: Schneider RD115 RapidScale, Vera Rubin NVL72",
+    "viewer_title": "Modular: Schneider RD115 RapidScale, Vera Rubin NVL72, 10,414-11,408 kW",
+    "description": "10,414 to 11,408 kW IT. 56 Vera Rubin NVL72 racks (4,032 GPUs) and 32 network racks in one hall. It is built from prefabricated RapidScale powertrain modules (four 3.75 MW IT, two 2.5 MW mechanical), skidded CDUs and IT pod frames. Counts from the datasheet; module sizes, building, transformers, generators and the second deployment unit are estimates.",
+    "kind": "reference",
+    "builder": "design",
+    "published": true
+  },
+  {
+    "id": "vertiv-megamod-hdx-combo",
+    "title": "Modular: Vertiv MegaMod HDX Combo, fully prefabricated",
+    "viewer_title": "Modular: Vertiv MegaMod HDX Combo, prefabricated, 5,200 kW",
+    "description": "5,200 kW IT. 32 liquid-cooled compute racks and 40 support racks in four factory-built IT blocks (three modules each, three over three). Four Power Modules with 16 x 600 kW UPS, Service Modules, Trim Coolers and FIZ chillers. Blocks 5 to 8 show the 10 MW build-out. Module sizes and the yard are estimates.",
+    "kind": "reference",
+    "builder": "design",
+    "published": true
+  },
+  {
+    "id": "vertiv-onecore-12p5",
+    "title": "Modular: Vertiv OneCore 12.5, prefabricated hybrid build",
+    "viewer_title": "Modular: Vertiv OneCore 12.5, hybrid prefab, 12,500 kW",
+    "description": "12,500 kW IT. 80 GB200 NVL72 racks and 156 network and storage racks in a steel shell fitted with factory-built Power Modules, cooling skids, SmartRun overhead frames, Service and auxiliary modules. Rack counts and topology from the brochure; block counts and sizes are estimates.",
+    "kind": "reference",
+    "builder": "design",
+    "published": true
+  },
+  {
+    "id": "aws-wilmington-oh",
+    "title": "AWS CMH165, Wilmington OH (proposed): a real site, estimated",
+    "viewer_title": "AWS CMH165 Wilmington OH: proposed, estimated",
+    "description": "Nine proposed Amazon halls traced from AWS's own noise study, about 250 diesel generators (reported) and roof fans assumed at the Great Oak density, with the Timber Glen and Southwind homes. AWS's CadnaA study predicts compliance with Wilmington's 55 dB(A) night limit but publishes no receiver levels; this model puts the loudest home near 56 dB(A) with standard fans (another model, not a measurement).",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  {
+    "id": "related-oracle-saline-mi",
+    "title": "Related Digital / Oracle (Stargate) campus, Saline Township MI",
+    "viewer_title": "Related Digital / Oracle (Stargate) campus, Saline Township MI",
+    "description": "Proposed 1.4 GW campus from the filed site plan; 700 roof chillers assumed. Property-line levels against the consent judgment's 55 dB limit; no homes inside the model area.",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  {
+    "id": "martin-santa-clara-ca",
+    "title": "Martin Data Center, Santa Clara CA (2024 proposed design)",
+    "viewer_title": "Martin Data Center, Santa Clara CA (2024 proposed design)",
+    "description": "2024 proposed design: 48 rooftop chillers, 44 stacked backup generators; approximate geometry and screening acoustics.",
+    "kind": "real-site",
+    "builder": "design",
+    "published": true
+  },
+  {
+    "id": "aligned-coal-city-il",
+    "title": "Aligned Project Heartland, Coal City IL",
+    "viewer_title": "Aligned Project Heartland, Coal City IL",
+    "description": "Draft: evidence and model pending.",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": false
+  },
+  {
+    "id": "microsoft-fairwater-mount-pleasant",
+    "title": "Microsoft Fairwater, Mount Pleasant WI",
+    "viewer_title": "Microsoft Fairwater, Mount Pleasant WI",
+    "description": "Draft: evidence and model pending.",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": false
+  },
+  {
+    "id": "northtown-san-jose-ca",
+    "title": "NorthTown Data Center, San Jos\u00e9 CA",
+    "viewer_title": "NorthTown Data Center, San Jos\u00e9 CA",
+    "description": "Draft: evidence and model pending.",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": false
+  },
+  {
+    "id": "charcot-san-jose-ca",
+    "title": "Charcot Avenue Data Center, San Jos\u00e9 CA",
+    "viewer_title": "Charcot Avenue Data Center, San Jos\u00e9 CA",
+    "description": "Draft: evidence and model pending.",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": false
+  }
+]

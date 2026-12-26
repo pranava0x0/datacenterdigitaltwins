@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "catalog_entry": {
+    "id": "cyrusone-aurora-il",
+    "title": "CyrusOne Aurora IL: a real site, estimated",
+    "viewer_title": "CyrusOne Aurora IL: real site, estimated",
+    "description": "Three CyrusOne buildings, about 104 air-cooled chillers and 38 generators counted on imagery. The city issued four noise citations in May 2025, CyrusOne built a 23-ft generator wall, and Aurora adopted data-center noise limits in March 2026 (reported).",
+    "kind": "real-site",
+    "builder": "realsite",
+    "published": true
+  },
+  "through": "full",
+  "python": "3.14.2 (main, Jan 14 2026, 23:37:46) [Clang 21.1.4 ]",
+  "evidence": "legacy-unmigrated",
+  "inputs": {
+    "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
+    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
+    "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
+    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
+    "tools/realsite.py": "e366101d00d0365c04438c5fbf3ec91f7352dba043b9455e529debd1cf3a6a0b",
+    "tools/site_check.py": "427e32598eb8bb0d220970ec1272182f68c4ff0d4e175270bf3da2f5bc7efb39",
+    "tools/twin_catalog.py": "489b4c334b4628696e3bdba17cbc348133b4956363a48410f661ab8ae09e4d30",
+    "tools/twinlib.py": "d84c3458f3d3a457818126a89cc0a0042c62c53427f7b584e4e6e5de8b3fe492",
+    "tools/validate_data.py": "39a82f9eff6f84dae440adfd3b976fb8ba3310da3469aaf66e6ab3f94d5b70aa",
+    "twins/cyrusone-aurora-il/osm_geom.json": "8880560349b3343bbfdd16d7b0b8da40f79d6679589e11beabf670e694012b50",
+    "twins/cyrusone-aurora-il/site.json": "347f1d8c6996bc7212ca41cefa3b85ddb904b9ff4798e6c482688d0c324eebce"
+  },
+  "outputs": {
+    "data/noise-cyrusone-aurora-il.js": "a39bae0761ac89b9b65cf0c060fc20e985a12c5d0232fb219357eeb22e7ee2a4",
+    "twins/cyrusone-aurora-il/noise.json": "e59d9fb2a490f681a279d1e5248bbc6542b41359d3b12acdfcd3e0533def536e",
+    "twins/cyrusone-aurora-il/out/cyrusone-aurora-il.glb": "992cf33c1faac7574aa97d388730f6ce1a7322067b93f6ad66e681149960e281",
+    "twins/cyrusone-aurora-il/out/cyrusone-aurora-il.usda": "6403dacfde9bf8040974d80a2d3ed5075230c01cf3f27d1ce081930590b5d44b",
+    "twins/cyrusone-aurora-il/out/parts.csv": "dbeac3a711f7f85dcb88005f152601842143924d739dff5625368e8a88bc478a",
+    "twins/cyrusone-aurora-il/out/scene.js": "c16e4805727f43274e99fab68956763707f417269ff64fdf653274b922f4df04"
+  },
+  "steps": [
+    [
+      "geometry",
+      "tools/realsite.py",
+      "build",
+      "cyrusone-aurora-il"
+    ],
+    [
+      "noise",
+      "tools/noise.py",
+      "cyrusone-aurora-il"
+    ],
+    [
+      "site-check",
+      "tools/site_check.py",
+      "cyrusone-aurora-il"
+    ],
+    [
+      "data-check",
+      "tools/validate_data.py"
+    ],
+    [
+      "page-scripts",
+      "tools/check_scripts.py",
+      "."
+    ]
+  ]
+}

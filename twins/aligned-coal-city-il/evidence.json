@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "twin": "aligned-coal-city-il",
+  "status": "draft",
+  "purpose": "Candidate research only; model inputs not ready.",
+  "limitations": [
+    "Reconcile July five-building acoustic phase with October eleven-building proposal",
+    "Georeferenced phase-specific building and equipment footprints, elevations and verified receptors",
+    "Whole-unit acoustic spectra and operating counts for every radiating group",
+    "Dated permits/utility records and reviewed imagery",
+    "Full build and strict readiness checks"
+  ],
+  "sources": [
+    {
+      "id": "coal-utility",
+      "title": "Kimley-Horn Project Heartland utility-use memo",
+      "url": "https://coalcity-il.gov/wp-content/uploads/2026/10/27.2026.10.14-Project-Heartland-Utility-Use-Memo.pdf",
+      "primary": true,
+      "accessed": "2026-12-25",
+      "document_date": "2026-10-09",
+      "reading_scope": "Selected project-description section, page 1",
+      "claim_support": "supported within stated phase",
+      "locator": "p.1 Proposed Project",
+      "sha256": "4d188ea84900c2d8e2094c09c8bb8568b719882d141c3bca2555d1c2e34dcab3",
+      "archive": "research/raw/site-candidates/2026-12-25/coal-utility.pdf",
+      "access_outcome": "original-downloaded"
+    }
+  ],
+  "claims": [],
+  "candidate_record": "research/datasets/site-candidates-2026-12-25.json#aligned-coal-city-il"
+}

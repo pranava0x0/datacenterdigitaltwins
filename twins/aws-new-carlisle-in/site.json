@@ -1,0 +1,885 @@
+{
+ "title": "AWS Project Rainier, New Carlisle IN: a real site, estimated",
+ "subtitle": "18 AWS buildings in OpenStreetMap (33 ha of roof), outside-air cooling with roof exhaust fans at the Great Oak density, and the 234 diesel generators in the IDEM permit for SBN100.",
+ "height_m": 14,
+ "fence": [
+  -746,
+  -1450,
+  819,
+  1676
+ ],
+ "roof_units": {
+  "count": 6706,
+  "buildings": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ]
+ },
+ "gens": [
+  {
+   "building": 14,
+   "side": "s",
+   "count": 20,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 1,
+   "side": "n",
+   "count": 20,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 13,
+   "side": "s",
+   "count": 20,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 4,
+   "side": "n",
+   "count": 20,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 10,
+   "side": "s",
+   "count": 20,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 11,
+   "side": "n",
+   "count": 20,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 3,
+   "side": "s",
+   "count": 19,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 9,
+   "side": "n",
+   "count": 19,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 6,
+   "side": "s",
+   "count": 19,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 12,
+   "side": "n",
+   "count": 19,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 5,
+   "side": "s",
+   "count": 19,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 2,
+   "side": "n",
+   "count": 19,
+   "offset": 10,
+   "label": "Generator yard"
+  }
+ ],
+ "kind_overrides": {
+  "chiller": {
+   "name": "Roof exhaust fan (AWS building, after the 2023 retrofit)",
+   "std": 91,
+   "quiet": 85,
+   "confidence": "estimate",
+   "basis": "91 dB(A) Lw per fan: upgraded roof exhaust fan filed for Chantilly Premier, Fairfax County (Ramboll 2023, confirmed), used as the closest sourced analogue. With 424 fans this gives about 47 dB(A) at the nearest Great Oak homes, against about 50 reported after AWS replaced all 424 fans in 2023 (Prince William Times, reported). The earlier 85 dB(A) had no source and gave about 41."
+  }
+ },
+ "notes": "Real site modelled from outside. AWS cools these halls with outside air and roof exhaust fans and no cooling towers (IDEM). Fan count is scaled from the AWS Great Oak campus (one fan per 49 m2 of roof); no count has been published. An independent imagery model put the nearest home cluster at about 540 m and 46 dB(A) (Murmurations, reported).",
+ "config": [
+  {
+   "element": "Data center buildings",
+   "basis": "known",
+   "url": "https://www.openstreetmap.org/",
+   "source": "OpenStreetMap",
+   "count": 18,
+   "level": "",
+   "note": "325,913 m2 footprint"
+  },
+  {
+   "element": "Roof exhaust fans",
+   "count": 6706,
+   "level": "91 dB(A) Lw each (Great Oak analogue)",
+   "basis": "assumed",
+   "note": "scaled from the AWS Great Oak density, about one fan per 49 m2",
+   "url": "https://permits.air.idem.in.gov/47750f.pdf",
+   "source": "IDEM (no cooling towers)"
+  },
+  {
+   "element": "Diesel generators (SBN100)",
+   "count": 234,
+   "level": "2,750 kW each",
+   "basis": "known",
+   "note": "IDEM permit; Amazon told ABC57 it applied for 911 across both New Carlisle campuses",
+   "url": "https://permits.air.idem.in.gov/47750f.pdf",
+   "source": "IDEM"
+  },
+  {
+   "element": "Local noise limit",
+   "count": "none found",
+   "level": "",
+   "basis": "reported",
+   "note": "unincorporated St. Joseph County; IDEM states it has no authority over noise",
+   "url": "https://www.in.gov/idem/files/notice_20260916_air_50312pn-as.pdf",
+   "source": "IDEM"
+  }
+ ],
+ "default_mode": "grid",
+ "default_limit": {
+  "dba": 55,
+  "preset": "county-night"
+ },
+ "ordinance": {
+  "text": "Unincorporated St. Joseph County, IN: no numeric noise ordinance found. Shown against 55 dB(A) at night for comparison only."
+ },
+ "buildings": [
+  {
+   "poly": [
+    [
+     652.7,
+     366.3
+    ],
+    [
+     689.7,
+     366.1
+    ],
+    [
+     689.1,
+     160.7
+    ],
+    [
+     685.9,
+     160.7
+    ],
+    [
+     685.9,
+     138.8
+    ],
+    [
+     655.5,
+     138.9
+    ],
+    [
+     655.5,
+     161.5
+    ],
+    [
+     652.1,
+     161.5
+    ],
+    [
+     652.7,
+     366.3
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     19.9,
+     -882.5
+    ],
+    [
+     19.3,
+     -949.0
+    ],
+    [
+     154.3,
+     -950.1
+    ],
+    [
+     154.4,
+     -934.7
+    ],
+    [
+     188.1,
+     -935.0
+    ],
+    [
+     188.0,
+     -949.1
+    ],
+    [
+     321.9,
+     -950.1
+    ],
+    [
+     322.4,
+     -884.8
+    ],
+    [
+     19.9,
+     -882.5
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     320.0,
+     -1118.4
+    ],
+    [
+     320.4,
+     -1051.9
+    ],
+    [
+     185.5,
+     -1051.0
+    ],
+    [
+     185.4,
+     -1066.3
+    ],
+    [
+     151.6,
+     -1066.1
+    ],
+    [
+     151.7,
+     -1052.0
+    ],
+    [
+     17.9,
+     -1051.0
+    ],
+    [
+     17.4,
+     -1116.3
+    ],
+    [
+     320.0,
+     -1118.4
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -703.4,
+     -909.9
+    ],
+    [
+     -704.0,
+     -976.4
+    ],
+    [
+     -569.0,
+     -977.4
+    ],
+    [
+     -568.9,
+     -962.1
+    ],
+    [
+     -535.1,
+     -962.4
+    ],
+    [
+     -535.3,
+     -976.5
+    ],
+    [
+     -401.4,
+     -977.5
+    ],
+    [
+     -400.9,
+     -912.2
+    ],
+    [
+     -703.4,
+     -909.9
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     2.5,
+     1247.4
+    ],
+    [
+     -64.5,
+     1248.0
+    ],
+    [
+     -65.6,
+     1114.0
+    ],
+    [
+     -50.2,
+     1113.9
+    ],
+    [
+     -50.5,
+     1080.4
+    ],
+    [
+     -64.7,
+     1080.5
+    ],
+    [
+     -65.8,
+     947.6
+    ],
+    [
+     0.0,
+     947.1
+    ],
+    [
+     2.5,
+     1247.4
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     33.2,
+     1246.8
+    ],
+    [
+     100.2,
+     1246.3
+    ],
+    [
+     99.1,
+     1112.3
+    ],
+    [
+     83.7,
+     1112.4
+    ],
+    [
+     83.4,
+     1078.9
+    ],
+    [
+     97.6,
+     1078.8
+    ],
+    [
+     96.5,
+     945.9
+    ],
+    [
+     30.8,
+     946.5
+    ],
+    [
+     33.2,
+     1246.8
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -62.3,
+     -1148.9
+    ],
+    [
+     -61.8,
+     -1082.4
+    ],
+    [
+     -196.7,
+     -1081.5
+    ],
+    [
+     -196.8,
+     -1096.8
+    ],
+    [
+     -230.6,
+     -1096.6
+    ],
+    [
+     -230.5,
+     -1082.5
+    ],
+    [
+     -364.3,
+     -1081.6
+    ],
+    [
+     -364.8,
+     -1146.9
+    ],
+    [
+     -62.3,
+     -1148.9
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -231.0,
+     1248.8
+    ],
+    [
+     -164.1,
+     1248.3
+    ],
+    [
+     -165.2,
+     1114.3
+    ],
+    [
+     -180.6,
+     1114.5
+    ],
+    [
+     -180.9,
+     1080.9
+    ],
+    [
+     -166.7,
+     1080.8
+    ],
+    [
+     -167.8,
+     947.9
+    ],
+    [
+     -233.5,
+     948.5
+    ],
+    [
+     -231.0,
+     1248.8
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     267.4,
+     1245.4
+    ],
+    [
+     200.4,
+     1246.0
+    ],
+    [
+     199.3,
+     1112.0
+    ],
+    [
+     214.8,
+     1111.9
+    ],
+    [
+     214.5,
+     1078.4
+    ],
+    [
+     200.3,
+     1078.5
+    ],
+    [
+     199.2,
+     945.6
+    ],
+    [
+     264.9,
+     945.1
+    ],
+    [
+     267.4,
+     1245.4
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -401.9,
+     -1146.0
+    ],
+    [
+     -401.5,
+     -1079.5
+    ],
+    [
+     -536.4,
+     -1078.6
+    ],
+    [
+     -536.5,
+     -1093.9
+    ],
+    [
+     -570.3,
+     -1093.7
+    ],
+    [
+     -570.2,
+     -1079.6
+    ],
+    [
+     -704.0,
+     -1078.7
+    ],
+    [
+     -704.5,
+     -1144.0
+    ],
+    [
+     -401.9,
+     -1146.0
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -365.0,
+     -1175.8
+    ],
+    [
+     -365.6,
+     -1242.3
+    ],
+    [
+     -230.6,
+     -1243.3
+    ],
+    [
+     -230.5,
+     -1228.0
+    ],
+    [
+     -196.8,
+     -1228.3
+    ],
+    [
+     -196.9,
+     -1242.4
+    ],
+    [
+     -63.0,
+     -1243.4
+    ],
+    [
+     -62.5,
+     -1178.1
+    ],
+    [
+     -365.0,
+     -1175.8
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -703.0,
+     -1174.3
+    ],
+    [
+     -703.5,
+     -1240.8
+    ],
+    [
+     -568.6,
+     -1241.9
+    ],
+    [
+     -568.4,
+     -1226.6
+    ],
+    [
+     -534.7,
+     -1226.8
+    ],
+    [
+     -534.8,
+     -1240.9
+    ],
+    [
+     -401.0,
+     -1242.0
+    ],
+    [
+     -400.4,
+     -1176.7
+    ],
+    [
+     -703.0,
+     -1174.3
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -63.7,
+     -1410.0
+    ],
+    [
+     -63.3,
+     -1343.5
+    ],
+    [
+     -198.2,
+     -1342.6
+    ],
+    [
+     -198.3,
+     -1357.9
+    ],
+    [
+     -232.1,
+     -1357.7
+    ],
+    [
+     -232.0,
+     -1343.6
+    ],
+    [
+     -365.8,
+     -1342.7
+    ],
+    [
+     -366.2,
+     -1408.0
+    ],
+    [
+     -63.7,
+     -1410.0
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -403.8,
+     -1410.1
+    ],
+    [
+     -403.4,
+     -1343.6
+    ],
+    [
+     -538.3,
+     -1342.6
+    ],
+    [
+     -538.4,
+     -1358.0
+    ],
+    [
+     -572.2,
+     -1357.7
+    ],
+    [
+     -572.1,
+     -1343.6
+    ],
+    [
+     -705.9,
+     -1342.7
+    ],
+    [
+     -706.4,
+     -1408.0
+    ],
+    [
+     -403.8,
+     -1410.1
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     448.8,
+     1635.9
+    ],
+    [
+     515.8,
+     1635.3
+    ],
+    [
+     514.7,
+     1501.4
+    ],
+    [
+     499.3,
+     1501.5
+    ],
+    [
+     499.0,
+     1468.0
+    ],
+    [
+     513.2,
+     1467.9
+    ],
+    [
+     512.1,
+     1335.0
+    ],
+    [
+     446.3,
+     1335.5
+    ],
+    [
+     448.8,
+     1635.9
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -2.4,
+     1626.4
+    ],
+    [
+     79.7,
+     1624.5
+    ],
+    [
+     77.7,
+     1543.9
+    ],
+    [
+     -4.4,
+     1545.9
+    ],
+    [
+     -2.4,
+     1626.4
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     680.9,
+     1635.3
+    ],
+    [
+     613.9,
+     1635.9
+    ],
+    [
+     612.8,
+     1501.9
+    ],
+    [
+     628.3,
+     1501.8
+    ],
+    [
+     628.0,
+     1468.3
+    ],
+    [
+     613.8,
+     1468.4
+    ],
+    [
+     612.7,
+     1335.5
+    ],
+    [
+     678.4,
+     1335.0
+    ],
+    [
+     680.9,
+     1635.3
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     712.3,
+     1634.5
+    ],
+    [
+     779.3,
+     1634.0
+    ],
+    [
+     778.2,
+     1500.0
+    ],
+    [
+     762.8,
+     1500.1
+    ],
+    [
+     762.5,
+     1466.6
+    ],
+    [
+     776.7,
+     1466.5
+    ],
+    [
+     775.6,
+     1333.7
+    ],
+    [
+     709.9,
+     1334.2
+    ],
+    [
+     712.3,
+     1634.5
+    ]
+   ]
+  }
+ ],
+ "check_notes": {
+  "screen": "the OpenStreetMap campus nearest the model centre is 765 m away; the AWS buildings here are not tagged as data centers, so the national screen has no row for this site."
+ }
+}

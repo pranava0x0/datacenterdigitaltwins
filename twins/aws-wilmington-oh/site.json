@@ -1,0 +1,561 @@
+{
+ "title": "AWS CMH165, Wilmington OH (proposed): a real site, estimated",
+ "subtitle": "Nine Amazon buildings drawn from the layout in AWS's own noise study (estimated, not yet built), 244 generator sets from reported counts, and the Timber Glen and Southwind homes.",
+ "lat": 39.4215,
+ "lon": -83.852,
+ "height_m": 12,
+ "fence": [
+  -340,
+  -40,
+  1150,
+  420
+ ],
+ "buildings": [
+  {
+   "poly": [
+    [
+     -276.4,
+     74.2
+    ],
+    [
+     -224.7,
+     74.2
+    ],
+    [
+     -224.7,
+     348.3
+    ],
+    [
+     -276.4,
+     348.3
+    ],
+    [
+     -276.4,
+     74.2
+    ]
+   ],
+   "h": 12
+  },
+  {
+   "poly": [
+    [
+     -143.8,
+     289.9
+    ],
+    [
+     240.4,
+     289.9
+    ],
+    [
+     240.4,
+     343.8
+    ],
+    [
+     -143.8,
+     343.8
+    ],
+    [
+     -143.8,
+     289.9
+    ]
+   ],
+   "h": 12
+  },
+  {
+   "poly": [
+    [
+     276.4,
+     283.1
+    ],
+    [
+     660.7,
+     283.1
+    ],
+    [
+     660.7,
+     337.1
+    ],
+    [
+     276.4,
+     337.1
+    ],
+    [
+     276.4,
+     283.1
+    ]
+   ],
+   "h": 12
+  },
+  {
+   "poly": [
+    [
+     703.4,
+     276.4
+    ],
+    [
+     1087.6,
+     276.4
+    ],
+    [
+     1087.6,
+     330.3
+    ],
+    [
+     703.4,
+     330.3
+    ],
+    [
+     703.4,
+     276.4
+    ]
+   ],
+   "h": 12
+  },
+  {
+   "poly": [
+    [
+     -146.1,
+     125.8
+    ],
+    [
+     238.2,
+     125.8
+    ],
+    [
+     238.2,
+     179.8
+    ],
+    [
+     -146.1,
+     179.8
+    ],
+    [
+     -146.1,
+     125.8
+    ]
+   ],
+   "h": 12
+  },
+  {
+   "poly": [
+    [
+     274.2,
+     119.1
+    ],
+    [
+     658.4,
+     119.1
+    ],
+    [
+     658.4,
+     173.0
+    ],
+    [
+     274.2,
+     173.0
+    ],
+    [
+     274.2,
+     119.1
+    ]
+   ],
+   "h": 12
+  },
+  {
+   "poly": [
+    [
+     701.1,
+     110.1
+    ],
+    [
+     1085.4,
+     110.1
+    ],
+    [
+     1085.4,
+     166.3
+    ],
+    [
+     701.1,
+     166.3
+    ],
+    [
+     701.1,
+     110.1
+    ]
+   ],
+   "h": 12
+  },
+  {
+   "poly": [
+    [
+     -148.3,
+     36.0
+    ],
+    [
+     236.0,
+     36.0
+    ],
+    [
+     236.0,
+     89.9
+    ],
+    [
+     -148.3,
+     89.9
+    ],
+    [
+     -148.3,
+     36.0
+    ]
+   ],
+   "h": 12
+  },
+  {
+   "poly": [
+    [
+     271.9,
+     29.2
+    ],
+    [
+     656.2,
+     29.2
+    ],
+    [
+     656.2,
+     83.1
+    ],
+    [
+     271.9,
+     83.1
+    ],
+    [
+     271.9,
+     29.2
+    ]
+   ],
+   "h": 12
+  }
+ ],
+ "roof_units": {
+  "count": 3690,
+  "buildings": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ "gens": [
+  {
+   "building": 1,
+   "side": "s",
+   "count": 28,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 2,
+   "side": "s",
+   "count": 28,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 3,
+   "side": "s",
+   "count": 28,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 4,
+   "side": "n",
+   "count": 28,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 5,
+   "side": "n",
+   "count": 28,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 6,
+   "side": "n",
+   "count": 28,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 7,
+   "side": "s",
+   "count": 28,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 8,
+   "side": "s",
+   "count": 28,
+   "offset": 10,
+   "label": "Generator yard"
+  },
+  {
+   "building": 0,
+   "side": "e",
+   "count": 20,
+   "offset": 10,
+   "label": "Generator yard"
+  }
+ ],
+ "screens": [
+  {
+   "x0": 216,
+   "z0": 525,
+   "x1": 880,
+   "z1": 540,
+   "h": 9.8
+  },
+  {
+   "x0": 880,
+   "z0": 693,
+   "x1": 1587,
+   "z1": 708,
+   "h": 9.8
+  }
+ ],
+ "transformers": [],
+ "extra_homes": [
+  [
+   328.1,
+   577.5
+  ],
+  [
+   361.8,
+   577.5
+  ],
+  [
+   395.5,
+   577.5
+  ],
+  [
+   429.2,
+   577.5
+  ],
+  [
+   462.9,
+   577.5
+  ],
+  [
+   496.6,
+   577.5
+  ],
+  [
+   530.3,
+   577.5
+  ],
+  [
+   564.0,
+   577.5
+  ],
+  [
+   597.8,
+   577.5
+  ],
+  [
+   631.5,
+   577.5
+  ],
+  [
+   649.4,
+   680.9
+  ],
+  [
+   649.4,
+   647.2
+  ],
+  [
+   649.4,
+   613.5
+  ],
+  [
+   470,
+   -469.2
+  ],
+  [
+   505,
+   -463.9
+  ],
+  [
+   540,
+   -458.7
+  ],
+  [
+   575,
+   -453.4
+  ],
+  [
+   610,
+   -448.2
+  ],
+  [
+   645,
+   -442.9
+  ],
+  [
+   680,
+   -437.7
+  ],
+  [
+   715,
+   -432.4
+  ],
+  [
+   750,
+   -427.2
+  ],
+  [
+   785,
+   -421.9
+  ],
+  [
+   820,
+   -416.7
+  ],
+  [
+   -402.2,
+   748.3
+  ],
+  [
+   -447.2,
+   714.6
+  ],
+  [
+   -492.1,
+   680.9
+  ]
+ ],
+ "kind_overrides": {
+  "chiller": {
+   "name": "Roof exhaust fan (AWS building, outside-air cooling)",
+   "std": 91,
+   "quiet": 85,
+   "confidence": "estimate",
+   "basis": "91 dB(A) Lw per fan: the upgraded AWS roof exhaust fan in the Chantilly Premier filing (Ramboll 2023, confirmed), used as the closest sourced analogue and as in the New Carlisle and Great Oak twins. AWS's Wilmington study names only 'cooling, ventilation and air conditioning equipment' with intake sound attenuators; it gives no unit level or count."
+  }
+ },
+ "default_mode": "grid",
+ "default_limit": {
+  "dba": 55,
+  "preset": "county-night"
+ },
+ "ordinance": {
+  "text": "Wilmington Ordinance O-24-70 Sec. 1.2.c: 60 dB(A) from 7 am to 10 pm and 55 dB(A) from 10 pm to 7 am at receiving residential land (confirmed). Zoning: noise study required, 200 ft minimum setback from residential (AWS says at least 500 ft). Ordinance O-26-43 (passed 6-1 on 2026-08-20, reported, text not read) exempts emergency generators during outages from the noise standards. Shown here against the 55 dB(A) night limit.",
+  "url": "https://www.chooseclintoncountyoh.org/media/userfiles/subsite_172/files/Proposed%20Investment%20by%20Amazon%20Data%20Services%20-%20Wilmington%20City%20Council%20-%20November%2025,%202025.pdf",
+  "citation": "City of Wilmington Ordinance O-24-70 Sec. 1.2.c, as cited in the AWS noise study (2026-01-06) and the Clinton County Port Authority deck (2025-11-25)"
+ },
+ "config": [
+  {
+   "element": "Data center buildings",
+   "count": 9,
+   "level": "",
+   "basis": "estimated",
+   "note": "Nine halls as drawn in AWS's own noise-study figures (proposed, not built); positions traced from the figure, about +/-50 m. The staff report counts 12 buildings (3 support buildings not drawn, not modelled).",
+   "url": "https://docs.google.com/document/d/17an9mwbFO8mDP-YYXKlt1eTTtSsFyERj/export?format=pdf",
+   "source": "AWS noise study, Figures 1 to 3"
+  },
+  {
+   "element": "Building footprint",
+   "count": "20,700 m2 per long hall",
+   "level": "",
+   "basis": "reported",
+   "note": "219,689 sq ft per server building reported (20,410 m2); the traced halls come to 20,700 m2",
+   "url": "https://hs.getobedio.com/blog/amazons-wilmington-oh-data-center-heads-to-a-planning-commission-vote-on-november-10th-as-ohio-weighs-a-ban",
+   "source": "Planning Commission staff report summary (Obedio)"
+  },
+  {
+   "element": "Building height",
+   "count": "12 m",
+   "level": "",
+   "basis": "assumed",
+   "note": "No height published. Single-storey AWS halls at Great Oak (12 m) and New Carlisle (14 m); range 10 to 15 m."
+  },
+  {
+   "element": "Roof exhaust fans",
+   "count": 3690,
+   "level": "91 dB(A) Lw each (Great Oak analogue)",
+   "basis": "assumed",
+   "note": "AWS names only cooling, ventilation and air conditioning equipment with intake attenuators; type and count unpublished. Scaled from the Great Oak density, one fan per 49 m2 of roof.",
+   "url": "https://docs.google.com/document/d/17an9mwbFO8mDP-YYXKlt1eTTtSsFyERj/export?format=pdf",
+   "source": "AWS noise study, p.3"
+  },
+  {
+   "element": "Diesel generators",
+   "count": 244,
+   "level": "111 dB(A) Lw each (2 to 3 MW enclosed set; 101 with critical-grade silencer)",
+   "basis": "reported",
+   "note": "About 250 reported (28 per large building, 20 for the smallest); 244 placed on the nine drawn halls. kW per set and Ohio EPA permit number not found. Each set about 10 h/yr (reported).",
+   "url": "https://hs.getobedio.com/blog/amazons-wilmington-oh-data-center-heads-to-a-planning-commission-vote-on-november-10th-as-ohio-weighs-a-ban",
+   "source": "Planning Commission staff report summary (Obedio)"
+  },
+  {
+   "element": "Berm along north boundary",
+   "count": "2 segments",
+   "level": "9.8 m (32 ft) crest",
+   "basis": "reported",
+   "note": "Engineered berm on the northern boundary is in the Port Authority deck; the 32 ft height is from the blog summary. Position traced from the boundary in Figure 1.",
+   "url": "https://www.chooseclintoncountyoh.org/media/userfiles/subsite_172/files/Proposed%20Investment%20by%20Amazon%20Data%20Services%20-%20Wilmington%20City%20Council%20-%20November%2025,%202025.pdf",
+   "source": "Port Authority deck, slide 11"
+  },
+  {
+   "element": "Local noise limit",
+   "count": "60 day / 55 night",
+   "level": "dB(A) at receiving residential land",
+   "basis": "known",
+   "note": "Wilmington Ordinance O-24-70 Sec. 1.2.c as quoted by AWS and the Port Authority. Ordinance O-26-43 (reported) exempts emergency generators in outages.",
+   "url": "https://www.chooseclintoncountyoh.org/media/userfiles/subsite_172/files/Proposed%20Investment%20by%20Amazon%20Data%20Services%20-%20Wilmington%20City%20Council%20-%20November%2025,%202025.pdf",
+   "source": "Port Authority deck, slide 11; AWS noise study p.3"
+  },
+  {
+   "element": "Setback from residential",
+   "count": "200 ft required; 500 ft stated",
+   "level": "",
+   "basis": "known",
+   "note": "Zoning use-specific standard; AWS says at least 500 ft. Staff report puts the nearest building about 650 ft from the end of Timber Glen Drive (reported); the model has 690 ft.",
+   "url": "https://www.chooseclintoncountyoh.org/media/userfiles/subsite_172/files/Proposed%20Investment%20by%20Amazon%20Data%20Services%20-%20Wilmington%20City%20Council%20-%20November%2025,%202025.pdf",
+   "source": "Port Authority deck, slide 11"
+  },
+  {
+   "element": "Transformers and substation",
+   "count": "",
+   "level": "",
+   "basis": "assumed",
+   "note": "Not modelled: an on-site substation is mentioned but its location and rating are not published."
+  },
+  {
+   "element": "Homes",
+   "count": 41,
+   "level": "",
+   "basis": "estimated",
+   "note": "14 from OpenStreetMap (a tagged house inside the AWS boundary, probably the on-site farmstead, is left out) plus 27 traced from the lot rows in AWS's aerial (the Timber Glen, Willow Bend and Southwind subdivisions are not mapped as buildings); about +/-50 m.",
+   "url": "https://www.openstreetmap.org/",
+   "source": "OpenStreetMap and AWS noise study figures"
+  }
+ ],
+ "mitigations": [
+  "quiet",
+  "night"
+ ],
+ "check_notes": {
+  "screen": "the campus is proposed and has no OpenStreetMap data center buildings yet, so the national screen has no campus here (the nearest screened campus is 31.9 km away)"
+ },
+ "notes": "Proposed campus modelled from outside, as of 2026-11-30; nothing is built. The nine halls, generator rows and home lot rows are traced from the figures in AWS's own noise study (CadnaA, ISO 9613, dated 2026-01-06) and scaled with OpenStreetMap streets: every position is an estimate, about +/-50 m. Unknown and modelled as assumptions: cooling type and unit count (roof exhaust fans at the Great Oak density of one per 49 m2, 91 dB(A) Lw each, range 0.5x to 2x the count and +/-5 dB per fan), building height (12 m, range 10 to 15), generator kW and Ohio EPA permit number (not found; about 250 sets reported, 244 placed). Not modelled: the on-site substation (position and rating unpublished), 3 support buildings, terrain. A tagged OpenStreetMap house inside the AWS boundary (probably the farmstead drawn in the study) is left out; it would read about 59 dB(A) if it were occupied. The 9.8 m (32 ft) berm on the north boundary is reported by the Port Authority and the staff report; its position here is estimated. Only the quieter-equipment and night-setback mitigations are computed for this site, to keep the run short. \n\nAnother model, not a measurement. AWS's study gives no receiver points or tabulated levels, only the 55 dB(A) night contour (full load) and the 60 dB(A) day contour (generator testing). It states that residential land is predicted to meet both. The comparison below is therefore against contour extent (read off the study's Figure 2 at our scale) and against its compliance statement.\n\n| Quantity | AWS CadnaA study | This model, standard equipment | This model, quieter equipment |\n|---|---|---|---|\n| Loudest home, normal running at night | no level given; \"predicted to meet\" 55 dB(A) | 55.9 dB(A) (traced home, east Timber Glen rows, 310 m from a hall) | 49.9 dB(A) |\n| Nearest mapped house (226 m, north-west road) | no level given | 54.8 dB(A) | 48.8 dB(A) |\n| Southwind subdivision (about 480 m) | no level given | 53.8 dB(A) | 47.8 dB(A) |\n| Distance from the halls to the 55 dB(A) contour | about 15 to 55 m (Figure 2) | about 190 to 290 m | not mapped; see the viewer grid |\n| Daytime generator test against 60 dB(A) | \"predicted to meet\" | 56.0 dB(A) at the loudest home with one set testing (fans dominate) | 49.9 dB(A) |\n| Ordinance O-24-70 | 55 night, 60 day at receiving residential land | 0.9 dB(A) above the night limit; under the day limit | under both |\n\nReading: with the analogue fan level this model puts the loudest homes about 1 dB(A) over the 55 dB(A) night limit, and its 55 dB(A) contour reaches several times further from the halls than AWS's. AWS's contour implies lower sound power, more attenuation, or fewer fans than the analogue. The quieter-equipment case (-6 dB) is under the limit at every home. This model cannot say which is right; the AWS inputs are not published."
+}

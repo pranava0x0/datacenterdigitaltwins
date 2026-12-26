@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "twin": "microsoft-fairwater-mount-pleasant",
+  "status": "draft",
+  "purpose": "Candidate research only; model inputs not ready.",
+  "limitations": [
+    "Match 172 fan count to exact building/site-plan revision",
+    "Georeferenced phase-specific building and equipment footprints, elevations and verified receptors",
+    "Whole-unit acoustic spectra and operating counts for every radiating group",
+    "Dated permits/utility records and reviewed imagery",
+    "Full build and strict readiness checks"
+  ],
+  "sources": [
+    {
+      "id": "fairwater",
+      "title": "Microsoft: Inside the world\u2019s most powerful AI datacenter",
+      "url": "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/",
+      "primary": true,
+      "accessed": "2026-12-25",
+      "document_date": "2025-09-18",
+      "reading_scope": "Selected facility and cooling sections; operator statement",
+      "claim_support": "supported within stated phase",
+      "locator": "Facility description; closed-loop liquid cooling section",
+      "sha256": "8384dfdea8f0ce4d40c6b5606fca81f983f1364563dfe5b46aff5f695bdc19a1",
+      "archive": "research/raw/site-candidates/2026-12-25/fairwater.html.txt",
+      "access_outcome": "original-downloaded"
+    }
+  ],
+  "claims": [],
+  "candidate_record": "research/datasets/site-candidates-2026-12-25.json#microsoft-fairwater-mount-pleasant"
+}

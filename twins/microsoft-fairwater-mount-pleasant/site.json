@@ -1,0 +1,48 @@
+{
+  "title": "Microsoft Fairwater, Mount Pleasant WI",
+  "subtitle": "Unpublished candidate: Operator-described September 2025 facility; current operating inventory not independently verified",
+  "height_m": null,
+  "fence": null,
+  "buildings": [],
+  "roof_units": {
+    "count": null
+  },
+  "gens": [],
+  "turbines": [],
+  "screens": [],
+  "transformers": [],
+  "config": [],
+  "sources": [],
+  "notes": [
+    "Unknown geometry/equipment inputs remain null or unimplemented; empty arrays do not assert absence."
+  ],
+  "candidate_facts": [
+    {
+      "parameter": "buildings",
+      "value": 3,
+      "unit": "buildings",
+      "phase": "September 2025 operator description",
+      "source_id": "fairwater",
+      "locator": "Facility description",
+      "note": "Operator statement; no inference about all commissioned capacity."
+    },
+    {
+      "parameter": "roofed_area",
+      "value": 1200000,
+      "unit": "sq ft",
+      "phase": "September 2025 operator description",
+      "source_id": "fairwater",
+      "locator": "Facility description",
+      "note": "Combined roofed area, not per-floor IT area."
+    },
+    {
+      "parameter": "heat_rejection_fans",
+      "value": 172,
+      "unit": "fans",
+      "phase": "September 2025 operator description",
+      "source_id": "fairwater",
+      "locator": "Closed-loop liquid cooling section",
+      "note": "20-foot fans; distinct from chillers and racks."
+    }
+  ]
+}

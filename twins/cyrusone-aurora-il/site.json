@@ -1,0 +1,505 @@
+{
+ "title": "CyrusOne Aurora IL: a real site, estimated",
+ "subtitle": "Three CyrusOne buildings on the Aurora campus (61,000 m2). Air-cooled chillers and generator yards counted from satellite imagery.",
+ "height_m": 14,
+ "fence": [
+  -350,
+  -295,
+  125,
+  65
+ ],
+ "buildings": [
+  {
+   "poly": [
+    [
+     5.8,
+     50.1
+    ],
+    [
+     5.8,
+     42.1
+    ],
+    [
+     2.2,
+     42.3
+    ],
+    [
+     2.2,
+     -109.6
+    ],
+    [
+     1.9,
+     -179.6
+    ],
+    [
+     115.0,
+     -179.6
+    ],
+    [
+     115.0,
+     -163.4
+    ],
+    [
+     112.7,
+     -163.4
+    ],
+    [
+     112.8,
+     37.6
+    ],
+    [
+     115.1,
+     37.6
+    ],
+    [
+     115.1,
+     50.9
+    ],
+    [
+     106.7,
+     50.9
+    ],
+    [
+     106.7,
+     56.8
+    ],
+    [
+     90.3,
+     56.8
+    ],
+    [
+     90.3,
+     51.2
+    ],
+    [
+     90.3,
+     50.1
+    ],
+    [
+     39.2,
+     50.1
+    ],
+    [
+     5.8,
+     50.1
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     2.2,
+     42.3
+    ],
+    [
+     -1.6,
+     42.3
+    ],
+    [
+     -1.6,
+     49.7
+    ],
+    [
+     -8.4,
+     49.7
+    ],
+    [
+     -8.4,
+     53.3
+    ],
+    [
+     -29.8,
+     53.3
+    ],
+    [
+     -29.8,
+     54.5
+    ],
+    [
+     -55.4,
+     54.5
+    ],
+    [
+     -60.4,
+     54.5
+    ],
+    [
+     -60.4,
+     53.4
+    ],
+    [
+     -87.3,
+     53.4
+    ],
+    [
+     -87.3,
+     57.1
+    ],
+    [
+     -92.3,
+     57.1
+    ],
+    [
+     -96.6,
+     57.1
+    ],
+    [
+     -96.6,
+     53.6
+    ],
+    [
+     -130.3,
+     53.6
+    ],
+    [
+     -130.3,
+     48.4
+    ],
+    [
+     -133.1,
+     48.4
+    ],
+    [
+     -135.8,
+     48.4
+    ],
+    [
+     -135.8,
+     39.4
+    ],
+    [
+     -115.9,
+     39.4
+    ],
+    [
+     -115.9,
+     38.3
+    ],
+    [
+     -115.9,
+     31.5
+    ],
+    [
+     -111.6,
+     31.5
+    ],
+    [
+     -111.5,
+     -110.8
+    ],
+    [
+     -83.2,
+     -110.7
+    ],
+    [
+     -83.2,
+     -115.1
+    ],
+    [
+     -75.1,
+     -115.1
+    ],
+    [
+     -75.1,
+     -124.3
+    ],
+    [
+     -6.4,
+     -124.3
+    ],
+    [
+     -6.4,
+     -109.6
+    ],
+    [
+     2.2,
+     -109.6
+    ],
+    [
+     2.2,
+     42.3
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -339.7,
+     -131.4
+    ],
+    [
+     -334.4,
+     -130.2
+    ],
+    [
+     -295.0,
+     -121.6
+    ],
+    [
+     -291.1,
+     -139.2
+    ],
+    [
+     -282.2,
+     -137.3
+    ],
+    [
+     -283.1,
+     -133.2
+    ],
+    [
+     -281.9,
+     -133.0
+    ],
+    [
+     -271.2,
+     -130.6
+    ],
+    [
+     -272.5,
+     -124.8
+    ],
+    [
+     -274.2,
+     -117.2
+    ],
+    [
+     -264.4,
+     -115.1
+    ],
+    [
+     -234.9,
+     -108.6
+    ],
+    [
+     -231.0,
+     -126.4
+    ],
+    [
+     -227.4,
+     -125.6
+    ],
+    [
+     -227.1,
+     -127.0
+    ],
+    [
+     -225.1,
+     -136.1
+    ],
+    [
+     -224.9,
+     -136.9
+    ],
+    [
+     -229.2,
+     -137.8
+    ],
+    [
+     -203.8,
+     -252.9
+    ],
+    [
+     -204.2,
+     -253.0
+    ],
+    [
+     -205.9,
+     -253.4
+    ],
+    [
+     -207.0,
+     -253.6
+    ],
+    [
+     -204.4,
+     -265.4
+    ],
+    [
+     -209.3,
+     -266.5
+    ],
+    [
+     -216.5,
+     -268.1
+    ],
+    [
+     -217.4,
+     -264.0
+    ],
+    [
+     -289.0,
+     -279.6
+    ],
+    [
+     -288.1,
+     -283.7
+    ],
+    [
+     -295.1,
+     -285.2
+    ],
+    [
+     -295.6,
+     -285.3
+    ],
+    [
+     -296.6,
+     -285.5
+    ],
+    [
+     -299.3,
+     -273.7
+    ],
+    [
+     -300.8,
+     -274.0
+    ],
+    [
+     -302.4,
+     -274.3
+    ],
+    [
+     -327.9,
+     -158.6
+    ],
+    [
+     -333.5,
+     -159.8
+    ],
+    [
+     -339.7,
+     -131.4
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -213.4,
+     266.3
+    ],
+    [
+     -146.5,
+     271.7
+    ],
+    [
+     -147.0,
+     276.8
+    ],
+    [
+     19.0,
+     290.0
+    ],
+    [
+     18.7,
+     293.8
+    ],
+    [
+     120.3,
+     301.9
+    ],
+    [
+     129.1,
+     193.0
+    ],
+    [
+     -205.3,
+     166.3
+    ],
+    [
+     -213.4,
+     266.3
+    ]
+   ],
+   "h": 12
+  }
+ ],
+ "roof_units": {
+  "count": 104,
+  "buildings": [
+   0,
+   1,
+   2
+  ]
+ },
+ "gens": [
+  {
+   "building": 1,
+   "side": "w",
+   "count": 24,
+   "offset": 25,
+   "label": "West generator yard"
+  },
+  {
+   "building": 1,
+   "side": "s",
+   "count": 4,
+   "offset": 12,
+   "label": "South generator row"
+  },
+  {
+   "building": 2,
+   "side": "e",
+   "count": 10,
+   "offset": 12,
+   "label": "East generator row, south building"
+  }
+ ],
+ "notes": "Real site modelled from outside. About 84 air-cooled chillers on two roofs and about 20 ground units east of the east building were counted on Esri imagery; they are spread over the three roofs here. Generator yards were counted on the same imagery. Ratings are this project's catalogue values, not CyrusOne's. Aurora residents complained about CyrusOne noise in 2025 and the city adopted a data-center noise rule in March 2026. The 23-ft (7 m) concrete wall west of the generator yard, finished in September 2025 under the agreed order with the city, is modelled; the chiller attenuators and roof sound walls due by September 2026 are not.",
+ "config": [
+  {
+   "element": "Data center buildings",
+   "basis": "known",
+   "url": "https://www.openstreetmap.org/",
+   "source": "OpenStreetMap",
+   "count": 3,
+   "level": "",
+   "note": "25,558 + 19,980 + 15,629 m2"
+  },
+  {
+   "element": "Air-cooled chillers",
+   "count": 104,
+   "level": "97 dB(A) Lw each (catalogue air-cooled chiller)",
+   "basis": "estimated",
+   "note": "counted on Esri World Imagery; ratings not published",
+   "url": "",
+   "source": "imagery"
+  },
+  {
+   "element": "Diesel generators",
+   "count": 38,
+   "level": "2 to 3 MW class",
+   "basis": "estimated",
+   "note": "counted on Esri World Imagery",
+   "url": "",
+   "source": "imagery"
+  },
+  {
+   "element": "Generator wall",
+   "count": 1,
+   "level": "7 m high",
+   "basis": "reported",
+   "note": "finished 2025-09-30 under the city order",
+   "url": "",
+   "source": "research/raw/37e"
+  }
+ ],
+ "default_mode": "grid",
+ "default_limit": {
+  "dba": 55,
+  "preset": "county-night"
+ },
+ "ordinance": {
+  "text": "Aurora, IL: four noise citations in May 2025 and an agreed order with a $40,000 penalty (reported). The March 2026 rule sets 56 by day and 46 at night at the property line for new data centers (reported; metric not stated). Shown against 55 dB(A) at night for comparison."
+ },
+ "screens": [
+  {
+   "x0": -171.8,
+   "x1": -170.8,
+   "z0": -129.3,
+   "z1": 62.1,
+   "h": 7.0
+  }
+ ]
+}

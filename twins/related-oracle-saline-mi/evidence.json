@@ -1,0 +1,235 @@
+{
+ "schema_version": 1,
+ "twin": "related-oracle-saline-mi",
+ "status": "ready",
+ "purpose": "Outdoor noise screening of the proposed Related Digital / Oracle campus in Saline Township MI against the consent judgment limit of 55 dB at all property lines, and at nearby homes",
+ "limitations": [
+  "Proposed layout from a plan dated 2025-08-14; no as-built survey. Imagery predates construction",
+  "Building positions scaled from a plan image (about 1.86 m per drawn pixel), good to roughly 40 to 60 m",
+  "Cooling unit count, model, sound level and placement are not published; 700 roof chillers is an assumption (range 500 to 900)",
+  "Generator rating and position, transformer count and rating, and battery sites unknown",
+  "The developer's sound study was not obtained; the judgment says 'db' without weighting or method",
+  "No measured operating sound levels; no terrain model; the property boundary used for the limit check is traced from the plan and the OpenStreetMap parcel outline"
+ ],
+ "sources": [
+  {
+   "id": "cj",
+   "title": "Consent judgment, Saline Township v. Related Digital, with Exhibit B site plan sheet C101 (Atwell, 2025-08-14)",
+   "url": "https://salinetownship.org/wp-content/uploads/2026/09/SalineDataCenterConsentJudgmentFinalExecutionCopy492124804975v1.pdf",
+   "accessed": "2026-11-30",
+   "primary": true
+  },
+  {
+   "id": "faq",
+   "title": "Saline Township Data Center FAQ, updated 2026-01-28",
+   "url": "https://salinetownship.org/wp-content/uploads/2026/09/01-28-2026_2-54-02_Saline-Township-Data-Center-FAQ-01.28.2026.pdf",
+   "accessed": "2026-11-30",
+   "primary": true
+  },
+  {
+   "id": "enr",
+   "title": "ENR: Oracle's $16B Michigan data center secures financing as power contracts face appeals",
+   "url": "https://www.enr.com/articles/62911-oracles-16b-michigan-data-center-secures-financing-as-power-contracts-face-appeals",
+   "accessed": "2026-11-30",
+   "primary": false
+  },
+  {
+   "id": "mpsc",
+   "title": "MPSC approves DTE Electric energy contracts for data center, 2025-12-18 (page returned 403; read via search summary)",
+   "url": "https://www.michigan.gov/mpsc/commission/news-releases/2025/12/18/mpsc-approves-dte-electric-energy-contracts-for-data-center",
+   "accessed": "2026-11-30",
+   "primary": true
+  },
+  {
+   "id": "osm",
+   "title": "OpenStreetMap way 1528327802, The Barn Data Center (landuse construction)",
+   "url": "https://www.openstreetmap.org/way/1528327802",
+   "accessed": "2026-11-30",
+   "primary": false
+  },
+  {
+   "id": "abilene",
+   "title": "Epoch AI satellite explorer, Stargate Abilene (chiller count used as a scaling analogue)",
+   "url": "https://epoch.ai/data/data-centers/satellite-explorer/OpenAIStargateAbilene",
+   "accessed": "2026-11-30",
+   "primary": false
+  }
+ ],
+ "claims": [
+  {
+   "parameter": "noise.limit",
+   "target": "twins/related-oracle-saline-mi/site.json",
+   "locator": "/ordinance/text",
+   "value": 55,
+   "unit": "dB at all property lines, at all times",
+   "confidence": "confirmed",
+   "source_ids": [
+    "cj"
+   ],
+   "source_locator": "Section 3(t), Noise Limitation",
+   "rationale": "Text of the entered consent judgment; also quoted by the township FAQ",
+   "uncertainty": "Weighting (dB vs dB(A)), averaging time, measurement height and method are not stated; validity challenge by a resident was reported",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "buildings.footprints_and_uses",
+   "target": "twins/related-oracle-saline-mi/site.json",
+   "locator": "/buildings",
+   "value": 6,
+   "unit": "buildings (3 compute, core, warehouse, security)",
+   "confidence": "confirmed",
+   "source_ids": [
+    "cj"
+   ],
+   "source_locator": "Exhibit B sheet C101, building data table",
+   "rationale": "Areas 551,955 sf each for compute 1 to 3, 79,190 core, 130,000 warehouse, 40,050 security; rectangles drawn with those areas",
+   "uncertainty": "Areas are exact to the table; shapes are simplified to rectangles",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "buildings.positions",
+   "target": "twins/related-oracle-saline-mi/site.json",
+   "locator": "/buildings/0",
+   "value": "scaled from plan",
+   "unit": "m east and north of 42.1239 N, 83.8821 W",
+   "confidence": "estimate",
+   "source_ids": [
+    "cj",
+    "osm"
+   ],
+   "source_locator": "Sheet C101 scaled by eye and anchored on the OSM parcel corners",
+   "rationale": "Plan image scale from the 1 inch = 350 ft bar and from building areas gave 1.83 to 1.92 m per drawn pixel; 1.86 used; anchored on the north-east property corner",
+   "uncertainty": "About 40 to 60 m in position and 3 percent in length; the layout is a proposal and may have changed in permitting",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "buildings.height",
+   "target": "twins/related-oracle-saline-mi/site.json",
+   "locator": "/height_m",
+   "value": 9.1,
+   "unit": "m",
+   "confidence": "confirmed",
+   "source_ids": [
+    "cj"
+   ],
+   "source_locator": "Exhibit B sheet C101, building data table (30 ft compute)",
+   "rationale": "30 ft stated for compute and warehouse buildings; 27 ft core; 24 ft security",
+   "uncertainty": "Height of rooftop equipment screens and parapets unknown",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "cooling.type",
+   "target": "twins/related-oracle-saline-mi/site.json",
+   "locator": "/config/3",
+   "value": "air-cooled closed loop",
+   "unit": "type",
+   "confidence": "reported",
+   "source_ids": [
+    "faq",
+    "cj"
+   ],
+   "source_locator": "FAQ, Water and Wastewater, Cooling equipment; CJ section 3(g)",
+   "rationale": "FAQ says air-cooled equipment with a water/refrigerant mix; judgment bars high-water-use evaporative cooling",
+   "uncertainty": "Equipment model, location (roof or yard) and sound data not published",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "roof_units.count",
+   "target": "twins/related-oracle-saline-mi/site.json",
+   "locator": "/roof_units/count",
+   "value": 700,
+   "unit": "air-cooled chillers",
+   "confidence": "estimate",
+   "source_ids": [
+    "abilene",
+    "enr"
+   ],
+   "source_locator": "Abilene 640 chillers (Epoch); DTE contract about 1,383 MW (ENR)",
+   "rationale": "No count published. Scaled the 640 reported at Abilene (about 1.2 GW) by the 1.38 GW supply contract, rounded to 700",
+   "uncertainty": "Range 500 to 900; placement on roofs is an assumption (they could be in yards, raising nearest-line levels); sound power per unit 99 dB(A) is a catalogue default",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "gens.count",
+   "target": "twins/related-oracle-saline-mi/site.json",
+   "locator": "/gens/0/count",
+   "value": 14,
+   "unit": "diesel emergency generators",
+   "confidence": "reported",
+   "source_ids": [
+    "faq"
+   ],
+   "source_locator": "FAQ, Lighting, Noise, and Emissions: Emissions (EGLE PTI0000135)",
+   "rationale": "FAQ cites the EGLE permit for 14 diesel generators plus 1 diesel fire pump; ENR says 12 and an early concept said nine",
+   "uncertainty": "Rating, enclosure and yard position unknown; placed along the core building; run only for emergencies and weekly daylight tests",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "transformers.count",
+   "target": "twins/related-oracle-saline-mi/site.json",
+   "locator": "/transformers",
+   "value": 4,
+   "unit": "placeholder transformers",
+   "confidence": "estimate",
+   "source_ids": [
+    "cj",
+    "enr"
+   ],
+   "source_locator": "Sheet C101 substations U1 and U2; ENR two dedicated substations",
+   "rationale": "Two substations are shown; the count and rating of transformers are not published, so four small units mark them",
+   "uncertainty": "Unknown; large grid transformers could be 10 to 20 dB louder each than the 2.5 to 3 MVA default",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "fence",
+   "target": "twins/related-oracle-saline-mi/site.json",
+   "locator": "/fence",
+   "value": [
+    -700,
+    -680,
+    370,
+    480
+   ],
+   "unit": "m",
+   "confidence": "estimate",
+   "source_ids": [
+    "cj"
+   ],
+   "source_locator": "Sheet C101 legend: proposed chain link and security fence",
+   "rationale": "Box around the developed area; the fence line itself is not dimensioned in the plan read",
+   "uncertainty": "The model uses the fence only to place receivers; the limit check uses the property boundary instead",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "power.supply",
+   "target": "twins/related-oracle-saline-mi/site.json",
+   "locator": "/config/6",
+   "value": 1400,
+   "unit": "MW from DTE (contract)",
+   "confidence": "reported",
+   "source_ids": [
+    "mpsc",
+    "enr"
+   ],
+   "source_locator": "MPSC release 2025-12-18; ENR power section",
+   "rationale": "MPSC approved two contracts for a 1.4 GW load; ENR gives about 1,383 MW and DTE-owned batteries. Not an input to the noise model except by scaling the chiller estimate",
+   "uncertainty": "Batteries and substations equipment unknown; AG appeal pending",
+   "validation": "not-validated"
+  },
+  {
+   "parameter": "homes.set",
+   "target": "twins/related-oracle-saline-mi/site.json",
+   "locator": "/config/10",
+   "value": 0,
+   "unit": "homes inside the model grid (13 probable homes at 1.75 km and beyond are outside it)",
+   "confidence": "estimate",
+   "source_ids": [
+    "osm"
+   ],
+   "source_locator": "Overpass query of building ways within 2.3 km, 2026-11-30",
+   "rationale": "No tagged homes found; small untagged buildings are counted as probable homes by tools/realsite.py",
+   "uncertainty": "These are 1.8 to 2.1 km away and may be farm outbuildings; unmapped homes nearer the site may exist",
+   "validation": "not-validated"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "basis": "Vertiv OneCore Reference Design 1 (12.5 MW): 4N/3 (four paths, any three carry the load) at 24 kV MV. The brochure gives the topology but no module counts or ratings; this twin draws two Power Modules per path and models each path as one train of two 2.5 MVA MV skids.",
+ "racks": [
+  {
+   "n": 80,
+   "kw": 132.0
+  },
+  {
+   "n": 156,
+   "kw": 12.4
+  }
+ ],
+ "lv_kv": 0.48,
+ "trains": [
+  {
+   "name": "PATH-A",
+   "mva": 5.0,
+   "carries": [
+    "it",
+    "mech"
+   ],
+   "group": "Power path A: Power Modules A1 and A2"
+  },
+  {
+   "name": "PATH-B",
+   "mva": 5.0,
+   "carries": [
+    "it",
+    "mech"
+   ],
+   "group": "Power path B: Power Modules B1 and B2"
+  },
+  {
+   "name": "PATH-C",
+   "mva": 5.0,
+   "carries": [
+    "it",
+    "mech"
+   ],
+   "group": "Power path C: Power Modules C1 and C2"
+  },
+  {
+   "name": "PATH-D",
+   "mva": 5.0,
+   "carries": [
+    "it",
+    "mech"
+   ],
+   "group": "Power path D: Power Modules D1 and D2"
+  }
+ ],
+ "ups_kw_per_train": 4200.0,
+ "ups_runtime_min": 5.0,
+ "swbd_ka": 65.0,
+ "tank_m3": 70.0,
+ "loop_dt_k": 8.0,
+ "confirmed": "12.5 MW IT, 236 racks (80 GB200 compute), 4N/3 electrical redundancy, 24 kV MV, 5 minutes electrical and 3 minutes thermal backup",
+ "assumptions": {
+  "ups_efficiency": 0.97,
+  "it_power_factor": 0.99,
+  "mech_peak_kw": 2000.0,
+  "mech_power_factor": 0.9,
+  "mv_kv": 24.0,
+  "grid_fault_mva": 500.0,
+  "grid_rx": 0.1,
+  "transformer_vk_percent": {
+   "5.0": 6.0
+  },
+  "transformer_vkr_percent": 1.0,
+  "generator_on_load_s": 60.0,
+  "chiller_restart_s": 120.0,
+  "notes": "Each path is two Power Modules of about 2.1 MW UPS and two 2.5 MVA MV skids, modelled as one 5 MVA train (estimate; a 5 MVA single transformer has a higher fault level than two 2.5 MVA units on separate boards). Rack power split derived so the hall totals 12.5 MW. Mechanical peak 2 MW is an estimate. Thermal backup 3 minutes is confirmed; 70 m3 over 8 K is this twin's sizing of it."
+ },
+ "fault_vk_cases": [
+  6.0,
+  7.0
+ ]
+}

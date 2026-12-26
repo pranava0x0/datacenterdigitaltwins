@@ -1,0 +1,39 @@
+{
+  "title": "Aligned Project Heartland, Coal City IL",
+  "subtitle": "Unpublished candidate: Proposed October 2026 eleven-building revision; earlier July acoustics describes a different layout",
+  "height_m": null,
+  "fence": null,
+  "buildings": [],
+  "roof_units": {
+    "count": null
+  },
+  "gens": [],
+  "turbines": [],
+  "screens": [],
+  "transformers": [],
+  "config": [],
+  "sources": [],
+  "notes": [
+    "Unknown geometry/equipment inputs remain null or unimplemented; empty arrays do not assert absence."
+  ],
+  "candidate_facts": [
+    {
+      "parameter": "data_center_buildings",
+      "value": 11,
+      "unit": "buildings",
+      "phase": "October 2026 proposal",
+      "source_id": "coal-utility",
+      "locator": "p.1",
+      "note": "Not installed or operating count."
+    },
+    {
+      "parameter": "cooling_system",
+      "value": "air-cooled closed loop",
+      "unit": "system",
+      "phase": "October 2026 proposal",
+      "source_id": "coal-utility",
+      "locator": "p.1",
+      "note": "Mechanical-yard chillers; no chiller count supplied in this section."
+    }
+  ]
+}

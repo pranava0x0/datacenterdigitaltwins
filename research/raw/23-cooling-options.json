@@ -1,0 +1,266 @@
+{
+ "meta": {
+  "generated": "2026-11-16",
+  "notes": "Quotes with quote_source=extract come from search-tool summaries and are not verified verbatim. HQ countries are background knowledge, not sourced this session. null = unknown. See 23-cooling-options.md for conflicts and gaps.",
+  "ashrae_classes": {"W17": "<=17C", "W27": "<=27C", "W32": "<=32C", "W40": "<=40C (new)", "W45": "<=45C", "W+": ">45C", "source": "https://www.upsite.com/blog/major-changes-to-ashraes-fifth-edition-of-thermal-guidelines-part-3-liquid-cooling-chapter-updates/"}
+ },
+ "options": [
+  {
+   "id": "air-crah-raised-floor", "name": "CRAH/CRAC with raised floor", "side": "rack",
+   "density_kw_max": 20, "pue_range": [null, null], "wue_l_per_kwh": [null, null], "supply_temp_c": null,
+   "maturity": "mature",
+   "pros": ["Proven, simple operations", "Twin #2 uses chilled-water CRAH for residual air load"],
+   "cons": ["Practical limit around 20 kW/rack", "Cannot cool GB300 NVL72, Vera Rubin or Helios class racks alone"],
+   "used_by_twins": ["twin2"],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [
+    {"url": "https://www.vertiv.com/en-us/insights/articles/educational-articles/how-rear-door-heat-exchangers-rdhx-support-high-density-rack-cooling/", "quote": "around 20 kW, conventional air cooling begins to reach its practical limits", "quote_source": "extract", "confidence": "reported"},
+    {"url": "https://mgrid.org/2025/10/01/uptime-institute-data-center-pue-stagnation-2025-liquid-cooling/", "quote": "remained stagnant at 1.54 for the sixth consecutive year in 2025", "quote_source": "fetched", "confidence": "reported", "note": "global average PUE across all cooling types, not CRAH-specific"}
+   ],
+   "supply_chain": [
+    {"component": "EC fans and motors", "companies": [{"name": "ebm-papst", "hq": "Germany"}, {"name": "Ziehl-Abegg", "hq": "Germany"}], "chokepoint": true, "note": "Ziehl-Abegg adding EUR 90M capacity, facilities at high utilisation; Bisnow: fans and coils sold out a year or more", "confidence": "reported"},
+    {"component": "CRAH units / chilled water coils", "companies": [{"name": "Vertiv", "hq": "US"}, {"name": "Schneider Electric", "hq": "France"}, {"name": "STULZ", "hq": "Germany"}], "chokepoint": false, "note": "GMI: Vertiv over 16% of DC heat exchanger market 2025; top five 47%", "confidence": "reported"}
+   ]
+  },
+  {
+   "id": "air-fan-wall-hac", "name": "Fan walls with hot-aisle containment", "side": "rack",
+   "density_kw_max": null, "pue_range": [null, null], "wue_l_per_kwh": [null, null], "supply_temp_c": null,
+   "maturity": "mature",
+   "pros": ["Handles the roughly 10% air residual of liquid-cooled racks", "Scales in modules"],
+   "cons": ["No sourced kW/rack cap", "Needs chilled water (twin #3 uses chillers for fan walls)"],
+   "used_by_twins": ["twin1", "twin3"],
+   "required_by": ["GB300 NVL72 (residual air share)"],
+   "capex_opex": null,
+   "sources": [
+    {"url": "https://www.spheron.network/blog/gb300-nvl72-power-consumption-and-liquid-cooling-requirement/", "quote": "90% of heat removal happens through direct-to-chip liquid cooling and 10% through supplemental air", "quote_source": "extract", "confidence": "reported"}
+   ],
+   "supply_chain": [
+    {"component": "EC fans (fan wall arrays)", "companies": [{"name": "ebm-papst", "hq": "Germany"}, {"name": "Ziehl-Abegg", "hq": "Germany"}], "chokepoint": true, "note": "ebm-papst RadiPac C 630 aimed at FanGrids; Ziehl-Abegg capacity expansion announced 2026", "confidence": "reported"}
+   ]
+  },
+  {
+   "id": "air-in-row", "name": "In-row coolers", "side": "rack",
+   "density_kw_max": null, "pue_range": [null, null], "wue_l_per_kwh": [null, null], "supply_temp_c": null,
+   "maturity": "mature",
+   "pros": [], "cons": ["No primary data gathered in this pass"],
+   "used_by_twins": [],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [],
+   "supply_chain": []
+  },
+  {
+   "id": "rdhx-passive", "name": "Rear-door heat exchanger (passive)", "side": "rack",
+   "density_kw_max": 80, "pue_range": [null, null], "wue_l_per_kwh": [null, null], "supply_temp_c": null,
+   "maturity": "mature",
+   "pros": ["Retrofit without changing servers", "No extra fan power; uses server fans"],
+   "cons": ["Depends on server airflow", "Not enough alone for 120+ kW liquid-first racks"],
+   "used_by_twins": [],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [
+    {"url": "https://www.vertiv.com/en-us/about/news-and-insights/corporate-news/vertiv-announces-global-launch-of-chilled-water-rear-door-heat-exchanger-for-ai-and-hpc-applications/", "quote": "available globally in capacities up to 80kW per rack", "quote_source": "extract", "confidence": "reported"},
+    {"url": "https://www.vertiv.com/en-us/insights/articles/educational-articles/how-rear-door-heat-exchangers-rdhx-support-high-density-rack-cooling/", "quote": "Passive RDHx units rely entirely on the airflow generated by the server's internal fans", "quote_source": "extract", "confidence": "reported", "note": "Vertiv reference design assumes 28 C air entering the door"}
+   ],
+   "supply_chain": [
+    {"component": "Coil/door assemblies", "companies": [{"name": "Vertiv", "hq": "US"}, {"name": "Motivair (Schneider Electric)", "hq": "US"}], "chokepoint": false, "note": "Bisnow: coils and heat exchangers sold out a year or more", "confidence": "reported"}
+   ]
+  },
+  {
+   "id": "rdhx-active", "name": "Rear-door heat exchanger (active, fan-assisted)", "side": "rack",
+   "density_kw_max": 85, "pue_range": [null, null], "wue_l_per_kwh": [null, null], "supply_temp_c": null,
+   "maturity": "mature",
+   "pros": ["Higher capacity than passive", "Neutralises exhaust heat at the rack"],
+   "cons": ["Fan power and controls", "85 kW is vendor upper bound"],
+   "used_by_twins": [],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [
+    {"url": "https://www.vertiv.com/494bd2/globalassets/shared/vertiv-coolloop-rdhx_bochure_en_in_sl-70859.pdf", "quote": "5kW to 85kW per rack", "quote_source": "extract", "confidence": "reported"}
+   ],
+   "supply_chain": [
+    {"component": "EC fans for door", "companies": [{"name": "ebm-papst", "hq": "Germany"}, {"name": "Ziehl-Abegg", "hq": "Germany"}], "chokepoint": true, "note": "same fan constraint as fan walls", "confidence": "reported"}
+   ]
+  },
+  {
+   "id": "dtc-single-phase", "name": "Single-phase direct-to-chip (cold plates, CDU liquid-to-liquid / liquid-to-air)", "side": "rack",
+   "density_kw_max": 246, "pue_range": [1.1, 1.2], "wue_l_per_kwh": [null, null], "supply_temp_c": 45,
+   "maturity": "mainstream for AI racks (GB200/GB300)",
+   "pros": ["Warm water (up to 45 C) enables chiller-free or dry-cooler rejection", "Only practical path for 120-246 kW racks", "CDU 2.3 MW class units available"],
+   "cons": ["Still needs about 10% air for GB300", "Quick-disconnect and CDU supply constraints", "Leak/commissioning risk"],
+   "used_by_twins": ["twin1", "twin2", "twin3"],
+   "required_by": ["GB300 NVL72 (~120-140 kW, 18-45 C)", "Vera Rubin (45 C water per Huang)", "MI455X Helios (RD121 designed for 246 kW racks)"],
+   "capex_opex": {"capex": "no clean DTC $/kW; Schneider 2020 immersion vs air showed parity at 10 kW and about 14% lower liquid capex at 40 kW/rack", "opex": null, "confidence": "reported"},
+   "sources": [
+    {"url": "https://lenovopress.lenovo.com/ds0207", "quote": "Warm water operation (18-45°C)", "quote_source": "fetched", "confidence": "confirmed"},
+    {"url": "https://www.hpcwire.com/off-the-wire/schneider-electric-and-amd-release-1st-helios-platform-reference-design-to-accelerate-ai-factory-deployment/", "quote": "rack densities up to 246 kW per rack", "quote_source": "extract", "confidence": "reported"},
+    {"url": "https://www.facilitiesdive.com/news/no-chillers-needed-for-vera-rubin-server-racks-nvidia-ceo/809216/", "quote": "doesn't need a chiller", "quote_source": "fetched", "confidence": "reported", "note": "CEO claim at 45 C water; Compass and LiquidStack dispute implications"},
+    {"url": "https://www.motivaircorp.com/news/motivair-cooling-technology-enables-the-amd-helios-reference-design/", "quote": "water at about 36 C to the CDUs; roughly 40 C to the IT equipment", "quote_source": "extract", "confidence": "reported", "note": "paraphrase of search summary, not a verbatim quote"},
+    {"url": "https://www.vertiv.com/en-us/products-catalog/thermal-management/high-density-solutions/vertiv-coolchip-cdu-2300/", "quote": "2300 kW @ 4°C ATD", "quote_source": "extract", "confidence": "reported"},
+    {"url": "https://mgrid.org/2025/10/01/uptime-institute-data-center-pue-stagnation-2025-liquid-cooling/", "quote": "up to 120 kilowatts per rack", "quote_source": "fetched", "confidence": "reported", "note": "GB200 NVL72; PUE 1.10-1.20 for DTC is from the same secondary site, not Uptime; Schneider says PUE as low as 1.12 for RD121"}
+   ],
+   "supply_chain": [
+    {"component": "Cold plates (microchannel copper)", "companies": [{"name": "Cooler Master", "hq": "Taiwan"}, {"name": "AVC", "hq": "Taiwan"}, {"name": "Boyd (Eaton)", "hq": "US"}, {"name": "Auras", "hq": "Taiwan"}, {"name": "CoolIT Systems", "hq": "Canada"}], "chokepoint": false, "note": "GB300 uses one cold plate per chip, raising content value; no shares found", "confidence": "reported"},
+    {"component": "Quick disconnects (UQD)", "companies": [{"name": "Staubli", "hq": "Switzerland"}, {"name": "Parker Hannifin", "hq": "US"}, {"name": "CPC (Dover)", "hq": "US"}, {"name": "Danfoss", "hq": "Denmark"}, {"name": "Gates", "hq": "US"}, {"name": "Fositek", "hq": "Taiwan"}], "chokepoint": true, "note": "Digitimes July 2024 tight supply; Supermicro reportedly lost ~$800M delayed revenue (headline only); five firms ~63-73% share per one consultant (unverified); CPC reported 8x expansion; OCP UQD v2.0 spec", "confidence": "reported"},
+    {"component": "CDUs", "companies": [{"name": "Vertiv", "hq": "US"}, {"name": "Schneider Electric / Motivair", "hq": "France / US"}, {"name": "nVent", "hq": "UK/US"}, {"name": "CoolIT Systems", "hq": "Canada"}, {"name": "Boyd (Eaton)", "hq": "US"}, {"name": "Delta Electronics", "hq": "Taiwan"}], "chokepoint": false, "note": "QYResearch: Vertiv 22.41% revenue share 2024, 29.79% 2025 (paywalled, different editions)", "confidence": "reported"},
+    {"component": "CDU pumps", "companies": [{"name": "Grundfos", "hq": "Denmark"}, {"name": "Wilo", "hq": "Germany"}], "chokepoint": false, "note": "CDU pump market ~$0.34B 2026 to $1.84B 2032 (market report); Bisnow: pumps sold out a year or more", "confidence": "reported"},
+    {"component": "Brazed plate heat exchangers", "companies": [{"name": "Alfa Laval", "hq": "Sweden"}, {"name": "SWEP (Dover)", "hq": "Sweden"}, {"name": "Danfoss", "hq": "Denmark"}, {"name": "Kelvion", "hq": "Germany"}], "chokepoint": false, "note": "no brand shares; Kelvion not found in sources", "confidence": "reported"},
+    {"component": "Copper tubing / manifolds, glycol (PG25)", "companies": [], "chokepoint": null, "note": "not researched; see 06-supply-chain.json copper nodes", "confidence": "estimate"}
+   ]
+  },
+  {
+   "id": "dtc-two-phase", "name": "Two-phase direct-to-chip (refrigerant)", "side": "rack",
+   "density_kw_max": 250, "pue_range": [null, null], "wue_l_per_kwh": [null, null], "supply_temp_c": null,
+   "maturity": "early commercial",
+   "pros": ["Vendor claims 150-250 kW/rack", "Low flow rate and pump power (vendor)"],
+   "cons": ["Vendor claims only, no independent benchmarks found", "Refrigerant/PFAS regulatory risk", "Fewer qualified OEM racks"],
+   "used_by_twins": [],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [
+    {"url": "https://convergedigest.com/accelsius-debuts-150kw-rack-scale-two-phase-cooling/", "quote": "up to 150kW per rack", "quote_source": "extract", "confidence": "reported", "note": "MR250 CDU claims 250 kW per rack; 4,500 W per socket tested"},
+    {"url": "https://zutacore.com/solutions", "quote": "increasing rack density to over 240kW", "quote_source": "extract", "confidence": "reported"},
+    {"url": "https://www.datacenterdynamics.com/en/news/zutacores-two-phase-cooling-will-eliminate-pfas-in-2026", "quote": "move to Chemours Opteon SF33", "quote_source": "extract", "confidence": "reported", "note": "page returned 403 on fetch"}
+   ],
+   "supply_chain": [
+    {"component": "Low-GWP dielectric refrigerant", "companies": [{"name": "Chemours", "hq": "US"}, {"name": "Honeywell", "hq": "US"}, {"name": "Arkema", "hq": "France"}], "chokepoint": true, "note": "PFAS question; Honeywell data not found", "confidence": "reported"},
+    {"component": "Two-phase cold plates and CDUs", "companies": [{"name": "Accelsius", "hq": "US"}, {"name": "ZutaCore", "hq": "US/Israel"}], "chokepoint": true, "note": "few suppliers", "confidence": "reported"}
+   ]
+  },
+  {
+   "id": "immersion-single-phase", "name": "Single-phase immersion", "side": "rack",
+   "density_kw_max": 200, "pue_range": [1.02, 1.03], "wue_l_per_kwh": [null, null], "supply_temp_c": null,
+   "maturity": "commercial niche",
+   "pros": ["Very low pPUE (vendor)", "No PFAS issue for hydrocarbon/GTL fluids", "Warm-water capable"],
+   "cons": ["Not the reference path for NVL72/Rubin/Helios racks", "Fluid and tank logistics, serviceability", "Vendor PUE; neutral blog says 1.05-1.08"],
+   "used_by_twins": [],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [
+    {"url": "https://grcooling.com/assets/tech-comparison-two-phase-vs-single-phase-immersion-cooling", "quote": "1.02 - 1.03 PUE", "quote_source": "extract", "confidence": "reported", "note": "vendor; 100 kW/rack warm water and 200 kW chilled water per GRC brochure"},
+    {"url": "https://www.datacenterfrontier.com/cooling/article/11428163/grc-pushes-density-limits-with-support-for-200-kw-immersion-racks", "quote": "up to 200 kilowatts (kW) of capacity using a warm water supply", "quote_source": "extract", "confidence": "reported"}
+   ],
+   "supply_chain": [
+    {"component": "Dielectric fluids (GTL/PAO/mineral)", "companies": [{"name": "Shell", "hq": "UK"}, {"name": "ExxonMobil", "hq": "US"}, {"name": "Castrol (BP)", "hq": "UK"}, {"name": "ENEOS", "hq": "Japan"}, {"name": "Engineered Fluids", "hq": "US"}], "chokepoint": false, "note": "Shell S3 X validated with Intel and Submer; Engineered Fluids not verified; no market figures", "confidence": "reported"},
+    {"component": "Immersion tanks/systems", "companies": [{"name": "Submer", "hq": "Spain"}, {"name": "GRC", "hq": "US"}, {"name": "Iceotope", "hq": "UK"}], "chokepoint": false, "note": "", "confidence": "reported"}
+   ]
+  },
+  {
+   "id": "immersion-two-phase", "name": "Two-phase immersion", "side": "rack",
+   "density_kw_max": null, "pue_range": [1.01, 1.02], "wue_l_per_kwh": [null, null], "supply_temp_c": null,
+   "maturity": "niche; fluid supply disrupted",
+   "pros": ["Lowest PUE claims (vendor)"],
+   "cons": ["3M exit from PFAS fluids", "Fluid cost up to 10x single-phase", "No true drop-in Novec 7000 replacement"],
+   "used_by_twins": [],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [
+    {"url": "https://datacenterdynamics.com/en/news/chemours-launches-two-phase-immersion-cooling-fluid", "quote": "Opteon 2P50", "quote_source": "extract", "confidence": "reported", "note": "Chemours HFO fluid; PFAS classification not stated in coverage"},
+    {"url": "https://www.datacenterdynamics.com/en/news/two-phase-cooling-will-be-hit-by-epa-rules-and-3ms-exit-from-pfas-forever-chemicals", "quote": "3M exit", "quote_source": "extract", "confidence": "reported", "note": "fetch 403; exit completion end-2025 is from a blog"},
+    {"url": "https://grcooling.com/assets/tech-comparison-two-phase-vs-single-phase-immersion-cooling", "quote": "1.01-1.02", "quote_source": "extract", "confidence": "reported", "note": "single-phase vendor comparing against two-phase"}
+   ],
+   "supply_chain": [
+    {"component": "Two-phase dielectric fluid", "companies": [{"name": "Chemours", "hq": "US"}, {"name": "3M (exiting)", "hq": "US"}], "chokepoint": true, "note": "single qualified Western source after 3M exit; EPA/EU PFAS rules", "confidence": "reported"}
+   ]
+  },
+  {
+   "id": "hr-air-chiller-free-cooling", "name": "Air-cooled chillers with free cooling", "side": "heat-rejection",
+   "density_kw_max": null, "pue_range": [null, null], "wue_l_per_kwh": [0, 0], "supply_temp_c": null,
+   "maturity": "mature",
+   "pros": ["No evaporative water (WUE ~0, estimate)", "Site-flexible", "Serves fan walls and residual air"],
+   "cons": ["Long lead times", "Lower efficiency than water-cooled", "May be bypassed at 45 C loop temperatures"],
+   "used_by_twins": ["twin1", "twin3"],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [
+    {"url": "https://www.bisnow.com/news/national/data-center-development/ai-boom-keeps-data-center-supply-chains-stretched-to-the-breaking-point", "quote": "12 to 18 months", "quote_source": "fetched", "confidence": "reported", "note": "chillers and cooling components, per panelists"},
+    {"url": "https://terrapincg.com/news/data-center-chiller-cost-lead-times-2026", "quote": "36 to 52 wk", "quote_source": "extract", "confidence": "reported", "note": "consultancy; 1,000-2,500 ton centrifugal"}
+   ],
+   "supply_chain": [
+    {"component": "Chillers", "companies": [{"name": "Trane", "hq": "Ireland"}, {"name": "Carrier", "hq": "US"}, {"name": "Johnson Controls", "hq": "Ireland"}, {"name": "Daikin", "hq": "Japan"}, {"name": "Vertiv", "hq": "US"}], "chokepoint": true, "note": "Trane backlog ~$12.5B Q3 (conflicting $12.1B), JCI backlog ~$20B; Carrier 2026 DC forecast fully in backlog; four Carrier chiller factories 'not enough'", "confidence": "reported"},
+    {"component": "Compressors", "companies": [{"name": "Copeland", "hq": "US"}, {"name": "Danfoss", "hq": "Denmark"}, {"name": "Bitzer", "hq": "Germany"}], "chokepoint": null, "note": "no sourced shortage data", "confidence": "estimate"},
+    {"component": "Refrigerants (HFO/low-GWP)", "companies": [{"name": "Chemours", "hq": "US"}, {"name": "Arkema", "hq": "France"}, {"name": "Honeywell", "hq": "US"}], "chokepoint": false, "note": "EPA: GWP under 700 for new DC cooling equipment by 1 Jan 2027; Opteon ZE, 515B, Forane 1233zd/513A", "confidence": "reported"}
+   ]
+  },
+  {
+   "id": "hr-water-chiller-tower", "name": "Water-cooled chillers with cooling towers (evaporative)", "side": "heat-rejection",
+   "density_kw_max": null, "pue_range": [null, null], "wue_l_per_kwh": [1.99, 4.0], "supply_temp_c": null,
+   "maturity": "mature",
+   "pros": ["Highest chiller efficiency", "Baseline for PUE comparisons"],
+   "cons": ["Highest water use", "Water permitting and local backlash"],
+   "used_by_twins": [],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [
+    {"url": "https://arxiv.org/pdf/2606.21760", "quote": "1.99-4.00 L/kWh", "quote_source": "extract", "confidence": "reported", "note": "preprint citing other studies; conflicts with 0.36 L/kWh LBNL fleet avg and 1.8 L/kWh 2016 LBNL per site kWh"}
+   ],
+   "supply_chain": [
+    {"component": "Cooling towers", "companies": [{"name": "EVAPCO", "hq": "US"}, {"name": "Baltimore Aircoil (BAC)", "hq": "US"}, {"name": "Gunter (Guentner)", "hq": "Germany"}], "chokepoint": false, "note": "no sourced lead times; HQ is background knowledge", "confidence": "estimate"}
+   ]
+  },
+  {
+   "id": "hr-adiabatic-hybrid", "name": "Adiabatic / hybrid dry coolers", "side": "heat-rejection",
+   "density_kw_max": null, "pue_range": [null, null], "wue_l_per_kwh": [null, null], "supply_temp_c": 36,
+   "maturity": "mainstream for warm-water AI loops",
+   "pros": ["Low water vs towers", "Matches evaporative PUE in climate zones 2-6 when well designed (Uptime)", "Fits 36/40 C loops (RD121)"],
+   "cons": ["More coil area and capex", "Water still used on hot days"],
+   "used_by_twins": ["twin3"],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [
+    {"url": "https://intelligence.uptimeinstitute.com/resource/dry-cooling-energy-performance-can-rival-evaporative-cooling", "quote": "Well-designed dry cooling and adiabatic systems can match evaporative cooling PUE across ASHRAE climate zones 2-6", "quote_source": "fetched", "confidence": "confirmed"},
+    {"url": "https://www.motivaircorp.com/news/motivair-cooling-technology-enables-the-amd-helios-reference-design/", "quote": "adiabatic dry coolers", "quote_source": "extract", "confidence": "reported", "note": "36 C into CDUs; reference design RD109 shows 99 F/117 F loop (37.2/47.2 C, converted)"}
+   ],
+   "supply_chain": [
+    {"component": "Dry/adiabatic coolers", "companies": [{"name": "Gunter (Guentner)", "hq": "Germany"}, {"name": "EVAPCO", "hq": "US"}, {"name": "Baltimore Aircoil (BAC)", "hq": "US"}, {"name": "Vertiv", "hq": "US"}], "chokepoint": null, "note": "no sourced lead times", "confidence": "estimate"},
+    {"component": "EC fans", "companies": [{"name": "ebm-papst", "hq": "Germany"}, {"name": "Ziehl-Abegg", "hq": "Germany"}], "chokepoint": true, "note": "high utilisation", "confidence": "reported"}
+   ]
+  },
+  {
+   "id": "hr-dry-cooler", "name": "Dry coolers only", "side": "heat-rejection",
+   "density_kw_max": null, "pue_range": [null, null], "wue_l_per_kwh": [0, 0], "supply_temp_c": null,
+   "maturity": "mature; newly viable at 40-45 C loops",
+   "pros": ["Zero or near-zero water", "Warm loops widen climate fit"],
+   "cons": ["Fan power rises in hot climates", "Large footprint"],
+   "used_by_twins": [],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [
+    {"url": "https://www.facilitiesdive.com/news/no-chillers-needed-for-vera-rubin-server-racks-nvidia-ceo/809216/", "quote": "More efficient chips enable more compute per rack.", "quote_source": "fetched", "confidence": "reported", "note": "LiquidStack CEO: high secondary temperatures may allow more dry-cooler free cooling"},
+    {"url": "https://arxiv.org/pdf/2606.21760", "quote": "relative PUE of 1.25-1.40", "quote_source": "extract", "confidence": "reported", "note": "relative multiplier vs tower baseline, not absolute PUE; not placed in pue_range"}
+   ],
+   "supply_chain": [
+    {"component": "Dry coolers and EC fans", "companies": [{"name": "Gunter (Guentner)", "hq": "Germany"}, {"name": "ebm-papst", "hq": "Germany"}, {"name": "Ziehl-Abegg", "hq": "Germany"}], "chokepoint": null, "note": "", "confidence": "estimate"}
+   ]
+  },
+  {
+   "id": "hr-evap-economiser", "name": "Direct/indirect evaporative air economisers", "side": "heat-rejection",
+   "density_kw_max": null, "pue_range": [null, null], "wue_l_per_kwh": [null, null], "supply_temp_c": null,
+   "maturity": "mature (air-side)",
+   "pros": [], "cons": ["No primary data gathered in this pass"],
+   "used_by_twins": [],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [],
+   "supply_chain": []
+  },
+  {
+   "id": "hr-heat-reuse", "name": "Heat reuse (district heating, heat pumps)", "side": "heat-rejection",
+   "density_kw_max": null, "pue_range": [null, null], "wue_l_per_kwh": [null, null], "supply_temp_c": null,
+   "maturity": "proven in Nordics",
+   "pros": ["Higher loop temperatures (36-45 C+) improve reuse value"],
+   "cons": ["Needs nearby heat network", "Heat pumps usually needed to lift temperature"],
+   "used_by_twins": [],
+   "required_by": [],
+   "capex_opex": null,
+   "sources": [
+    {"url": "https://www.pv-magazine.com/2026/05/07/large-scale-heat-pumps-utilize-excess-heat-from-microsoft-data-centers-in-finland/", "quote": "40% of Espoo", "quote_source": "extract", "confidence": "reported", "note": "Microsoft Espoo cluster expected to supply roughly 40% of heating"},
+    {"url": "https://eu-mayors.ec.europa.eu/en/news/stockholm-sweden-heat-recovery-data-centres", "quote": "10% of Stockholm's heating needs", "quote_source": "extract", "confidence": "reported", "note": "target; no recovery fraction or COP found"}
+   ],
+   "supply_chain": [
+    {"component": "Plate heat exchangers / industrial heat pumps", "companies": [{"name": "SWEP (Dover)", "hq": "Sweden"}, {"name": "Alfa Laval", "hq": "Sweden"}], "chokepoint": null, "note": "SWEP B327/B224 launched Dec 2025 for DC cooling and heat reuse", "confidence": "reported"}
+   ]
+  }
+ ]
+}

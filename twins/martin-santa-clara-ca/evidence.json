@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "twin": "martin-santa-clara-ca",
+  "status": "ready",
+  "purpose": "Outdoor noise screening of the frozen proposed design; no current-operation or compliance determination.",
+  "limitations": [
+    "Frozen proposed-design screening model from the May 2024 final EIR; neither exemption nor imagery proves installed equipment or current operation.",
+    "Approximate plan footprint and equipment positions are scaled from Figure 3-3 and the filed architectural plan, anchored to Martin Avenue and the railway. Estimated horizontal error \u00b115 m. Roof 84.75 ft; parapet 87.5 ft; screen top 102.25 ft. Schematized rectangular footprint omits small service projections.",
+    "48 York YVFA0459 chillers use the filed 104 dBA sound-power total. The complete York octave/part-load table is retained in the research dataset, but this solver uses a generic fan spectrum; frequency-specific results are not a reproduction of the consultant study.",
+    "44 CAT sets are drawn in 22 vertical pairs. Acoustic sources use an effective 8 m height for every set; individual upper/lower exhaust and enclosure paths are unresolved. 75 dBA at 23 ft is converted using a hemispherical free-field point-source approximation to 99.9 dBA Lw. The actual enclosure measurement surface is unknown.",
+    "Two 100 MVA substation transformers are modeled at assumed 95 dBA Lw each (unquantified; investigate at least \u00b110 dB). Other distribution transformers, ventilation, dunnage and roof-screen insertion loss are not quantified. The perforated generator screen and elevated roof screen are visual only; no unsupported insertion loss is credited.",
+    "Only the explicitly tagged OSM apartment receiver is shown, about 782 m from the modeled building. The final EIR identifies nearer residences about 1,400 ft (426.7 m) southwest of the project site, within light-industrial zoning (section 4.13, pp.4.13-4 to 4.13-6); their exact coordinates are not yet mapped here. These distances use different reference boundaries. All 82 untagged small footprints were excluded because industrial ancillary buildings cannot be classified as homes by size. The retained apartment is the nearest included OSM receiver, not the nearest residence; receiver coverage is incomplete.",
+    "Normal case runs all 48 chillers. The single-set test is a source-level sensitivity, not a reproduction of a filed duty cycle: the 2022 Salter report uses groups of two to three, the final EIR noise section uses three concurrent sets, and its air-quality section distinguishes up-to-three monthly sets at no more than 10% load from single-engine annual testing. The energy section separately says one set at a time. Outage runs all 44 sets as a bounding acoustic sensitivity including redundancy; final EIR Appendix A says they would never all operate at 100% capacity. No current operating schedule is established.",
+    "Capacity boundaries remain separate: final EIR section 3.3.2 describes up to 96 MW backup delivery, while Appendix A uses a 96.8 MW maximum facility load. The 44 \u00d7 2.75 MW = 121 MW standby nameplate sum includes redundant sets and is not delivered load. Section 3.3.10 uses 64 MW design IT load, 92.8 MW worst-day building demand and 80.7 MW average-design demand for assumed PUE values of 1.45 and 1.26. These are design estimates with unreconciled boundaries, not metered consumption. Normal electricity comes from SVP; the backup generators cannot export to the grid. Two 100 MVA transformers in a 2-to-make-1 arrangement do not establish 200 MW of usable supply.",
+    "No measured operating-site sound, electrical topology, energy, hydraulic or cost model is claimed. Preliminary sound-table standard deviations describe the OEM product sample, not total model uncertainty.",
+    "Flat-ground screening uses the shared soft-ground assumptions. Surrounding industrial building shielding, terrain and ground-cover variation are not modeled; a denser urban acoustic reconstruction could change receptor levels."
+  ],
+  "sources": [
+    {
+      "id": "feir",
+      "title": "CEC Martin final EIR, TN 256587",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=92396&tn=256587",
+      "primary": true,
+      "accessed": "2026-12-25",
+      "document_date": "2024-05-29",
+      "sha256": "78dc2c7cde21180f71eece2b5d299f37109b50c8df0803e074b0d483b4b3c885",
+      "reading_scope": "Selected sections 3, 4.3 testing scenarios, 4.6, 4.13 and 4.19; Appendix A pp.1\u20132; Figures 3-2 and 3-3 visually reviewed",
+      "access_outcome": "original-pdf-downloaded",
+      "claim_support": "supported for proposed design only"
+    },
+    {
+      "id": "noise-appendix",
+      "title": "Martin application appendices F\u2013H, TN 247326; Salter noise report and York selection",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=81714&tn=247326",
+      "primary": true,
+      "accessed": "2026-12-25",
+      "document_date": "2022-11-08",
+      "sha256": "0bd841f4c5b3bb3b6d8bda7143315589330de68c7640663f73fddfb333dcb6f5",
+      "reading_scope": "Salter report pp.3\u201313; Appendix B plan and Appendix F sound table visually reviewed (PDF pp.25 and 55)",
+      "access_outcome": "original-pdf-downloaded",
+      "claim_support": "supported for submitted design and OEM selection, not installed equipment"
+    },
+    {
+      "id": "osm",
+      "title": "OpenStreetMap geometry acquired 2026-12-25",
+      "url": "https://www.openstreetmap.org/",
+      "primary": true,
+      "accessed": "2026-12-25",
+      "reading_scope": "Overpass acquired; parcel/roads compared with EIR Figure 3-2 and imagery",
+      "access_outcome": "acquired",
+      "claim_support": "geometry context only"
+    }
+  ],
+  "claims": [
+    {
+      "parameter": "phase",
+      "target": "twins/martin-santa-clara-ca/site.json",
+      "locator": "/title",
+      "value": "Martin Data Center, Santa Clara CA \u2014 2024 proposed design",
+      "unit": "phase",
+      "confidence": "confirmed",
+      "rationale": "Model frozen to proposed design in 2024 final EIR.",
+      "uncertainty": "Current construction and operating status not adjudicated.",
+      "source_ids": [
+        "feir"
+      ],
+      "validation": "not-validated",
+      "source_locator": "\u00a73"
+    },
+    {
+      "parameter": "building_footprint",
+      "target": "twins/martin-santa-clara-ca/site.json",
+      "locator": "/buildings",
+      "value": [
+        {
+          "poly": [
+            [
+              -49,
+              -72
+            ],
+            [
+              29,
+              -72
+            ],
+            [
+              29,
+              73
+            ],
+            [
+              -49,
+              73
+            ],
+            [
+              -49,
+              -72
+            ]
+          ],
+          "h": 25.8318
+        }
+      ],
+      "unit": "m",
+      "confidence": "estimate",
+      "rationale": "Plan proportions scaled against parcel imagery and published gross area; north-up approximate rectangle.",
+      "uncertainty": "\u00b115m horizontal; service projections omitted.",
+      "source_ids": [
+        "feir"
+      ],
+      "validation": "not-validated",
+      "source_locator": "Figure 3-3 (visually reviewed)"
+    },
+    {
+      "parameter": "roof_height",
+      "target": "twins/martin-santa-clara-ca/site.json",
+      "locator": "/height_m",
+      "value": 25.8318,
+      "unit": "m",
+      "confidence": "confirmed",
+      "rationale": "84 ft 9 in \u00d7 0.3048.",
+      "uncertainty": "Design height; no as-built survey.",
+      "source_ids": [
+        "noise-appendix"
+      ],
+      "validation": "not-validated",
+      "source_locator": "Appendix B building section, PDF pp.26\u201328"
+    },
+    {
+      "parameter": "roof_units.count",
+      "target": "twins/martin-santa-clara-ca/site.json",
+      "locator": "/roof_units/count",
+      "value": 48,
+      "unit": "units",
+      "confidence": "confirmed",
+      "rationale": "Documented design count.",
+      "uncertainty": "Installed and running counts unknown.",
+      "source_ids": [
+        "feir"
+      ],
+      "validation": "not-validated",
+      "source_locator": "\u00a74.13 p.4.13-5"
+    },
+    {
+      "parameter": "generators.count",
+      "target": "twins/martin-santa-clara-ca/site.json",
+      "locator": "/gens/0/count",
+      "value": 44,
+      "unit": "units",
+      "confidence": "confirmed",
+      "rationale": "44 in 22 stacked pairs.",
+      "uncertainty": "Proposed count includes redundancy; not proof of operation.",
+      "source_ids": [
+        "feir"
+      ],
+      "validation": "not-validated",
+      "source_locator": "\u00a73.3.2"
+    },
+    {
+      "parameter": "transformers.count",
+      "target": "twins/martin-santa-clara-ca/site.json",
+      "locator": "/transformers",
+      "value": [
+        {
+          "x": -33,
+          "z": -98
+        },
+        {
+          "x": -9,
+          "z": -98
+        }
+      ],
+      "unit": "units/positions m",
+      "confidence": "estimate",
+      "rationale": "Two units documented, placement approximated on south substation area.",
+      "uncertainty": "Exact equipment positions and auxiliary transformers unknown.",
+      "source_ids": [
+        "feir"
+      ],
+      "validation": "not-validated",
+      "source_locator": "\u00a73.3.1 and Figure 3-3"
+    },
+    {
+      "parameter": "chiller.sound_power",
+      "target": "twins/martin-santa-clara-ca/noise.json",
+      "locator": "/kind_overrides/chiller/std",
+      "value": 104,
+      "unit": "dBA Lw re 1pW",
+      "confidence": "confirmed",
+      "rationale": "York submitted 100% load sound-power selection.",
+      "uncertainty": "Product-sample \u00b13dBA listed; not total model uncertainty or installed verification.",
+      "source_ids": [
+        "noise-appendix"
+      ],
+      "validation": "not-validated",
+      "source_locator": "Appendix F, PDF p.55, 100% load row (visually reviewed)"
+    },
+    {
+      "parameter": "chiller.spectrum",
+      "target": "twins/martin-santa-clara-ca/noise.json",
+      "locator": "/kind_overrides/chiller/parts",
+      "value": [
+        [
+          2,
+          "fan",
+          0
+        ]
+      ],
+      "unit": "relative dB shape",
+      "confidence": "estimate",
+      "rationale": "Shared solver generic fan shape scaled to documented total; full York band table preserved separately.",
+      "uncertainty": "Band-specific propagation and C-weighting unvalidated; do not claim exact study reproduction.",
+      "source_ids": [],
+      "validation": "not-validated"
+    },
+    {
+      "parameter": "diesel.sound_power",
+      "target": "twins/martin-santa-clara-ca/noise.json",
+      "locator": "/kind_overrides/diesel/std",
+      "value": 99.9,
+      "unit": "dBA Lw re 1pW",
+      "confidence": "estimate",
+      "rationale": "75 + 10log10(2\u03c0\u00d7(23\u00d70.3048)^2), rounded 0.1dB.",
+      "uncertainty": "Unknown enclosure measurement surface/directivity; point-source conversion only.",
+      "source_ids": [
+        "noise-appendix"
+      ],
+      "validation": "not-validated",
+      "source_locator": "Salter p.13"
+    },
+    {
+      "parameter": "diesel.spectrum_height",
+      "target": "twins/martin-santa-clara-ca/noise.json",
+      "locator": "/kind_overrides/diesel/parts",
+      "value": [
+        [
+          8,
+          "engine",
+          0
+        ]
+      ],
+      "unit": "m/shape/dB",
+      "confidence": "estimate",
+      "rationale": "One generic engine source at effective 8m for each stacked set.",
+      "uncertainty": "Final EIR \u00a73.3.2 gives exhaust stack heights of approximately 25\u201355 ft (7.62\u201316.76 m). Generic effective 8 m source does not resolve upper/lower enclosure and exhaust paths.",
+      "source_ids": [],
+      "validation": "not-validated"
+    },
+    {
+      "parameter": "transformer.sound_power",
+      "target": "twins/martin-santa-clara-ca/noise.json",
+      "locator": "/kind_overrides/xfmr",
+      "value": {
+        "std": 95,
+        "quiet": 95,
+        "parts": [
+          [
+            4,
+            "hum",
+            0
+          ]
+        ],
+        "basis": "Large-transformer screening assumption; actual spectrum and level unknown."
+      },
+      "unit": "dBA/m/shape",
+      "confidence": "estimate",
+      "rationale": "Engineering placeholder for two large substation transformers.",
+      "uncertainty": "Unquantified; sensitivity at least \u00b110dB recommended; distribution units unresolved.",
+      "source_ids": [],
+      "validation": "not-validated"
+    },
+    {
+      "parameter": "receivers",
+      "target": "twins/martin-santa-clara-ca/osm_geom.json",
+      "locator": "/homes",
+      "value": [
+        [
+          765,
+          "apartments",
+          -177.0,
+          -843.0
+        ]
+      ],
+      "unit": "m and OSM tag",
+      "confidence": "reported",
+      "rationale": "Only explicitly tagged apartment retained; this is the nearest included OSM receiver, not a complete residential inventory.",
+      "uncertainty": "Final EIR identifies nearer residences about 1,400 ft (426.7 m) southwest of project site, not yet mapped. Retained apartment is ~782 m from modeled building; boundaries differ. OSM tag is not confirmed by occupancy records.",
+      "source_ids": [
+        "osm",
+        "feir"
+      ],
+      "validation": "not-validated",
+      "source_locator": "Frozen acquisition /homes and review record; final EIR \u00a74.13 pp.4.13-4 to 4.13-6"
+    },
+    {
+      "parameter": "operating_scenarios",
+      "target": "twins/martin-santa-clara-ca/noise.json",
+      "locator": "/modes",
+      "value": [
+        "grid",
+        "test",
+        "outage"
+      ],
+      "unit": "scenario IDs",
+      "confidence": "estimate",
+      "rationale": "Full-load cooling, one-set source sensitivity and all-set acoustic sensitivity; these are modeled cases rather than reproduced filed duty cycles.",
+      "uncertainty": "Normal case runs all 48 chillers. The single-set test is a source-level sensitivity, not a reproduction of a filed duty cycle: the 2022 Salter report uses groups of two to three, the final EIR noise section uses three concurrent sets, and its air-quality section distinguishes up-to-three monthly sets at no more than 10% load from single-engine annual testing. The energy section separately says one set at a time. Outage runs all 44 sets as a bounding acoustic sensitivity including redundancy; final EIR Appendix A says they would never all operate at 100% capacity. No current operating schedule is established.",
+      "source_ids": [
+        "feir",
+        "noise-appendix"
+      ],
+      "validation": "not-validated",
+      "source_locator": "Salter p.13; final EIR \u00a74.3 monthly/annual testing, \u00a74.6, \u00a74.13 p.4.13-5, Appendix A pp.1\u20132"
+    },
+    {
+      "parameter": "site_boundary",
+      "target": "twins/martin-santa-clara-ca/site.json",
+      "locator": "/fence",
+      "value": [
+        -65,
+        -123,
+        67,
+        122
+      ],
+      "unit": "m",
+      "confidence": "estimate",
+      "rationale": "Approximate bounding rectangle around curved parcel.",
+      "uncertainty": "Not surveyed legal boundary and not used for legal compliance.",
+      "source_ids": [],
+      "validation": "not-validated"
+    },
+    {
+      "parameter": "omissions",
+      "target": "twins/martin-santa-clara-ca/site.json",
+      "locator": "/notes",
+      "value": [
+        "Frozen proposed-design screening model from the May 2024 final EIR; neither exemption nor imagery proves installed equipment or current operation.",
+        "Approximate plan footprint and equipment positions are scaled from Figure 3-3 and the filed architectural plan, anchored to Martin Avenue and the railway. Estimated horizontal error \u00b115 m. Roof 84.75 ft; parapet 87.5 ft; screen top 102.25 ft. Schematized rectangular footprint omits small service projections.",
+        "48 York YVFA0459 chillers use the filed 104 dBA sound-power total. The complete York octave/part-load table is retained in the research dataset, but this solver uses a generic fan spectrum; frequency-specific results are not a reproduction of the consultant study.",
+        "44 CAT sets are drawn in 22 vertical pairs. Acoustic sources use an effective 8 m height for every set; individual upper/lower exhaust and enclosure paths are unresolved. 75 dBA at 23 ft is converted using a hemispherical free-field point-source approximation to 99.9 dBA Lw. The actual enclosure measurement surface is unknown.",
+        "Two 100 MVA substation transformers are modeled at assumed 95 dBA Lw each (unquantified; investigate at least \u00b110 dB). Other distribution transformers, ventilation, dunnage and roof-screen insertion loss are not quantified. The perforated generator screen and elevated roof screen are visual only; no unsupported insertion loss is credited.",
+        "Only the explicitly tagged OSM apartment receiver is shown, about 782 m from the modeled building. The final EIR identifies nearer residences about 1,400 ft (426.7 m) southwest of the project site, within light-industrial zoning (section 4.13, pp.4.13-4 to 4.13-6); their exact coordinates are not yet mapped here. These distances use different reference boundaries. All 82 untagged small footprints were excluded because industrial ancillary buildings cannot be classified as homes by size. The retained apartment is the nearest included OSM receiver, not the nearest residence; receiver coverage is incomplete.",
+        "Normal case runs all 48 chillers. The single-set test is a source-level sensitivity, not a reproduction of a filed duty cycle: the 2022 Salter report uses groups of two to three, the final EIR noise section uses three concurrent sets, and its air-quality section distinguishes up-to-three monthly sets at no more than 10% load from single-engine annual testing. The energy section separately says one set at a time. Outage runs all 44 sets as a bounding acoustic sensitivity including redundancy; final EIR Appendix A says they would never all operate at 100% capacity. No current operating schedule is established.",
+        "Capacity boundaries remain separate: final EIR section 3.3.2 describes up to 96 MW backup delivery, while Appendix A uses a 96.8 MW maximum facility load. The 44 \u00d7 2.75 MW = 121 MW standby nameplate sum includes redundant sets and is not delivered load. Section 3.3.10 uses 64 MW design IT load, 92.8 MW worst-day building demand and 80.7 MW average-design demand for assumed PUE values of 1.45 and 1.26. These are design estimates with unreconciled boundaries, not metered consumption. Normal electricity comes from SVP; the backup generators cannot export to the grid. Two 100 MVA transformers in a 2-to-make-1 arrangement do not establish 200 MW of usable supply.",
+        "No measured operating-site sound, electrical topology, energy, hydraulic or cost model is claimed. Preliminary sound-table standard deviations describe the OEM product sample, not total model uncertainty.",
+        "Flat-ground screening uses the shared soft-ground assumptions. Surrounding industrial building shielding, terrain and ground-cover variation are not modeled; a denser urban acoustic reconstruction could change receptor levels."
+      ],
+      "unit": "scope",
+      "confidence": "estimate",
+      "rationale": "Explicit source and geometry exclusions retained with model.",
+      "uncertainty": "Unknown quantities are omitted with a stated gap, not counted as zero.",
+      "source_ids": [],
+      "validation": "not-validated"
+    }
+  ]
+}

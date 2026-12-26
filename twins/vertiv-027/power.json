@@ -1,0 +1,32 @@
+{
+ "basis": "Vertiv 360AI reference design #027: four power sources, 4 to make 3, each with a 1,800 A main switchboard and a 1,000 kVA IT UPS, and each carrying a quarter of the IT and facility load in normal running. Transformers, MV level and switchboard fault rating are not in the datasheet.",
+ "racks": [{"n": 16, "kw": 142.0, "peak_kw": 155.0}, {"n": 24, "kw": 10.0}],
+ "lv_kv": 0.48,
+ "trains": [
+  {"name": "SRC-A", "mva": 1.5, "carries": ["it", "mech"], "group": "Power source A"},
+  {"name": "SRC-B", "mva": 1.5, "carries": ["it", "mech"], "group": "Power source B"},
+  {"name": "SRC-C", "mva": 1.5, "carries": ["it", "mech"], "group": "Power source C"},
+  {"name": "SRC-D", "mva": 1.5, "carries": ["it", "mech"], "group": "Power source D"}
+ ],
+ "ups_kw_per_train": 1000.0,
+ "ups_runtime_min": 5.0,
+ "swbd_ka": 65.0,
+ "tank_m3": 0.0,
+ "loop_dt_k": 0.0,
+ "confirmed": "rack counts and power, four sources in 4 to make 3, 1,800 A switchboards, one 1,000 kVA IT UPS per source, 184 kW of CDU and air-unit load on the facility UPS",
+ "assumptions": {
+  "ups_efficiency": 0.97,
+  "it_power_factor": 0.99,
+  "mech_peak_kw": 1100.0,
+  "mech_power_factor": 0.90,
+  "mv_kv": 13.2,
+  "grid_fault_mva": 250.0,
+  "grid_rx": 0.1,
+  "transformer_vk_percent": {"1.5": 5.75},
+  "transformer_vkr_percent": 1.0,
+  "generator_on_load_s": 60.0,
+  "chiller_restart_s": 180.0,
+  "notes": "Transformer 1.5 MVA from 1,800 A at 480 V. UPS kW taken equal to kVA (unity output power factor). Battery runtime 5 minutes and switchboard rating 65 kA are typical values, not from the datasheet. Mechanical peak = 184 kW CDUs and air units (datasheet) + two FF3135 chillers running at about 440 kW each + 40 kW pumps (estimates). No thermal storage is described, so ride-through gives no tank figures."
+ },
+ "fault_vk_cases": [5.75, 5.0]
+}

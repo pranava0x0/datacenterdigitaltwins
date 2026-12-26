@@ -1,0 +1,13 @@
+type,label,layer,shape,instances,info_json
+ground,Ground,site,box,1,"{""nopick"": 1}"
+fence,Campus edge,site,box,4,"{""spec"": ""from imagery"", ""confidence"": ""estimate""}"
+wall,Data center building,structure,box,5,"{""spec"": ""footprint from OpenStreetMap; height 14 m estimated"", ""confidence"": ""estimate""}"
+screen,Other building or screening wall,structure,box,39,"{""spec"": ""height an estimate"", ""confidence"": ""estimate""}"
+home,Home (OpenStreetMap),site,box,0,"{""spec"": ""position from OpenStreetMap"", ""confidence"": ""confirmed""}"
+gen,Diesel generator set,power,box,32,"{""spec"": ""count from records or imagery; positions estimated"", ""confidence"": ""estimate""}"
+turbine,Gas turbine package,power,box,10,"{""spec"": ""from records or imagery"", ""confidence"": ""estimate""}"
+chiller,Roof or yard cooling unit,liquid,box,109,"{""spec"": ""count from imagery; type and rating estimated"", ""confidence"": ""estimate""}"
+tower,Cooling tower cell,liquid,box,0,"{""spec"": ""from imagery"", ""confidence"": ""estimate""}"
+xfmr,Transformer or substation,power,box,0,"{""spec"": ""from imagery"", ""confidence"": ""estimate""}"
+road,Road (OpenStreetMap),site,box,347,"{""nopick"": 1}"
+wood,Woodland (OpenStreetMap),site,box,0,"{""spec"": ""treated as dense foliage, ISO 9613-2 Annex A"", ""confidence"": ""confirmed""}"

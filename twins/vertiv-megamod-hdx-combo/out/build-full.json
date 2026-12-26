@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "catalog_entry": {
+    "id": "vertiv-megamod-hdx-combo",
+    "title": "Modular: Vertiv MegaMod HDX Combo, fully prefabricated",
+    "viewer_title": "Modular: Vertiv MegaMod HDX Combo, prefabricated, 5,200 kW",
+    "description": "5,200 kW IT. 32 liquid-cooled compute racks and 40 support racks in four factory-built IT blocks (three modules each, three over three). Four Power Modules with 16 x 600 kW UPS, Service Modules, Trim Coolers and FIZ chillers. Blocks 5 to 8 show the 10 MW build-out. Module sizes and the yard are estimates.",
+    "kind": "reference",
+    "builder": "design",
+    "published": true
+  },
+  "through": "full",
+  "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "evidence": "legacy-unmigrated",
+  "inputs": {
+    "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
+    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
+    "tools/blocks.py": "e8f120defacd3cf795a1c9cc620cff756a33d02164bdc911981cc8a280667dbc",
+    "tools/build_bom_twin.py": "7e3debb9ba02172eeeab804eeeb5642a45737d0b8b9c0c5506cbff87f6aedca7",
+    "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
+    "tools/loadflow.py": "9daa0713be52c842693d99ac1b2196f59e8470c2a353bd7233cbd6390227537b",
+    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
+    "tools/prefab.py": "e5a41e9ed170ca048afbf54bb9d9392e59a0470a2df99df26a7dbf1c15039b71",
+    "tools/twin_catalog.py": "489b4c334b4628696e3bdba17cbc348133b4956363a48410f661ab8ae09e4d30",
+    "tools/twinlib.py": "d84c3458f3d3a457818126a89cc0a0042c62c53427f7b584e4e6e5de8b3fe492",
+    "tools/validate_data.py": "39a82f9eff6f84dae440adfd3b976fb8ba3310da3469aaf66e6ab3f94d5b70aa",
+    "twins/vertiv-megamod-hdx-combo/bom.json": "3035473f03365628a504f3aece05d430e4e77a174891d907a8d9dfcd81a2baee",
+    "twins/vertiv-megamod-hdx-combo/design.py": "c002c33f7f7eb81087e9e0f8ee740857b3cbf3487876e160a4fbffc776c2a9c7",
+    "twins/vertiv-megamod-hdx-combo/noise.json": "ab055d10b99814a8da0bbb2059dfd92e766c1fe5d0dac8b810d57a3c80fde182",
+    "twins/vertiv-megamod-hdx-combo/power.json": "83dd8a5fb5b04b4fbbb626e5499ae5009376ccdf3e00aca91bc13311112902b1"
+  },
+  "outputs": {
+    "data/bom-vertiv-megamod-hdx-combo.js": "855df4f6026c07a87e1b454654b76bc803e33d9ebfe6e02885534426b658ee73",
+    "data/bom-vertiv-megamod-hdx-combo.json": "8bddda79ccf7f4f72a1999ff2c5c66594321c614c48f1b834c30c3a029269489",
+    "data/loadflow-vertiv-megamod-hdx-combo.json": "6f883d475001df2c51bbe609f4aca76827334cae0e8dc41ea7160fc6d0774be4",
+    "data/noise-vertiv-megamod-hdx-combo.js": "05a34ff3dbabd579718a5ee7b48afcfd66c9d6cc76f9c23b594c7903a2d72041",
+    "twins/vertiv-megamod-hdx-combo/out/parts.csv": "c24cdc9ce06f2907d840b1e4d8e848cf4bdb5103aef57e60ff2c7e74c9d1b145",
+    "twins/vertiv-megamod-hdx-combo/out/scene.js": "a2928b819ea847734e1ddf76cccf849ecc7a9d4e79c27c813f413727e8774fdd",
+    "twins/vertiv-megamod-hdx-combo/out/vertiv-megamod-hdx-combo.glb": "f530dd6ea4f0f8a28691e058db2a209846cfd46d672db0ef1e2f83610d8040d4",
+    "twins/vertiv-megamod-hdx-combo/out/vertiv-megamod-hdx-combo.usda": "4410c99b394d6dc16c2c88670c97cd09852182ae6450542a47bf26075d0a0cfd"
+  },
+  "steps": [
+    [
+      "geometry",
+      "twins/vertiv-megamod-hdx-combo/design.py"
+    ],
+    [
+      "bom",
+      "tools/build_bom_twin.py",
+      "vertiv-megamod-hdx-combo"
+    ],
+    [
+      "power",
+      "tools/loadflow.py",
+      "vertiv-megamod-hdx-combo"
+    ],
+    [
+      "geometry-with-studies",
+      "twins/vertiv-megamod-hdx-combo/design.py"
+    ],
+    [
+      "noise",
+      "tools/noise.py",
+      "vertiv-megamod-hdx-combo"
+    ],
+    [
+      "data-check",
+      "tools/validate_data.py"
+    ],
+    [
+      "page-scripts",
+      "tools/check_scripts.py",
+      "."
+    ]
+  ]
+}

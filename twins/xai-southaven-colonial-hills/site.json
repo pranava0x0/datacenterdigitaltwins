@@ -1,0 +1,402 @@
+{
+ "title": "xAI / MZX Tech, Southaven MS (Colonial Hills): a real site, estimated",
+ "subtitle": "The xAI / MZX Tech gas turbine plant for Colossus 2 (former Duke Energy site, Stanton Rd; Mississippi DEQ PSD permit 0680-00119 for 41 turbines), with sound walls and a berm reported, and Colonial Hills homes from Microsoft building footprints. Imagery predates the turbines, so their positions are assumed.",
+ "height_m": 8,
+ "fence": [
+  -147,
+  -280,
+  178,
+  248
+ ],
+ "buildings": [
+  {
+   "poly": [
+    [
+     -62.9,
+     207.9
+    ],
+    [
+     -62.7,
+     5.8
+    ],
+    [
+     -74.8,
+     5.8
+    ],
+    [
+     -74.8,
+     8.9
+    ],
+    [
+     -79.5,
+     8.9
+    ],
+    [
+     -79.5,
+     14.7
+    ],
+    [
+     -106.6,
+     14.6
+    ],
+    [
+     -106.4,
+     -129.8
+    ],
+    [
+     20.8,
+     -129.7
+    ],
+    [
+     20.7,
+     -63.1
+    ],
+    [
+     97.5,
+     -63.0
+    ],
+    [
+     97.5,
+     -69.2
+    ],
+    [
+     101.7,
+     -69.2
+    ],
+    [
+     101.7,
+     -83.2
+    ],
+    [
+     138.1,
+     -83.1
+    ],
+    [
+     137.8,
+     208.1
+    ],
+    [
+     -62.9,
+     207.9
+    ]
+   ],
+   "h": 7.8
+  },
+  {
+   "poly": [
+    [
+     444.1,
+     -175.4
+    ],
+    [
+     443.4,
+     6.7
+    ],
+    [
+     189.1,
+     5.7
+    ],
+    [
+     189.8,
+     -176.4
+    ],
+    [
+     444.1,
+     -175.4
+    ]
+   ],
+   "h": 10.5
+  }
+ ],
+ "roof_units": {
+  "count": 0
+ },
+ "gens": [],
+ "turbines": [
+  {
+   "x": -96.6,
+   "z": -169.8
+  },
+  {
+   "x": -79.3,
+   "z": -169.8
+  },
+  {
+   "x": -62.0,
+   "z": -169.8
+  },
+  {
+   "x": -44.7,
+   "z": -169.8
+  },
+  {
+   "x": -27.5,
+   "z": -169.8
+  },
+  {
+   "x": -10.2,
+   "z": -169.8
+  },
+  {
+   "x": 7.1,
+   "z": -169.8
+  },
+  {
+   "x": 24.4,
+   "z": -169.8
+  },
+  {
+   "x": 41.7,
+   "z": -169.8
+  },
+  {
+   "x": 59.0,
+   "z": -169.8
+  },
+  {
+   "x": 76.2,
+   "z": -169.8
+  },
+  {
+   "x": 93.5,
+   "z": -169.8
+  },
+  {
+   "x": 110.8,
+   "z": -169.8
+  },
+  {
+   "x": 128.1,
+   "z": -169.8
+  },
+  {
+   "x": -96.6,
+   "z": -197.8
+  },
+  {
+   "x": -79.3,
+   "z": -197.8
+  },
+  {
+   "x": -62.0,
+   "z": -197.8
+  },
+  {
+   "x": -44.7,
+   "z": -197.8
+  },
+  {
+   "x": -27.5,
+   "z": -197.8
+  },
+  {
+   "x": -10.2,
+   "z": -197.8
+  },
+  {
+   "x": 7.1,
+   "z": -197.8
+  },
+  {
+   "x": 24.4,
+   "z": -197.8
+  },
+  {
+   "x": 41.7,
+   "z": -197.8
+  },
+  {
+   "x": 59.0,
+   "z": -197.8
+  },
+  {
+   "x": 76.2,
+   "z": -197.8
+  },
+  {
+   "x": 93.5,
+   "z": -197.8
+  },
+  {
+   "x": 110.8,
+   "z": -197.8
+  },
+  {
+   "x": 128.1,
+   "z": -197.8
+  },
+  {
+   "x": -96.6,
+   "z": -225.8
+  },
+  {
+   "x": -79.3,
+   "z": -225.8
+  },
+  {
+   "x": -62.0,
+   "z": -225.8
+  },
+  {
+   "x": -44.7,
+   "z": -225.8
+  },
+  {
+   "x": -27.5,
+   "z": -225.8
+  },
+  {
+   "x": -10.2,
+   "z": -225.8
+  },
+  {
+   "x": 7.1,
+   "z": -225.8
+  },
+  {
+   "x": 24.4,
+   "z": -225.8
+  },
+  {
+   "x": 41.7,
+   "z": -225.8
+  },
+  {
+   "x": 59.0,
+   "z": -225.8
+  },
+  {
+   "x": 76.2,
+   "z": -225.8
+  },
+  {
+   "x": 93.5,
+   "z": -225.8
+  },
+  {
+   "x": 110.8,
+   "z": -225.8
+  }
+ ],
+ "turbine_mw": 16.5,
+ "config": [
+  {
+   "element": "Main building",
+   "count": 1,
+   "level": "",
+   "basis": "known",
+   "note": "Microsoft ML building footprint (66,900 m2, height about 7.8 m estimated by the dataset)",
+   "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+   "source": "Microsoft footprints"
+  },
+  {
+   "element": "Gas turbines",
+   "count": 41,
+   "level": "111 dB(A) Lw each (6 MW class package; larger units likely louder)",
+   "basis": "known",
+   "note": "41 in MDEQ PSD permit 0680-00119 (confirmed count): 17 Solar PGM-130 (16.5 MW), 16 Solar Titan 350 (35 MW), 8 ProEnergy 6000PE (50 MW) as reported. 57 to 59 temporary units (Solar SMT-130, GE TM2500, Mitsubishi FT8) were reported on site in 2026, outside the permit. All modelled at the 6 MW package level, so the larger units are likely louder; positions assumed in rows south of the building.",
+   "url": "https://opc.deq.state.ms.us/ai_info.aspx?ai=12592",
+   "source": "MDEQ enSearch"
+  },
+  {
+   "element": "Sound walls and berm",
+   "count": "as built",
+   "level": "6 m ring, 12 m from the turbines",
+   "basis": "assumed",
+   "note": "xAI added sound walls and a dirt berm and moved turbines after complaints; city readings of 39 to 70 dB(A), near or below 50 since (reported). Exact positions and heights not published: modelled as a 6 m ring around the turbine rows.",
+   "url": "https://www.desototimes.com/news/musselwhite-says-xai-complying-with-city-noise-level-reduction-requests/article_183a99ed-cbd9-49be-b4c4-1997dd4bfd4a.html",
+   "source": "DeSoto Times (reported)"
+  },
+  {
+   "element": "Woodland",
+   "count": "0.34 km2",
+   "level": "ISO 9613-2 Annex A",
+   "basis": "known",
+   "note": "OpenStreetMap woodland",
+   "url": "https://www.openstreetmap.org/",
+   "source": "OpenStreetMap"
+  },
+  {
+   "element": "Transformers and substation",
+   "count": "",
+   "level": "",
+   "basis": "assumed",
+   "note": "Not modelled: positions and ratings not published. Large transformers add a 120 Hz hum close to the substation."
+  },
+  {
+   "element": "Cooling units",
+   "count": "none",
+   "level": "",
+   "basis": "known",
+   "note": "No chillers, dry coolers or cooling towers reported on the turbine parcel; the 119 air-cooled chillers and the Megapacks counted by SemiAnalysis are at Colossus 2 in Memphis (reported). The 2400 Stateline Rd warehouse, a separate parcel, may become a data center; its cooling is unknown and not modelled. The permit's own equipment list was not read.",
+   "url": "https://newsletter.semianalysis.com/p/xais-colossus-2-first-gigawatt-datacenter",
+   "source": "SemiAnalysis; Mississippi Free Press (reported)"
+  },
+  {
+   "element": "Homes",
+   "count": 317,
+   "level": "",
+   "basis": "assumed",
+   "note": "small Microsoft footprints within 1.1 km, labelled probable homes; 317 within about 780 m are in the model"
+  },
+  {
+   "element": "Site location",
+   "count": "",
+   "level": "",
+   "basis": "assumed",
+   "note": "Geocoders place 2875 Stanton Rd about 500 m south and the TVA Southaven combined-cycle plant about 540 m north of the modelled centre, and the named Colonial Hills streets 1.5 km southeast; the turbine parcel's exact footprint was not confirmed on current imagery."
+  }
+ ],
+ "default_mode": "gas_turbine",
+ "default_limit": {
+  "dba": 55,
+  "preset": "county-night"
+ },
+ "ordinance": {
+  "text": "Southaven and DeSoto County: no adopted numeric limit found. The mayor asked xAI to stay under 50 dB(A) (reported); a 70 dB(A) figure is reported secondhand. 55 dB(A) shown for reference.",
+  "url": "",
+  "citation": ""
+ },
+ "notes": "Real site modelled from outside. Turbine count is from the state permit; turbine positions, wall positions and sound levels are assumptions, and the imagery predates the turbines. City readings near Colonial Hills ranged 39 to 70 dB(A) and residents measured low 40s to mid 50s about 800 m away (reported). Residents have filed suit over noise and emissions (reported).",
+ "modes": [
+  "gas_turbine"
+ ],
+ "screens": [
+  {
+   "x0": -108.6,
+   "z0": -237.8,
+   "x1": 140.1,
+   "z1": -236.8,
+   "h": 6.0
+  },
+  {
+   "x0": -108.6,
+   "z0": -158.8,
+   "x1": 140.1,
+   "z1": -157.8,
+   "h": 6.0
+  },
+  {
+   "x0": -108.6,
+   "z0": -237.8,
+   "x1": -107.6,
+   "z1": -157.8,
+   "h": 6.0
+  },
+  {
+   "x0": 139.1,
+   "z0": -237.8,
+   "x1": 140.1,
+   "z1": -157.8,
+   "h": 6.0
+  }
+ ],
+ "mitigations": [
+  "quiet",
+  "berm",
+  "veg"
+ ],
+ "check_notes": {
+  "screen": "the turbine site is 557 m from the nearest OpenStreetMap data center campus, which is a different building."
+ }
+}

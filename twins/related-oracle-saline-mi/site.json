@@ -1,0 +1,223 @@
+{
+ "title": "Related Digital / Oracle (Stargate) campus, Saline Township MI: proposed layout, estimated",
+ "subtitle": "Three 552,000 sq ft compute halls for Oracle and OpenAI under a consent judgment that caps noise at 55 dB at all property lines. Positions scaled from the filed site plan; cooling unit counts are assumptions.",
+ "height_m": 9.1,
+ "fence": [
+  -700,
+  -680,
+  370,
+  480
+ ],
+ "buildings": [
+  {
+   "x0": -631,
+   "x1": -527,
+   "z0": -616,
+   "z1": -122,
+   "h": 9.1
+  },
+  {
+   "x0": -419,
+   "x1": -316,
+   "z0": -70,
+   "z1": 426,
+   "h": 9.1
+  },
+  {
+   "x0": -166,
+   "x1": 324,
+   "z0": -87,
+   "z1": 19,
+   "h": 9.1
+  },
+  {
+   "x0": -424,
+   "x1": -285,
+   "z0": -217,
+   "z1": -163,
+   "h": 8.2
+  },
+  {
+   "x0": -8,
+   "x1": 92,
+   "z0": -291,
+   "z1": -171,
+   "h": 9.1
+  },
+  {
+   "x0": 133,
+   "x1": 197,
+   "z0": -313,
+   "z1": -255,
+   "h": 7.3
+  }
+ ],
+ "roof_units": {
+  "count": 700,
+  "buildings": [
+   0,
+   1,
+   2
+  ]
+ },
+ "gens": [
+  {
+   "building": 3,
+   "side": "s",
+   "count": 14,
+   "offset": 12,
+   "label": "Generator yard"
+  }
+ ],
+ "turbines": [],
+ "screens": [],
+ "transformers": [
+  {
+   "x": -350,
+   "z": -480
+  },
+  {
+   "x": -250,
+   "z": -480
+  },
+  {
+   "x": 0,
+   "z": -480
+  },
+  {
+   "x": 130,
+   "z": -480
+  }
+ ],
+ "default_mode": "grid",
+ "default_limit": {
+  "dba": 55,
+  "preset": "county-night"
+ },
+ "ordinance": {
+  "text": "Consent judgment, Saline Township v. Related Digital (Washtenaw Circuit Court, filed 2025-10-15), section 3(t): 'The sound emitted from the operation of the Data Center shall at all times not exceed 55db at all property lines.' No day/night split; the unit is written 'db' (weighting not stated). Generators only for emergencies and testing, daylight hours, at most once a week, and the same 55db limit applies. The limit is at property lines, not at homes.",
+  "url": "https://salinetownship.org/wp-content/uploads/2026/09/SalineDataCenterConsentJudgmentFinalExecutionCopy492124804975v1.pdf",
+  "citation": "Consent judgment section 3(t) (confirmed, primary); township FAQ 2026-01-28"
+ },
+ "check_notes": {
+  "screen": "the campus is proposed and has no OpenStreetMap data center buildings yet, so the national screen has no campus here (the nearest screened campus is 38.2 km away)"
+ },
+ "notes": "Proposed layout, not as built. Construction began in 2026; the imagery used predates it. Building footprints, heights and uses are from the filed site plan (sheet C101, 2025-08-14); positions were scaled from the plan image, about 1.86 m per drawn pixel, anchored on the OpenStreetMap parcel outline, and are good to roughly 40 to 60 m. Every position is estimated. No chiller count, model or placement is public. 700 air-cooled chillers on the three compute roofs is an assumption (range 500 to 900), scaled from the 640 reported at the 1.2 GW Abilene site to the 1.38 GW DTE contract. Real chillers may sit in yards beside the halls, which would raise levels at the nearest property lines. 14 diesel emergency generators are permitted (EGLE PTI0000135); their placement beside the core building and their 111 dB(A) level are assumptions. They are off in normal running. Two substations sit between the halls and US-12. The number and size of transformers is unknown; four 2.5 to 3 MVA units are a placeholder and understate large grid transformers. Three DTE battery storage facilities are reported but their sites and equipment are unknown and are not modelled. LIMIT CHECK against consent judgment section 3(t), 55 dB at all property lines (levels read from the model grid along a property boundary traced from the site plan, 403 points; the boundary position is good to about 40 m). Normal running (grid case): the loudest point on the property line is about 65 dB(A) on the west line beside Compute 1, 10 dB over the limit, and about 34 percent of the line is over 55. Quiet equipment: 59 dB(A) at worst (+4 dB), 16 percent over. 6 m walls: 64 dB(A) at worst (+9 dB), 33 percent over; the walls barely help because most sources are on the roofs. Quiet plus walls: 58 (+3). Only quiet, night fan speed, walls, berms and tree belts combined brings the line to 52 dB(A) (under the limit). These depend on the assumed 700 chillers at 99 dB(A); at 500 chillers levels are about 1.5 dB lower, at 900 about 1 dB higher, so the finding that the limit is exceeded under standard equipment holds across the range, but a design with far fewer or quieter chillers could meet it. HOMES: no home is inside the model grid (it ends 600 m beyond the buildings). The nearest mapped probable homes are 1.75 km south-east; extrapolating the 600 m receivers (about 49 dB(A) normal running, 43 quiet) gives roughly 43 dB(A) normal and 37 quiet there (about 5 dB uncertain), under 55 whatever the mitigation. The limit is at property lines, not homes, so the property line result governs. No homes are tagged in OpenStreetMap within 1.7 km, and a nearer home may be missing from the map.",
+ "config": [
+  {
+   "element": "Data center buildings",
+   "count": 3,
+   "level": "",
+   "basis": "known",
+   "note": "Three single-storey compute halls of 551,955 sq ft each plus core (79,190), warehouse (130,000) and security (40,050) buildings; positions scaled from the plan and estimated (about 50 m)",
+   "url": "https://salinetownship.org/wp-content/uploads/2026/09/SalineDataCenterConsentJudgmentFinalExecutionCopy492124804975v1.pdf",
+   "source": "Consent judgment Exhibit B, sheet C101"
+  },
+  {
+   "element": "Building height",
+   "count": "9.1 m (30 ft)",
+   "level": "",
+   "basis": "known",
+   "note": "Compute and warehouse 30 ft, core 27 ft, security 24 ft per the plan's building data table",
+   "url": "https://salinetownship.org/wp-content/uploads/2026/09/SalineDataCenterConsentJudgmentFinalExecutionCopy492124804975v1.pdf",
+   "source": "Consent judgment Exhibit B, sheet C101"
+  },
+  {
+   "element": "Air-cooled chillers",
+   "count": 700,
+   "level": "99 dB(A) Lw each (93 quiet)",
+   "basis": "assumed",
+   "note": "Cooling is air-cooled with a water/refrigerant loop (primary), but no count, model or placement is published. 700 on the compute roofs is scaled from Abilene's 640 reported; range 500 to 900. Level is the model default for a 1 MW air-cooled free-cooling chiller (Trane RTAF datasheet)"
+  },
+  {
+   "element": "Cooling type",
+   "count": "air-cooled, closed loop",
+   "level": "",
+   "basis": "reported",
+   "note": "No evaporative cooling is permitted (section 3(g)); township FAQ says air-cooled equipment circulating a water/refrigerant mix",
+   "url": "https://salinetownship.org/wp-content/uploads/2026/09/01-28-2026_2-54-02_Saline-Township-Data-Center-FAQ-01.28.2026.pdf",
+   "source": "Township FAQ 2026-01-28"
+  },
+  {
+   "element": "Diesel emergency generators",
+   "count": 14,
+   "level": "111 dB(A) Lw each (101 quiet)",
+   "basis": "reported",
+   "note": "Count from the EGLE permit PTI0000135 (14 diesel generators and 1 diesel fire pump). Rating, enclosure and position are assumed; 111 dB(A) is the model default for a 2 to 3 MW enclosed set. They run only for emergencies and weekly daylight tests, and are off in normal running. Fire pump not modelled",
+   "url": "https://salinetownship.org/wp-content/uploads/2026/09/01-28-2026_2-54-02_Saline-Township-Data-Center-FAQ-01.28.2026.pdf",
+   "source": "Township FAQ 2026-01-28 (EGLE permit)"
+  },
+  {
+   "element": "Transformers and substations",
+   "count": 4,
+   "level": "79 dB(A) Lw each",
+   "basis": "assumed",
+   "note": "Two dedicated substations are reported (site plan units 5 and 6) but the transformer count and ratings are unknown. Four 2.5 to 3 MVA units are a placeholder and understate grid transformers (possibly by 10 to 20 dB each)"
+  },
+  {
+   "element": "Power supply",
+   "count": "1.4 GW from DTE",
+   "level": "",
+   "basis": "reported",
+   "note": "MPSC approved two DTE special contracts on 2025-12-18 for a 1.4 GW load; ENR gives about 1,383 MW and three DTE-owned battery storage facilities funded by Oracle. No on-site generation other than emergency generators (section 3(b)). Batteries not modelled: sites unknown",
+   "url": "https://www.enr.com/articles/62911-oracles-16b-michigan-data-center-secures-financing-as-power-contracts-face-appeals",
+   "source": "ENR; MPSC release 2025-12-18"
+  },
+  {
+   "element": "Property line noise limit",
+   "count": "55 dB",
+   "level": "all property lines, at all times",
+   "basis": "known",
+   "note": "Consent judgment section 3(t). Weighting, averaging time and measurement height are not stated",
+   "url": "https://salinetownship.org/wp-content/uploads/2026/09/SalineDataCenterConsentJudgmentFinalExecutionCopy492124804975v1.pdf",
+   "source": "Consent judgment section 3(t)"
+  },
+  {
+   "element": "Berms, walls and screens",
+   "count": "none modelled",
+   "level": "",
+   "basis": "assumed",
+   "note": "Landscaped berms along Michigan Avenue are required (section 3(i)) but heights are not given in the text read; none modelled. 75 ft minimum building setback from property lines"
+  },
+  {
+   "element": "Woodland",
+   "count": "0.18 km2",
+   "level": "ISO 9613-2 Annex A",
+   "basis": "known",
+   "note": "Woodland polygons from OpenStreetMap, treated as dense foliage",
+   "url": "https://www.openstreetmap.org/",
+   "source": "OpenStreetMap"
+  },
+  {
+   "element": "Homes",
+   "count": 0,
+   "level": "",
+   "basis": "estimated",
+   "note": "None in the model grid. 13 small untagged buildings in OpenStreetMap, probably farm buildings, lie 1.75 to 2.1 km south-east, beyond the grid edge (600 m past the buildings); a nearer home may be unmapped",
+   "url": "https://www.openstreetmap.org/",
+   "source": "OpenStreetMap"
+  }
+ ],
+ "sources": [
+  {
+   "what": "Consent judgment with site plan Exhibit B",
+   "url": "https://salinetownship.org/wp-content/uploads/2026/09/SalineDataCenterConsentJudgmentFinalExecutionCopy492124804975v1.pdf",
+   "confidence": "known"
+  },
+  {
+   "what": "Township FAQ, 2026-01-28",
+   "url": "https://salinetownship.org/wp-content/uploads/2026/09/01-28-2026_2-54-02_Saline-Township-Data-Center-FAQ-01.28.2026.pdf",
+   "confidence": "known"
+  },
+  {
+   "what": "ENR, Oracle's $16B Michigan data center",
+   "url": "https://www.enr.com/articles/62911-oracles-16b-michigan-data-center-secures-financing-as-power-contracts-face-appeals",
+   "confidence": "reported"
+  },
+  {
+   "what": "OpenStreetMap, The Barn Data Center",
+   "url": "https://www.openstreetmap.org/way/1528327802",
+   "confidence": "known"
+  }
+ ]
+}
