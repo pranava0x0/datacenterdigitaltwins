@@ -10,14 +10,14 @@
     "published": true
   },
   "through": "full",
-  "python": "3.14.2 (main, Jan 14 2026, 23:37:46) [Clang 21.1.4 ]",
+  "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
   "evidence": "legacy-unmigrated",
   "inputs": {
     "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
-    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "data/noise_sources.json": "729c7e3c8e13f1855565fdd9a19ba1317a5c01e6043b414c0c2b99d5da9ad42a",
     "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
     "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
-    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise.py": "081ecbc90bb66ba608158b31957e1e4d106593253f0a88ff00bba2981aa5a1f5",
     "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
     "tools/realsite.py": "e366101d00d0365c04438c5fbf3ec91f7352dba043b9455e529debd1cf3a6a0b",
     "tools/site_check.py": "427e32598eb8bb0d220970ec1272182f68c4ff0d4e175270bf3da2f5bc7efb39",
@@ -28,7 +28,7 @@
     "twins/stargate-abilene-tx/site.json": "2eaf46072edc5f2012b811f187df08651d6d6ea5c071f8fa77eaacfa432d7909"
   },
   "outputs": {
-    "data/noise-stargate-abilene-tx.js": "8ea49ca2cbc267e77491b508010b5891414889aeafdb1a32fd745028e6428b3c",
+    "data/noise-stargate-abilene-tx.js": "ae6c71c4168c33c73d14b03083a90c301548a07198d6895ce48aeef3d5c004fb",
     "twins/stargate-abilene-tx/noise.json": "1cdc20fbc8f08e088e2a4a4debbc54edb1a4e6db5c12d28c30b8db5eb0cc5650",
     "twins/stargate-abilene-tx/out/parts.csv": "9eb5dad415a3ac627c0bdfcc5b15cd9215bc269cff85045d2f78029fbf71260a",
     "twins/stargate-abilene-tx/out/scene.js": "c2eb0d5c117ed01ec2786b85c142e7ab369dfbcc5f79142980dd0d1f29b27b57",
