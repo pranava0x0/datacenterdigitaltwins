@@ -39,7 +39,7 @@
     "id": "great-oak-aws-manassas",
     "title": "AWS Tanner Way campus, Manassas VA (near Great Oak): a real site, estimated",
     "viewer_title": "AWS Tanner Way, Manassas VA (Great Oak): real site, estimated",
-    "description": "Four Amazon data center buildings, about 424 roof exhaust fans (reported) and about 120 generator enclosures counted on imagery, with the Great Oak and Amberleigh homes from OpenStreetMap. Residents measured 58 to 65 dB(A) about 180 m away before the 2023 fan retrofit and about 50 after (reported).",
+    "description": "Four principal Amazon data center buildings, about 424 roof exhaust fans reported and about 120 generator enclosures counted on imagery. Nearby mapped residential footprints are receiver proxies, not verified homes. County monitoring reports 25-point community averages; no matched receiver measurement establishes a 180 m level or isolated retrofit effect.",
     "kind": "real-site",
     "builder": "realsite",
     "published": true
@@ -48,7 +48,7 @@
     "id": "cyrusone-chandler-az",
     "title": "CyrusOne Chandler campus, AZ (next to Brittany Heights): a real site, estimated",
     "viewer_title": "CyrusOne Chandler AZ (Brittany Heights): real site, estimated",
-    "description": "Six CyrusOne buildings, 24 outdoor chillers (reported to the city) and about 80 generators in north-side yards counted on imagery, with Brittany Heights homes from OpenStreetMap. Residents of Brittany Heights petitioned the city over chiller noise; Chandler's Ordinance 5033 now caps data center sound at the measured pre-construction level (confirmed).",
+    "description": "Six modeled building envelopes, reported but unverified chiller inventory and estimated generator count from imagery. Mapped residential receiver proxies are not surveyed positions or verified occupied homes. Ordinance 5033 describes a baseline study and comparison with observed ambient levels; this model has no measured baseline, and 50 dB(A) is a screening reference, not an enforcement threshold.",
     "kind": "real-site",
     "builder": "realsite",
     "published": true
@@ -57,7 +57,7 @@
     "id": "dataone-vineland",
     "title": "DataOne (Nebius) Vineland, NJ: a real site, estimated",
     "viewer_title": "DataOne Vineland NJ: real site, estimated",
-    "description": "One building and 62 natural-gas generators identified in NJDEP\u2019s September 2026 enforcement announcement, with probable homes from OpenStreetMap. Geometry and sound remain screening estimates; the gas-engine sound level still uses a borrowed diesel spectral shape.",
+    "description": "One modeled building and the historical 62-gas-generator inventory reported by NJDEP in September 2026. A later December consent-order announcement describes 58 remaining; inventory, payment, implementation and actual dispatch remain unverified. Receiver proxies and acoustics are modeled estimates, including borrowed diesel spectral shape.",
     "kind": "real-site",
     "builder": "realsite",
     "published": true
@@ -84,7 +84,7 @@
     "id": "stargate-abilene-tx",
     "title": "Crusoe / OpenAI Stargate, Abilene TX: a real site, estimated",
     "viewer_title": "Stargate Abilene TX: real site, estimated",
-    "description": "Thirty-nine building outlines from OpenStreetMap, about 640 roof units (Epoch AI estimate), 10 gas turbines at the TCEQ permit point and 62 diesel generators. Taylor County has no numeric noise rule and the nearest homes are over 1 km away.",
+    "description": "40 modeled building outlines, about 640 roof units (Epoch AI estimate), 10 modeled gas turbines and 62 planned diesel units in the April 2025 TCEQ filing. Equipment group counts and ratings remain unresolved; no residential receiver proxies within the modeled scene. Numeric comparisons are screening references, not compliance conclusions.",
     "kind": "real-site",
     "builder": "realsite",
     "published": true
@@ -120,7 +120,7 @@
     "id": "dowagiac-mi",
     "title": "Alliance Cloud Services, Dowagiac MI: a real site, estimated",
     "viewer_title": "Alliance Cloud Services, Dowagiac MI: real site, estimated",
-    "description": "A 55,000 m2 former factory at about 30 MW, with homes across Louise Ave placed from imagery. The city fined the operator and residents filed a class action in May 2026 quoting 48 to 60 dB(A) outside their homes (reported).",
+    "description": "Former factory data center with estimated 30 MW and receiver proxies across Louise Avenue. The May 2026 complaint alleges equipment noise can exceed 48–60 dBA without adequate mitigation; it does not state a measured residential level or receiver location. The modeled outputs are not field measurements.",
     "kind": "real-site",
     "builder": "realsite",
     "published": true
@@ -165,7 +165,7 @@
     "id": "related-oracle-saline-mi",
     "title": "Related Digital / Oracle (Stargate) campus, Saline Township MI",
     "viewer_title": "Related Digital / Oracle (Stargate) campus, Saline Township MI",
-    "description": "Proposed 1.4 GW campus from the filed site plan; 700 roof chillers assumed. Property-line levels against the consent judgment's 55 dB limit; no homes inside the model area.",
+    "description": "Proposed 1.4 GW campus from the filed site plan with 700 nominal assumed roof chillers. The consent judgment describes a property-line criterion; weighting, averaging and measurements remain unresolved. No receiver markers are drawn within the scene. The model is not a compliance determination.",
     "kind": "real-site",
     "builder": "realsite",
     "published": true

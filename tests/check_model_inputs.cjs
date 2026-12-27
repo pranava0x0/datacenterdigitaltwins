@@ -36,7 +36,7 @@ async function checkRows(page) {
       'www.deq.virginia.gov':'Virginia DEQ assessment of registration 74242',
       'deq.virginia.gov':'DEQ 74129 (reported)',
       'www.princewilliamtimes.com':'Prince William Times (reported)',
-      'www.trane.com':'Trane RTAF datasheet',
+      'www.trane.com':'Trane RTAF range averages, p. 7',
       'njbiz.com':'NJBIZ · secondary reporting',
       'github.com':'Microsoft footprints',
       'opc.deq.state.ms.us':'MDEQ enSearch',
