@@ -33,7 +33,10 @@
   .tag { display:inline-block; font-size:10px; padding:0 5px; border-radius:8px; border:1px solid var(--line); color:var(--mute); margin-left:4px; }
   .hint { color:var(--mute); font-size:11px; margin-top:8px; }
   .model-evidence-content,#annual-pue-evidence { overflow-wrap:anywhere; }
-  #annual-pue-evidence h3 { font-size:12px; margin:12px 0 4px; }
+  #annual-pue-evidence h3, #loop-comparison h3 { font-size:12px; margin:12px 0 4px; }
+  #loop-comparison th, #loop-comparison td { text-align:right; }
+  #loop-comparison td:first-child,
+  #loop-comparison th:first-child { text-align:left; }
   #annual-pue-evidence ul { padding-left:18px; }
   details.settings { margin-top:12px; border-top:1px solid var(--line); }
   details.settings > summary { cursor:pointer; font-weight:600; padding:12px 0; min-height:44px; }
@@ -173,6 +176,20 @@
     <div>Coolant supply to racks <b id="vT"></b></div><input type="range" id="sT" min="25" max="45" value="35">
     <div>Outdoor dry-bulb <b id="vA"></b></div><input type="range" id="sA" min="-5" max="45" value="25">
     <table id="model"></table>
+    <section id="loop-comparison" class="hint" aria-labelledby="loop-heading" hidden>
+      <h3 id="loop-heading">Full load · fixed comparison</h3>
+      <table>
+        <thead><tr><th scope="col">Return</th><th scope="col">RD110</th><th scope="col">Simulation</th></tr></thead>
+        <tbody id="loop-returns"></tbody>
+      </table>
+      <p id="loop-balance"></p>
+      <details>
+        <summary>Assumptions and sources</summary>
+        <p id="loop-assumptions"></p>
+        <span id="loop-design-source"></span><br>
+        <a id="loop-flow-source"></a>
+      </details>
+    </section>
     <div id="waterbox" style="display:none"></div>
     <div class="hint" id="modelnote"></div>
     <section id="annual-pue-evidence" class="hint" aria-label="Vendor annualized PUE design cases" hidden></section>
@@ -712,6 +729,26 @@ function main() {
   const MD = T.meta.model;
   if (MD) { document.getElementById('modelbox').style.display = ''; document.getElementById('modelnote').textContent = MD.note || '';
     const $ = id => document.getElementById(id);
+    const comparison = TM_TWIN?.loop_comparison;
+    if (comparison) {
+      const {rd110: d, lenovo: l, water_balance: w} = comparison;
+      $('loop-comparison').hidden = false;
+      const rows = [['Rack loop', d.tcs_return_c, w.modeled_tcs_return_c],
+                    ['Facility HT', d.ht_return_c, w.modeled_ht_return_c]];
+      for (const [label, design, simulated] of rows) {
+        const row = $('loop-returns').insertRow();
+        row.insertCell().textContent = label;
+        row.insertCell().textContent = design + ' °C';
+        row.insertCell().textContent = simulated.toFixed(1) + ' °C';
+      }
+      $('loop-balance').textContent = `At ${d.tcs_supply_c} °C supply, the model uses Lenovo’s ${l.rack_lpm} L/min per rack. `
+        + `Carrying ${w.liquid_kw_per_rack} kW per rack with RD110’s ${d.tcs_return_c - d.tcs_supply_c} K rise would take about ${w.rack_lpm_for_design_rise.toFixed(1)} L/min of water per rack.`;
+      $('loop-assumptions').textContent = `RD110 assigns ${Math.round(d.liquid_frac * 100)}% of each ${d.rack_kw} kW compute rack’s heat to liquid cooling. `
+        + `Facility water enters at ${d.ht_supply_c} °C. ${l.note} ${w.note}`;
+      $('loop-design-source').textContent = d.locator;
+      $('loop-flow-source').href = l.url;
+      $('loop-flow-source').textContent = l.locator;
+    }
     const upd = (init) => { const u = +$('sU').value / 100, Ts = +$('sT').value, Ta = +$('sA').value;
       const state = TwinModel.cooling(MD, u, Ts, Ta);
       const { rackKw, itKw, liqKw, airKw, lpm, dT, Tret, htSupply, freeL, freeA, loss, other } = state;
@@ -1091,6 +1128,13 @@ void main(){
   function renderTourHud() {
     if (!tourActive || !TOUR_STOPS) return;
     const st = Object.assign({}, TOUR_STOPS[tourStep], window.__model && window.__model.stops && window.__model.stops[tourStep]), n = TOUR_STOPS.length, mt = tourMetricsFor(tourStep);
+    const design = TM_TWIN.loop_comparison?.rd110;
+    if (design && tourStep >= 1 && tourStep <= 3) {
+      const [loop, supply, ret] = tourStep === 1
+        ? ['rack', design.tcs_supply_c, design.tcs_return_c]
+        : ['facility', design.ht_supply_c, design.ht_return_c];
+      st.note += ` RD110 fixes the ${loop} design reference at ${supply} °C supply and ${ret} °C return at full load. Sliders change only the simulation. Actual temperatures are unverified.`;
+    }
     const dots = TOUR_STOPS.map((_, i) => '<button type="button" class="tour-dot' + (i === tourStep ? ' active' : '') + '" data-step="' + i + '" aria-label="Go to stop ' + (i + 1) + '"></button>').join('');
     tourHud.innerHTML = '<div class="tour-head"><span class="tour-step">Stop ' + (tourStep + 1) + ' / ' + n + '</span><span class="tour-clock" id="tour-clock">Slow motion \u00d710 \u00b7 t+' + tourSimT.toFixed(1) + 's</span></div>'
       + '<div class="tour-title">' + escHtml(st.name) + ' <span class="tag">' + escHtml(st.mode || (tourStep < 4 ? 'liquid loop' : tourStep === 4 ? 'heat rejection' : 'ambient')) + '</span></div>'
