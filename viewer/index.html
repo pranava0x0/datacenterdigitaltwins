@@ -32,6 +32,14 @@
   tr.head td { color:var(--mute); font-size:11px; text-transform:uppercase; letter-spacing:.05em; padding-top:8px; border-bottom:none; }
   .tag { display:inline-block; font-size:10px; padding:0 5px; border-radius:8px; border:1px solid var(--line); color:var(--mute); margin-left:4px; }
   .hint { color:var(--mute); font-size:11px; margin-top:8px; }
+  #vineland { margin-top:12px; padding:10px 12px; border-left:3px solid #08786f; background:#f0f7f6; }
+  #vineland h2 { margin:0 0 6px; color:#165a55; }
+  #vineland dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:4px 10px; align-items:baseline; }
+  #vineland dt { color:var(--mute); font-size:12px; }
+  #vineland dd { margin:0; font-variant-numeric:tabular-nums; }
+  #vineland p { margin:8px 0 0; }
+  #vineland summary { cursor:pointer; color:#075eac; padding:12px 0 4px; }
+  #vineland-record-note { margin:12px 20px; color:#165a55; }
   .model-evidence-content,#annual-pue-evidence { overflow-wrap:anywhere; }
   #annual-pue-evidence h3, #loop-comparison h3 { font-size:12px; margin:12px 0 4px; }
   #loop-comparison th, #loop-comparison td { text-align:right; }
@@ -264,6 +272,21 @@
   <p class="hint" style="margin:0 0 12px">Permits, zoning, utilities and dated imagery</p>
   <h2 style="margin-top:0">Selected part</h2>
   <div id="sel" class="sub">Nothing selected.</div>
+  <section id="vineland" aria-labelledby="vineland-heading" hidden>
+    <h2 id="vineland-heading">Natural-gas generators</h2>
+    <dl>
+      <dt>Sep 22, 2026</dt><dd><b>62</b> sets cited by NJDEP</dd>
+      <dt>Frozen model</dt><dd><b>32</b> clusters for those 62</dd>
+      <dt>Dec 21, 2026</dt><dd><b>58</b> sets reported on site</dd>
+    </dl>
+    <p>The noise case with all 62 running is <b>hypothetical</b>. The model keeps the September inventory. It does not simulate the later count.</p>
+    <details class="sub">
+      <summary>How to read these counts</summary>
+      <p>Each drawn cluster represents 62 ÷ 32 = 1.9375 sets on average for sound calculations. Positions and sound levels are assumed. The model uses a proxy frequency spectrum. Actual dispatch is unknown.</p>
+      <p>Only indexed text was available for NJDEP releases 26/P044 and 26/P058. September’s penalty was an initial assessment. In December, NJDEP announced a consent order requiring a $486,000 payment. Payment is unverified.</p>
+      <p>NJDEP and the New Jersey Governor’s Office reported different mitigation amounts. The signed order was unavailable for review. Current operation, removal and compliance remain unverified.</p>
+    </details>
+  </section>
   <details class="settings" id="modelbox" style="display:none">
     <summary>Energy model <span class="tag" id="modeltag">lumped estimate</span></summary>
     <div>IT load <b id="vU"></b></div><input type="range" id="sU" min="10" max="100" value="100">
@@ -532,6 +555,7 @@
 </div>
 <dialog id="site-records" aria-labelledby="records-title">
   <div class="records-header"><h2 id="records-title">Site records & history</h2><button id="close-records" autofocus>Close</button></div>
+  <p id="vineland-record-note" hidden>The September enforcement record describes the inventory used in the model. NJDEP announced a consent order in December 2026. See Natural-gas generators in Model details for the later count and source limitations.</p>
   <div id="records-content"></div>
 </dialog>
 <div id="tour-hud" style="display:none" aria-live="polite"></div>
@@ -696,6 +720,34 @@ function rd110Economizer(scene, state, gap) {
   return {loops, floor, trialKW:trial.coolingKw, outside:Ta > 39.3};
 }
 
+// Scope historical wording to the reviewed scene and its clustered inventory.
+function isVinelandInventory(scene) {
+  if (scene?.id !== 'dataone-vineland' || scene.counts?.gen !== 32 ||
+      !Array.isArray(scene.types) || !Array.isArray(scene.parts) || !Array.isArray(scene.meta?.config)) return false;
+  const gas = scene.meta.config.filter(x => x?.element === 'Natural-gas generator sets');
+  return gas.length === 1 && gas[0].count === 62 &&
+    scene.parts.filter(p => scene.types[p?.[0]]?.key === 'gen').length === 32;
+}
+
+// The noise bundle uses legacy identifiers for the gas-engine acoustic proxy.
+// Keep lookup keys and numerical results intact, including the original encoded grid.
+function vinelandNoiseView(raw) {
+  // Change equipment labels only. Preserve descriptions of the underlying acoustic data.
+  const wording = text => text?.replace(/\bdiesel(?=\s+(?:generators?|gensets?|sets?|engines?|enclosures?)\b)/gi, 'natural-gas');
+  const display = item => ({...item, label:wording(item.label), desc:wording(item.desc)});
+  const modes = raw.modes.map(mode => {
+    if (mode.id === 'outage') return {...mode, label:'All 62 running · hypothetical',
+      desc:'This scenario assumes all 62 natural-gas sets run together. Actual dispatch is unknown.'};
+    if (mode.id === 'test') return {...mode, label:'Generator test · hypothetical',
+      desc:'A modeled natural-gas generator test. Actual test schedules and sound levels are unknown.'};
+    return display(mode);
+  });
+  const kinds = {...raw.kinds};
+  if (kinds.diesel) kinds.diesel = {...kinds.diesel, name:'Natural-gas generator clusters'};
+  return {...raw, modes, kinds, variants:raw.variants.map(display), layouts:raw.layouts?.map(display),
+    base_label:wording(raw.base_label)};
+}
+
 // Frozen Martin proposal. The FEIR gives an annual quantity only.
 function martinChillers(scene, model) {
   const water = model?.wue_onsite;
@@ -840,12 +892,20 @@ function main() {
   if (!gl) { errEl.textContent = 'WebGL2 is not available in this browser.'; return; }
   document.getElementById('title').textContent = T.title;
   document.getElementById('mobile-title').textContent = T.title;
-  document.getElementById('subtitle').textContent = (T.meta.subtitle || '') + ' ' + T.parts.length.toLocaleString() + ' parts, ' + T.types.length + ' component types.';
+  const vineland = TWIN_ID === T.id && isVinelandInventory(T);
+  if (vineland) {
+    document.getElementById('vineland').hidden = false;
+    document.getElementById('vineland-record-note').hidden = false;
+  }
+  const subtitle = vineland ? 'The model groups 62 natural-gas generators from the September 2026 inventory into 32 clusters. Nearby homes are inferred from OpenStreetMap.' : T.meta.subtitle;
+  document.getElementById('subtitle').textContent = (subtitle || '') + ' ' + T.parts.length.toLocaleString() + ' parts, ' + T.types.length + ' component types.';
   if ((T.meta.config || []).length) { const kc = document.getElementById('kcfg'); kc.style.display = '';
     const esc2 = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const nb = b => T.meta.config.filter(x => x.basis === b).length;
+    const config = vineland ? T.meta.config.map(x => x.element === 'Natural-gas generator sets'
+      ? {...x, note:'September 2026 inventory. Equipment model reported, sound level and positions assumed.'} : x) : T.meta.config;
+    const nb = b => config.filter(x => x.basis === b).length;
     kc.innerHTML = '<b>Known and assumed</b> <span class="sub">(' + ['known', 'reported', 'estimated', 'assumed'].filter(nb).map(b => nb(b) + ' ' + b).join(', ') + ')</span>'
-      + T.meta.config.map(x => '<div style="margin-top:3px" title="' + esc2(x.note) + '"><span class="basis b-' + esc2(x.basis) + '">' + esc2(x.basis) + '</span> ' + esc2(x.element) + (x.count != null && x.count !== '' ? ': ' + esc2(x.count) : '') + (x.url ? ' <a href="' + esc2(x.url) + '" target="_blank" rel="noopener noreferrer">source</a>' : '') + '</div>').join('')
+      + config.map(x => '<div style="margin-top:3px" title="' + esc2(x.note) + '"><span class="basis b-' + esc2(x.basis) + '">' + esc2(x.basis) + '</span> ' + esc2(x.element) + (x.count != null && x.count !== '' ? ': ' + esc2(x.count) : '') + (x.url ? ' <a href="' + esc2(x.url) + '" target="_blank" rel="noopener noreferrer">source</a>' : '') + '</div>').join('')
       + '<div class="sub" style="margin-top:4px">Known and reported rows cite a source. Estimated and assumed rows are the model\'s own choices; hover a row for how it was set.</div>'; }
   document.title = T.title;
 
@@ -1167,13 +1227,16 @@ function main() {
       if (t0 < bt) { bt = t0; best = i; } });
     select(best); }
   function select(i) { selected = i; const el = document.getElementById('sel'); if (i < 0) { el.className = 'sub'; el.textContent = 'Nothing selected.'; updateDynamic(); return; }
-    const p = T.parts[i], t = T.types[p[0]]; let s = [p[4], p[5], p[6]]; const rows = [['Layer', layerLabel[t.layer] || t.layer], ['In this twin', (T.counts[t.key] || 0).toLocaleString() + ' x']];
+    const p = T.parts[i], t = T.types[p[0]], cluster = vineland && t.key === 'gen';
+    const s = [p[4], p[5], p[6]];
+    const rows = [['Layer', layerLabel[t.layer] || t.layer], cluster ? ['In this twin', '32 clusters · 62 sets'] : ['In this twin', (T.counts[t.key] || 0).toLocaleString() + ' x']];
     if (p[9] >= 0) rows.push(['Location', T.groups[p[9]]]);
-    rows.push(['Size (m)', p[8] >= 0 ? 'dia ' + s[0].toFixed(2) + ' x ' + s[1].toFixed(2) : s.map(v => v.toFixed(2)).join(' x ')]);
+    rows.push([cluster ? 'Drawn size (m)' : 'Size (m)', p[8] >= 0 ? 'dia ' + s[0].toFixed(2) + ' x ' + s[1].toFixed(2) : s.map(v => v.toFixed(2)).join(' x ')]);
     const names = { vendors: 'Suppliers', unit_kw: 'Unit power (kW)', unit_cost_usd: 'Unit cost (USD)', spec: 'Spec', confidence: 'Confidence', source: 'Source', note: 'Note', bom: 'BOM line' };
     for (const [k, v] of Object.entries(t.info)) { if (k === 'nopick') continue; rows.push([names[k] || k, typeof v === 'number' ? v.toLocaleString() : String(v)]); }
     if (noiseHome[i] != null) rows.push(['Noise here', noiseHome[i].toFixed(1) + ' dB(A), ' + NO.caseLabel]);
-    el.className = ''; el.innerHTML = '<b>' + t.label + '</b><table>' + rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>'; updateDynamic(); }
+    const label = cluster ? 'Natural-gas generator cluster' : t.label;
+    el.className = ''; el.innerHTML = '<b>' + label + '</b><table>' + rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>'; updateDynamic(); }
 
   // ---------- interactive lumped energy model (catalog cooling and water scenarios) ----------
   const escHtml = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1749,7 +1812,7 @@ void main(){
     function load() { $('nload').disabled = true; $('nload').textContent = 'Loading…';
       const s = document.createElement('script'); s.src = '../data/noise-' + TWIN_ID + '.js';
       s.onerror = () => { $('nload').textContent = 'No noise results for this twin yet'; };
-      s.onload = () => setup(window.NOISE);
+      s.onload = () => setup(vineland ? vinelandNoiseView(window.NOISE) : window.NOISE);
       document.head.appendChild(s); }
     function setup(N) {
       // Downloads can finish while graphics are lost; retain data until core recovery.
@@ -1805,7 +1868,7 @@ void main(){
           picked = (pickAll ? all : []).concat([lay]); key = KEY[m + '|' + picked.slice().sort().join('+')]; }
         const R = key && N.results[key], v = key ? key.split('|')[1] : 'base';
         if (!R) { NO.tex = null; $('nsum').innerHTML = ''; $('nnote').textContent = 'This combination was not computed.'; return done(); }
-        const g = grid(R), px = new Uint8Array(G.nx * G.nz * 2);
+        const g = grid(vineland ? {...R} : R), px = new Uint8Array(G.nx * G.nz * 2);
         for (let j = 0; j < G.nz; j++) for (let i = 0; i < G.nx; i++) { const k = j * G.nx + i, lv = g[k];
           const x = G.x0 + (i + 0.5) * G.cell, z = G.z0 + (j + 0.5) * G.cell, inside = x > fz[0] && x < fz[2] && z > fz[1] && z < fz[3];
           px[k * 2] = Math.round(Math.max(0, Math.min(1, (lv - 20) / 80)) * 255);
