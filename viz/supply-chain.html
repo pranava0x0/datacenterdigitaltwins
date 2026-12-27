@@ -179,6 +179,75 @@ h1{max-width:78%;margin-top:2px;line-height:1.05}
 }
 @media(min-width:961px){#returnCost,#returnMarket{display:none}}
 @media(min-width:661px){#views .short{display:none}}
+#schedule{overflow-wrap:anywhere}
+#schedule .head{gap:6px}
+#schedule .head select{font-size:14px;font-weight:600}
+#finish{display:flex;flex-wrap:wrap;align-items:center;gap:5px 18px;padding:10px 0 4px}
+#finish strong{font-size:clamp(30px,4vw,48px);letter-spacing:-.055em;line-height:1.1}
+#finish b,.critical strong,#effect b{color:var(--copper)}
+#finish span{font-size:14px}
+#gates{font-size:14px;margin-bottom:10px}
+.lane{display:grid;width:100%;grid-template-columns:clamp(86px,27%,158px) 1fr 68px;align-items:center;gap:7px;padding:4px 6px;border-bottom:1px solid var(--line);font-size:13px}
+.lane[aria-pressed=true]{background:var(--wash);box-shadow:inset 3px 0 var(--sea)}
+.lane strong{text-align:right;font:600 12px var(--mono);white-space:nowrap}
+.lane small{font-size:11px;line-height:1.25}
+.lane.critical strong:before{content:'◆ ';font-size:10px}
+.lane.axis{margin-top:9px;text-align:right}
+.lane.axis>:first-child{text-align:left}
+.lane.axis>span:nth-child(2){display:flex;justify-content:space-between;font:11px var(--mono)}
+#effect small{margin-top:4px}
+#schedule .aside{margin-top:9px}
+#trade .split{margin:10px 0}
+#trade .choice span{min-width:0}
+#finish strong{white-space:nowrap}
+.track{position:relative;height:32px;background:linear-gradient(90deg,#78979344 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid var(--line)}
+.track i{position:absolute;top:8px;height:10px;left:0;background:#91bab2}
+.track .band{background:repeating-linear-gradient(120deg,var(--sea) 0 2px,#b5e4d7 2px 4px)}
+.critical .track .band{background:repeating-linear-gradient(120deg,var(--copper) 0 2px,#ffcab0 2px 4px)}
+.track .base{height:2px;top:23px;background:#5e7579}
+.track .base:after,.track .base:before{content:'';position:absolute;top:-2px;width:1px;height:6px;background:inherit}
+.track .base:after{right:0}
+.track .mark{height:16px;width:2px;top:5px;background:var(--ink)}
+#schedule .aside{padding:14px 16px}
+#slips label{display:grid;grid-template-columns:minmax(88px,auto) 1fr 46px;align-items:center;gap:8px;font-size:13px;min-height:44px}
+#slips input{width:100%;margin:0;accent-color:var(--sea)}
+#slips output{text-align:right;color:var(--sea);font-weight:650}
+#effect{background:var(--paper);padding:9px 12px;margin:8px 0}
+#bid{display:grid;gap:6px;grid-template-columns:repeat(2,1fr);margin:10px 0}
+#bid label{font-size:13px}
+#bid input{width:100%;background:var(--paper);border:1px solid #819490;padding:6px}
+#bid button{grid-column:1/-1;text-align:center}
+#trade{border-top:2px solid var(--ink);margin-top:22px;padding-top:14px}
+#trade .head{margin-bottom:6px}
+#frontier{width:100%;max-width:470px;display:block;margin:auto;font:12px var(--mono)}
+.choice{font-size:13px;align-items:center;display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:9px 7px;width:100%;border-bottom:1px solid var(--line)}
+.choice span:nth-child(even){text-align:right}
+.choice[aria-pressed=true]{background:var(--wash);box-shadow:inset 3px 0 var(--sea)}
+.choice small{font-size:12px}
+.choice em{font-style:normal;color:var(--sea);font-weight:600}
+.origin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.origin i{display:block;height:12px;background:linear-gradient(90deg,var(--sea) var(--share),#c6d7d2 var(--share));margin:6px 0}
+@media(min-width:661px){
+  .lane{font-size:14px;grid-template-columns:158px 1fr 88px}
+  .lane strong{font-size:14px}
+  .choice{grid-template-columns:1.15fr 1fr 1fr 1fr}
+  .choice span:nth-child(3){text-align:right}
+}
+@media(min-width:961px){#backPlan{display:none}}
+@media(max-width:1080px){#views{justify-content:space-between;gap:3px}#views b{display:none}}
+@media(max-width:660px){
+  #views{gap:0}
+  #views button{font-size:clamp(11px,3.15vw,13px)}
+  #schedule .head select{width:100%}
+  #schedule .split{gap:12px}
+  #schedule .aside{padding:12px}
+  #schedule .fine{font-size:12px}
+  #finish{gap:4px 9px}
+  #finish span{font-size:12px}
+  .lane.axis>span:nth-child(2)>span:nth-child(even){display:none}
+  .lane{grid-template-columns:84px 1fr 72px;gap:6px}
+  .lane strong{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -221,6 +290,63 @@ h1{max-width:78%;margin-top:2px;line-height:1.05}
       <div class="head"><h2>What could delay the hall?</h2><div id="markets" class="switch" role="group" aria-label="Market evidence"></div></div>
       <div class="split"><div id="marketList"></div><aside class="aside" id="marketDetail"></aside></div>
     </section>
+    <section id="schedule" hidden aria-labelledby="scheduleTitle">
+      <div class="head">
+        <h2 id="scheduleTitle" tabindex="-1">What sets the critical path?</h2>
+        <select id="build" aria-label="Hypothetical procurement scope">
+          <option value="new">New build · all orders</option>
+          <option value="feed">Existing transformer</option>
+          <option value="shell">Powered shell · cooling + IT</option>
+          <option value="it">IT refresh · rack + optics</option>
+        </select>
+      </div>
+      <p class="fine">Hypothetical GB300 orders start together at week 0, independent of the hall above. 2026 contractor estimates and seller claims. No delivery guarantee or opening date.</p>
+      <div class="split">
+        <div>
+          <div id="finish" role="status"></div>
+          <div id="gates"></div>
+          <p class="fine">Select an order to test a delay. Stripes mark the range, the line marks baseline and ◆ marks the latest upper end.</p>
+          <div id="lanes"></div>
+          <p id="scopeNote" class="annotation"></p>
+          <div class="between"><button class="jump" id="overtake"></button><button class="link" id="clearPlan">Reset scenario</button></div>
+        </div>
+        <aside class="aside" id="inspector">
+          <div class="between"><div class="eyebrow">Test extra weeks</div><button id="clearSlip" class="link">Reset order</button></div>
+          <h3 id="purchase" tabindex="-1"></h3>
+          <div id="slips"></div>
+          <div id="effect" role="status"></div>
+          <div id="constraint"></div>
+          <details id="alternate" hidden>
+            <summary>Test an alternate generator bid</summary>
+            <p>Terrapin suggests evaluating Cummins or mtu against a Caterpillar specification. Confirm rating, controls, emissions, footprint and approval first. No vendor timing is assumed.</p>
+            <form id="bid">
+              <label>Bid low · wk<input required type="number" min="1" max="520" name="lo"></label>
+              <label>Bid high · wk<input required type="number" min="1" max="520" name="hi"></label>
+              <label>Review · wk<input required type="number" min="0" max="520" name="review"></label>
+              <button class="action">Apply my alternate</button>
+            </form>
+            <p class="fine">Enter a fresh bid from week 0 plus sequential review. This replaces the original generator range and its delay. Values stay in this page.</p>
+            <button id="removeBid" class="link">Restore original generator</button>
+          </details>
+          <button class="link" id="backPlan">↑ Back to schedule</button>
+        </aside>
+      </div>
+      <div id="trade">
+        <div class="head"><h3>Cooling cost vs. schedule</h3><div id="pricing" class="switch" role="group" aria-label="Cooling cost basis"></div></div>
+        <p class="fine">Compare architectures per refrigeration ton at equal duty. Select a row to change the plan. Check sizing, redundancy, water and power before redesigning.</p>
+        <div class="split directory">
+          <svg id="frontier" viewBox="0 0 330 188" role="img" aria-label="High cost per ton versus latest procurement week. Exact ranges follow."></svg>
+          <div><div id="choices"></div><p id="tradeNote" class="fine annotation"></p><button class="link" id="seePlan">↑ See selected schedule</button></div>
+        </div>
+        <div id="plantSource" class="fine"></div>
+      </div>
+      <details><summary>How the schedule works</summary>
+        <p>For each end of the range, take the latest order in each group, then the latest group. All ties count. Slack is how many more weeks that order could slip before moving that end. Endpoints are scenarios, with no probabilities attached.</p>
+        <p>Baseline uses the same scope, air-cooled screw or magnetic-bearing frames, original generator and no delays. Selecting a new scope clears edits. Following a component outside the current scope expands the scope and keeps edits. A cooling change carries the chiller delay across options. Tower delay applies only to water cooling.</p>
+        <p>Compare reported lead windows from order release. Some end at shipment, others at delivery. We add no assumed transit, approvals, construction, utility studies, installation or commissioning. One representative order per category omits quantities, staggered batches and other packages. These are 2026 planning and seller claims. No independent delivery measurements are available here for these orders.</p>
+      </details>
+      <details><summary>US and global sourcing · evidence limits</summary><div id="origins"></div></details>
+    </section>
     <section id="chain" hidden>
       <div class="head"><h2>Trace a component</h2><div id="paths" class="traces"></div></div>
       <div class="split">
@@ -257,6 +383,70 @@ h1{max-width:78%;margin-top:2px;line-height:1.05}
   <div class="between"><h2 id="modelTitle">Hall model</h2><button class="jump" id="close3d">Close ×</button></div>
   <p id="threenote" role="status"></p><iframe id="three" title="Interactive data hall"></iframe>
 </dialog>
+<script id="procurement-model">
+// Dated public ranges and scenario conventions are documented in docs/procurement.md.
+const procurement = (() => {
+  const plants = [
+    { name: 'Air · screw / magnetic', weeks: [24, 42], machine: [900, 1400], installed: [2200, 3600],
+      spec: '350–700 ton class. The combined range spans screw and magnetic-bearing frames.' },
+    { name: 'Air · centrifugal', weeks: [36, 52], machine: [1100, 1700], installed: [2600, 3800],
+      spec: '1,000–2,500 ton class. Confirm loop temperatures, frame count and electrical service.' },
+    { name: 'Water · centrifugal', weeks: [30, 52], machine: [550, 950], installed: [2800, 4800],
+      spec: 'Standard 1,000–2,000 ton class. Requires a tower, pumps and water treatment. Custom frames excluded.' },
+  ];
+  const orders = [
+    { id: 'tx', name: 'Transformer', group: 'Supply', weeks: [85, 110], spec: '25–50 MVA' },
+    { id: 'gear', name: 'Switchgear', group: 'Power', weeks: [60, 80], spec: '15 / 27 kV' },
+    { id: 'gen', name: 'Generator', group: 'Power', weeks: [62, 82], spec: '2.5–3.5 MW' },
+    { id: 'chiller', name: 'Chiller', group: 'Cooling', weeks: plants[0].weeks },
+    { id: 'tower', name: 'Tower', group: 'Cooling', weeks: [14, 26] },
+    { id: 'cdu', name: 'Liquid CDU', group: 'Cooling', weeks: [16, 26] },
+    { id: 'rack', name: 'GPU rack', group: 'IT', weeks: [12, 16] },
+    { id: 'optics', name: '800G optics', group: 'IT', weeks: [4, 7] },
+  ];
+  const order = id => orders.find(o => o.id === id);
+  const groups = {
+    new: ['Supply', 'Power', 'Cooling', 'IT'], feed: ['Power', 'Cooling', 'IT'],
+    shell: ['Cooling', 'IT'], it: ['IT'],
+  };
+  const initial = (scope = 'new') => ({ scope, plant: 0, delay: {}, bid: null });
+  const offsets = (delay, id) => id === 'rack'
+    ? Math.max(delay.logic || 0, delay.hbm || 0) + (delay.pack || 0)
+    : delay[id] || 0;
+
+  function solve({ scope, plant, delay, bid }) {
+    const lanes = orders.filter(o => groups[scope].includes(o.group) && (o.id !== 'tower' || plant === 2))
+      .map(o => {
+        const alternate = o.id === 'gen' && bid;
+        const original = o.weeks;
+        const range = alternate ? [bid.lo, bid.hi] : o.id === 'chiller' ? plants[plant].weeks : original;
+        const added = alternate ? bid.review : offsets(delay, o.id);
+        return { ...o, original, range, added, end: range.map(w => w + added) };
+      });
+    const finish = [0, 1].map(i => Math.max(...lanes.map(l => l.end[i])));
+    for (const l of lanes) l.slack = finish.map((w, i) => w - l.end[i]);
+    const drivers = finish.map((_, i) => lanes.filter(l => !l.slack[i]).map(l => l.name));
+    return { lanes, finish, drivers };
+  }
+
+  function compare(state, basis) {
+    const rows = plants.map((plant, index) => {
+      const { finish } = solve({ ...state, plant: index });
+      return { ...plant, cost: plant[basis], finish };
+    });
+    // Compare both paired endpoints of each objective, never averages or invented bids.
+    return rows.map(row => {
+      const metrics = [...row.cost, ...row.finish];
+      const better = rows.filter(other => {
+        const values = [...other.cost, ...other.finish];
+        return values.every((v, i) => v <= metrics[i]) && values.some((v, i) => v < metrics[i]);
+      });
+      return { ...row, better: better.map(o => o.name) };
+    });
+  }
+  return { plants, order, initial, solve, compare };
+})();
+</script>
 <script src="../data/supply_chain.js"></script>
 <script src="../data/sc_policy.js"></script>
 <script>
@@ -345,9 +535,10 @@ function initSupplyChain() {
   }
   const views = [
     ['cost', 'Costs'],
-    ['market', 'Bottlenecks'],
+    ['market', '<span class="long">Bottlenecks</span><span class="short">Risks</span>'],
+    ['schedule', 'Schedule'],
     ['chain', '<span class="long">Dependencies</span><span class="short">Chain</span>'],
-    ['vendors', 'Companies'],
+    ['vendors', '<span class="long">Companies</span><span class="short">Firms</span>'],
     ['bom', '<span class="long">Bill of materials</span><span class="short">BOM</span>'],
   ];
   function show(key) {
@@ -537,7 +728,7 @@ function initSupplyChain() {
     };
     const stage = !rack ? [rackId, optics, gear, cdu, 'building-shell-core'][selected] : ids[0];
     $('costLinks').innerHTML = `<div class="eyebrow">Related evidence</div><div class="sources">${links}</div>
-    <div class="traces">${ids.map(id => jump('bom', id, ids.length === 1 ? 'Inspect BOM line' : captions[id] || item(id).category)).join('')}${nodes.has(stage) ? jump('chain', stage, 'Trace inputs') : ''}</div>`;
+    <div class="traces">${ids.map(id => jump('bom', id, ids.length === 1 ? 'Inspect BOM line' : captions[id] || item(id).category)).join('')}${nodes.has(stage) ? jump('chain', stage, 'Trace inputs') : ''}${planJump(stage)}</div>`;
     $('shock').value = 0;
     recalc();
   }
@@ -583,8 +774,6 @@ function initSupplyChain() {
     selected = 0;
     drawCost();
   });
-  drawCost();
-
   // Selected passages checked 2026-12-27. Keep supplier-level signals off the weeks axis.
   const grid = 'https://www.woodmac.com/blogs/the-edge/speed-to-power-solutions-us-data-centres-challenges/';
   const guide = 'https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026';
@@ -612,15 +801,51 @@ function initSupplyChain() {
       'The published figure does not specify voltage. The linked high-voltage step is illustrative.',
     ],
   ];
+  const rated = (id, name, node) => {
+    const { weeks, spec } = procurement.order(id);
+    return [name, ...weeks, node, spec];
+  };
   const equipment = [
-    ['Substation transformer', 85, 110, transformer, '25–50 MVA'],
-    ['Diesel generator', 62, 82, diesel, '2.5–3.5 MW'],
-    ['Metal-clad switchgear', 60, 80, gear, '15 / 27 kV'],
+    rated('tx', 'Substation transformer', transformer),
+    rated('gen', 'Diesel generator', diesel),
+    rated('gear', 'Metal-clad switchgear', gear),
     ['Metal-enclosed switchgear', 52, 72, gear, '5 / 15 kV'],
     ['Diesel generator', 50, 66, diesel, '1.5–2 MW'],
     ['Pad-mount transformer', 40, 65, transformer, '0–5 MVA', 'padmount-transformers'],
     ['Static UPS', 30, 48, 'ups-1000kva', '500–1,500 kVA'],
   ];
+  const coolingGuide = 'https://terrapincg.com/news/data-center-chiller-cost-lead-times-2026';
+  const vitex = 'https://www.einpresswire.com/article/897499719/vitex-llc-launches-800g-and-1-6t-optical-transceiver-and-cable-portfolio-for-ai-data-centers';
+  const ssp = 'https://strategicsupplypartners.com.au/insights/gpu-lead-times-2026';
+  const cowos = 'https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm';
+  const coolingSource = source(coolingGuide, 'Terrapin · 8 Nov 2026 · contractor estimate');
+  const powerSource = source(guide, 'Terrapin · Nov 2026 · contractor estimate');
+  const constraints = {
+    tx: { node: transformer, credit: powerSource,
+      note: 'Substation class. A pad-mount unit serves a different duty. Confirm utility voltage and rating.' },
+    gear: { node: gear, credit: powerSource,
+      note: 'Metal-clad gear. Check fault duty, protection and footprint before considering another lineup.' },
+    gen: { node: diesel, credit: powerSource,
+      note: 'Diesel standby. A smaller set changes parallel operation and redundancy. Use a like-for-like alternate below.' },
+    chiller: { node: 'chiller-air-cooled-3mw', credit: coolingSource },
+    tower: { credit: coolingSource,
+      note: 'Factory-assembled tower only. Field erection and additional plant systems need separate schedules.' },
+    cdu: { node: cdu, credit: coolingSource,
+      note: 'Direct-to-chip coolant distribution unit. Check flow, pressure, fluid compatibility and interfaces with the facility loop.' },
+    rack: { node: rackId,
+      note: 'GB300 NVL72 quote. The reseller also reports 16–24 weeks in practice without publishing a sample. Only the quoted band enters this model.',
+      credit: source(ssp, 'Strategic Supply Partners · mid-2026 · reseller claim') },
+    optics: { node: optics,
+      note: 'Vitex OSFP DR8 shipping claim. Illustrative network order only. The catalog uses other variants. Check both ports, fiber, reach and qualification. No compatibility or volume commitment assumed.',
+      credit: source(vitex, 'Vitex · 4 Mar 2026 · supplier release') },
+  };
+  const packageNodes = { logic: gpu, hbm: memory, pack: 'cowos-l-packaging' };
+  function planJump(id) {
+    const order = id && Object.keys(constraints).find(k => constraints[k].node === id);
+    const upstream = Object.values(packageNodes).includes(id) || id === 'b300-die-tsmc-n4p';
+    return order || upstream ? jump('schedule', order || 'rack', 'Test a delay') : '';
+  }
+  drawCost();
   const signals = [
     [
       'US power transformers',
@@ -677,6 +902,7 @@ function initSupplyChain() {
     let html;
     if (market === 'weeks')
       html = `<p class="fine">Orders can overlap. Stripes show the range in weeks. No project delivery dates are known.</p>
+    <button class="link" data-go="schedule">Compare overlapping orders in Schedule →</button>
     <div class="kicker">${dates[0]}</div>${group(waits, 280, 0)}
     <div class="kicker">${dates[1]}</div>${group(equipment, 280, waits.length)}`;
     if (market === 'signals')
@@ -729,7 +955,7 @@ function initSupplyChain() {
     }
     $('marketDetail').innerHTML =
       html +
-      `<div class="traces rule">${step ? trace(step) : ''}${ids.slice(0, 3).map(bomLink).join('')}${modelButton(ids)}</div><button id="returnMarket" class="link">↑ Back to comparison</button>`;
+      `<div class="traces rule">${market === 'weeks' && ![3,4,5].includes(i) ? '' : planJump(step)}${step ? trace(step) : ''}${ids.slice(0, 3).map(bomLink).join('')}${modelButton(ids)}</div><button id="returnMarket" class="link">↑ Back to comparison</button>`;
     $('returnMarket').onclick = () => {
       $('marketList').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
       $('market').scrollIntoView();
@@ -749,7 +975,7 @@ function initSupplyChain() {
     }
   );
   $('marketList').onclick = e => {
-    const b = e.target.closest('button');
+    const b = e.target.closest('button[data-id]');
     if (b) {
       selectMarket(Number(b.dataset.id));
       reveal($('marketDetail'));
@@ -902,6 +1128,204 @@ function initSupplyChain() {
     <small>Catalog indications only. Years and denominators vary or are missing. Company shares refer to firms, not factory locations. No shipment origins are established.</small></div>`;
   }
   const filing = 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm';
+  // Procurement scope is deliberately independent of the reference-design BOM.
+  let plan = procurement.initial(), active = 'tx', basis = 'installed';
+  const bid = $('bid');
+  const weekBand = ([a, b]) => a === b ? String(a) : a + '–' + b;
+  const signed = x => x > 0 ? '+' + x : String(x).replace('-', '−');
+  const deltas = (a, b) => a.map((v, i) => signed(v - b[i])).join(' / ');
+  const delayLabels = { logic: 'GPU logic', hbm: 'HBM', pack: 'Packaging' };
+  const inputsFor = id => id === 'rack' ? Object.keys(delayLabels) : [id];
+  const resetOrder = state => {
+    for (const key of inputsFor(active)) delete state.delay[key];
+    if (active === 'gen') state.bid = null;
+  };
+  const scopeNotes = {
+    new: 'Power, cooling and IT compete for the last week.',
+    feed: 'The transformer is in place. Switchgear and standby generation are still required.',
+    shell: 'Power is in place. Compare cooling options below or test a memory delay.',
+    it: 'Power and cooling are in place. Only the rack and a separate optics order remain.',
+  };
+  function drawPlan() {
+    const { lanes, finish, drivers } = procurement.solve(plan);
+    const baseline = procurement.solve(procurement.initial(plan.scope)).finish;
+    const scale = 4 * Math.ceil(Math.max(finish[1], baseline[1]) / 4);
+    const pct = w => (w / scale * 100) + '%';
+    const segment = (cls, start, end) =>
+      `<i class="${cls}" style="left:${pct(start)};width:${pct(end - start)}"></i>`;
+    $('finish').innerHTML = `<strong>${weekBand(finish)} wk</strong>
+      <span>Baseline ${weekBand(baseline)} wk<br><b>${deltas(finish, baseline)} wk</b> · low / high change</span>`;
+    const [lo, hi] = drivers.map(list => list.join(' + '));
+    $('gates').innerHTML = lo === hi ? `Both ends · <b>${lo}</b>`
+      : `Low end · <b>${lo}</b> &nbsp; High end · <b>${hi}</b>`;
+    $('lanes').innerHTML = `<div class="lane axis"><span>Order</span><span>${repeat(5, i => `<span>${scale * i / 4}</span>`)}</span><span>Weeks</span></div>` +
+      lanes.map(l => {
+        const [a, b] = l.end;
+        const alt = l.id === 'gen' && plan.bid;
+        const caption = alt ? 'Your bid' : l.id === 'tower' ? 'Water only' : l.id === 'chiller'
+          ? ['Screw / mag.', 'Centrifugal', 'Water loop'][plan.plant] : l.group;
+        return `<button class="lane ${l.slack[1] ? '' : 'critical'}" data-order="${l.id}" aria-pressed="${l.id === active}">
+          <span><b>${l.name}</b><small>${caption}${l.added ? ' +' + l.added : ''}</small></span>
+          <span class="track" aria-hidden="true">${segment('', 0, a)}${segment('band', a, b)}
+          ${l.id === 'tower' ? '' : segment('base', ...l.original)}<i class="mark" style="left:calc(${pct(b)} - 1px)"></i></span>
+          <strong>${weekBand(l.end)}</strong></button>`;
+      }).join('');
+    // The smallest whole-week stress that would make another order finish last.
+    const stressKey = id => id === 'rack' ? 'pack' : id;
+    const next = lanes.filter(l => !(l.id === 'gen' && plan.bid) &&
+      (l.slack[1] || drivers[1].length > 1) && (plan.delay[stressKey(l.id)] || 0) + l.slack[1] < 104)
+      .sort((a,b) => a.slack[1] - b.slack[1])[0];
+    $('scopeNote').textContent = scopeNotes[plan.scope] +
+      (next ? ' Test the smallest delay that puts another order last at the high end.' : '');
+    $('overtake').hidden = !next;
+    if (next) {
+      const key = stressKey(next.id);
+      const increment = next.slack[1] + 1;
+      $('overtake').textContent = `Try ${next.id === 'rack' ? 'packaging' : next.name.toLowerCase()} +${increment} wk →`;
+      $('overtake').onclick = () => {
+        plan.delay[key] = (plan.delay[key] || 0) + increment;
+        inspectOrder(next.id);
+      };
+    }
+    const row = lanes.find(l => l.id === active);
+    const clear = { ...plan, delay: { ...plan.delay } };
+    resetOrder(clear);
+    const without = procurement.solve(clear).finish;
+    const isBid = active === 'gen' && plan.bid;
+    const logic = plan.delay.logic || 0, hbm = plan.delay.hbm || 0, pack = plan.delay.pack || 0;
+    const math = active === 'rack' ? `Later of GPU (${logic}) and HBM (${hbm}) + packaging (${pack}) = ${row.added} extra weeks.<br>` : '';
+    $('effect').innerHTML = `${math}${isBid ? 'Bid' : 'Range'} ${weekBand(row.range)} + ${row.added}${isBid ? ' review' : ''} → <b>${weekBand(row.end)} wk</b>
+      <br>${isBid ? 'Bid vs. undelayed original' : 'Delay alone shifts finish'} · <b>${deltas(finish, without)} wk</b>
+      <small>Slack ${row.slack.join(' / ')} wk · low / high</small>
+      <div class="rule"><b>All orders · ${weekBand(finish)} wk</b><br>${lo === hi ? lo : lo + ' / ' + hi} · ${lo === hi ? 'both ends' : 'low / high'}</div>`;
+    $('trade').hidden = plan.scope === 'it';
+    if (!$('trade').hidden) drawTrade();
+  }
+
+  function inspectOrder(id, focus = true) {
+    active = id;
+    const o = { ...procurement.order(id), ...constraints[id] };
+    const plant = procurement.plants[plan.plant];
+    const isBid = id === 'gen' && plan.bid;
+    $('purchase').textContent = id === 'chiller' ? plant.name : id === 'rack' ? 'GPU rack · shared package' : o.name;
+    $('slips').innerHTML = isBid ? '<p>Alternate active · your inputs</p>' : inputsFor(id).map(k =>
+      `<label>${delayLabels[k] || 'Delay'}<input type="range" min="0" max="104" value="${plan.delay[k] || 0}" aria-label="${delayLabels[k] || o.name} extra weeks" data-delay="${k}"><output>+${plan.delay[k] || 0}</output></label>`).join('');
+    const upstream = id === 'rack' ? `<p class="fine">The quote covers a finished rack. Assume extra logic and memory waits overlap, then a separate packaging delay follows. Component baselines are unknown. Enter only new delays.</p>
+      <div class="sources">${source(cowos, 'TSMC · package integration')}${source(filing, 'NVIDIA · FY26 filing')}</div>
+      <div class="traces">${Object.entries(packageNodes).map(([k, node]) => jump('chain', node, delayLabels[k])).join('')}</div>` : '';
+    const related = id === 'chiller' && plan.plant === 2 ? '' : o.node;
+    const current = id === 'chiller' ? plant.weeks : o.weeks;
+    $('constraint').innerHTML = `<p>${weekBand(current)} wk · ${o.spec ? o.spec + ' · ' : ''}${o.note || plant.spec}</p><div class="sources">${o.credit}</div>${upstream}
+      <div class="traces">${related ? jump('chain', related, 'Trace inputs & firms') : ''}${item(related) ? jump('bom', related, 'Related BOM') : ''}</div>`;
+    $('alternate').hidden = id !== 'gen';
+    $('alternate').open = Boolean(isBid);
+    $('removeBid').hidden = !isBid;
+    drawPlan();
+    if (focus) {
+      $('purchase').focus({ preventScroll: true });
+      reveal($('inspector'));
+    }
+  }
+  $('lanes').onclick = e => {
+    const button = e.target.closest('button');
+    if (button) inspectOrder(button.dataset.order);
+  };
+  $('slips').oninput = e => {
+    const field = e.target;
+    plan.delay[field.dataset.delay] = field.valueAsNumber;
+    field.nextElementSibling.textContent = '+' + field.value;
+    drawPlan();
+  };
+  function changeScope(scope) {
+    plan = procurement.initial(scope);
+    $('build').value = scope;
+    bid.reset();
+    bid.elements.hi.setCustomValidity('');
+    inspectOrder(procurement.solve(plan).lanes[0].id, false);
+  }
+  $('build').onchange = e => changeScope(e.target.value);
+  $('clearPlan').onclick = () => {
+    changeScope(plan.scope);
+    $('scheduleTitle').focus();
+  };
+  $('clearSlip').onclick = () => {
+    resetOrder(plan);
+    inspectOrder(active, false);
+  };
+  $('backPlan').onclick = $('seePlan').onclick = () => {
+    $('lanes').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+    $('schedule').scrollIntoView();
+  };
+  bid.oninput = () => bid.elements.hi.setCustomValidity('');
+  bid.onsubmit = e => {
+    e.preventDefault();
+    const { lo, hi, review } = bid.elements;
+    if (hi.valueAsNumber < lo.valueAsNumber) {
+      hi.setCustomValidity('High must be at least the low bid.');
+      hi.reportValidity();
+      return;
+    }
+    plan.bid = { lo: lo.valueAsNumber, hi: hi.valueAsNumber, review: review.valueAsNumber };
+    inspectOrder('gen');
+  };
+  $('removeBid').onclick = () => {
+    plan.bid = null;
+    inspectOrder('gen');
+  };
+
+  function drawTrade() {
+    const rows = procurement.compare(plan, basis);
+    const labels = ['A', 'B', 'C'];
+    const low = Math.min(...rows.map(r => r.finish[1]));
+    const high = Math.max(...rows.map(r => r.finish[1]));
+    const left = Math.max(0, low - 4), right = high + 4;
+    const [bottom, middle, top] = basis === 'installed' ? [3400, 4200, 5000] : [800, 1300, 1800];
+    const x = w => 58 + (w - left) / (right - left) * 248;
+    const y = cost => 146 - (cost - bottom) / (top - bottom) * 116;
+    const dots = rows.map((r, i) => ({ x: x(r.finish[1]), y: y(r.cost[1]), i, on: !r.better.length }));
+    $('frontier').innerHTML = `<g fill="#496068">
+      <text x="2" y="13">High $ / ton</text><text x="312" y="13" text-anchor="end">Lower left is better</text>
+      ${[bottom, middle, top].map(v => `<text x="46" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>
+        <path d="M58 ${y(v)}h248" stroke="#b7c8c4"/>`).join('')}
+      ${[left, Math.floor((left + right) / 2), right].map(v => `<text x="${x(v)}" y="163" text-anchor="middle">${v}</text>
+        <path d="M${x(v)} 30v116" stroke="#b7c8c4" stroke-dasharray="3 3"/>`).join('')}
+      <text x="182" y="183" text-anchor="middle">Latest week · all orders</text></g>
+      <polyline points="${dots.filter(p => p.on).sort((a,b) => a.x-b.x).map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="#006f65" stroke-width="2"/>
+      ${dots.map(p => `<g transform="translate(${p.x} ${p.y})">
+        ${p.i === plan.plant ? '<circle r="11" stroke="#a53c11" stroke-width="2" fill="none"/>' : ''}
+        <circle r="7" fill="${p.on ? '#006f65' : '#647677'}"/>
+        <text x="${p.x > 284 ? -22 : 16}" y="4" fill="#102c34" font-weight="bold">${labels[p.i]}</text></g>`).join('')}`;
+    $('choices').innerHTML = rows.map((r, i) =>
+      `<button class="choice" data-plant="${i}" aria-pressed="${plan.plant === i}">
+        <span><b>${labels[i]} · ${r.name}</b><small>Chiller ${weekBand(r.weeks)} wk</small></span>
+        <span>${pair(...r.cost, money)}<small>${basis === 'installed' ? 'Plant' : 'Machine'} / ton</small></span>
+        <span>${weekBand(r.finish)} wk<small>All orders</small></span>
+        <span>${r.better.length ? 'Beaten by ' + rows.map((other,j) => r.better.includes(other.name) ? labels[j] : '').filter(Boolean).join(', ') : '<em>Pareto</em>'}${i === plan.plant ? '<small>Selected</small>' : ''}</span>
+      </button>`).join('');
+    $('tradeNote').textContent = 'Pareto means no rival is as good or better on all four endpoints and better on at least one. The plot shows high ends only. ' +
+      (low === high ? 'All three have the same latest week. ' : '') +
+      (basis === 'machine' ? 'Machine prices omit the tower and supporting systems.' : 'Installed prices include the plant. Schedule covers procurement only.') +
+      ' ' + rows[plan.plant].spec;
+  }
+  tabs('pricing', [['installed', 'Installed plant'], ['machine', 'Chiller only']], basis, key => {
+    basis = key;
+    drawTrade();
+  });
+  $('choices').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    plan.plant = Number(b.dataset.plant);
+    inspectOrder('chiller', false);
+    $('choices').children[plan.plant].focus({ preventScroll: true });
+  };
+  $('plantSource').innerHTML = `${coolingSource} · US planning bands before freight and tax. Standard water units use the narrower shipment table. Costs cover the broader family. Plant allowances stay separate from hall totals.`;
+  $('origins').innerHTML = `<div class="origin">${[['Power',80], ['Distribution',50]].map(([name, share]) =>
+      `<div>${name} transformers<i style="--share:${share}%"></i><b>~${share}% imported</b> · ~${100-share}% domestic</div>`).join('')}</div>
+    <p class="fine annotation">US supply estimates from ${source(signals[0][5], 'Wood Mackenzie · 13 Aug 2025')}. Domestic shares are remainders. These are separate markets. Neither estimates a specific order’s origin or transit time.</p>
+    <p class="fine">For historical context, ${source('https://www.publicpower.org/system/files/documents/2022%20Public%20Power%20Distribution%20Transformer%20Demand%20Survey%20Summary%20PUBLIC.pdf#page=1', 'APPA · Oct 2022')} surveyed 95 utilities. Respondents reported roughly 12 months on average for distribution transformers in 2022. This buyer survey covers a different class and period.</p>
+    <p class="fine">${source(filing, 'NVIDIA · FY26')} describes an Asia-centered chain expanding into the US and Latin America. It names SK hynix, Micron and Samsung for memory. ${source(vitex, 'Vitex')} describes US engineering and manufacturing in Taiwan. Company disclosures do not establish interchangeable parts or origin for any rack.</p>`;
+  inspectOrder(active, false);
+
   function drawNode() {
     const id = $('component').value,
       n = nodes.get(id),
@@ -962,7 +1386,7 @@ function initSupplyChain() {
     ${note ? `<p class="annotation">${esc(note)}</p>` : ''}
     ${marketIdx >= 0 ? jump('market', 'weeks-' + marketIdx, 'Compare equipment times') : '<small>No equipment lead time shown for this step.</small>'}
     ${signalIdx >= 0 ? jump('market', 'signals-' + signalIdx, 'See market evidence') : ''}
-    ${related}${geography(n)}
+    ${planJump(id)}${related}${geography(n)}
     <div class="rule"><b>Companies · headquarters</b><div class="traces">${n.companies.map(c => jump('vendors', key(c.name), c.name + (c.hq ? ' · ' + c.hq : ''))).join('') || 'No names mapped'}</div></div>
     ${neighbors.length ? `<div class="traces rule">${neighbors.map(bomLink).join('')}${modelButton(neighbors)}</div>` : ''}
     ${shareNote}${policy}
@@ -1152,7 +1576,7 @@ function initSupplyChain() {
     <p class="rule">${esc(note || 'No pricing note recorded.')}</p>
     ${line === gpu ? `<p class="fine">${source('https://www.nvidia.com/en-us/data-center/gb300-nvl72/', 'NVIDIA · 72 GPUs and 36 CPUs per GB300 rack')}</p>` : ''}
     <div class="traces">${i.suppliers.map(c => jump('vendors', key(c.name), c.name + ' · ' + (c.role || 'example'))).join('')}</div>
-    <div class="traces rule">${steps.map(n => trace(n.id)).join('')}${modelButton([line])}</div>
+    <div class="traces rule">${planJump(line)}${steps.map(n => trace(n.id)).join('')}${modelButton([line])}</div>
     ${i.source_urls.length ? sources(i.source_urls) : '<small>No linked source for this line.</small>'}`;
   }
   $('bq').oninput = $('btier').onchange = $('bpriced').onchange = drawBom;
@@ -1182,6 +1606,17 @@ function initSupplyChain() {
     const { go, id } = b.dataset;
     if (!go) return;
     show(go);
+    if (go === 'schedule') {
+      if (!id) {
+        $('scheduleTitle').focus();
+        return;
+      }
+      if (!procurement.solve(plan).lanes.some(o => o.id === id)) {
+        plan.scope = $('build').value = 'new';
+      }
+      inspectOrder(id);
+      return;
+    }
     if (go === 'chain') {
       $('place').value = $('domain').value = $('policy').value = '';
       populate(id);
@@ -1254,6 +1689,7 @@ function initSupplyChain() {
   $('close3d').onclick = () => dialog.close();
   $('lab').hidden = false;
   show(location.hash.slice(1));
+  window.addEventListener('hashchange', () => show(location.hash.slice(1)));
   drawVendors();
   drawBom();
   populate(gpu);
