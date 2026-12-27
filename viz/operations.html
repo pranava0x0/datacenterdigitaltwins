@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations &amp; staffing</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f2;color:#24213b;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#ops{--ink:#24213b;--muted:#625f72;--line:#d6d4dc;--violet:#5035af;--amber:#a63b11;--mono:ui-monospace,Menlo,monospace;max-width:1230px;margin:auto;padding:0 clamp(14px,3vw,38px) 36px}
+#ops :is(h1,h2,h3,p,figure,dl,dd){margin:0}
+#ops :is(h1,h2,h3){letter-spacing:-.04em;line-height:1.12;text-wrap:balance}
+#ops h1{font-size:clamp(25px,3.2vw,40px)}
+#ops h2{font-size:clamp(22px,2vw,28px)}
+#ops h3{font-size:19px}
+#ops small,.fine{color:var(--muted);font-size:13px}
+#ops :is(button,select,input){font:inherit;color:inherit;min-width:0;margin:0;cursor:pointer;accent-color:var(--violet)}
+#ops :is(button,select,summary,a){min-height:44px;font-weight:620;font-size:14px}
+#ops :is(select,button){border:1px solid var(--line);background:transparent;border-radius:6px;padding:7px 10px;max-width:100%}
+#ops :is(select,button):hover{border-color:var(--violet)}
+#ops a,#ops summary{color:var(--violet);cursor:pointer;text-underline-offset:3px}
+#ops a{display:inline-flex;align-items:center}
+#ops summary{padding:12px 0}
+#ops :focus-visible{outline:3px solid #d65a13;outline-offset:2px}
+#ops [hidden]{display:none!important}
+.row,.mast,.heading,.links,.keys,.actions{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.tag{font:600 11px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.mast{padding:6px 0;border-bottom:1px solid var(--line)}
+.mast .tag{color:var(--muted);letter-spacing:.035em}
+.heading{padding:18px 0;gap:14px}
+.heading h1{display:flex;gap:10px;align-items:center}
+.heading svg{width:1em;flex:none}
+#ops #design{background:white;flex:1;font-size:15px}
+.choose{flex:auto;max-width:430px;gap:8px}
+.columns{display:grid;gap:22px;align-items:start}
+.stage{background:radial-gradient(ellipse at 45% 35%,#393365,#1d1c39 75%);color:#fff;isolation:isolate;position:relative;border-radius:12px;overflow:hidden;--power:#ffd755;--fabric:#c4a2ff;--heat:#ff896a;--water:#64e7ea}
+.stage header{padding:16px 18px 0}
+.stage .tag{color:#d0cdea}
+.stage .load{font:600 12px var(--mono);color:#92f6e0;display:flex;align-items:center;justify-content:center;gap:9px;padding:4px 0 12px}
+.stage .load span:first-child{width:18%;max-width:80px;background:#625f80;height:5px}
+#meter{display:block;height:100%;background:#92f6e0}
+#ops .stage h2{font-size:clamp(20px,2.2vw,27px);margin-top:4px}
+#ops .stage small{color:#d0cdea}
+#clock{font:500 clamp(21px,3vw,32px) var(--mono);letter-spacing:-.06em}
+#scene{display:block;width:100%;height:auto}
+#scene text{font:600 17px var(--mono);letter-spacing:1px;fill:currentColor}
+.pipe{stroke:currentColor;fill:none;stroke-width:4;stroke-linejoin:round}
+.pulses{stroke:white;stroke-dasharray:2 26;stroke-linecap:round;animation:travel 1.9s linear infinite}
+@keyframes travel{to{stroke-dashoffset:-56}}
+.stage.paused .pulses{animation-play-state:paused}
+.stage[data-trace] .route{opacity:.24}
+.stage[data-trace=power] .power ,
+.stage[data-trace=fabric] .fabric ,
+.stage[data-trace=heat] .heat ,
+.stage[data-trace=water] .water{opacity:1}
+#ops #motion{color:#e2defc;border:0;padding:5px 0;font-size:12px}
+#ops .stage :focus-visible{outline-color:white;outline-offset:-3px}
+.flows{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #ffffff29}
+#ops .flows button{padding:10px 3px 12px;border:0;border-radius:0;box-shadow:inset 0 3px transparent;font-weight:500;font-size:13px;color:var(--tone)}
+#ops .flows button:is(:hover,[aria-pressed=true]){background:#ffffff0e;box-shadow:inset 0 3px currentColor}
+.flows strong{display:block;color:white;font-size:clamp(13px,1.5vw,18px);margin-top:2px;letter-spacing:-.025em}
+#ops #traceText{padding:13px 17px;font-size:14px;color:#e4e0f5;min-height:88px}
+#ops #traceText b{color:white}
+.panel{display:grid;gap:14px;min-width:0}
+#ops .modes{display:flex;gap:3px;padding:3px;border-radius:8px;background:#e8e6ee}
+#ops .modes button{flex:auto;border:0;font-size:14px;color:#4e4963;padding:6px}
+#ops .modes button[aria-pressed=true]{background:white;color:var(--violet);box-shadow:0 1px 4px #251a4426}
+#ops .flat{border:0;text-decoration:underline;color:var(--violet);padding:0}
+.panel .row:first-child{margin-bottom:-8px}
+#situation{font-size:14px;min-height:2.9em}
+.keys{justify-content:flex-start;font-size:12px;color:var(--muted)}
+.keys span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;background:var(--c)}
+#chart{height:108px;position:relative;display:flex;gap:2px;align-items:end;margin-top:7px;background:linear-gradient(transparent 49%,#dedbe7 49% 50%,transparent 50%);border-bottom:1px solid var(--line)}
+#ops #chart button{position:relative;display:flex;justify-content:end;flex-direction:column;flex:1;padding:0 0 22px;height:100%;border:0;border-radius:2px}
+#chart button:hover,#chart [aria-pressed=true]{background:#ded7ff}
+#chart [aria-pressed=true]:after{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:2px}
+#chart i{display:block;width:100%;background:#b4a9e4}
+#chart .job{background:#5f43bc}
+#chart .defer{background:repeating-linear-gradient(-45deg,#cd5019 0 2px,#ffddc7 2px 4px)}
+#chart .crew{background:#167a73;position:absolute;bottom:0}
+.axis{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted);padding-top:5px}
+#ops input[type=range]{width:100%;display:block;height:38px}
+#ops label{font-size:14px;font-weight:620}
+#ops output{color:var(--violet);font:600 14px var(--mono)}
+.scrub{display:flex;align-items:center;justify-content:space-between;text-align:center;font-size:14px;background:#ebe8f7;padding:2px;margin-top:9px;border-radius:6px}
+#ops .scrub button{min-width:44px;font-size:20px;color:inherit;border:0}
+#ops .scrub button:hover{background:#0001}
+#ops .scrub.warn{background:#ffead9;color:#853109}
+.pair,.metrics,.ledger{display:grid;gap:10px 20px;grid-template-columns:1fr 1fr}
+.pair>div{min-width:0}
+.metrics{grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.metrics dt{font-size:13px;color:var(--muted)}
+.metrics dd{font-weight:670;letter-spacing:-.035em;font-size:clamp(17px,1.75vw,23px)}
+#ops .actions button{background:var(--violet);border-color:transparent;color:white;padding:10px 16px}
+#ops .actions button:hover{background:#362184}
+.actions p{font-size:14px;flex:1 1 165px}
+#ops .actions button:disabled{background:#e5e0f4;color:#443c65;cursor:default}
+.section{border-top:1px solid var(--line);margin-top:25px;padding-top:22px}
+#ops .kicker{color:var(--violet);margin-bottom:5px}
+#ops .sub{margin-top:7px;color:var(--muted);font-size:14px}
+#ops .crewform{display:grid;gap:10px}
+#ops .crewform select{width:100%;background:white}
+.shifts{display:flex;gap:3px;margin:12px 0}
+#ops .shifts button{flex:1;text-align:center;background:#e4e2ed;border-radius:4px;padding:9px 2px;font-size:13px}
+.shifts b{display:block;font:600 13px var(--mono)}
+#ops .shifts [aria-pressed=true]{background:var(--ink);color:white}
+#ops .duty{font-size:14px;margin-top:8px}
+#ops .ledger{margin:15px 0 0;border-block:1px solid var(--line);padding:12px 0;font-size:14px;grid-template-columns:1fr auto;gap:8px}
+.ledger dd{text-align:right;font-weight:650}
+#ops .notes{margin-top:22px}
+.notes details{border-top:1px solid var(--line);font-size:14px}
+.notes details>div{padding:0 0 18px;max-width:85ch}
+#ops .notes p+p{margin-top:9px}
+#ops .notes ul{padding-left:20px;margin:0}
+.links{border-top:1px solid var(--line);justify-content:flex-start;gap:6px 20px}
+#ops .notes a{min-height:0;display:inline}
+@media(min-width:880px){
+.columns{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,3vw,42px)}
+.stage{display:flex;flex-direction:column;align-self:stretch}
+#scene{flex:auto;min-height:0}
+#ops .stage header{padding:22px 24px 0}
+#ops #traceText{padding:16px 24px;min-height:98px}
+}
+@media(max-width:560px){
+.mast .tag{font-size:10px;letter-spacing:0}
+.heading{padding:14px 0 10px;gap:8px}
+.choose{width:100%;max-width:none}
+#ops #design{font-size:14px}
+#ops .pair{gap:6px 12px}
+#ops .panel{gap:11px}
+#ops .flows button{font-size:12px}
+#ops .stage header{padding:12px 12px 0}
+#ops #traceText{min-height:94px;padding:11px 13px;font-size:13px}
+#ops .stage .tag{font-size:10px}
+#ops .stage small{font-size:12px}
+#ops .metrics dt{font-size:12px}
+#ops .stage h2{font-size:18px}
+#ops .modes button{font-size:13px}
+}
+@media(max-width:370px){
+#ops .stage header{display:grid;grid-template-columns:1fr auto}
+#ops .stage header .tag{letter-spacing:0;font-size:9px}
+#ops .stage header small{font-size:11px}
+#ops .stage h2{font-size:16px}
+#ops .shifts b{font-size:11px}
+#ops .pair{grid-template-columns:1fr}
+#ops .metrics dd{font-size:15px}
+#ops .flows strong{font-size:12px}
+#ops .stage header{gap:0 4px}
+#ops #clock{font-size:18px}
+#ops .modes button{padding:3px}
+}
+</style>
+</head>
+<body>
+<main id="ops">
+<div class="mast"><a href="../">← All models</a><span class="tag">Synthetic day · No telemetry</span></div>
+<div class="heading">
+  <h1><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#5035af" d="M0 16 18 6l18 10-18 10zM0 22l18 10 18-10v5L18 37 0 27z"/><path fill="#e66329" d="m0 9 18-9 18 9-5 3-13-7-13 7z"/></svg>Operations &amp; staffing</h1>
+  <div class="row choose">
+    <select id="design" aria-label="Public reference design"></select>
+    <a id="viewer">3D model ↗</a>
+  </div>
+</div>
+<noscript>JavaScript is required to simulate a day.</noscript>
+<p id="error" role="alert" hidden></p>
+<div id="app" hidden>
+<div class="columns">
+  <figure class="stage" id="stage" aria-label="Functional schematic, illustrative layout">
+    <header class="row">
+      <div><div class="tag">Reference design · <span id="rating"></span></div><h2 id="rack"></h2><small id="mix"></small></div>
+      <div style="text-align:right"><div id="clock"></div><button id="motion"></button></div>
+    </header>
+    <svg id="scene" viewBox="0 0 600 305" role="img" aria-label="Power and network feed compute racks. Liquid carries heat through a distribution unit to outdoor coolers. Air removes the balance."></svg>
+    <div class="load"><span><i id="meter"></i></span><span id="utilization"></span></div>
+    <div class="flows" role="group" aria-label="Trace a system. Press again to show all">
+      <button data-flow="power" style="--tone:var(--power)">Facility<strong id="draw"></strong></button>
+      <button data-flow="fabric" style="--tone:var(--fabric)">Network<strong id="network"></strong></button>
+      <button data-flow="heat" style="--tone:var(--heat)">IT heat<strong id="heat"></strong></button>
+      <button data-flow="water" style="--tone:var(--water)">Coolant<strong id="coolant"></strong></button>
+    </div>
+    <figcaption id="traceText" aria-live="polite"></figcaption>
+  </figure>
+  <section class="panel" aria-labelledby="plan">
+    <div class="row"><h2 id="plan">Place a four-hour run</h2><button class="flat" id="reset">Reset day</button></div>
+    <div class="modes" role="group" aria-label="Operating mode">
+      <button data-mode="routine">Routine</button><button data-mode="service">Maintenance</button><button data-mode="response">Response</button>
+    </div>
+    <p id="situation"></p>
+    <div>
+      <div class="keys"><span style="--c:#b4a9e4">Base IT</span><span style="--c:#5f43bc">Run</span><span style="--c:#cd5019">Deferred</span><span style="--c:#167a73">Extra staff</span></div>
+      <div id="chart" role="group" aria-label="Hourly IT power and simultaneous extra staff. Select an hour or use arrow keys."></div>
+      <div class="axis" aria-hidden="true"><span>00</span><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span><span>24</span></div>
+      <div class="scrub"><button id="prev" aria-label="Previous hour">←</button><div id="inspector" role="status"></div><button id="next" aria-label="Next hour">→</button></div>
+    </div>
+    <div class="pair">
+      <div><div class="row"><label for="start">Run starts</label><output id="startOut" for="start"></output></div>
+        <input type="range" min="0" max="20" id="start" value="12"></div>
+      <div><div class="row"><label for="target">Compute target</label><output id="targetOut" for="target"></output></div>
+        <input type="range" min="65" max="100" id="target" value="95"></div>
+    </div>
+    <dl class="metrics">
+      <div><dt>Facility / day</dt><dd id="energy"></dd></div>
+      <div><dt>Electricity</dt><dd id="bill"></dd></div>
+      <div><dt>Deferred IT</dt><dd id="deferred"></dd></div>
+    </dl>
+    <div class="actions"><button id="move"></button><p id="comparison" role="status"></p></div>
+  </section>
+</div>
+<section class="section columns" aria-labelledby="staff">
+  <div>
+    <div class="tag kicker">Illustrative staffing · 365 days</div>
+    <h2 id="staff">Who covers the shift?</h2>
+    <p class="sub">Separate continuous posts from extra work. Select an hour above to follow the handoff.</p>
+    <div id="shifts" class="shifts" role="group" aria-label="Inspect a shift"></div>
+    <p class="duty" id="roles"></p>
+    <p class="duty" id="extras"></p>
+    <p class="duty" id="handoff"></p>
+    <dl class="ledger" id="labor"></dl>
+  </div>
+  <div class="crewform">
+    <div class="pair">
+      <div><label for="posts">24/7 employee posts</label>
+        <select id="posts"><option value="2">2 · Core pair</option><option value="3" selected>3 · Add network</option><option value="4">4 · Add shift lead</option></select></div>
+      <div><label for="contract">Contract scope</label>
+        <select id="contract"><option value="none">All in-house</option><option value="event" selected>Event team</option><option value="all">All extra work</option></select></div>
+    </div>
+    <div class="row"><label for="hours">Available hours per employee / year</label><output for="hours" id="hoursOut"></output></div>
+    <input id="hours" type="range" min="1450" max="1900" step="50" value="1700">
+    <div class="pair">
+      <div><div class="row"><label for="events">Event days / month</label><output for="events" id="eventsOut"></output></div>
+        <input id="events" type="range" min="1" max="20" value="4"></div>
+      <div><div class="row"><label for="rate">Contract rate</label><output for="rate" id="rateOut"></output></div>
+        <input id="rate" type="range" min="50" max="180" step="5" value="115"></div>
+    </div>
+    <dl class="metrics">
+      <div><dt>Employee FTE</dt><dd id="fte"></dd></div>
+      <div><dt>Contract h/yr</dt><dd id="bought"></dd></div>
+      <div><dt>Labor / year</dt><dd id="cost"></dd></div>
+    </dl>
+    <p id="sensitivity" class="fine" role="status"></p>
+  </div>
+</section>
+<section class="section columns" aria-labelledby="balance">
+  <div>
+    <div class="tag kicker">Engineering screen · <span id="stamp"></span></div>
+    <h2 id="balance">What sets the limit?</h2>
+    <dl class="ledger" id="limits"></dl>
+    <p class="sub" id="binding"></p>
+  </div>
+  <div>
+    <div class="row"><label for="rise">Liquid temperature rise</label><output for="rise" id="riseOut"></output></div>
+    <input id="rise" type="range" min="8" max="14" value="10">
+    <h3>Cooling water &amp; sound</h3>
+    <p class="sub" id="water"></p>
+    <p class="sub" id="sound"></p>
+  </div>
+</section>
+<section class="notes" aria-label="Documentation">
+  <details><summary>How the day, limits and comparisons work</summary>
+    <div>
+      <p>Each column is one hour. Support stays at its design power. Compute runs at 55% of its rack sum, rising to the requested fraction during one four-hour job. Power fraction is a proxy for load. No claim about utilization, throughput or job completion follows. Deferred IT is requested minus served energy, left unscheduled.</p>
+      <p>Assume steady state. Liquid heat = compute kW × capture fraction. Air heat = remaining compute + all support. The liquid limit is flow × 4.184 kJ/kg·K × selected rise. Size flow for 106% of full liquid duty at 10 K. Size air for 106% of full air duty. Maintenance leaves 80% of flow from 10–14. From 13–18 a warm spell leaves 90% of flow and 92% of air capacity. Factors multiply. Response limits compute to 70% from 12–15 for review. All intervals exclude their end.</p>
+      <p>Use the twin’s estimated power usage effectiveness (PUE) as a fixed facility-to-IT multiplier, adding 0.06 during warm hours. This includes all overhead once. A synthetic utility budget of 104% of design IT applies to total facility draw. Solve every limit for compute after allowing for fixed support, then take the minimum with requested compute. No transient, equipment redundancy, power quality or hydraulic analysis.</p>
+      <p>Compare 21 same-day starts. Minimize deferred kWh, then peak extra people, then electricity cost, then choose the earliest tie. Synthetic prices per kWh are $0.06 from 09–16, $0.18 from 16–21 and $0.10 otherwise. Cheaper days may serve less work. No demand charge or cost for deferred work. Chart heights use design IT for power and four people for the separate green strip.</p>
+    </div>
+  </details>
+  <details><summary>Staffing assumptions &amp; exclusions</summary>
+    <div>
+      <p>Each employee post needs 8,760 hours annually across three eight-hour shifts. Add a separate workload specialist for each run, plus two extra people for each maintenance or response hour. On other days assume the same daily run with no event. Contract scope applies only to extra hours. Each task gets dedicated people even when roles overlap.</p>
+      <p>Employee full-time equivalents (FTE) = annual employee hours ÷ available hours after leave, training and other relief. The range varies availability by ±150 h. Annual cost = unrounded employee FTE × $125,000 fully loaded + contractor hours × selected hourly rate. These are hypothetical USD inputs. Fractional effort assumes shared staff. Annual hours alone cannot guarantee a feasible roster, simultaneous skills or relief.</p>
+      <p>Illustrative roles and handoffs only. No facility staffing records, physical access details or incident procedures. Excludes construction, security, management outside the shift, overtime, handover overlap, retainer fees and call-out minimums.</p>
+    </div>
+  </details>
+  <details><summary>Public sources &amp; model boundaries</summary>
+    <div>
+      <p id="source"></p>
+      <p id="assumptions"></p>
+      <p>Reference inputs use the selected twin’s design.py rack mix and data/thermal-models.js for IT rating, capture, PUE, water intensity and water heat capacity. Each compute cabinet appears once. Mint lights show the approximate fraction of compute power served relative to design. Other symbols group functions. Pipe paths are illustrative. There is no geographic or access information.</p>
+      <p><a href="https://www.energy.gov/cmei/femp/cooling-water-efficiency-opportunities-federal-data-centers">US DOE · cooling water and PUE</a> gives engineering context. <a href="https://download.se.com/files?p_Doc_Ref=SPD_PDON-936Q38_EN#page=12">Schneider Electric · data center life cycle, pp. 12–13</a> covers personnel, maintenance and response disciplines. Rates, shifts, events, budgets, dispatch and weather effects here are synthetic. No telemetry is connected. No field validation or staffing recommendation. Sources reviewed 27 Dec 2026.</p>
+    </div>
+  </details>
+</section>
+<div class="links"><a id="supply">Cost &amp; supply chain ↗</a><a href="cooling.html">Cooling systems ↗</a><a id="noise">Noise study ↗</a></div>
+</div>
+</main>
+<script src="../data/thermal-models.js"></script>
+<script>
+'use strict';
+// Only the reference designs listed here can enter the scenario.
+const designs = [
+  {
+    id: 'gb300-nvl72-hall', name: 'Schneider RD110', rack: 'GB300 NVL72', pods: 3,
+    racks: 48, kw: 142, support: 48, group: 'network', cooler: 'Free-cooling chillers',
+    source: '<a href="https://download.se.com/files?p_Doc_Ref=RD110DSR0&amp;p_File_Name=RD110DSR3-GB300.pdf&amp;p_enDocType=Other+technical+guide#page=3">Schneider Electric · RD110, revision 3, pp. 3–4</a> describes separate cooling loops, three pods and 48 network racks at 15 kW.',
+    scope: 'Apply the twin’s 87% liquid assumption to compute only, as in the RD110 pod study. The network racks are air cooled.'
+  },
+  {
+    id: 'vertiv-027', name: 'Vertiv 360AI #027', rack: 'GB300 NVL72', pods: 2,
+    racks: 16, kw: 142, support: 24, group: 'support', cooler: 'Chillers',
+    source: '<a href="https://www.vertiv.com/4989b2/globalassets/documents/brochures/vertiv-reference-design-027-ds-en-na-2025-sl-80148-web.pdf#page=1">Vertiv · SL-80148, p. 1, option 1</a> lists the rack mix, XDU liquid cooling, air units and a rounded 77% liquid share for the whole load. Equipment varies by revision. This comparison uses the common rack mix.',
+    scope: 'The bundle leaves the 85% fraction unscoped. Applying it only to compute gives about 77% across the full hall. Support routing is assumed.'
+  },
+  {
+    id: 'amd-helios-rd121', name: 'Schneider RD121', rack: 'AMD Helios', pods: 2,
+    racks: 40, kw: 246, support: 22, group: 'support', cooler: 'Adiabatic dry coolers',
+    source: '<a href="https://www.motivaircorp.com/news/motivair-cooling-technology-enables-the-amd-helios-reference-design/">Motivair · Helios, greenfield and MCDU-70 sections</a> describes two compute pods, 40 racks at 246 kW, 22 support racks and dry coolers. Use the fan-wall option.',
+    scope: 'RD121 uses 84% capture on AI racks only. Support uses the 600 kW remainder of 10.44 MW, avoiding the rounded rack average in power.json.'
+  }
+];
+const modes = {
+  routine: {begin:0, end:0, info:'Keep the base load running. A warm afternoon raises overhead from 13:00 to 18:00. Electricity is cheapest from 09:00 to 16:00.'},
+  service: {begin:10, end:14, info:'A cooling service window reduces available flow by 20% from 10:00 to 14:00. Two specialists join the shift.',
+    team:'a cooling technician and a maintenance coordinator review the service work'},
+  response: {begin:12, end:15, info:'A sample alert prompts a compute cap of 70% from 12:00 to 15:00. Two specialists join to review the readings.',
+    team:'a controls analyst and a response lead compare readings and record the decision'}
+};
+function reference(d, bundle) {
+  const t = bundle?.twins?.[d.id], cp = bundle?.meta?.cp_water_kj_kgk;
+  const total = t?.it_mw * 1000, compute = d.racks * d.kw;
+  const supportKW = total - compute, f = t?.liquid_frac, pue = t?.pue_design;
+  const range = t?.wue_onsite?.range;
+  if (t?.kind !== 'reference' || t.id !== d.id || t.capacity_kind !== 'it' ||
+      !Array.isArray(range) || range.length !== 2 ||
+      ![cp,t.it_mw,pue,f,...range].every(Number.isFinite) ||
+      cp <= 0 || supportKW <= 0 || pue < 1 || f <= 0 || f >= 1 || range[0] < 0 || range[1] < range[0]) {
+    throw Error('Reference data missing or inconsistent');
+  }
+  return {...d,total,compute,supportKW,f,pue,cp,range};
+}
+const series = (n, fn) => Array.from({length:n}, (_,i) => fn(i));
+const sum = (rows, key) => rows.reduce((s,r) => s + r[key], 0);
+function simulate(d, {start, target, mode, rise}) {
+  const event = modes[mode];
+  const rows = series(24, h => {
+    const run = h >= start && h < start + 4;
+    const warm = h >= 13 && h < 18;
+    const active = h >= event.begin && h < event.end;
+    const pue = d.pue + (warm ? .06 : 0);
+    const flowCap = 1.06 * d.compute * d.f / (d.cp * 10) *
+      (warm ? .90 : 1) * (active && mode === 'service' ? .80 : 1);
+    const liquidCap = flowCap * d.cp * rise;
+    const airCap = 1.06 * (d.compute * (1-d.f) + d.supportKW) * (warm ? .92 : 1);
+    const powerCap = d.total * 1.04;
+    const limits = [
+      ['Compute rating', d.compute],
+      ['Utility budget', powerCap / pue - d.supportKW],
+      ['Liquid flow', liquidCap / d.f],
+      ['Air cooling', (airCap - d.supportKW) / (1-d.f)]
+    ];
+    if (active && mode === 'response') limits.push(['Response cap', d.compute * .70]);
+    const [constraint, ceiling] = limits.reduce((a,b) => a[1] <= b[1] ? a : b);
+    const base = .55 * d.compute;
+    if (ceiling < base) throw Error('Scenario cannot support the base load');
+    const request = (run ? target / 100 : .55) * d.compute;
+    const served = Math.min(request,ceiling), deferred = request - served;
+    const it = served + d.supportKW, draw = it * pue;
+    const liquid = served * d.f, air = it - liquid, flow = liquid / (rise * d.cp);
+    return {h,run,warm,active,extra:Number(run) + 2*Number(active),baseIT:base+d.supportKW,
+      request,served,deferred,it,draw,pue,liquid,air,flow,flowCap,liquidCap,airCap,powerCap,
+      constraint,ceiling,price:draw * (h>=9 && h<16 ? .06 : h>=16 && h<21 ? .18 : .10)};
+  });
+  return {start,rows,energy:sum(rows,'draw'),it:sum(rows,'it'),bill:sum(rows,'price'),
+    deferred:sum(rows,'deferred'),peak:Math.max(...rows.map(r=>r.extra))};
+}
+function choose(d, settings) {
+  const days = series(21, start => simulate(d, {...settings,start}));
+  // Ignore differences below floating-point summation noise.
+  const diff = (a,b) => Math.abs(a-b) < 1e-7 ? 0 : a-b;
+  const best = days.slice().sort((a,b)=>diff(a.deferred,b.deferred) || a.peak-b.peak ||
+    diff(a.bill,b.bill) || a.start-b.start)[0];
+  return {day:days[settings.start],best};
+}
+function workforce({posts,contract,hours,mode,events,rate}) {
+  const continuous = posts * 8760, batch = 4 * 365;
+  const eventHours = (modes[mode].end - modes[mode].begin) * 2 * events * 12;
+  const total = continuous + batch + eventHours;
+  const bought = (contract === 'all' ? batch : 0) + (contract === 'none' ? 0 : eventHours);
+  const employee = total - bought, fte = employee / hours;
+  const cost = fte * 125000 + bought * rate;
+  return {continuous,batch,eventHours,bought,employee,fte,cost,
+    low:employee/(hours+150),high:employee/(hours-150),delta:cost-total/hours*125000};
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const put = (id, value) => { $(id).textContent = value; };
+const repeat = (n, fn) => series(n,fn).join('');
+const number = (n,d=0) => n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mw = kw => number(kw/1000,2) + ' MW';
+const money = n => '$' + number(n);
+const clock = h => String(h).padStart(2,'0') + ':00';
+const ledger = (id, rows) => {
+  $(id).innerHTML = rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+};
+
+// Axonometric symbols. Each compute cabinet is drawn once. Other blocks stand for functions.
+function schematic(d) {
+  function cabinet(id, accent, height, face, slots) {
+    return `<g id="${id}">
+      <path fill="#11132a" d="M-18 0 0-8 18 0 0 8Z"/>
+      <g transform="translate(0 ${-height})">
+        <path fill="url(#side)" d="M0 7 15 0v${height}l-15 7Z"/>
+        <path fill="${face}" d="M-15 0 0 7v${height}l-15-7Z"/>
+        <path fill="url(#top)" d="M-15 0 0-7 15 0 0 7Z"/>
+        <path stroke="${accent}" stroke-width="2" d="M-14 2-1 8"/>
+        <path stroke="#171931" stroke-width=".8" d="M-10 0 0-4.7 10 0 0 4.7Z" fill="#484965"/>
+        <g transform="translate(-13 6) skewY(25)">
+          ${repeat(slots,i=>`<rect y="${i*4}" width="11" height="3" fill="#13172b"/>
+          <rect class="lamp" x="1" y="${i*4}" width="${i%3===0?5:2}" height="1.6" fill="${accent}"/>`)}
+        </g>
+        <path stroke="#c2c4ed" opacity=".6" d="M2 9v${height-6}M13 4v${height-6}"/>
+      </g></g>`;
+  }
+  const cols = d.racks / (2*d.pods), rows = d.pods*2;
+  const x0 = 290 - (cols-1)*8 + (rows-1)*10 + (d.pods-1)*6;
+  const y0 = 166 - (cols-1)*3.75 - (rows-1)*4.7 - (d.pods-1)*3;
+  const use = (id,x,y) => `<use href="#${id}" x="${x}" y="${y}"/>`;
+  function route(key, path, x, y, label) {
+    return `<g class="route ${key}" style="color:var(--${key})">
+      <path d="${path}" fill="none" stroke="#100f29" stroke-width="8" stroke-linejoin="round"/>
+      <path class="pipe" d="${path}"/><path class="pipe pulses" d="${path}"/>
+      <text x="${x}" y="${y}">${label}</text></g>`;
+  }
+  $('scene').innerHTML = `
+  <defs>
+    <linearGradient id="side"><stop stop-color="#6e7096"/><stop offset="1" stop-color="#383955"/></linearGradient>
+    <linearGradient id="top"><stop stop-color="#f5f4ff"/><stop offset="1" stop-color="#8b8cb1"/></linearGradient>
+    <pattern id="grid" width="44" height="21" patternUnits="userSpaceOnUse">
+      <path d="M0 0 44 21M44 0 0 21" stroke="#b1aad8" stroke-opacity=".16" stroke-width=".75"/>
+    </pattern>
+    ${cabinet('compute','#92f6e0',49,'#292c45',10)}
+    ${cabinet('switches','#c4a2ff',43,'#655b8b',8)}
+    ${cabinet('ups','#ffd755',46,'#9292b6',3)}
+    ${cabinet('cdu','#64e7ea',41,'#398fa6',5)}
+    <g id="fan">
+      <path fill="#525677" d="M-34 0 0 16 34 0v23L0 39-34 23Z"/>
+      ${repeat(10,i=>`<path d="M${i*3.3-33} ${i*1.55+2}v19" stroke="#22243c" stroke-width="2"/>`)}
+      <path fill="url(#top)" d="M-34 0 0-16 34 0 0 16Z"/>
+      <g transform="scale(1 .47)">
+        <circle r="20" fill="#1a1e37" stroke="#8284aa" stroke-width="2"/>
+        ${repeat(7,i=>`<path transform="rotate(${i*360/7})" d="M0 1Q-8-8-3-18L6-16 3 0Z" fill="#7981a2"/>`)}
+        <circle r="5" fill="#e0d9fc"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="600" height="305" fill="url(#grid)"/>
+  <path fill="#10112a" d="M302 19 580 151 290 290 14 156Z"/>
+  <path fill="#464569" stroke="#747498" d="M302 10 580 142 290 281 14 147Z"/>
+  <path fill="url(#grid)" d="M302 10 580 142 290 281 14 147Z"/>
+  <path fill="#282942" stroke="#8888a6" d="M${x0} ${y0-15}l${cols*16+14} ${cols*7.5+7} -${rows*20+d.pods*12} ${rows*9.4+d.pods*6} -${cols*16+14} -${cols*7.5+7}Z"/>
+  ${route('power','M10 120 77 151 191 97 257 128 M121 130 220 177',25,62,'POWER')}
+  ${route('fabric','M12 237 103 194 157 220 232 184 M216 200 160 226 102 199',46,268,'FABRIC')}
+  ${route('heat','M289 97 373 57 473 104 M474 103 574 55 M360 164 434 199 543 147 471 112',474,39,'HEAT')}
+  ${route('water','M479 117 523 138 409 192 313 238 230 198 M321 241 412 198 472 226 566 181 492 146',438,273,'WATER')}
+  ${repeat(3,i=>use('ups',65+i*17,132+i*8))}
+  ${repeat(2,i=>use('fan',437+i*37,76+i*17.5))}
+  ${repeat(2,i=>use('fan',400+i*37,94+i*17.5))}
+  ${repeat(rows,j=>repeat(cols,i=>use('compute',
+    x0+i*16-j*20-Math.floor(j/2)*12, y0+i*7.5+j*9.4+Math.floor(j/2)*6)))}
+  ${repeat(4,i=>use('switches',82+i*16,191+i*7.5))}
+  ${repeat(3,i=>use('cdu',453-i*17,195+i*8))}
+  <path d="m273 257 14 7 44-21" stroke="#e5defc" stroke-width="2" fill="none"/>
+  `;
+}
+let d, hour = 12, mode = 'service', trace = '', bestStart;
+const inputs = ['start','target','posts','hours','events','rise','rate'];
+const settings = () => ({...Object.fromEntries(inputs.map(id=>[id,Number($(id).value)])),
+  mode,contract:$('contract').value});
+const pressed = (el, on) => el.setAttribute('aria-pressed',String(on));
+function selectDesign() {
+  d = reference(designs.find(t=>t.id === $('design').value), window.THERMAL_MODELS);
+  put('rating',number(d.total/1000,3) + ' MW IT');
+  put('rack',d.rack + ' · ' + d.pods + ' pods');
+  put('mix',d.racks + ' compute + ' + d.support + ' ' + d.group + ' racks');
+  $('source').innerHTML = d.source;
+  put('assumptions',d.scope + ' Each compute rack is rated at ' + d.kw + ' kW. Combined ' +
+    d.group + ' power is ' + number(d.supportKW) + ' kW. Base PUE is ' + d.pue + '.');
+  const query = '?twin=' + d.id;
+  $('viewer').href = '../viewer/' + (location.protocol==='file:'?'index.html':'') + query;
+  $('supply').href = 'supply-chain.html' + query;
+  $('noise').href = 'noise.html' + query;
+  // The noise route is available only in the coordinated site.
+  $('noise').hidden = location.protocol === 'file:' || location.pathname.endsWith('/viz/operations.html');
+  schematic(d);
+}
+function renderHour(r, s) {
+  put('clock',clock(hour));
+  put('stamp',clock(hour));
+  const fraction = r.served/d.compute;
+  $('meter').style.width = (fraction*100)+'%';
+  put('utilization',number(fraction*100,1)+'% of rated compute power');
+  document.querySelectorAll('#compute .lamp').forEach((el,i)=>{
+    el.setAttribute('opacity', i>=10-Math.round(fraction*10) ? 1 : .1);
+  });
+  put('draw',mw(r.draw));
+  put('network',d.group==='network' ? d.support+' racks' : 'Trace ↔');
+  put('heat',mw(r.it));
+  put('coolant',number(r.flow,1)+' kg/s');
+  const texts = {
+    power:`<b>Utility → UPS → racks.</b> ${mw(r.it)} serves IT. The other ${mw(r.draw-r.it)} covers cooling, power losses and other overhead at a ${number(r.pue,2)}× multiplier.`,
+    fabric:`<b>Compute ↔ switches ↔ storage.</b> ${d.group==='network'?'Network racks draw':'The wider support group draws'} ${number(d.supportKW)} kW. The network carries work and results. Bandwidth and packet traffic are unknown.`,
+    heat:`<b>Two paths outdoors.</b> Cold plates collect ${number(d.f*100)}% of compute heat (${mw(r.liquid)}). Room air carries ${mw(r.air)}, including all ${d.group} heat.`,
+    water:`<b>Cold plates → distribution unit → cold plates.</b> A separate facility loop takes the heat outside. The ${s.rise} K rise sets circulating flow. Makeup water is counted separately below.`,
+    '':`<b>${mw(r.served)} compute</b> plus ${mw(d.supportKW)} ${d.group} becomes ${mw(r.liquid)} liquid heat and ${mw(r.air)} air heat. Select a system to trace its path.`
+  };
+  $('traceText').innerHTML = texts[trace];
+  if (trace) $('stage').dataset.trace = trace;
+  else delete $('stage').dataset.trace;
+  document.querySelectorAll('#ops [data-flow]').forEach(b=>pressed(b,b.dataset.flow===trace));
+  const limited = r.deferred > 1e-7;
+  $('inspector').parentElement.classList.toggle('warn',limited);
+  put('inspector',clock(hour) + ' · ' + (limited ? r.constraint + ' defers ' + number(r.deferred) + ' kWh' :
+    (r.run?'Run served':'Base load served') + ' · ' + mw(r.it) + ' IT') + ' · ' + r.extra + ' extra staff');
+  const pair = (used,max) => number(used) + ' / ' + number(max) + ' kW';
+  ledger('limits',[
+    ['Facility draw / budget', pair(r.draw,r.powerCap)],
+    ['Liquid heat / limit', pair(r.liquid,r.liquidCap)],
+    ['Air heat / limit', pair(r.air,r.airCap)],
+    ['Compute served / asked', pair(r.served,r.request)]
+  ]);
+  put('binding',r.constraint + ' sets a ' + number(100*r.ceiling/d.compute,1) +
+    '% compute ceiling. ' + (r.warm?'Warm hours raise overhead and reduce cooling capacity. ':'') +
+    'Flow budget ' + number(r.flowCap,1) + ' kg/s.');
+}
+function renderStaff(r, s, day) {
+  const w = workforce(s);
+  Array.from($('shifts').children).forEach((b,i)=>{
+    pressed(b,i===Math.floor(hour/8));
+    b.innerHTML = `<b>${clock(i*8)}–${clock((i+1)*8)}</b>${s.posts} posts`;
+  });
+  const postNames = ['facilities operator','IT operator','network engineer','shift lead'];
+  const hired = Number(r.run && s.contract==='all') + 2*Number(r.active && s.contract!=='none');
+  put('roles',clock(hour) + ' · ' + (s.posts+r.extra-hired) + ' employees + ' + hired +
+    ' contract staff. Core roles include ' + postNames.slice(0,s.posts).join(', ') + '.');
+  const extra = [];
+  if (r.run) extra.push((s.contract==='all'?'Contract':'Employee') + ' workload specialist monitors the run.');
+  if (r.active) extra.push((s.contract==='none'?'Employees':'Contractors') + ' — ' + modes[mode].team + '.');
+  put('extras',extra.join(' ') || 'The core team checks plant trends and workload queues. No extra tasks this hour.');
+  const shiftEnd = Math.floor(hour/8)*8+8;
+  const eventThisShift = day.rows.slice(shiftEnd-8,shiftEnd).some(v=>v.active);
+  put('handoff','Handoff at ' + clock(shiftEnd%24) + ' · ' +
+    (eventThisShift && mode==='response'?'Log the alert review and pending decisions.':
+    eventThisShift?'Record service progress and outstanding checks.':'Pass on load changes and unfinished work.'));
+  ledger('labor',[
+    ['Peak people today',s.posts + day.peak + ' incl. ' + day.peak + ' extra'],
+    ['24/7 coverage',number(w.continuous)+' h/yr'],
+    ['Run + event work',number(w.batch) + ' + ' + number(w.eventHours) + ' h/yr'],
+    ['Employee hours',number(w.employee)+' h/yr']
+  ]);
+  put('fte',number(w.fte,2));
+  put('bought',number(w.bought));
+  put('cost','$'+number(w.cost/1e6,2)+'M');
+  put('hoursOut',number(s.hours)+' h');
+  put('rateOut',money(s.rate)+'/h');
+  $('events').disabled = mode==='routine';
+  put('eventsOut',mode==='routine'?'No event':s.events);
+  put('sensitivity','At ±150 available hours, employee effort spans ' + number(w.low,1) + '–' +
+    number(w.high,1) + ' FTE. ' + (w.bought ? 'Contracts ' + (w.delta>0?'add ':'save ') + money(Math.abs(w.delta)) +
+      ' per year vs. all in-house.' : 'All work stays in-house.') + ' Break-even rate $' +
+      number(125000/s.hours,2) + '/h. FTE measures effort only.');
+}
+function render() {
+  const s = settings();
+  const {day,best} = choose(d,s);
+  bestStart = best.start;
+  const r = day.rows[hour];
+  document.querySelectorAll('#ops [data-mode]').forEach(b=>pressed(b,b.dataset.mode===mode));
+  put('situation',modes[mode].info);
+  put('targetOut',s.target+'%');
+  put('startOut',clock(s.start));
+  $('start').setAttribute('aria-valuetext',clock(s.start));
+  put('riseOut',s.rise+' K');
+  put('energy',number(day.energy/1000,1)+' MWh');
+  put('bill',money(day.bill));
+  put('deferred',number(day.deferred/1000,2)+' MWh');
+  const same = best.start === s.start;
+  $('move').disabled = same;
+  put('move',same?'Best start selected':'Move to '+clock(best.start));
+  const delta = best.bill - day.bill;
+  put('comparison',same ? 'Least deferred energy, then fewest extra people, then lowest bill.' :
+    number(Math.max(0,day.deferred-best.deferred)/1000,2)+' MWh less deferred · peak extras '+day.peak+' → '+best.peak+
+    ' · '+(Math.abs(delta)<.5?'same bill':money(Math.abs(delta))+(delta>0?' more':' less')));
+  day.rows.forEach((v,h)=>{
+    const b = $('chart').children[h];
+    const label = clock(h)+' · '+number(v.it)+' kW IT · '+number(v.deferred)+' kWh deferred · '+v.extra+' extra people';
+    b.title = label;
+    b.setAttribute('aria-label',label);
+    b.tabIndex = h===hour ? 0 : -1;
+    pressed(b,h===hour);
+    const bars = [v.deferred,v.it-v.baseIT,v.baseIT].map(n=>n/d.total*96);
+    bars.push(v.extra*4);
+    bars.forEach((pct,i)=>b.children[i].style.height = pct+'%');
+  });
+  renderHour(r,s);
+  renderStaff(r,s,day);
+  const water = d.range.map(w=>number(w*day.it/1000,1));
+  put('water',water.join('–')+' m³/day of on-site cooling water if the twin’s screening range ('+
+    d.range.join('–')+' L/kWh IT) applies today. Excludes electricity generation and domestic use.');
+  put('sound',d.cooler+' reject heat outdoors. '+number(sum(day.rows,'warm'))+
+    ' warm hours can change fan demand. A sound estimate needs fan spectra, speed and propagation data. Electrical load alone cannot predict dBA.');
+}
+function inspect(h) {
+  hour = h;
+  render();
+}
+function init() {
+  $('design').innerHTML = designs.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
+  const requested = new URLSearchParams(location.search).get('twin');
+  if (requested && designs.some(d=>d.id===requested)) $('design').value = requested;
+  else if (requested) {
+    $('error').hidden = false;
+    put('error','Only public reference designs are supported. Showing Schneider RD110.');
+  }
+  $('chart').innerHTML = repeat(24,()=>'<button><i class="defer"></i><i class="job"></i><i></i><i class="crew"></i></button>');
+  $('prev').onclick = ()=>inspect((hour+23)%24);
+  $('next').onclick = ()=>inspect((hour+1)%24);
+  $('shifts').innerHTML = repeat(3,()=>'<button></button>');
+  Array.from($('shifts').children).forEach((b,i)=>b.onclick = ()=>inspect(i*8));
+  Array.from($('chart').children).forEach((b,h)=>{
+    b.onclick = ()=>inspect(h);
+    b.onkeydown = e=>{
+      const next = {ArrowLeft:Math.max(0,h-1),ArrowRight:Math.min(23,h+1),Home:0,End:23}[e.key];
+      if (!Number.isInteger(next)) return;
+      e.preventDefault();
+      inspect(next);
+      $('chart').children[next].focus();
+    };
+  });
+  const motion = ()=>{
+    put('motion',$('stage').classList.contains('paused')?'Play flows':'Pause flows');
+  };
+  $('stage').classList.toggle('paused',matchMedia('(prefers-reduced-motion: reduce)').matches);
+  motion();
+  $('motion').onclick = ()=>{ $('stage').classList.toggle('paused'); motion(); };
+  document.querySelectorAll('#ops [data-flow]').forEach(b=>b.onclick=()=>{
+    trace = trace===b.dataset.flow?'':b.dataset.flow;
+    render();
+  });
+  document.querySelectorAll('#ops [data-mode]').forEach(b=>b.onclick=()=>{
+    mode = b.dataset.mode;
+    inspect(mode==='routine'?Number($('start').value):12);
+  });
+  for (const id of [...inputs,'contract']) $(id).oninput = ()=>{
+    if (id==='start') hour = Number($('start').value);
+    render();
+  };
+  $('move').onclick = ()=>{
+    $('start').value = bestStart;
+    inspect(bestStart);
+    $('start').focus({preventScroll:true});
+  };
+  $('reset').onclick = ()=>{
+    mode = 'service';
+    trace = '';
+    for (const id of inputs) $(id).value = id==='posts' ? '3' : $(id).defaultValue;
+    $('contract').value = 'event';
+    inspect(12);
+  };
+  $('design').onchange = ()=>{
+    const url = new URL(location.href);
+    url.searchParams.set('twin',$('design').value);
+    history.replaceState(null,'',url);
+    $('error').hidden = true;
+    selectDesign();
+    render();
+  };
+  designs.forEach(d=>reference(d,window.THERMAL_MODELS));
+  selectDesign();
+  render();
+  $('app').hidden = false;
+}
+try { init(); }
+catch (e) {
+  $('error').hidden = false;
+  put('error','Cannot load the reference model. Check data/thermal-models.js and reload.');
+  console.error(e);
+}
+</script>
+</body>
+</html>
