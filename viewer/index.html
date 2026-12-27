@@ -71,6 +71,19 @@
   #pod-heat button { min-height:38px; font-size:12px; }
   #pod-heat .heat-result { margin:6px 0 8px; border-left:3px solid var(--accent); padding-left:8px; }
   #pod-heat details summary { color:var(--accent); cursor:pointer; padding:8px 0; }
+  #cdu-study { font-variant-numeric:tabular-nums; }
+  #cdu-study p { margin:0 0 8px; }
+  #cdu-study input { min-height:28px; }
+  #cdu-study button { min-height:36px; font-size:12px; }
+  #cdu-study .cdu-case { margin:10px 0; }
+  #cdu-study .cdu-row { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; margin-top:5px; font-size:12px; }
+  #cdu-study .cdu-bar { position:relative; background:#e5ebf1; height:8px; margin:4px 0 8px; }
+  #cdu-study .cdu-bar::after { content:""; position:absolute; left:var(--duty); top:-3px; bottom:-3px; border-left:2px solid var(--ink); }
+  #cdu-study .cdu-bar i { display:block; height:100%; background:#1768ac; }
+  #cdu-study .short strong { color:#a43c0b; }
+  #cdu-study .short i { background:#b64b12; }
+  #cdu-study .hint { margin-top:8px; }
+  #cdu-study details summary { padding:10px 0; color:var(--accent); cursor:pointer; }
   #path-current { font-variant-numeric:tabular-nums; }
   #path-current p { margin:0 0 8px; }
   #path-current label { min-height:36px; }
@@ -260,6 +273,31 @@
       <summary>Assumptions and sources</summary>
       <p>Vertiv 360AI Reference Design #027, SL-80148. The twin uses 04/25, p. 1 (77% liquid, 23% air). Only the pod heat comparison uses 08/25, pp. 2–3 (pod diagram) and p. 4 (rack mix). August figures were checked against indexed publisher text; a fresh PDF request served the April issue.</p>
       <p>The twin catalog gives 85% without specifying which racks. Here each kW of IT becomes one kW of heat. Liquid takes the assumed shares and air takes the rest. The slider explores mathematical bounds. Equipment capability and measured performance are unverified.</p>
+    </details>
+  </details>
+  <details class="settings" id="cdu-study" hidden>
+    <summary>CDU capacity <span class="tag">one IT block</span></summary>
+    <p>Four equal blocks share 5.2 MW of IT heat. At 87% liquid cooling, each block sends <b id="cdu-duty" style="white-space:nowrap"></b> to liquid.</p>
+    <label for="cdu-loss">Assumed capacity loss per CDU <b id="cdu-pct"></b></label>
+    <input type="range" id="cdu-loss" min="0" max="100" step="0.5" value="0">
+    <p><button id="cdu-reset">Nominal</button><button id="cdu-compare">Compare at 17%</button></p>
+    <div class="sub">Bars show available kW per block against the fixed load mark. Compare two Vertiv ratings at 4°C approach.</div>
+    <div id="cdu-cases" aria-live="polite" aria-atomic="true"></div>
+    <template id="cdu-line">
+      <div>
+        <div class="cdu-row"><span></span><strong></strong></div>
+        <div class="cdu-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </template>
+    <div class="sub" id="cdu-threshold"></div>
+    <p class="hint" id="cdu-sensitivity" hidden>At 17% loss with one CDU, the 1,368 kW rating leaves just 4.44 kW. A hypothetical shift from 87% to 87.5% liquid heat would add 6.5 kW per block and erase that margin.</p>
+    <p class="hint">Fixed design comparison, independent of the Energy model. Actual flow, pumping and failover capability are unknown.</p>
+    <details class="sub">
+      <summary>Rating sources and limits</summary>
+      <p>Vertiv MegaMod HDX Combo, Reference Design 2, R11/25, pp. 14–16. This study applies the brochure’s 87% to total IT heat. The separate catalog fraction of 85% is unchanged. Future blocks are excluded.</p>
+      <p>Vertiv CoolChip CDU 1350 nominal ratings at 4°C approach temperature difference (ATD). Approach is a temperature difference across the heat exchanger’s two circuits. It does not give the supply-to-return rise in either loop.</p>
+      <p>SL-80005 (05/26), p. 2 gives 1,350 kW. SL-80233 (R07/26), p. 8 gives 1,368 kW. The reason for the difference and applicability to this PG25 secondary loop are unverified.</p>
+      <p>The brochure specifies N+1 on both fluid networks. Here the available CDUs share heat equally within one block. The slider applies the same hypothetical reduction to each rating. Hydraulic connections, pump curves and actual PG25 flow are unknown. This arithmetic cannot verify N+1 operation or delivered cooling.</p>
     </details>
   </details>
   <details class="settings" id="powerbox" style="display:none">
@@ -513,6 +551,27 @@ function vertivPodBasis(scene, model) {
     support: 2 * p.support_racks_per_row * p.support_rack_kw,
     designLiquid: 968,
   };
+}
+
+// MegaMod HDX Combo R11/25, pp. 14–16. Use the four design blocks, excluding future expansion.
+function megaModDuty(scene, model) {
+  if (scene?.id !== 'vertiv-megamod-hdx-combo' || model?.id !== scene.id ||
+      model.it_mw !== 5.2 || model.liquid_frac !== 0.85) return null;
+  const p = scene.meta?.params;
+  if (p?.blocks !== 4 || p.cdus_per_block !== 2 || p.compute_per_block !== 8 ||
+      p.support_per_block !== 10 || p.compute_kw !== 142 || p.support_kw !== 16.4 ||
+      scene.counts?.cdu !== 8 || !Array.isArray(scene.parts) || !Array.isArray(scene.types)) return null;
+  const cdu = scene.types.findIndex(t => t.key === 'cdu' && t.label === 'Vertiv CoolChip CDU1350');
+  if (cdu < 0) return null;
+  const units = scene.parts.filter(part => part[0] === cdu).map(part => scene.groups?.[part[9]]);
+  if (units.length !== scene.counts.cdu) return null;
+  for (let b = 1; b <= p.blocks; b++) {
+    for (let u = 1; u <= p.cdus_per_block; u++) {
+      if (!units.includes('IT block ' + b + ', CDU ' + u)) return null;
+    }
+  }
+  const blockKW = p.compute_per_block * p.compute_kw + p.support_per_block * p.support_kw;
+  return blockKW * 0.87;
 }
 
 // Read the two balanced OneCore states only when all four outage cases agree.
@@ -1037,6 +1096,53 @@ function main() {
     $('support-same').onclick = () => { slider.value = '85'; updateSplit(); };
     updateSplit();
     $('pod-heat').hidden = false;
+  }
+
+  const duty = megaModDuty(T, TM_TWIN);
+  if (duty !== null) {
+    const $ = id => document.getElementById(id);
+    const ratings = [1350, 1368];
+    const scale = 2 * Math.max(...ratings);
+    const slider = $('cdu-loss');
+    const kw = n => n.toLocaleString('en-US', {maximumFractionDigits:2}) + ' kW';
+    $('cdu-duty').textContent = kw(duty);
+    $('cdu-study').style.setProperty('--duty', 100 * duty / scale + '%');
+    const rows = [];
+    for (const count of [2, 1]) {
+      const block = document.createElement('div');
+      block.className = 'cdu-case';
+      const heading = document.createElement('b');
+      heading.textContent = count === 2 ? 'Both available · ' + kw(duty / 2) + ' each' : 'One out · ' + kw(duty) + ' on one CDU';
+      block.append(heading);
+      for (const rating of ratings) {
+        const row = $('cdu-line').content.firstElementChild.cloneNode(true);
+        rows.push({row, count, rating});
+        block.append(row);
+      }
+      $('cdu-cases').append(block);
+    }
+    const limits = ratings.map(r => (100 * (1 - duty / r)).toFixed(2) + '% for ' + kw(r));
+    $('cdu-threshold').textContent = 'With one CDU, the break-even loss is about ' + limits.join(' and ') + '.';
+    function updateCapacity() {
+      const loss = slider.valueAsNumber;
+      $('cdu-pct').textContent = loss + '%';
+      $('cdu-sensitivity').hidden = loss !== 17;
+      slider.setAttribute('aria-valuetext', loss + '% capacity loss');
+      for (const {row, count, rating} of rows) {
+        const available = count * rating * (100 - loss) / 100;
+        const margin = available - duty;
+        row.querySelector('span').textContent = rating.toLocaleString('en-US') + ' × ' + count + ' → ' + kw(available);
+        row.querySelector('strong').textContent = margin === 0 ? 'At duty' :
+          kw(Math.abs(margin)) + (margin < 0 ? ' short' : ' spare');
+        row.querySelector('i').style.width = 100 * available / scale + '%';
+        row.classList.toggle('short', margin < 0);
+      }
+    }
+    slider.oninput = updateCapacity;
+    $('cdu-reset').onclick = () => { slider.value = '0'; updateCapacity(); };
+    $('cdu-compare').onclick = () => { slider.value = '17'; updateCapacity(); };
+    updateCapacity();
+    $('cdu-study').hidden = false;
   }
 
   function draw() {
