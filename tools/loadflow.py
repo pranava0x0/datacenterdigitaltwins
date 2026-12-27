@@ -4,6 +4,7 @@ Reads the twin's power arrangement from twins/<id>/power.json:
   racks      [{n, kw, peak_kw?}]        rack groups; peak_kw is the electrical design point, if known
   trains     [{name, mva, carries, group}]  carries is a list of "it" and/or "mech": which loads the train shares
   ups_kw_per_train, ups_runtime_min, swbd_ka, lv_kv, tank_m3, loop_dt_k, assumptions, fault_vk_cases
+  storage_design (optional)  separate facility tanks, in addition to the legacy pooled estimate
   operating_states (optional)  how many of the first rack group run in each case, where the design curtails
              racks instead of carrying the full hall on N trains: {normal, normal_peak, train_out, train_out_peak,
              source}. Without it every rack runs in every case. With it, an extra case shows one IT train out with
@@ -29,6 +30,7 @@ import warnings
 
 import pandapower as pp
 import pandapower.shortcircuit as sc
+from thermal_storage import WATER_CP_KJ_PER_KG_K, isolated_storage
 
 warnings.simplefilter("ignore", FutureWarning)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -117,18 +119,23 @@ def fault_level(it_vk):
 
 
 def ride_through(label, live, peak):
-    load = it_kw(peak, active(IT_TRAINS[0] if live < len(IT_TRAINS) else None, peak))
+    n_ai = active(IT_TRAINS[0] if live < len(IT_TRAINS) else None, peak)
+    load = it_kw(peak, n_ai)
     per = load / live
     battery_kwh = UPS_KW * UPS_MIN / 60                                        # per train, at the UPS output
     used = per * A["generator_on_load_s"] / 3600
     no_chiller_s = A["generator_on_load_s"] + A["chiller_restart_s"]
-    tank_kwh = TANK_M3 * 1000 * 4.186 * LOOP_DT_K / 3600 if TANK_M3 and LOOP_DT_K else None
-    return dict(case=label, ups_output_kw_per_train=round(per), battery_kwh_per_train=round(battery_kwh),
+    tank_kwh = TANK_M3 * 1000 * WATER_CP_KJ_PER_KG_K * LOOP_DT_K / 3600 if TANK_M3 and LOOP_DT_K else None
+    ride = dict(case=label, ups_output_kw_per_train=round(per), battery_kwh_per_train=round(battery_kwh),
                 battery_runtime_min=round(battery_kwh / per * 60, 1), battery_used_pct=round(100 * used / battery_kwh, 1),
                 tank_kwh_thermal=round(tank_kwh) if tank_kwh else None,
                 tank_runtime_min=round(tank_kwh / load * 60, 1) if tank_kwh else None,
                 time_without_chillers_min=round(no_chiller_s / 60, 1),
                 tank_margin_min=round(tank_kwh / load * 60 - no_chiller_s / 60, 1) if tank_kwh else None)
+    if CFG.get("storage_design") is not None:
+        support_kw = it_kw(peak, n_ai=0)
+        ride["isolated_storage"] = isolated_storage(CFG["storage_design"], load - support_kw, support_kw)
+    return ride
 
 
 n_it = len(IT_TRAINS)
@@ -157,6 +164,10 @@ for f in faults:
 for r in rides:
     print("ride-through, %-36s battery %4.1f min (%4.1f%% used by generator pickup) | tank %s min vs %.1f min without chillers" % (
         r["case"], r["battery_runtime_min"], r["battery_used_pct"], r["tank_runtime_min"], r["time_without_chillers_min"]))
+    if "isolated_storage" in r:
+        storage = r["isolated_storage"]
+        print("  Separate facility tanks at IT load (nominal water, minutes): "
+              f"HT {storage['ht']['runtime_min']}, LT {storage['lt']['runtime_min']}")
 
 vk_txt = ", ".join("%g%% (%g MVA)" % (v, float(k)) for k, v in A["transformer_vk_percent"].items())
 out = dict(
@@ -178,6 +189,8 @@ out = dict(
              " Tank runtime uses the full %g m3 over a %g K loop temperature difference against the whole IT load." % (TANK_M3, LOOP_DT_K) if TANK_M3 else
              " No thermal storage is described for this design."),
 )
+if CFG.get("storage_design") is not None:
+    out["storage_design"] = CFG["storage_design"]
 path = os.path.join(ROOT, "data", "loadflow-%s.json" % TWIN)
 json.dump(out, open(path, "w"), indent=1)
 print("wrote", os.path.relpath(path, ROOT))

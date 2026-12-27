@@ -38,6 +38,14 @@
   #loop-comparison td:first-child,
   #loop-comparison th:first-child { text-align:left; }
   #annual-pue-evidence ul { padding-left:18px; }
+  #tank-study { border-top:1px solid var(--line); margin-top:10px; padding-top:10px; font-size:12px; }
+  #tank-study h3 { margin:0 0 6px; font-size:13px; }
+  #tank-study th, #tank-study td { text-align:right; font-variant-numeric:tabular-nums; padding:4px 0; }
+  #tank-study :is(th,td):first-child { text-align:left; white-space:normal; }
+  #tank-study small { display:block; font-size:11px; color:var(--mute); }
+  #tank-study summary { cursor:pointer; color:var(--accent); padding:8px 0; }
+  #tank-study p { margin:6px 0; }
+  #powerbox:has(#tank-study:not([hidden])) td:first-child { white-space:normal; }
   details.settings { margin-top:12px; border-top:1px solid var(--line); }
   details.settings > summary { cursor:pointer; font-weight:600; padding:12px 0; min-height:44px; }
   #right details.settings > summary .tag { font-weight:400; }
@@ -198,6 +206,22 @@
     <summary>Power trains <span class="tag">screening study</span></summary>
     <select id="pcase"></select>
     <table id="ptable"></table>
+    <section id="tank-study" aria-label="Isolated tank estimates" hidden>
+      <h3>Separate facility tanks</h3>
+      <div id="tank-limit"></div>
+      <table>
+        <thead><tr><th scope="col">Loop</th><th scope="col">Heat (kW)</th><th scope="col">Minutes</th></tr></thead>
+        <tbody id="tank-results"></tbody>
+      </table>
+      <p id="tank-basis"></p>
+      <details>
+        <summary>Water assumptions and sources</summary>
+        <p id="tank-heat"></p>
+        <p id="tank-fluid"></p>
+        <p id="tank-reference"></p>
+        <a id="tank-source"></a>
+      </details>
+    </section>
     <div class="hint" id="pnote"></div>
   </details>
   <details class="settings" id="noisebox" style="display:none">
@@ -905,11 +929,40 @@ function main() {
 
   // ---------- power-train study (results of tools/loadflow.py, carried in the scene file) ----------
   const PW = T.meta.power;
+  function showStorage(ride) {
+    const $ = id => document.getElementById(id);
+    const design = PW.storage_design, result = ride?.isolated_storage;
+    $('tank-study').hidden = !design || !result;
+    if (!design || !result) return;
+    const names = {ht:'High temperature', lt:'Chilled water'};
+    const limit = result.limiting_loops.map(key => names[key]).join(' + ');
+    $('tank-limit').textContent = result.runtime_min == null ? 'No active heat load'
+      : `Estimated limit · ${result.runtime_min.toFixed(3)} min (${limit.toLowerCase()})`;
+    const rows = $('tank-results');
+    rows.replaceChildren();
+    for (const key of ['ht', 'lt']) {
+      const tank = design[key], loop = result[key], row = rows.insertRow();
+      const label = row.insertCell(), detail = document.createElement('small');
+      label.textContent = names[key];
+      detail.textContent = `${tank.supply_c} → ${tank.return_c} °C`;
+      label.append(detail);
+      row.insertCell().textContent = loop.heat_kw.toFixed(2);
+      row.insertCell().textContent = loop.runtime_min == null ? 'Idle' : loop.runtime_min.toFixed(3);
+    }
+    $('tank-basis').textContent = `The model uses water at an IT load of ${result.it_kw.toLocaleString('en-US', {minimumFractionDigits:2})} kW. RD121 calls for ${design.requirement.minutes} minutes at ${design.requirement.basis}. This estimate cannot establish compliance or actual runtime.`;
+    $('tank-heat').textContent = `The high-temperature loop takes ${design.ai_liquid_fraction * 100}% of AI rack heat. Chilled water takes the remainder and all ${result.support_kw.toFixed(2)} kW of support heat. The rack coolant loop (TCS, ${design.rack_tcs.supply_c} → ${design.rack_tcs.return_c} °C) is separate from both tank calculations.`;
+    $('tank-fluid').textContent = `The model assumes ${design.ht.us_gal.toLocaleString('en-US')} US gal for high-temperature water and ${design.lt.us_gal.toLocaleString('en-US')} US gal for chilled water, at ${result.water_kg_l} kg/L and ${result.water_cp_kj_kg_k} kJ/(kg·K). Only the pooled estimate shares storage between loops. Usable volume, glycol concentration and auxiliary heat are unknown.`;
+    $('tank-reference').textContent = design.reference;
+    $('tank-source').textContent = design.engineering_source.title;
+    $('tank-source').href = design.engineering_source.url;
+  }
   if (PW) { document.getElementById('powerbox').style.display = '';
     const sel = document.getElementById('pcase'), heat = v => v > 100 ? [0.80, 0.16, 0.14] : v > 85 ? [0.93, 0.62, 0.12] : [0.30, 0.66, 0.36], css = c => 'rgb(' + c.map(v => Math.round(v * 255)).join(',') + ')';
     sel.innerHTML = '<option value="-1">Off (design colours)</option>' + PW.cases.map((c, i) => '<option value="' + i + '">' + c.case + '</option>').join('');
     const byGroup = {}; T.parts.forEach((p, i) => { if (p[9] >= 0 && T.types[p[0]].layer === 'power') (byGroup[T.groups[p[9]]] = byGroup[T.groups[p[9]]] || []).push(i); });
     const show = (init) => { const c = PW.cases[+sel.value]; partTint = {}; const tb = document.getElementById('ptable'), note = document.getElementById('pnote');
+      const rt = c?.ride != null ? PW.ride_through?.[c.ride] : null;
+      showStorage(rt);
       if (!c) { tb.innerHTML = ''; note.textContent = 'Pick a case to colour each power train by transformer loading.'; if (init !== true) updateDynamic(); return; }
       const rows = []; rows.push('<tr class="head"><td>Transformer loading</td><td></td></tr>');
       for (const [name, group] of Object.entries(PW.groups)) { const r = c.trains.find(x => x.train === name), col = r ? heat(r.loading_pct) : [0.62, 0.64, 0.66];
@@ -918,9 +971,8 @@ function main() {
       if (c.active_racks != null) rows.push('<tr><td>AI racks running</td><td>' + c.active_racks + ' of ' + c.racks + ', ' + c.it_kw.toLocaleString('en-US') + ' kW IT</td></tr>');
       rows.push('<tr><td>UPS loading per train</td><td>' + c.ups_loading_pct.toFixed(0) + '% of ' + (c.ups_kw_per_train || 3000).toLocaleString('en-US') + ' kW</td></tr>', '<tr><td>Drawn from the utility</td><td>' + c.grid_mw.toFixed(2) + ' MW</td></tr>', '<tr><td>Transformer losses</td><td>' + c.loss_kw.toFixed(0) + ' kW</td></tr>');
       const f = PW.fault && PW.fault[0]; if (f) { rows.push('<tr class="head"><td>Bolted fault on a main bus</td><td></td></tr>', '<tr><td>IT bus</td><td>' + f.it_bus_ka + ' kA (rated ' + f.rating_ka + ')</td></tr>'); if (f.mech_bus_ka != null) rows.push('<tr><td>Mechanical bus</td><td>' + f.mech_bus_ka + ' kA</td></tr>'); }
-      const rt = c.ride != null ? (PW.ride_through || [])[c.ride] : null;
       if (rt) { rows.push('<tr class="head"><td>If the utility is lost</td><td></td></tr>', '<tr><td>UPS battery lasts</td><td>' + rt.battery_runtime_min + ' min</td></tr>', '<tr><td>Used before generators take over</td><td>' + rt.battery_used_pct + '%</td></tr>');
-        if (rt.tank_runtime_min != null) rows.push('<tr><td>Thermal storage lasts</td><td>' + rt.tank_runtime_min + ' min</td></tr>');
+        if (rt.tank_runtime_min != null) rows.push('<tr><td>' + (rt.isolated_storage ? 'Pooled tank estimate' : 'Thermal storage lasts') + '</td><td>' + rt.tank_runtime_min + ' min</td></tr>');
         rows.push('<tr><td>Time without chillers</td><td>' + rt.time_without_chillers_min + ' min</td></tr>'); }
       tb.innerHTML = rows.join(''); const a = PW.assumptions;
       note.textContent = (c.note ? c.note + ' ' : '') + 'Green up to 85% of transformer rating, amber to 100%, red above. ' + PW.tool + '. Assumed, not from the reference design: ' + (PW.assumptions_text || (a.mv_kv + ' kV supply, ' + a.grid_fault_mva + ' MVA grid fault level, ' + (a.mech_peak_kw / 1000) + ' MW mechanical peak, ' + Math.round(a.ups_efficiency * 100) + '% UPS efficiency.'));
