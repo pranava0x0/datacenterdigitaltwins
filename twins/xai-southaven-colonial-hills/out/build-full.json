@@ -10,14 +10,14 @@
     "published": true
   },
   "through": "full",
-  "python": "3.14.2 (main, Jan 14 2026, 23:37:46) [Clang 21.1.4 ]",
+  "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
   "evidence": "legacy-unmigrated",
   "inputs": {
     "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
-    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "data/noise_sources.json": "729c7e3c8e13f1855565fdd9a19ba1317a5c01e6043b414c0c2b99d5da9ad42a",
     "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
     "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
-    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise.py": "081ecbc90bb66ba608158b31957e1e4d106593253f0a88ff00bba2981aa5a1f5",
     "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
     "tools/realsite.py": "e366101d00d0365c04438c5fbf3ec91f7352dba043b9455e529debd1cf3a6a0b",
     "tools/site_check.py": "427e32598eb8bb0d220970ec1272182f68c4ff0d4e175270bf3da2f5bc7efb39",
@@ -29,7 +29,7 @@
     "twins/xai-southaven-colonial-hills/site.json": "a31469a667fb9b123f343f4a2965de2d59af2895e92dcc6c0b6bd2ff28abbd06"
   },
   "outputs": {
-    "data/noise-xai-southaven-colonial-hills.js": "6393947e6e1df67d9501c28436e41801cc97ca025edf2a41649a57e416adc228",
+    "data/noise-xai-southaven-colonial-hills.js": "88058134bd3dab1c7d976f18e06f018f6e39013b49bbd5d3a1db5882175ff44f",
     "twins/xai-southaven-colonial-hills/noise.json": "1fe7974367165daddadb659e7137045d982a1dea1719b5d686993fabfb606ac0",
     "twins/xai-southaven-colonial-hills/out/parts.csv": "2bdfd559396fba5feace63593588ccc68580350085fdc449050d16cde24b2aa2",
     "twins/xai-southaven-colonial-hills/out/scene.js": "43373fe3327c9b89ee2858557dcacd8d2c8ee6ad8233ccc232a6a559b396e9fe",

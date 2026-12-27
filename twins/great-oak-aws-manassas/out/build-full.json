@@ -10,14 +10,14 @@
     "published": true
   },
   "through": "full",
-  "python": "3.14.2 (main, Jan 14 2026, 23:37:46) [Clang 21.1.4 ]",
+  "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
   "evidence": "legacy-unmigrated",
   "inputs": {
     "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
-    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "data/noise_sources.json": "729c7e3c8e13f1855565fdd9a19ba1317a5c01e6043b414c0c2b99d5da9ad42a",
     "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
     "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
-    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise.py": "081ecbc90bb66ba608158b31957e1e4d106593253f0a88ff00bba2981aa5a1f5",
     "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
     "tools/realsite.py": "e366101d00d0365c04438c5fbf3ec91f7352dba043b9455e529debd1cf3a6a0b",
     "tools/site_check.py": "427e32598eb8bb0d220970ec1272182f68c4ff0d4e175270bf3da2f5bc7efb39",
@@ -29,7 +29,7 @@
     "twins/great-oak-aws-manassas/site.json": "f8829ccca5cf384031ffe9152bb05d0a132d51ae5fb218240e44033b003df88c"
   },
   "outputs": {
-    "data/noise-great-oak-aws-manassas.js": "8a28b6886f4baf58b09be16e71c415cdb9910ec666d75ac9a69d0d8221fef931",
+    "data/noise-great-oak-aws-manassas.js": "aaa48a17fa60e9007124c134705fdc7e310c199181ff3e80bc18d22f9a3c1cbe",
     "twins/great-oak-aws-manassas/noise.json": "1e785202bc70b4dc5e5c453eba78aeb81dd82429a908c6d6b2be66e4ff506c53",
     "twins/great-oak-aws-manassas/out/great-oak-aws-manassas.glb": "ec036df26c12b77b33cb7348129b2a5eb1ceafa51e450dd1a3860ccd0ad6b0c2",
     "twins/great-oak-aws-manassas/out/great-oak-aws-manassas.usda": "ed4eb57f56187de3f772a1ea9e18ff87a71714e42967223a2b7a8f0fd9675c61",

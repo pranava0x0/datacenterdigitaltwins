@@ -362,7 +362,7 @@
     "dataone-vineland": {
       "schema_version": 1,
       "twin": "dataone-vineland",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-27",
       "coverage": "Partial public-record inventory. Approval is not proof that permit conditions are met. Missing documents do not mean no permit or no violation.",
       "records": [
         {
@@ -372,8 +372,8 @@
           "authority": "New Jersey DEP",
           "url": "https://dep.nj.gov/newsrel/26_0044/",
           "document_date": "2026-09-22",
-          "accessed": "2026-12-01",
-          "status": "Administrative order and penalty announced; resolution not verified",
+          "accessed": "2026-12-27",
+          "status": "Initial enforcement announcement; NJDEP subsequently announced a consent order December 21, 2026.",
           "scope": "DataOne Vineland; inspection July 29, 2026",
           "summary": "DEP announced a $1.07 million penalty for installing and operating 62 large natural-gas generators without required permits. This is an agency enforcement finding, not a statement of the present operating or appeal status.",
           "model_use": "Correct diesel descriptions; obtain the unit schedule and source spectra: the model uses a gas-engine overall level but inherits a diesel spectral shape.",
@@ -394,6 +394,21 @@
           "model_use": "Request the order, response, subsequent inspection and generator shutdown/operation logs.",
           "locator": "News release 26/P044",
           "evidence": "primary-reviewed"
+        },
+        {
+          "id": "njdep-26-p58",
+          "category": "compliance",
+          "title": "December consent-order announcement",
+          "authority": "New Jersey DEP",
+          "url": "https://dep.nj.gov/newsrel/26_0058/",
+          "document_date": "2026-12-21",
+          "accessed": "2026-12-27",
+          "status": "Consent order announced; original order and implementation not independently verified",
+          "scope": "DataOne Vineland, later agency-reported inventory",
+          "summary": "NJDEP announced a finalized administrative consent order describing 58 generators remaining, a $486,000 settlement payment and phased shutdown/removal obligations. The NJDEP announcement lists $1,485,000 mitigation funding; the Governor\u2019s December 21 announcement gives $1.45 million. The signed order could not be retrieved, so the exact amount, payment, completion and subsequent operating status remain unverified.",
+          "model_use": "Distinguish September 62-set historical model from later reported inventory. No evidence of current dispatch or compliance. The two official announcements were accessible through indexed text only.",
+          "locator": "NJDEP release 26/P058, opening paragraphs; compare Governor December 21 release 20261221b",
+          "evidence": "reported-lead"
         }
       ],
       "gaps": {
@@ -601,7 +616,7 @@
     "xai-southaven-colonial-hills": {
       "schema_version": 1,
       "twin": "xai-southaven-colonial-hills",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-27",
       "coverage": "Partial public-record inventory. Approval is not proof that permit conditions are met. Missing documents do not mean no permit or no violation.",
       "records": [
         {
@@ -626,12 +641,12 @@
           "authority": "Mississippi DEQ",
           "url": "https://opc.deq.state.ms.us/ai_info.aspx?ai=12592",
           "document_date": "2025-10-10",
-          "accessed": "2026-12-01",
-          "status": "Register dates: October 10, 2025 to January 31, 2027",
+          "accessed": "2026-12-27",
+          "status": "Conflicting register entries; construction coverage status requires confirmation from the underlying agency documents.",
           "scope": "MZX Tech LLC site; construction coverage, not a water-supply contract",
-          "summary": "The register lists construction general-permit coverage. Historical NPDES entries for earlier operators must not be treated as a current water allocation.",
+          "summary": "The register lists historical coverage dates October 10, 2025\u2013January 31, 2027. Active Coverages and Current Status entries dated September 14, 2026 also list a construction modification and Coverage Terminated respectively for the same ID. The register warns of potential transcription errors. Present coverage and water allocation are not established.",
           "model_use": "Obtain the coverage letter and stormwater plan; keep potable/cooling-water agreements as a separate gap.",
-          "locator": "Facility permit table, GP-Construction row",
+          "locator": "Permits and Alternate/Historic AI Identifiers; Active Coverages Available Online; Current Status of General Permit Applications (MSR109658 rows)",
           "evidence": "primary-reviewed"
         }
       ],
@@ -728,7 +743,7 @@
     "stargate-abilene-tx": {
       "schema_version": 1,
       "twin": "stargate-abilene-tx",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-27",
       "coverage": "Partial public-record inventory. Approval is not proof that permit conditions are met. Missing documents do not mean no permit or no violation.",
       "records": [
         {
@@ -753,13 +768,13 @@
           "authority": "Texas Department of Licensing and Regulation",
           "url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2025007742",
           "document_date": "2024-12-16",
-          "accessed": "2026-11-21",
+          "accessed": "2026-12-27",
           "status": "Registration lead; not a zoning or occupancy approval",
           "scope": "One building project at 251 Lancium Way, not the entire campus",
-          "summary": "Earlier research recorded TABS2025007742 for a 484,960-square-foot project. Accessibility registration does not establish planning approval, occupancy or the complete campus extent.",
+          "summary": "The December 16, 2024 registration describes Building 02 tenant improvements, four data halls and an administrative office within a separately permitted 484,960-square-foot shell. The accessibility register displays Inspection Complete; campus approval, occupancy and electrical capacity are separate questions.",
           "model_use": "Use only to identify the building and retrieve underlying plans; reconcile campus phases separately.",
-          "locator": "research/raw/37c-site-records.json, building_sqft_tdlr",
-          "evidence": "prior-review"
+          "locator": "TABS2025007742, Project Details: Facility Name, Scope of Work, Square Footage, Current Status",
+          "evidence": "primary-reviewed"
         }
       ],
       "gaps": {
@@ -855,7 +870,7 @@
     "aws-new-carlisle-in": {
       "schema_version": 1,
       "twin": "aws-new-carlisle-in",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-27",
       "coverage": "Partial public-record inventory. Approval is not proof that permit conditions are met. Missing documents do not mean no permit or no violation.",
       "records": [
         {
@@ -865,12 +880,12 @@
           "authority": "Indiana Department of Environmental Management",
           "url": "https://permits.air.idem.in.gov/47750f.pdf",
           "document_date": "2025-01-28",
-          "accessed": "2026-12-01",
+          "accessed": "2026-12-27",
           "status": "Issued permit; later amendments not exhaustively reviewed",
           "scope": "SBN100, 55001 Larrison Boulevard; does not cover every New Carlisle source",
-          "summary": "The permit lists 234 critical diesel generators at 2,750 kW each, plus auxiliary generators. Its equipment schedule is authorization, not evidence of installation or simultaneous operation.",
+          "summary": "The issued permit describes 234 critical emergency generators rated 2,750 kW each, nine house generators and five ancillary generators. Section A identifies its equipment description as informational. Installation, simultaneous operation and current inventory remain unverified. The 643.5 MW critical-only standby nameplate sum does not establish the separate 450 MW modeled IT estimate.",
           "model_use": "Map SBN100 permit equipment to modeled buildings; keep SBN201 and other permit sources separate.",
-          "locator": "Permit cover and emission-unit descriptions, Section A",
+          "locator": "Permit cover, printed pp.5\u20136, \u00a7\u00a7A.2\u2013A.3, and printed p.27, \u00a7D.1 disclaimer (PDF pp.4, 8\u20139 and 30)",
           "evidence": "primary-reviewed"
         },
         {
@@ -1707,7 +1722,7 @@
     "martin-santa-clara-ca": {
       "schema_version": 1,
       "twin": "martin-santa-clara-ca",
-      "reviewed": "2026-12-25",
+      "reviewed": "2026-12-27",
       "coverage": "Partial public-record inventory for a frozen proposed design. Exemption/permit stages, installed condition and operation are distinct.",
       "records": [
         {
@@ -1747,12 +1762,12 @@
           "authority": "California Energy Commission",
           "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=92396&tn=256587",
           "document_date": "2024-05-29",
-          "accessed": "2026-12-25",
+          "accessed": "2026-12-27",
           "status": "Proposed utility arrangement",
           "scope": "651 Martin Avenue; APN 224-04-071; frozen 2024 proposed design",
           "summary": "The EIR evaluates a recycled-water extension for adiabatic chiller cooling; executed service terms and metered use remain unknown.",
           "model_use": "Context and proposed scope only; does not establish installed equipment, operation or compliance.",
-          "locator": "\u00a74.19, printed p.4.19-3",
+          "locator": "\u00a74.18, printed p.4.18-3 (PDF p.334); also printed p.3-7",
           "evidence": "primary-reviewed"
         },
         {
