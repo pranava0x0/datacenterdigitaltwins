@@ -137,6 +137,18 @@ and `window.__screenerPending` (an input change is debouncing or calculating).
 
 Avoid moving the large legacy research/export directories in one change: their relative paths are used by builders. Next useful migration is per-parameter evidence for the existing twins, followed by a dedicated shared-input directory and dependency-specific receipts. Those are queued separately from this additive workflow.
 
+## RD115 IT UPS load sharing
+
+Open `viewer/index.html?twin=schneider-rd115-rapidscale` and expand **IT UPS load sharing** in Model details. This viewer-only sensitivity leaves the balanced power cases, 3D colours, cooling and battery results unchanged.
+
+Source checked 2026-12-27 — Schneider Electric, *RapidScale Modular Data Center Reference Design 115*, RD115 revision 0, document reference RD115DSR0, pp. 2–3. The reviewed PDF had SHA-256 `41fd879bc4f17e5868395e9201ead9cd692e862421a05ab36210c147d5ade9d0`. Page 2 supplies the operating states, networking load and estimated MaxLPS point. Page 3 gives the IT train ratings. The source file is excluded from this repository.
+
+The viewer reads the curtailed and all-active Max-Q and Max-P counts from the generated power cases. It excludes the uncurtailed train-loss counterexample. MaxLPS adds a comparison at approximately 156 kW per AI rack with all 56 active. The source specifies a three-train minimum. The four-train MaxLPS split is hypothetical.
+
+For total IT load `P` (AI plus all networking), `n` active IT trains and fractional excess `s` above equal sharing, the busiest UPS train supplies `H = (1+s)P/n` kW. Each other train supplies `(P-H)/(n-1)` kW. The first train reaches its nominal output rating `R` at `s = nR/P - 1`. For three trains at Max-Q, 10% excess means 3,769.3 kW on one train despite 970 kW of aggregate spare output. The illustrative range has no probability attached. Actual sharing, wiring constraints, transient overload behaviour and operating margins remain unknown.
+
+Run `python3 -S -m unittest discover -s tests -p test_rd115_sharing.py` for the numerical sweep and scene checks. With Node Playwright and Chrome available, run `node tests/check_rd115_sharing.cjs` for the local viewer.
+
 ## Workload-energy research
 
 Use [the workload-energy workflow](workload-energy.md) for PowerX acquisition and offline replay. Research bundles and extracts are separate from twin inputs. A benchmark GPU-energy coefficient does not replace provisioned capacity, rack power or facility energy without matched boundaries and held-out validation. Promote supported inputs explicitly into the twin evidence and build dependency set before model use.
