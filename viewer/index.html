@@ -84,6 +84,20 @@
   #pod-heat button { min-height:38px; font-size:12px; }
   #pod-heat .heat-result { margin:6px 0 8px; border-left:3px solid var(--accent); padding-left:8px; }
   #pod-heat details summary { color:var(--accent); cursor:pointer; padding:8px 0; }
+  #rack-collective { font-variant-numeric:tabular-nums; }
+  #rack-collective p { margin:0 0 8px; }
+  #rack-collective .pair { display:flex; justify-content:space-between; align-items:baseline; gap:6px; flex-wrap:wrap; }
+  #rack-collective select { width:auto; margin:0; min-height:38px; }
+  #rack-collective input { min-height:28px; }
+  #rank-trays { display:grid; grid-template-columns:repeat(9,1fr); gap:3px; margin:6px 0; }
+  #rank-trays i { display:grid; grid-template-columns:1fr 1fr; background:#e6ebf0; padding:3px; gap:2px; border-radius:3px; }
+  #rank-trays i span { background:#a1afbc; height:6px; border-radius:1px; }
+  #rank-trays .active { background:#d3e7f9; }
+  #rank-trays .active span { background:#1768ac; }
+  #rack-collective .traffic { height:10px; background:#e6ebf0; margin:4px 0 10px; }
+  #rack-collective .traffic i { display:block; height:100%; width:50%; background:#08786f; }
+  #rack-collective .traffic.full i { width:100%; background:linear-gradient(to right,#08786f 50%,#1768ac 50%); }
+  #rack-collective details summary { color:var(--accent); cursor:pointer; padding:10px 0; }
   #cdu-study { font-variant-numeric:tabular-nums; }
   #cdu-study p { margin:0 0 8px; }
   #cdu-study input { min-height:28px; }
@@ -301,6 +315,42 @@
     <div id="waterbox" style="display:none"></div>
     <div class="hint" id="modelnote"></div>
     <section id="annual-pue-evidence" class="hint" aria-label="Vendor annualized PUE design cases" hidden></section>
+  </details>
+  <details class="settings" id="rack-collective" hidden>
+    <summary>GPU communication <span class="tag">one NVL72 rack</span></summary>
+    <p>When GPUs sum their arrays, does each GPU need the whole result or just one shard?</p>
+    <label class="pair" for="rank-group">Participating trays
+      <select id="rank-group">
+        <option>1</option><option>2</option><option>3</option><option>6</option><option>9</option><option selected>18</option>
+      </select>
+    </label>
+    <div id="rank-trays" aria-hidden="true"></div>
+    <p id="rank-count" class="sub"></p>
+    <label class="pair" for="rank-input">Input per GPU
+      <select id="rank-input">
+        <option value="72">72 MiB</option><option value="288" selected>288 MiB</option>
+        <option value="1152">1,152 MiB</option>
+      </select>
+    </label>
+    <label class="pair" for="rank-time">Time budget <b id="rank-budget"></b></label>
+    <input type="range" id="rank-time" min="0.5" max="10" step="0.5" value="1">
+    <p class="sub">Required NCCL bus bandwidth per GPU</p>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="pair"><span id="rank-shard"></span><b id="rank-scatter"></b></div>
+      <div class="traffic" aria-hidden="true"><i></i></div>
+      <div class="pair"><span id="rank-whole"></span><b id="rank-reduce"></b></div>
+      <div class="traffic full" aria-hidden="true"><i></i></div>
+      <p id="rank-gather" class="sub"></p>
+    </div>
+    <p class="hint">Illustrative workload. These normalized rates do not predict link traffic, measured speed or completion time.</p>
+    <details class="sub">
+      <summary>How to read the comparison</summary>
+      <p>Each participating GPU is one rank. The group uses whole trays in one of the scene’s 16 compute racks. The diagram counts GPUs only. Actual placement and communication routes are unknown.</p>
+      <p>ReduceScatter leaves one equal shard on each GPU. AllReduce leaves the full sum on every GPU. If every GPU needs every shard, a subsequent AllGather adds back the other half of the normalized work.</p>
+      <p>For n GPUs and S input bytes per GPU, one stage counts S × (n − 1) / n normalized bytes per GPU. AllReduce counts twice that. Divide by the same total time budget for each alternative. One MiB is 2²⁰ bytes and one GB is 10⁹ bytes.</p>
+      <p>Buffer sizes and deadlines are scenarios. The comparison excludes startup delays, contention, overlap and protocol overhead. Result size excludes input and scratch buffers.</p>
+      <p>NVIDIA <a href="https://github.com/NVIDIA/nccl-tests/blob/2aba2b06a8a90ef2d2c57daf5672c37889182b9c/doc/PERFORMANCE.md#L33-L99">NCCL Tests bandwidth definitions</a> and <a href="https://github.com/NVIDIA/nccl/blob/351f33fd087e0c4d0cfb99f1c61dc13da7996c28/src/nccl.h.in#L594-L638">NCCL collective operations</a>.</p>
+    </details>
   </details>
   <details class="settings" id="pod-heat" hidden>
     <summary>Pod heat split <span class="tag">fixed IT load</span></summary>
@@ -609,6 +659,33 @@ function rd110Economizer(scene, state, gap) {
   const floor = TwinModel.cooling(m, u, Ts, -5).coolingKw;
   const trial = TwinModel.cooling({...m, free_approach_k:gap}, u, Ts, Ta);
   return {loops, floor, trialKW:trial.coolingKw, outside:Ta > 39.3};
+}
+
+// Verify tray membership, not just the site-wide count. Support racks are excluded.
+function hasNVL72Groups(scene) {
+  if (scene?.id !== 'vertiv-027' || scene.counts?.compute !== 288 ||
+      !Array.isArray(scene.parts) || !Array.isArray(scene.types) || !Array.isArray(scene.groups)) return false;
+  const tray = scene.types.findIndex(t => t.key === 'compute' && t.label === 'Compute tray: 4 B300 GPUs, 2 Grace CPUs');
+  if (tray < 0) return false;
+  const racks = new Map();
+  for (const part of scene.parts) {
+    if (part[0] !== tray) continue;
+    const rack = scene.groups[part[9]];
+    if (!/^Pod [12], row [AB], NVL72 rack [1-4]$/.test(rack)) return false;
+    racks.set(rack, (racks.get(rack) || 0) + 1);
+  }
+  return racks.size === 16 && [...racks.values()].every(n => n === 18);
+}
+
+// NCCL Tests busbw is a normalized metric. Use the full per-rank input for S.
+function collectiveBudget(trays, mib, ms) {
+  if (![1,2,3,6,9,18].includes(trays) || ![72,288,1152].includes(mib) ||
+      !Number.isFinite(ms) || ms < 0.5 || ms > 10 || !Number.isInteger(ms * 2)) return null;
+  const ranks = trays * 4;
+  const shard = mib / ranks;
+  const stage = mib - shard;
+  const scatter = stage * 2 ** 20 / (ms * 1e6);
+  return {ranks, shard, stage, scatter, reduce:2 * scatter};
 }
 
 // SL-80148 (08/25) compares two identical pods. Recheck if the mix or fraction scope changes.
@@ -1189,6 +1266,37 @@ function main() {
     };
     for (const id of ['sU', 'sT', 'sA']) $(id).oninput = () => updGen(false);
     updGen(true);
+  }
+
+  if (hasNVL72Groups(T)) {
+    const $ = id => document.getElementById(id);
+    const group = $('rank-group'), input = $('rank-input'), time = $('rank-time');
+    const trays = Array.from({length:18}, () => {
+      const tray = document.createElement('i');
+      for (let gpu = 0; gpu < 4; gpu++) tray.append(document.createElement('span'));
+      $('rank-trays').append(tray);
+      return tray;
+    });
+    function updateCollective() {
+      const n = Number(group.value), mib = Number(input.value), ms = time.valueAsNumber;
+      const budget = collectiveBudget(n, mib, ms);
+      if (!budget) return;
+      const {ranks, shard, stage, scatter, reduce} = budget;
+      trays.forEach((tray, i) => tray.classList.toggle('active', i < n));
+      $('rank-count').textContent = ranks + ' of 72 GPUs · 4 per tray';
+      $('rank-budget').textContent = ms.toFixed(1) + ' ms';
+      time.setAttribute('aria-valuetext', ms + ' milliseconds');
+      $('rank-shard').textContent = 'Shard · ' + shard + ' MiB';
+      $('rank-whole').textContent = 'Full · ' + mib.toLocaleString('en-US') + ' MiB';
+      $('rank-scatter').textContent = scatter.toFixed(1) + ' GB/s';
+      $('rank-reduce').textContent = reduce.toFixed(1) + ' GB/s';
+      $('rank-gather').textContent = 'Each GPU keeps 1/' + ranks +
+        ' of the result but still needs half the full-result rate. Gathering the rest adds back ' +
+        stage.toLocaleString('en-US') + ' MiB of normalized transfers per GPU.';
+    }
+    for (const control of [group,input,time]) control.oninput = updateCollective;
+    updateCollective();
+    $('rack-collective').hidden = false;
   }
 
   const pod = vertivPodBasis(T, TM_TWIN);
