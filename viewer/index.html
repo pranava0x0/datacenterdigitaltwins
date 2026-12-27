@@ -10,7 +10,10 @@
   html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; overflow:hidden; }
   canvas { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; display:block; touch-action:none; }
   .panel { position:fixed; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 14px; max-height:calc(100vh - 24px); overflow:auto; }
-  #left { top:12px; left:12px; width:250px; }
+  #left { top:12px; left:12px; width:250px; max-height:calc(100vh - 24px - var(--credit-space, 0px)); }
+  body:has(#osm-credit:not([hidden])) { --credit-space:26px; }
+  #osm-credit { position:fixed; left:12px; bottom:6px; z-index:4; background:var(--panel);
+    color:#075eac; font-size:12px; line-height:24px; padding:0 6px; border-radius:4px; }
   #right { top:12px; right:12px; width:310px; }
   h1 { font-size:15px; margin:0 0 2px; }
   h2 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:14px 0 6px; }
@@ -143,6 +146,17 @@
   details.settings { margin-top:12px; border-top:1px solid var(--line); }
   details.settings > summary { cursor:pointer; font-weight:600; padding:12px 0; min-height:44px; }
   #right details.settings > summary .tag { font-weight:400; }
+  #kcfg { overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+  #kcfg select { min-height:40px; margin:8px 0; }
+  #kcfg p { margin:0 0 6px; }
+  #kcfg details { border-top:1px solid var(--line); }
+  #kcfg details summary { padding:10px 0; min-height:44px; cursor:pointer; font-weight:600; }
+  #kcfg details summary::marker { color:var(--accent); }
+  #kcfg .input-value { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 8px; margin:4px 0 0 14px; font-weight:400; }
+  #kcfg .input-value b { font-size:11px; }
+  #kcfg .input-note { border-left:2px solid #7daacb; padding:2px 0 2px 10px; margin:0 0 10px; font-size:12px; }
+  #kcfg .input-note a { display:inline-block; padding:8px 0; color:#075eac; }
+  #kcfg :focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
   body.noui .panel { display:none; }
   .mobile-bar,.mobile-head,.mobile-sheet-head,#mobile-scrim { display:none; }
   body.noui .mobile-bar,body.noui .mobile-head,body.noui #mobile-scrim { display:none; }
@@ -155,10 +169,12 @@
     #mobile-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
     #left > .home { display:none !important; }
     #left > h1,#left > .sub { display:none; }
-    .mobile-bar { display:grid; grid-template-columns:1fr 1fr 44px 44px; gap:6px; position:fixed; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom)); z-index:4; background:var(--panel); border-radius:8px; padding:6px; }
+    #left:has(#kcfg:not([hidden])) { scroll-padding-top:56px; }
+    #osm-credit { left:8px; bottom:calc(4px + env(safe-area-inset-bottom)); }
+    .mobile-bar { display:grid; grid-template-columns:1fr 1fr 44px 44px; gap:6px; position:fixed; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom) + var(--credit-space, 0px)); z-index:4; background:var(--panel); border-radius:8px; padding:6px; }
     .mobile-bar button { min-height:44px; margin:0; }
     .mobile-bar button[aria-expanded=true] { color:var(--accent); border-color:var(--accent); }
-    #left,#right { display:none; top:auto; bottom:calc(76px + env(safe-area-inset-bottom)); left:8px; right:8px; width:auto; max-height:60vh; max-height:60dvh; z-index:3; }
+    #left,#right { display:none; top:auto; bottom:calc(76px + env(safe-area-inset-bottom) + var(--credit-space, 0px)); left:8px; right:8px; width:auto; max-height:60vh; max-height:60dvh; z-index:3; }
     body[data-mobile-panel=left] #left,body[data-mobile-panel=right] #right { display:block; }
     body[data-mobile-panel] #mobile-scrim { display:block; position:fixed; inset:0; z-index:2; background:rgba(0,0,0,.15); }
     .mobile-sheet-head { display:flex; position:sticky; top:-9px; align-items:center; justify-content:space-between; background:var(--panel); padding:4px 0; z-index:1; }
@@ -224,6 +240,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
+<a id="osm-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>© OpenStreetMap contributors · ODbL</a>
 <div id="err"></div>
 <div class="mobile-head"><a href="../">All models</a><span id="mobile-title">Digital twin</span><small class="mobile-gesture-hint">Drag to rotate · Pinch or + / − to zoom</small></div>
 <div id="mobile-scrim"></div>
@@ -240,6 +257,12 @@
   <div class="sub" id="subtitle"></div>
   <div id="twinbox" style="display:none"><h2>Twins</h2><div id="twins"></div></div>
   <h2><label for="camera-view">View</label></h2><div id="cams"><select id="camera-view" aria-label="Camera view"><option value="" disabled>Custom view — choose a view</option></select></div>
+  <details class="settings" id="kcfg" hidden>
+    <summary>Model inputs <span class="tag" id="input-count"></span></summary>
+    <p class="sub">A “known” count can come from a plan or permit. Installation and performance need separate field evidence.</p>
+    <select id="input-filter" aria-label="Filter model inputs by evidence" aria-controls="input-rows"></select>
+    <section id="input-rows" aria-label="Inputs and sources"></section>
+  </details>
   <details class="settings" id="viewer-settings"><summary>Layers &amp; model settings</summary>
   <h2>Layers</h2><div id="layers"></div><div id="satrow"></div>
   <h2>Display</h2>
@@ -261,7 +284,6 @@
       <div class="pod-scale"><span>15 &deg;C</span><span>2 &deg;C contours</span><span>55 &deg;C</span></div>
     </div>
   </div>
-  <div id="kcfg" style="display:none;font-size:11px;margin-top:6px"></div>
   <div class="hint">Drag / arrows / WASD: orbit (Shift or right-drag: pan). Pinch / wheel / +&minus;: zoom. 1&ndash;9: views. Click a part for details (Esc: clear).</div>
   <p class="hint"><a href="../research.html">Research projects & data gaps</a></p>
   </details>
@@ -884,6 +906,114 @@ function oneCorePaths(scene) {
   return states;
 }
 
+// Presentation corrections for the reviewed entries only. Preserve the underlying scene.
+function inputPresentation(scene, vineland) {
+  return scene.meta.config?.map(x => {
+    // These entries cite two publications but link only to the first.
+    if ((scene.id === 'related-oracle-saline-mi' && x.source === 'ENR; MPSC release 2025-12-18' &&
+         x.url?.startsWith('https://www.enr.com/')) ||
+        (scene.id === 'aws-wilmington-oh' && x.source === 'Port Authority deck, slide 11; AWS noise study p.3' &&
+         x.url?.startsWith('https://www.chooseclintoncountyoh.org/')) ||
+        (scene.id === 'xai-southaven-colonial-hills' && x.source === 'SemiAnalysis; Mississippi Free Press (reported)' &&
+         x.url?.startsWith('https://newsletter.semianalysis.com/'))) {
+      const [source, unlinked] = x.source.split('; ');
+      return {...x, source, unlinked};
+    }
+    if (vineland && x.element === 'Natural-gas generator sets') {
+      const source = x.url === 'https://njbiz.com/vineland-dataone-data-center-fine/' ? 'NJBIZ · secondary reporting' : x.source;
+      return {...x, source, note:'September 2026 inventory. Equipment model reported, sound level and positions assumed.'};
+    }
+    if (scene.id === 'vantage-va2' && x.element === 'Gas turbines (main power today)' && x.url === 'https://www.pecva.org/') {
+      return {...x, element:'Gas turbines (modeled main power)', source:'Piedmont Environmental Council (PEC) homepage',
+        note:x.note + ' The link opens the PEC homepage. Current operation is unverified.'};
+    }
+    if (scene.id === 'related-oracle-saline-mi' && x.element === 'Diesel emergency generators' &&
+        x.count === 14 && x.source === 'Township FAQ 2026-01-28 (EGLE permit)') {
+      return {...x, source:'Saline Township FAQ · January 28, 2026',
+        note:'The township FAQ reports 14 diesel generators and 1 diesel fire pump under EGLE permit PTI0000135. The model excludes the pump and assumes the rating, enclosure and position. It uses 111 dB(A) for a 2 to 3 MW enclosed set.',
+        condition:'Consent judgment §3(t) permits emergency use and testing per manufacturer recommendations. Testing is limited to daylight hours, at most once per week. Actual operation and testing are unverified.'};
+    }
+    return x;
+  });
+}
+
+// The original row tag covers mixed evidence. Keep the recorded qualifiers alongside the value.
+function showModelInputs(config) {
+  if (!Array.isArray(config) || !config.length) return;
+  const filter = document.getElementById('input-filter');
+  const rows = document.getElementById('input-rows');
+  const bases = ['known', 'reported', 'estimated', 'assumed'];
+  const specs = [{label:'All inputs', matches:() => true},
+    ...bases.map(basis => ({label:basis[0].toUpperCase() + basis.slice(1), matches:x => x.basis === basis})),
+    {label:'No source link', matches:x => !sourceURL(x)}];
+  function sourceURL(x) {
+    if (!/^https:\/\//i.test(x.url)) return null;
+    try {
+      const url = new URL(x.url);
+      return url.username || url.password ? null : url.href;
+    } catch { return null; }
+  }
+  function append(parent, tag, text, cls) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  for (const [i,spec] of specs.entries()) {
+    const n = config.filter(spec.matches).length;
+    if (n) filter.add(new Option(spec.label + ' (' + n + ')', String(i)));
+  }
+  for (const x of config) {
+    const row = append(rows, 'div');
+    if (x.note) row.title = [x.note,x.condition].filter(Boolean).join(' ');
+    const details = append(row, 'details');
+    const summary = append(details, 'summary', x.element);
+    const value = append(summary, 'span', null, 'input-value');
+    append(value, 'b', x.basis || 'unknown', bases.includes(x.basis) ? 'basis b-' + x.basis : 'basis');
+    if (x.count != null && x.count !== '') append(value, 'span', x.count);
+    const note = append(details, 'section', null, 'input-note');
+    if (x.level) append(note, 'p', x.level, 'input-detail');
+    if (x.note) append(note, 'p', x.note);
+    if (x.condition) append(note, 'p', x.condition);
+    if (/\bLw\b/i.test(x.level)) append(note, 'p', 'Lw describes sound power at the source. Distance and surroundings affect what a listener hears.', 'sub');
+    const href = sourceURL(x);
+    if (href) {
+      const osm = href === 'https://www.openstreetmap.org/';
+      const link = append(note, 'a', osm ? '© OpenStreetMap contributors' : x.source || 'Source for ' + x.element);
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      if (x.unlinked) append(note, 'p', x.unlinked + ' · not linked in this entry', 'sub unlinked-source');
+      if (osm) {
+        const credit = document.getElementById('osm-credit');
+        credit.hidden = false;
+        const licence = append(note, 'a', 'ODbL');
+        licence.href = credit.href;
+        licence.target = '_blank';
+        licence.rel = 'noopener noreferrer';
+        link.after(' · ');
+        if (x.source && x.source !== 'OpenStreetMap') append(note, 'p', x.source, 'sub');
+      }
+    } else {
+      const context = x.source === 'imagery' ? 'Based on imagery. ' : '';
+      append(note, 'span', context + 'No source link in this entry.', 'sub');
+    }
+    details.ontoggle = () => {
+      const panel = document.getElementById('left');
+      if (details.open && details.getBoundingClientRect().bottom > panel.getBoundingClientRect().bottom) {
+        details.scrollIntoView({block:'start'});
+      }
+    };
+  }
+  filter.onchange = () => {
+    const {matches} = specs[filter.value];
+    config.forEach((x,i) => { rows.children[i].hidden = !matches(x); });
+  };
+  document.getElementById('input-count').textContent = config.length + ' entries';
+  document.getElementById('kcfg').hidden = false;
+}
+
 function main() {
   const T = window.TWIN, cv = document.getElementById('c'), errEl = document.getElementById('err');
   const KEEP_BUF = new URLSearchParams(location.search).get('capture') === '1' || new URLSearchParams(location.search).get('test') === '1' || new URLSearchParams(location.search).get('ui') === '0';
@@ -899,14 +1029,7 @@ function main() {
   }
   const subtitle = vineland ? 'The model groups 62 natural-gas generators from the September 2026 inventory into 32 clusters. Nearby homes are inferred from OpenStreetMap.' : T.meta.subtitle;
   document.getElementById('subtitle').textContent = (subtitle || '') + ' ' + T.parts.length.toLocaleString() + ' parts, ' + T.types.length + ' component types.';
-  if ((T.meta.config || []).length) { const kc = document.getElementById('kcfg'); kc.style.display = '';
-    const esc2 = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const config = vineland ? T.meta.config.map(x => x.element === 'Natural-gas generator sets'
-      ? {...x, note:'September 2026 inventory. Equipment model reported, sound level and positions assumed.'} : x) : T.meta.config;
-    const nb = b => config.filter(x => x.basis === b).length;
-    kc.innerHTML = '<b>Known and assumed</b> <span class="sub">(' + ['known', 'reported', 'estimated', 'assumed'].filter(nb).map(b => nb(b) + ' ' + b).join(', ') + ')</span>'
-      + config.map(x => '<div style="margin-top:3px" title="' + esc2(x.note) + '"><span class="basis b-' + esc2(x.basis) + '">' + esc2(x.basis) + '</span> ' + esc2(x.element) + (x.count != null && x.count !== '' ? ': ' + esc2(x.count) : '') + (x.url ? ' <a href="' + esc2(x.url) + '" target="_blank" rel="noopener noreferrer">source</a>' : '') + '</div>').join('')
-      + '<div class="sub" style="margin-top:4px">Known and reported rows cite a source. Estimated and assumed rows are the model\'s own choices; hover a row for how it was set.</div>'; }
+  showModelInputs(inputPresentation(T, vineland));
   document.title = T.title;
 
   function prog(vs, fs) { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); gl.attachShader(p, sh); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; }
@@ -1101,7 +1224,7 @@ function main() {
       + [['confirmed', 'confirmed (primary source)'], ['reported', 'reported (secondary)'], ['estimate', 'estimated or assumed']].map(([k, l]) => '<span><i style="background:' + css(CONF[k]) + '"></i>' + l + ': ' + n[k].toLocaleString() + '</span>').join('')
       + (n.none ? '<span><i style="background:' + css(CONF_NONE) + '"></i>not tagged: ' + n.none.toLocaleString() + '</span>' : '')
       + '<div class="hint" style="flex-basis:100%">Counts are equipment and building parts, coloured by their type\'s tag.' + (homes ? ' ' + homes.toLocaleString() + ' nearby homes are coloured too but not counted.' : '')
-      + (T.meta && T.meta.config ? ' The known-and-assumed table under Configuration says where each figure comes from.' : '') + '</div></div>';
+      + (T.meta?.config?.length ? ' Open Model inputs to see the evidence behind individual values.' : '') + '</div></div>';
     lb.appendChild(r);
     r.querySelector('#confchk').onchange = e => { confOn = e.target.checked; document.getElementById('conflegend').style.display = confOn ? 'flex' : 'none'; updateDynamic(); }; }
 
@@ -1199,11 +1322,12 @@ function main() {
   if (mzo) mzo.onclick = () => { tween = null; zoomBy(Math.exp(200 * 0.0012)); requestRender(); };
 
   window.addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target && e.target.closest && e.target.closest('input,select,textarea,[contenteditable="true"]')) return;
     const dlg = document.getElementById('site-records'); if (dlg && dlg.open) return;
     const k = e.key, lk = k.toLowerCase();
     if (k === 'Escape') { if (selected >= 0) { select(-1); e.preventDefault(); } return; }
+    if (e.target?.closest?.('#kcfg, #osm-credit')) return;
     if (!e.shiftKey && k >= '1' && k <= '9') {
       const idx = +k - 1; if (idx < camNames.length) { const c = T.cameras[camNames[idx]]; setCam(c.eye, c.target, 900); if (typeof camSelect !== 'undefined' && camSelect) camSelect.value = camNames[idx]; e.preventDefault(); }
       return;
