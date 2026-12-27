@@ -5,322 +5,1258 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cost and supply chain</title>
 <style>
-  :root {
-    color-scheme: light;
-    --page:#f4f4f1; --surface:#fcfcfb; --line:#e3e2dc; --grid:#ecebe6;
-    --text:#0b0b0b; --text2:#52514e; --muted:#7c7b76;
-    --d-compute:#2a78d6; --d-memory:#eb6834; --d-network:#1baf7a; --d-power:#eda100; --d-cooling:#e87ba4; --d-structure:#008300;
-    --seq:#2a78d6; --seq-light:#b7d3f6; --edge:#9a9992; --hi:#0b0b0b;
-    --serious:#ec835a; --critical:#d03b3b; --good:#0ca30c;
-  }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --page:#111110; --surface:#1a1a19; --line:#33332f; --grid:#262624;
-    --text:#f0efec; --text2:#c3c2b7; --muted:#8f8e86;
-    --d-compute:#3987e5; --d-memory:#d95926; --d-network:#199e70; --d-power:#c98500; --d-cooling:#d55181; --d-structure:#008300;
-    --seq:#3987e5; --seq-light:#184f95; --edge:#6b6a64; --hi:#f0efec;
-  } }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--page); color:var(--text); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
-  main { max-width:1560px; margin:0 auto; padding:28px 16px 60px; }
-  h1 { font-size:26px; margin:0 0 4px; letter-spacing:-.01em; }
-  h2 { font-size:18px; margin:0 0 2px; }
-  p.lede { color:var(--text2); margin:0 0 20px; max-width:80ch; }
-  p.sub { color:var(--text2); margin:0 0 14px; font-size:13px; max-width:95ch; }
-  section { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:0 0 18px; }
-  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:0 0 18px; }
-  .tile { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
-  .tile .v { font-size:24px; font-weight:650; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
-  .tile .k { color:var(--text2); font-size:12.5px; }
-  .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } @media (max-width:900px) { .two { grid-template-columns:minmax(0,1fr); } }
-  .two > *, .graphwrap > * { min-width:0; }
-  .bars { display:grid; grid-template-columns:minmax(150px,230px) 1fr minmax(96px,auto); gap:7px 12px; align-items:center; font-size:13px; }
-  .bars .lab { color:var(--text); } .bars .val { color:var(--text2); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
-  @media (max-width:640px) { .bars { grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:7px 8px; } .bars .lab { overflow-wrap:anywhere; } }
-  .track { position:relative; height:18px; border-left:1px solid var(--line); }
-  .track i { position:absolute; left:0; top:1px; height:16px; border-radius:0 4px 4px 0; }
-  .track i.hi { background:var(--seq-light); } .track i.lo { background:var(--seq); }
-  .legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--text2); margin:8px 0 10px; align-items:center; }
-  .legend span.sw, .chip span.sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
-  .chip { border:1px solid var(--line); background:transparent; color:var(--text); border-radius:14px; padding:3px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
-  .chip[aria-pressed="false"] { opacity:.45; }
-  .graphwrap { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; align-items:start; } @media (max-width:1100px) { .graphwrap { grid-template-columns:minmax(0,1fr); } }
-  .scroll { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
-  svg text { font:11px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; fill:var(--text); }
-  svg .colhead { font-size:11.5px; font-weight:600; fill:var(--text2); }
-  .node rect.bg { fill:var(--surface); stroke:var(--line); }
-  .node { cursor:pointer; } .node:hover rect.bg { stroke:var(--hi); }
-  .node.sel rect.bg { stroke:var(--hi); stroke-width:1.6; }
-  .node.dim { opacity:.18; } .edge { fill:none; stroke:var(--edge); stroke-width:1; opacity:.28; } .edge.dim { opacity:.04; } .edge.on { stroke:var(--hi); opacity:.75; stroke-width:1.3; }
-  .themes { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:8px; }
-  .theme { text-align:left; font:inherit; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer; color:var(--text); }
-  .theme:hover, .theme.on { border-color:#e8590c; box-shadow:0 0 0 1px #e8590c inset; }
-  .theme b { display:block; font-size:13px; } .theme .num2 { display:block; font-size:12px; color:var(--text2); margin-top:2px; } .theme .ar { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-  .seg { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; } .seg button { font:inherit; font-size:12px; border:0; background:var(--surface); padding:4px 10px; cursor:pointer; color:var(--text); } .seg button.on { background:#17212b; color:#fff; }
-  .ichip { font:inherit; font-size:11px; border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:2px 9px; cursor:pointer; color:var(--text); } .ichip.on { background:#17212b; color:#fff; }
-  details.fold { margin:22px 0 0; border-top:1px solid var(--line); padding-top:10px; } details.fold > summary { cursor:pointer; font-weight:600; font-size:14px; }
-  .pol-restricts { fill:#c62828; } .pol-promotes { fill:#2e7d32; } .pol-protects { fill:#1565c0; } .pol-gap { fill:#9e9e9e; } .pol-none { fill:#e3e2dc; }
-  .node .ck { fill:var(--critical); font-size:10px; font-weight:700; }
-  #detail { border:1px solid var(--line); border-radius:8px; padding:14px; font-size:13px; position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto; }
-  #detail h3 { margin:0 0 2px; font-size:15px; } #detail h4 { margin:12px 0 4px; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
-  .flag { display:inline-block; font-size:11.5px; border:1px solid var(--critical); border-radius:10px; padding:0 7px; margin-left:4px; white-space:nowrap; }
-  .conf { display:inline-block; font-size:11px; border:1px solid var(--line); border-radius:10px; padding:0 7px; color:var(--text2); white-space:nowrap; }
-  table { border-collapse:collapse; width:100%; font-size:13px; }
-  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600; padding:6px 8px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--surface); }
-  td { padding:6px 8px; border-bottom:1px solid var(--grid); vertical-align:top; }
-  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .mini { display:grid; grid-template-columns:auto 1fr auto; gap:3px 8px; align-items:center; }
-  .mini .t { height:8px; background:var(--seq); border-radius:0 3px 3px 0; min-width:1px; }
-  .controls { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; align-items:center; }
-  input[type=search], select { min-width:0; max-width:100%; font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--text); }
-  .tablewrap { max-height:560px; overflow:auto; border:1px solid var(--line); border-radius:8px; }
-  .layers { white-space:nowrap; } .layers i { display:inline-block; width:9px; height:9px; margin-right:2px; border-radius:2px; border:1px solid var(--line); } .layers i.on { background:var(--seq); border-color:var(--seq); }
-  a { color:inherit; } .mut { color:var(--muted); } .small { font-size:12px; }
-  #tip { position:fixed; pointer-events:none; background:var(--text); color:var(--surface); padding:6px 9px; border-radius:6px; font-size:12px; max-width:320px; display:none; z-index:9; }
-  tr.rollup td { color:var(--text2); font-style:italic; }
+:root{--paper:#f6f6f0;--ink:#102c34;--muted:#496068;--line:#cdd6d2;--sea:#006f65;--wash:#dceee7;--copper:#a53c11;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box;scroll-margin-top:62px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1340px;margin:auto;padding:0 clamp(14px,3vw,44px) 40px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(23px,2.4vw,36px)}
+h2{font-size:clamp(21px,2vw,28px)}
+h3{font-size:19px}
+p+p,p+details{margin-top:10px}
+small,.fine{display:block;font-size:13px;color:var(--muted);line-height:1.5}
+a,button,summary{cursor:pointer;color:var(--sea)}
+a{text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit;min-width:0;max-width:100%;min-height:44px}
+button{border:0;background:none;padding:0;text-align:left}
+select,input[type=search]{border:1px solid #829593;background:transparent;border-radius:4px;padding:7px 10px}
+button:hover,summary:hover{color:var(--sea);background:var(--wash)}
+:focus-visible{outline:3px solid #d05720;outline-offset:-3px}
+[hidden]{display:none!important}
+summary,.link{font-weight:620;font-size:14px;line-height:1.35;color:var(--sea);padding:12px 0;min-height:44px}
+details{border-top:1px solid var(--line);margin-top:12px}
+details[open]{padding-bottom:10px}
+.bar,.head,.tools,.between,.traces,.sources{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.bar,.head,.between{justify-content:space-between}
+.bar{padding:14px 0}
+.bar>div{display:flex;align-items:center;gap:16px}
+.home{font-weight:600;font-size:13px}
+.eyebrow{font:600 11px/1.4 var(--mono);letter-spacing:.095em;text-transform:uppercase;color:var(--muted)}
+#design{font-size:14px;font-weight:600}
+.mast{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at right,#17474e,transparent 68%),#0b2933;color:white;padding:19px clamp(18px,3vw,38px)}
+.mast:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0b2933,transparent),repeating-linear-gradient(0deg,#82dad314 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#82dad314 0 1px,transparent 1px 24px)}
+#drawing{position:absolute;right:1%;height:100%;top:0;width:44%;z-index:-1}
+.mast .eyebrow{color:#8eecd6}
+#context{font-size:14px;color:#d1e5e4;max-width:57%;margin-top:5px}
+#proxy{max-width:60%;color:#ffcb94;font-weight:600}
+#views{position:sticky;top:0;z-index:4;background:var(--paper);display:flex;gap:clamp(12px,3vw,42px);border-bottom:1px solid #9dada9;margin-bottom:22px}
+#views button{min-height:53px;font-weight:630;color:var(--muted);border-bottom:3px solid transparent;display:flex;gap:8px;align-items:center}
+#views button[aria-pressed=true]{color:var(--ink);border-color:var(--sea)}
+#views b{color:var(--sea);font:12px var(--mono)}
+.split{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.split>*{min-width:0;overflow-wrap:anywhere}
+.head{margin-bottom:14px}
+.head h2,.head h3,.aside h2,.aside h3{margin:4px 0 6px}
+.switch{display:flex;gap:0;flex-wrap:wrap}
+.switch button{padding:0 13px;font-size:14px;border:1px solid #94a5a2;margin-right:-1px;font-weight:580}
+.switch [aria-pressed=true],.action{background:var(--ink);color:white;border-color:var(--ink)}
+.action{padding:8px 15px;border-radius:3px;font-size:14px;font-weight:600}
+.action:hover{background:var(--sea);color:white}
+#total{font-size:clamp(31px,3.2vw,49px);font-weight:600;line-height:1.2;letter-spacing:-.055em}
+#unitCost{color:var(--muted);font-size:14px;margin:3px 0 16px}
+.costrow,.metric{display:grid;grid-template-columns:minmax(115px,1.4fr) minmax(80px,2fr) minmax(64px,.78fr) minmax(64px,.78fr);align-items:center;gap:10px;text-align:right;width:100%;border-bottom:1px solid var(--line);min-height:48px;padding:6px 10px;font-size:14px}
+.costrow>:first-child,.metric>:first-child{text-align:left;font-weight:570}
+.axis{font:11px var(--mono);letter-spacing:.035em;text-transform:uppercase;color:var(--muted);min-height:29px;border-top:1px solid var(--line)}
+.axis span:nth-child(2){text-align:left}
+.sorter{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:4px 0}
+.sorter input{width:17px;min-height:17px;margin:0;accent-color:var(--sea)}
+.sorter label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px}
+#unitCost{margin-bottom:0}
+.negative i{background:var(--copper)}
+[aria-pressed=true].costrow,[aria-pressed=true].metric,.record[aria-pressed=true]{background:var(--wash);box-shadow:inset 3px 0 var(--sea)}
+.rail{height:14px;position:relative;background:linear-gradient(90deg,#a8b8b660 1px,transparent 1px) 0 0/25% 100%,linear-gradient(var(--line),var(--line)) center /100% 1px no-repeat}
+.rail i{position:absolute;left:0;top:2px;height:10px;background:var(--sea);min-width:2px}
+.rail i+ i{background:repeating-linear-gradient(120deg,#a64217 0 2px,#f7cfb4 2px 4px)}
+.rail i.reverse{background:#bf5521}
+.annotation{margin-top:12px;font-size:14px;color:var(--muted)}
+.aside{background:#e9eeea;border-top:3px solid var(--ink);padding:17px 20px;font-size:14px}
+.aside p,.copy{max-width:76ch}
+.aside h3:not(:first-child){margin-top:12px}
+#shock{width:100%;margin:0;accent-color:var(--sea);cursor:pointer}
+#impact{font-size:23px;letter-spacing:-.03em;font-weight:650;color:var(--sea)}
+#delta{font-weight:650;color:var(--sea)}
+#reset{text-decoration:underline}
+.sources{gap:4px 14px;font-size:13px;margin:6px 0}
+.sources a{padding:6px 0;overflow-wrap:anywhere}
+.rule{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+.metric{grid-template-columns:1.3fr 1fr 88px}
+.metric strong,.costrow strong{font-weight:620;white-space:nowrap;font-size:clamp(12px,1.05vw,14px)}
+.metric[aria-pressed=true] strong{color:var(--sea)}
+.unit{font:13px var(--mono);color:var(--muted)}
+.kicker{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--copper);margin:16px 0 7px}
+#marketFact{font-size:17px;line-height:1.4}
+.tools{gap:8px;margin:10px 0}
+.tools>*{flex:1 1 130px;font-size:14px}
+.tools input[type=search]{flex:2 1 190px}
+.tools label{flex:0 0 auto;display:flex;align-items:center;gap:4px}
+.directory{grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr)}
+.list{max-height:min(53vh,550px);overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--line);margin-top:7px;scrollbar-color:#7d9690 transparent}
+.record{padding:9px 12px;display:flex;gap:14px;align-items:center;justify-content:space-between;width:100%;font-size:14px;border-bottom:1px solid var(--line);font-weight:560}
+.record small{font-weight:430}
+.record span+span{font:12px/1.5 var(--mono);text-align:right;flex:none;max-width:42%}
+.record:last-child{border:0}
+.traces{gap:6px;margin:6px 0}
+.traces button,.jump{border:1px solid #8ca6a0;border-radius:3px;padding:7px 10px;font-size:13px;font-weight:550}
+.traces button:hover,.jump:hover{background:#c3e5da}
+.flow{display:grid;grid-template-columns:1fr .9fr 1fr;gap:24px;align-items:center;padding:18px 0 6px}
+.flow>div{position:relative}
+.flow>div:nth-child(2){background:var(--ink);color:#fff;padding:16px 10px;text-align:center;font-weight:600}
+.flow>div:nth-child(2):before,.flow>div:nth-child(2):after{content:"→";position:absolute;color:var(--sea);top:calc(50% - 14px);left:-22px;font-size:20px}
+.flow>div:nth-child(2):after{left:auto;right:-22px}
+.flow button{display:block;padding:7px 0;width:100%;font-size:13px;border-bottom:1px solid #afc0b9}
+.flow button em{color:var(--copper);font-style:normal}
+#geoChart .metric{min-height:36px;grid-template-columns:1.35fr 1fr 48px;padding-inline:0}
+#geoChart i{background:#126f70}
+#three{display:block;width:100%;height:60vh;border:0;background:white}
+dialog{color:inherit;background:var(--paper);padding:18px;border:none;width:min(1100px,94vw)}
+dialog::backdrop{background:#04191fc9}
+footer{margin-top:22px;border-top:1px solid var(--line);padding:12px 0}
+footer details{border:none;margin:0}
+@media(max-width:960px){
+.split{grid-template-columns:minmax(0,1fr)}
+.directory{gap:14px}
+.list{max-height:220px}
+#views{justify-content:space-between;gap:4px}
+#views b{display:none}
+#drawing{width:38%}
+.bar>div{gap:10px}
+.bar .eyebrow{display:none}
+}
+@media(max-width:660px){
+body{font-size:14px}
+.bar{padding:8px 0;gap:4px}
+.bar>div{width:100%;justify-content:space-between}
+.bar>a{font-size:0;display:grid;place-items:center;width:36px;min-height:44px;text-decoration:none}
+.bar>a:after{content:"←";font-size:20px}
+.bar>div{width:calc(100% - 40px);gap:6px}
+#open3d{white-space:nowrap}
+#design{max-width:100%;flex:1}
+.mast{padding:17px 14px}
+#context{font-size:12px;max-width:70%;line-height:1.4}
+h1{max-width:78%;margin-top:2px;line-height:1.05}
+#drawing{width:59%;right:-27%;opacity:.75;mask-image:linear-gradient(90deg,transparent,black 30%)}
+#proxy{max-width:100%;font-size:12px}
+#total{font-size:clamp(25px,8vw,34px)}
+.costrow{min-height:44px}
+.costrow.axis{min-height:28px}
+.costrow strong{font-size:12px}
+#cost .annotation{font-size:13px}
+#scope,.switch button{font-size:13px}
+#paths{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+#paths button{text-align:center;padding:4px;font-size:12px}
+#marketList .kicker{font-size:11px}
+#marketList .metric{min-height:44px;padding:5px}
+#marketList small{font-size:12px}
+#marketList .metric strong{white-space:nowrap}
+#chain .tools select{flex-basis:28%;padding-inline:4px;font-size:13px}
+#chain .head{gap:0}
+#chain .tools{margin:6px 0}
+.flow>div{min-width:0}
+#cost .head{gap:6px}
+.mast .eyebrow{font-size:10px}
+#views button{min-width:32px}
+#views{margin-bottom:12px;gap:0}
+#views button{font-size:12px;justify-content:center;min-height:46px}
+#views .long{display:none}
+.head{margin-bottom:8px}
+.head .switch{width:100%}
+.head .switch button{flex:1;text-align:center;padding:0 5px}
+.costrow,.metric{padding:6px;gap:6px;font-size:13px;grid-template-columns:minmax(68px,1.3fr) minmax(24px,1fr) 66px 66px}
+.metric{grid-template-columns:1.4fr .7fr 72px}
+.axis{font-size:10px}
+.axis span:nth-child(2){font-size:0}
+.aside{padding:14px}
+.flow{grid-template-columns:1fr;gap:22px;padding-top:10px}
+.flow>div:nth-child(2):before,.flow>div:nth-child(2):after{content:"↓";top:-26px;left:50%}
+.flow>div:nth-child(2):after{top:auto;bottom:-24px;right:auto}
+.flow button{padding:5px 8px;display:inline-block;width:auto;text-align:left}
+.traces button{padding:6px 8px}
+.tools>*{flex-basis:100px}
+.tools input[type=search]{flex-basis:100%}
+#unitCost{font-size:13px}
+.list{max-height:174px}
+}
+@media(min-width:961px){#returnCost,#returnMarket{display:none}}
+@media(min-width:661px){#views .short{display:none}}
 </style>
 </head>
 <body>
 <main>
-  <a class="home" href="../" style="display:inline-block;font-size:13px;margin-bottom:8px;color:#0b6bcb;text-decoration:none">&larr; All models</a>
-  <h1>GB300 NVL72 data hall: what it is made of, who makes it, what it costs</h1>
-  <p class="lede" id="lede"></p>
-  <div class="tiles" id="tiles"></div>
-
-  <section>
-    <div class="two">
-      <div><h2>Where the money goes</h2><p class="sub" id="costsub"></p><div class="bars" id="costbars"></div></div>
-      <div><h2>Inside one NVL72 rack</h2><p class="sub" id="racksub"></p><div class="bars" id="rackbars"></div></div>
-    </div>
-    <div class="legend"><span><span class="sw" style="background:var(--seq)"></span>Low estimate</span><span><span class="sw" style="background:var(--seq-light)"></span>Up to the high estimate</span></div>
-  </section>
-
-  <section>
-    <h2>Where are the bottlenecks?</h2>
-    <p class="sub">What buyers, investors and engineers are watching. Click one to light up its parts in the 3D model below.</p>
-    <div class="themes" id="themes"></div>
-  </section>
-  <section>
-    <h2>Where it sits in the hall</h2>
-    <p class="sub" id="threesub">Click a bottleneck, a supply-chain step or a bill-of-materials line and its parts light up. Drag to orbit.</p>
-    <iframe id="three" title="3D model of the data hall" loading="lazy" style="width:100%;height:480px;border:1px solid #e3e2dc;border-radius:8px;background:#fff"></iframe>
-    <p class="sub small" id="threenote"></p>
-  </section>
-  <section>
-    <h2>Where does US policy push, restrict, or leave gaps?</h2>
-    <p class="sub">Each box is a step from mine to data hall. Colour by policy to see where the US restricts trade, promotes supply, or has no policy at all. Click a policy to see what it touches.</p>
-    <div class="controls"><span class="seg" id="cmode"><button data-m="policy" class="on">Colour by US policy</button><button data-m="domain">Colour by type</button></span>
-      <span class="small" id="plegend"></span></div>
-    <div class="controls" id="instr"></div>
-    <div class="controls" id="domains"></div>
-    <div class="graphwrap">
-      <div class="scroll"><svg id="graph" role="img" aria-label="Supply chain layers from raw materials to the data hall"></svg></div>
-      <div id="detail"><span class="mut">Select a box in the diagram.</span></div>
-    </div>
-    <h4 style="margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)">Chokepoints</h4>
-    <div class="controls" id="chokes"></div>
-  </section>
-
-  <details class="fold"><summary>Companies by layer</summary>
-    <p class="sub">Every company named in the supply chain or the bill of materials, with the layers it appears in (raw material on the left, system on the right).</p>
-    <div class="controls"><input type="search" id="cq" placeholder="Search company or country" aria-label="Search companies"><span class="mut small" id="ccount"></span></div>
-    <div class="tablewrap"><table id="ctable"></table></div>
-  </details>
-
-  <details class="fold"><summary>Bill of materials</summary>
-    <p class="sub">Quantities are for the whole hall unless a row says per rack. Italic rows are roll-ups or benchmarks that restate other rows and are never added to them. A blank price means no public source was found, not zero.</p>
-    <div class="controls"><select id="btier" aria-label="Filter by tier"></select><input type="search" id="bq" placeholder="Search item or supplier" aria-label="Search bill of materials"><label class="small"><input type="checkbox" id="bpriced"> Priced only</label><span class="mut small" id="bcount"></span></div>
-    <div class="tablewrap"><table id="btable"></table></div>
-  </details>
-
-  <details class="fold"><summary>How to read this</summary>
-    <p class="sub" id="method"></p>
-  </details>
+  <div class="bar"><a class="home" href="../" aria-label="All models">← All models</a>
+    <div><label for="design" class="eyebrow">Reference design</label><select id="design"></select>
+    <button class="jump" id="open3d">View in 3D ↗</button></div>
+  </div>
+  <div class="mast">
+    <svg id="drawing" viewBox="0 0 510 150" aria-hidden="true"></svg>
+    <div class="eyebrow">Infrastructure lab &nbsp; / &nbsp; <span id="basis"></span></div>
+    <h1>Data center supply chain</h1>
+    <p id="context">Loading bill of materials…</p><small id="proxy"></small>
+  </div>
+  <nav id="views" aria-label="Supply chain views"></nav>
+  <div id="error" role="alert"></div>
+  <div id="lab" hidden>
+    <section id="cost" class="split">
+      <div>
+        <div class="head">
+          <h2>Where the money goes</h2>
+          <div class="switch" id="scope" role="group" aria-label="Cost scope"></div>
+        </div>
+        <div id="total"></div><p id="unitCost"></p>
+        <div class="sorter"><label><input id="rank" type="checkbox"> Rank by contribution to the cost range</label></div>
+        <div id="costbars"></div>
+        <p class="annotation" id="spread"></p>
+        <details><summary>What the estimate covers</summary><p id="method" class="fine"></p></details>
+      </div>
+      <aside class="aside">
+        <div id="costDetail"></div>
+        <div class="between rule"><label for="shock"><b>Change this cost</b> &nbsp; <output id="delta" for="shock"></output></label><button class="link" id="reset">Reset</button></div>
+        <input id="shock" type="range" min="-30" max="30" step="1" value="0">
+        <div id="result" role="status"></div>
+        <div id="costLinks" class="rule"></div>
+        <button class="link" id="returnCost">↑ Back to cost rows</button>
+      </aside>
+    </section>
+    <section id="market" hidden>
+      <div class="head"><h2>What could delay the hall?</h2><div id="markets" class="switch" role="group" aria-label="Market evidence"></div></div>
+      <div class="split"><div id="marketList"></div><aside class="aside" id="marketDetail"></aside></div>
+    </section>
+    <section id="chain" hidden>
+      <div class="head"><h2>Trace a component</h2><div id="paths" class="traces"></div></div>
+      <div class="split">
+        <div>
+          <div class="tools"><select id="domain" aria-label="Domain"></select><select id="place" aria-label="Production geography"></select><select id="policy" aria-label="Policy or constraint"></select></div>
+          <div class="tools"><select id="component" aria-label="Component"></select></div>
+          <div id="dependencies"></div>
+        </div>
+        <aside class="aside" id="detail"></aside>
+      </div>
+    </section>
+    <section id="vendors" class="split directory" hidden>
+      <div><h2>Who makes what?</h2>
+        <div class="tools"><input type="search" id="cq" placeholder="Name, HQ, ticker or product" aria-label="Find company"><select id="role" aria-label="Supplier role"></select></div>
+        <small id="ccount" role="status"></small><div class="list" id="ctable"></div>
+      </div>
+      <aside class="aside" id="company"></aside>
+    </section>
+    <section id="bom" class="split directory" hidden>
+      <div><h2>Bill of materials</h2>
+        <div class="tools"><input type="search" id="bq" placeholder="Component, ID or supplier" aria-label="Find item"><select id="btier" aria-label="Bill of materials tier"></select>
+          <label><input type="checkbox" id="bpriced"> Priced only</label></div>
+        <small id="bcount" role="status"></small><div id="btable" class="list"></div>
+      </div>
+      <aside class="aside" id="line"></aside>
+    </section>
+    <footer class="between"><details><summary>Sources &amp; confidence</summary>
+      <p class="fine">The bill combines analyst reports, reseller listings, design quantities and modeling assumptions. “Confirmed” records cite primary material, “reported” includes press and analyst coverage, and estimates can include derived costs, snippets and industry knowledge. A supplier listing does not establish an award. An absent price or time is unknown.</p>
+      <p class="fine">Selected market and cost passages were checked on 27 Dec 2026. Linked catalog references vary in coverage and may support only one part of a row. The policy and industry archive reflects research through 16 Nov 2026. Check effective dates before using it. Model evidence does not establish measured operation.</p>
+    </details><small id="stamp"></small></footer>
+  </div>
 </main>
-<div id="tip"></div>
+<dialog id="model" aria-labelledby="modelTitle">
+  <div class="between"><h2 id="modelTitle">Hall model</h2><button class="jump" id="close3d">Close ×</button></div>
+  <p id="threenote" role="status"></p><iframe id="three" title="Interactive data hall"></iframe>
+</dialog>
 <script src="../data/supply_chain.js"></script>
 <script src="../data/sc_policy.js"></script>
 <script>
-// ?twin=<id> loads that twin's BOM (data/bom-<id>.js, from tools/build_bom_twin.py); the default is twin #1's data/bom.js
-const TWIN_Q = (new URLSearchParams(location.search).get('twin') || '').replace(/[^a-z0-9-]/gi, '');
-(function () {
-  const s = document.createElement('script');
-  s.src = '../data/' + (TWIN_Q && TWIN_Q !== 'gb300-nvl72-hall' ? 'bom-' + TWIN_Q : 'bom') + '.js';
-  s.onload = initSupplyChain;
-  s.onerror = () => { console.error('Failed to load BOM script:', s.src); };
-  document.head.appendChild(s);
-})();
-function initSupplyChain() {
 'use strict';
-const BOM = window.BOM, SC = window.SC || { nodes: [], edges: [] };
 const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const money = v => v == null ? '' : v >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e8 ? 0 : 1) + 'M' : v >= 1e4 ? '$' + Math.round(v / 1e3) + 'K' : '$' + Math.round(v).toLocaleString();
-const range = (lo, hi) => lo == null ? '' : (hi == null || Math.abs(hi - lo) < lo * 0.005) ? money(lo) : money(lo) + ' to ' + money(hi);
-const tip = $('tip');
-function hover(el, html) { el.addEventListener('mousemove', e => { tip.innerHTML = html(); tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 340) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }); el.addEventListener('mouseleave', () => tip.style.display = 'none'); }
-const item = id => BOM.items.find(i => i.id === id);
-
-// ---------- cost buckets ----------
-function fallbackBuckets() {
-  const g = id => item(id) || {}, x = (id, k) => g(id)[k] || 0;
-  const elec = g('elec-benchmark-rollup'), mech = g('mech-benchmark-rollup'), all = g('facility-allin-benchmark');
-  return [
-    { label: 'NVL72 racks (48)', low_usd: x('gb300-nvl72-rack-complete', 'ext_low'), high_usd: x('gb300-nvl72-rack-complete', 'ext_high'), method: 'Analyst and purchase-order rack prices x 48' },
-    { label: 'Network switches and optics', low_usd: x('quantum-x800-q3400', 'ext_low') + x('osfp-800g-transceiver', 'ext_low'), high_usd: x('quantum-x800-q3400', 'ext_high') + x('osfp-800g-transceiver', 'ext_high'), method: 'Switch and transceiver listings x estimated counts' },
-    { label: 'Electrical plant', low_usd: elec.ext_low, high_usd: elec.ext_high, method: 'Per-MW benchmark x 7.536 MW' },
-    { label: 'Cooling plant', low_usd: mech.ext_low, high_usd: mech.ext_high, method: 'Per-MW benchmark x 7.536 MW' },
-    { label: 'Building, site, fees', low_usd: Math.max(0, all.ext_low - elec.ext_low - mech.ext_low), high_usd: Math.max(0, all.ext_high - elec.ext_high - mech.ext_high), method: 'All-in facility benchmark minus electrical and cooling' },
-    { label: 'Land', low_usd: x('land-acquisition', 'ext_low'), high_usd: x('land-acquisition', 'ext_high'), method: 'Acres x price per acre; varies widely by market' },
-  ].filter(b => b.high_usd);
+const designs = {
+  'gb300-nvl72-hall': 'GB300 · Schneider RD110',
+  'vertiv-027': 'GB300 · Vertiv 027',
+  'amd-helios-rd121': 'Helios · Schneider RD121',
+  'schneider-rd115-rapidscale': 'Rubin · RapidScale RD115',
+  'vertiv-megamod-hdx-combo': 'Vertiv MegaMod HDX',
+  'vertiv-onecore-12p5': 'Vertiv OneCore 12.5',
+};
+const base = Object.keys(designs)[0];
+const twin = new URLSearchParams(location.search).get('twin') || base;
+const esc = s =>
+  String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const opts = rows => rows.map(([id, name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('');
+$('design').innerHTML = opts(Object.entries(designs));
+$('design').value = twin;
+$('design').onchange = () => {
+  const url = new URL(location.href);
+  url.searchParams.set('twin', $('design').value);
+  location.assign(url);
+};
+function failed() {
+  $('context').textContent = 'Design data unavailable';
+  $('error').innerHTML =
+    '<p class="rule">Choose another reference design or <a href="?twin=gb300-nvl72-hall">load RD110</a>.</p>';
+  $('open3d').disabled = true;
 }
-function fallbackRack() {
-  const per = id => { const i = item(id); return i && i.ext_low != null ? [i.ext_low / 48, i.ext_high / 48] : null; };
-  const rows = [['GPU modules (72), incl. HBM and packaging', 'b300-gpu-module'], ['Grace CPU memory (LPDDR5X)', 'lpddr5x-grace'], ['SuperNICs and DPUs', null], ['Power shelves (8)', 'power-shelf-33kw'], ['Liquid cooling in the rack', 'rack-cooling-rollup'], ['Boards (PCBs)', 'bianca-board-pcb'], ['NVLink copper backplane', 'nvlink-backplane-cartridge']];
-  const out = []; let sl = 0, sh = 0;
-  for (const [label, id] of rows) { let p = id ? per(id) : null; if (!id) { const a = per('connectx-8-supernic'), b = per('bluefield-3-dpu'); if (a && b) p = [a[0] + b[0], a[1] + b[1]]; } if (p) { out.push({ label, low_usd: p[0], high_usd: p[1] }); sl += p[0]; sh += p[1]; } }
-  const r = per('gb300-nvl72-rack-complete'); if (r) out.push({ label: 'Everything else: CPUs, switch chips, assembly, margin', low_usd: Math.max(0, r[0] - sl), high_usd: Math.max(0, r[1] - sl), note: 'Residual against the whole-rack price' });
-  return out;
+if (!Object.hasOwn(designs, twin) || !window.SC || !window.POL) failed();
+else {
+  const script = document.createElement('script');
+  script.src = '../data/' + (twin === base ? 'bom' : 'bom-' + twin) + '.js';
+  script.onload = () =>
+    window.BOM?.cost_rollup && (BOM.meta.twin || base) === twin ? initSupplyChain() : failed();
+  script.onerror = failed;
+  document.head.append(script);
 }
-const CR = BOM.cost_rollup || {};
-const buckets = (CR.buckets && CR.buckets.length) ? CR.buckets : fallbackBuckets();
-const rackRows = (CR.rack_breakdown && CR.rack_breakdown.length) ? CR.rack_breakdown : fallbackRack();
-function bars(el, rows) { const max = Math.max(...rows.map(r => r.high_usd || r.low_usd || 0)); el.innerHTML = '';
-  for (const r of rows) { const lo = Math.min(r.low_usd || 0, r.high_usd ?? Infinity), hi = Math.max(r.low_usd || 0, r.high_usd || 0); const a = document.createElement('div'); a.className = 'lab'; a.textContent = r.label;
-    const t = document.createElement('div'); t.className = 'track'; t.innerHTML = '<i class="hi" style="width:' + (hi / max * 100).toFixed(2) + '%"></i><i class="lo" style="width:' + (lo / max * 100).toFixed(2) + '%"></i>';
-    const v = document.createElement('div'); v.className = 'val'; v.textContent = range(lo, hi);
-    hover(t, () => '<b>' + esc(r.label) + '</b><br>' + range(lo, hi) + (r.method ? '<br>' + esc(r.method) : '') + (r.note ? '<br>' + esc(r.note) : '') + (r.confidence ? '<br>Confidence: ' + esc(r.confidence) : ''));
-    el.append(a, t, v); } }
-bars($('costbars'), buckets); bars($('rackbars'), rackRows);
-const totLo = buckets.reduce((s, b) => s + (b.low_usd || 0), 0), totHi = buckets.reduce((s, b) => s + (b.high_usd || b.low_usd || 0), 0);
-$('costsub').textContent = 'Capital cost of the whole hall by category, low and high estimates. Total ' + range(totLo, totHi) + '.';
-const rk = item('gb300-nvl72-rack-complete');
-$('racksub').textContent = 'One rack costs about ' + (rk ? range(rk.unit_cost_usd_low, rk.unit_cost_usd_high) : 'unknown') + '. The GPUs are most of it.';
+function initSupplyChain() {
+  const { meta, items, cost_rollup: rollup } = BOM;
+  const rackId = 'gb300-nvl72-rack-complete',
+    gpu = 'b300-gpu-module',
+    memory = 'hbm3e-12hi-stack';
+  const transformer = 'site-main-transformer',
+    optics = 'osfp-800g-transceiver',
+    cdu = 'cdu-inrow-1350kw';
+  const diesel = 'diesel-gensets-2p5mw',
+    gear = 'mv-switchgear-15kv';
+  const item = id => items.find(i => i.id === id);
+  const nodes = new Map(SC.nodes.map(n => [n.id, n]));
+  const sum = (rows, key) => rows.reduce((s, r) => s + r[key], 0);
+  const fmt = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const money = n => '$' + fmt(n);
+  const short = n => (n >= 1e6 ? money(n / 1e6) + 'M' : n >= 1e4 ? money(n / 1e3) + 'k' : money(n));
+  const pair = (a, b, f = short) => (a == null ? 'Unknown' : b == null || b === a ? f(a) : f(a) + ' – ' + f(b));
+  const source = (url, title) =>
+    /^https?:\/\//.test(url)
+      ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title || new URL(url).hostname.replace(/^www\./, ''))} ↗</a>`
+      : '';
+  const sources = urls => '<div class="sources">' + [...new Set(urls)].map(u => source(u)).join('') + '</div>';
+  const jump = (kind, id, label) =>
+    `<button class="jump" data-go="${kind}" data-id="${esc(id)}">${esc(label)} →</button>`;
+  const trace = id => jump('chain', id, nodes.get(id).name);
+  const bomLink = id => jump('bom', id, item(id).name);
+  const modelButton = ids =>
+    ids.length ? `<button class="action" data-model="${esc(ids.join(','))}">Locate in 3D ↗</button>` : '';
+  function tabs(id, entries, current, select) {
+    $(id).innerHTML = entries
+      .map(
+        ([key, label], i) =>
+          `<button data-key="${key}" aria-pressed="${key === current}">${id === 'views' ? '<b>0' + (i + 1) + '</b>' : ''}${label}</button>`
+      )
+      .join('');
+    $(id).onclick = e => {
+      const key = e.target.closest('button')?.dataset.key;
+      if (key) {
+        mark(id, key);
+        select(key);
+      }
+    };
+  }
+  function mark(id, key) {
+    for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.key === key);
+  }
+  const views = [
+    ['cost', 'Costs'],
+    ['market', 'Bottlenecks'],
+    ['chain', '<span class="long">Dependencies</span><span class="short">Chain</span>'],
+    ['vendors', 'Companies'],
+    ['bom', '<span class="long">Bill of materials</span><span class="short">BOM</span>'],
+  ];
+  function show(key) {
+    if (!views.some(([id]) => id === key)) key = 'cost';
+    mark('views', key);
+    for (const [id] of views) $(id).hidden = id !== key;
+    history.replaceState(null, '', '#' + key);
+    if ($('lab').getBoundingClientRect().top < 50) $('lab').scrollIntoView();
+    if (key === 'vendors') selectRecord('ctable', vendor);
+    if (key === 'bom') selectRecord('btable', line);
+  }
+  tabs('views', views, 'cost', show);
+  const proxy = rollup.buckets[0].label.includes('proxy');
+  document.title = 'Cost and supply chain · ' + designs[twin];
+  $('basis').textContent = meta.it_mw + ' MW IT';
+  $('context').textContent =
+    meta.racks +
+    ' racks · ' +
+    (twin.startsWith('vertiv-')
+      ? designs[twin]
+      : meta.design.split(',')[0] + ' · ' + designs[twin].split(' · ').at(-1));
+  $('proxy').textContent = proxy ? 'Rack and network costs use GB300 proxies. Component paths follow GB300.' : '';
+  $('stamp').textContent = 'BOM ' + meta.built + ' · ' + items.length + ' lines · ' + nodes.size + ' steps';
 
-// ---------- tiles and lede ----------
-const chokeN = SC.nodes.filter(n => n.chokepoint).length;
-$('lede').textContent = BOM.meta.design + '. Prices are tagged by how well they are sourced.';
-const tiles = [[range(totLo, totHi), 'Hall capital cost, before on-site generation'], [range(totLo / BOM.meta.it_mw, totHi / BOM.meta.it_mw), 'Per MW of IT load'],
-  [buckets[0] ? (() => { const a = Math.round(buckets[0].low_usd / totLo * 100), b = Math.round((buckets[0].high_usd || buckets[0].low_usd) / totHi * 100); return a === b ? a + '%' : Math.min(a, b) + ' to ' + Math.max(a, b) + '%'; })() : '', 'Share of cost that is the racks'],
-  [SC.nodes.length ? String(chokeN) + ' of ' + SC.nodes.length : 'pending', 'Supply-chain steps that are chokepoints'],
-  [String((window.POL ? Object.values(POL.nodes).filter(n => n.effect === 'gap').length : 0)), 'Steps where the US has a gap (no capacity or no policy)'],
-  [String((window.POL ? Object.values(POL.nodes).filter(n => n.effect === 'restricts').length : 0)), 'Steps under US or foreign trade restrictions']];
-$('tiles').innerHTML = tiles.map(t => '<div class="tile"><div class="v">' + esc(t[0]) + '</div><div class="k">' + esc(t[1]) + '</div></div>').join('');
+  // Isometric section. The illustration is schematic, independent of modeled rack counts.
+  const repeat = (n, render) => Array.from({ length: n }, (_, i) => render(i)).join('');
+  $('drawing').innerHTML = `<defs><g id="cab" stroke-width=".85">
+  <path fill="#194952" d="M0 0l24 -10 32 13 -24 10z"/>
+  <path fill="#0b2832" d="M0 0l32 13v71L0 71z"/>
+  <path fill="#123945" d="M32 13l24 -10v71L32 84z"/>
+  ${repeat(12, i => `<path d="M3 ${5 + i * 5.5}l26 10.6v3.7L3 ${8.7 + i * 5.5}z" fill="${i === 4 || i === 7 ? '#f8a66d' : '#24626a'}"/><path d="M5 ${7 + i * 5.5}l5 2" stroke="white"/>`)}
+  ${repeat(5, i => `<path d="M${36 + i * 4} ${15 - i * 1.67}v64" stroke-opacity=".42"/>`)}
+  </g></defs>
+  <g fill="none" stroke="#70cfc2">
+    ${repeat(10, i => `<path opacity=".38" d="M${i * 45 - 32} 150l350 -144"/>`)}
+    <path d="M4 85L205 2h241M120 147l340 -140M200 145h200l85 -35" stroke-dasharray="4 4"/>
+    ${repeat(2, j => repeat(6, i => `<use href="#cab" x="${48 + j * 128 + i * 26}" y="${62 + j * 7 - i * 10.75}"/>`))}
+    <path stroke="#ffb47b" stroke-width="2" d="M22 122l18 -8V55l120 -50h72M144 148V75L301 10h120l49 19M151 150V80l158 -65h110l48 20"/>
+    ${repeat(3, i => `<g transform="translate(${362 + i * 34} ${82 - i * 14})"><path d="M0 0l31 -13 31 13v40L31 53 0 40z" fill="#103641"/><path d="M0 0l31 13 31 -13M31 13v40"/><ellipse cx="31" cy="0" rx="17" ry="7" fill="#276469"/><ellipse cx="31" cy="0" rx="10" ry="4"/>${repeat(7, k => `<path d="M3 ${6 + k * 5}l25 10"/>`)}</g>`)}
+  </g>`;
 
-// ---------- supply chain graph ----------
-const DOM = ['compute', 'memory', 'network', 'power', 'cooling', 'structure'];
-const DLAB = { compute: 'Compute', memory: 'Memory and storage', network: 'Network and optics', power: 'Power', cooling: 'Cooling', structure: 'Structure and site' };
-const TIER = ['Raw materials', 'Processed materials', 'Fabs and sub-components', 'Components', 'Subsystems', 'Systems'];
-const domOn = Object.fromEntries(DOM.map(d => [d, true])); let selId = null;
-const nodeById = Object.fromEntries(SC.nodes.map(n => [n.id, n]));
-const down = {}, up = {}; for (const e of SC.edges) { (down[e.from] = down[e.from] || []).push(e.to); (up[e.to] = up[e.to] || []).push(e.from); }
-const reach = (id, adj) => { const seen = new Set(), st = [id]; while (st.length) { const x = st.pop(); for (const y of (adj[x] || [])) if (!seen.has(y)) { seen.add(y); st.push(y); } } return seen; };
-$('domains').innerHTML = DOM.map(d => '<button class="chip" aria-pressed="true" data-d="' + d + '"><span class="sw" style="background:var(--d-' + d + ')"></span>' + DLAB[d] + '</button>').join('') + '<span class="mut small">Click to show or hide a domain. <span style="color:var(--critical);font-weight:700">!</span> marks a chokepoint.</span>';
-$('domains').querySelectorAll('button').forEach(b => b.onclick = () => { const d = b.dataset.d; domOn[d] = !domOn[d]; b.setAttribute('aria-pressed', domOn[d]); drawGraph(); });
-let CMODE = 'policy', SELI = null;
-$('plegend').innerHTML = '<span style="color:#c62828">&#9632;</span> restricts &nbsp;<span style="color:#2e7d32">&#9632;</span> promotes US supply &nbsp;<span style="color:#9e9e9e">&#9633;</span> gap: no US policy or capacity &nbsp;<span style="color:#e3e2dc">&#9632;</span> not mapped';
-$('cmode').onclick = e => { const b = e.target.closest('button'); if (!b) return; CMODE = b.dataset.m; $('cmode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('plegend').style.visibility = CMODE === 'policy' ? 'visible' : 'hidden'; drawGraph(); };
-if (window.POL) { $('instr').innerHTML = '<span class="small mut">Policies:</span> ' + POL.instruments.map(i => '<button class="ichip" data-i="' + i.id + '" title="' + esc((i.agency || '') + ' ' + (i.date || '') + ': ' + (i.summary || '')) + '">' + esc(i.name.length > 46 ? i.name.slice(0, 45) + '…' : i.name) + '</button>').join(' ');
-  $('instr').onclick = e => { const b = e.target.closest('.ichip'); if (!b) return; SELI = SELI === b.dataset.i ? null : b.dataset.i; $('instr').querySelectorAll('.ichip').forEach(x => x.classList.toggle('on', x.dataset.i === SELI)); drawGraph(); }; }
-const NS = 'http://www.w3.org/2000/svg', mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
-function drawGraph() { const svg = $('graph'); svg.innerHTML = ''; if (!SC.nodes.length) { svg.setAttribute('width', 600); svg.setAttribute('height', 60); const t = mk('text', { x: 16, y: 34 }); t.textContent = 'Supply chain data has not been built yet (run tools/build_data.py).'; svg.append(t); return; }
-  const CW = 191, NW = 166, NH = 19, GAP = 4, TOP = 30; const cols = TIER.map(() => []);
-  for (const n of SC.nodes) if (domOn[n.domain]) cols[n.tier].push(n);
-  cols.forEach(c => c.sort((a, b) => DOM.indexOf(a.domain) - DOM.indexOf(b.domain) || a.name.localeCompare(b.name)));
-  const H = TOP + Math.max(...cols.map(c => c.length)) * (NH + GAP) + 14, W = CW * 6 + 8; svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-  const pos = {}; cols.forEach((c, ci) => { const off = TOP; c.forEach((n, i) => pos[n.id] = { x: 8 + ci * CW, y: off + i * (NH + GAP) }); const h = mk('text', { x: 8 + ci * CW, y: 16, class: 'colhead' }); h.textContent = TIER[ci] + ' (' + c.length + ')'; svg.append(h); });
-  const ups = selId ? reach(selId, up) : null, dns = selId ? reach(selId, down) : null, chain = selId ? new Set([selId, ...ups, ...dns]) : null;
-  const ge = mk('g', {}), gn = mk('g', {}); svg.append(ge, gn);
-  for (const e of SC.edges) { const a = pos[e.from], b = pos[e.to]; if (!a || !b) continue; const x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x, y2 = b.y + NH / 2, mx = (x1 + x2) / 2;
-    const on = chain && chain.has(e.from) && chain.has(e.to) && ((ups.has(e.from) || e.from === selId) && (ups.has(e.to) || e.to === selId) || (dns.has(e.from) || e.from === selId) && (dns.has(e.to) || e.to === selId));
-    ge.append(mk('path', { d: 'M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2, class: 'edge' + (chain ? (on ? ' on' : ' dim') : '') })); }
-  for (const n of SC.nodes) { const p = pos[n.id]; if (!p) continue; const g = mk('g', { class: 'node' + (n.id === selId ? ' sel' : '') + (chain && !chain.has(n.id) ? ' dim' : ''), transform: 'translate(' + p.x + ',' + p.y + ')', tabindex: 0, role: 'button', 'aria-label': n.name });
-    const pn = (window.POL && POL.nodes[n.id]) || null, pe = pn ? pn.effect : 'none', stripe = CMODE === 'policy' ? { width: 7, height: NH, rx: 2, class: 'pol-' + pe } : { width: 5, height: NH, rx: 2, fill: 'var(--d-' + n.domain + ')' };
-    if (SELI && !(pn && pn.policy.some(q => q.instrument_id === SELI))) g.setAttribute('class', g.getAttribute('class') + ' dim');
-    g.append(mk('rect', { class: 'bg', width: NW, height: NH, rx: 3 }), mk('rect', stripe));
-    if (CMODE === 'policy' && pe === 'gap') g.append(mk('rect', { x: 0.5, y: 0.5, width: NW - 1, height: NH - 1, rx: 3, fill: 'none', stroke: '#757575', 'stroke-dasharray': '3 2' }));
-    const t = mk('text', { x: 10, y: 13 }); const room = n.chokepoint ? 24 : 26; t.textContent = n.name.length > room ? n.name.slice(0, room - 1) + '…' : n.name; g.append(t);
-    if (n.chokepoint) { const c = mk('text', { x: NW - 9, y: 13.5, class: 'ck' }); c.textContent = '!'; g.append(c); }
-    g.onclick = () => { selId = selId === n.id ? null : n.id; drawGraph(); showDetail(); show3d(selId ? (n.bom_ids || []) : [], selId ? n.name : ''); }; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.onclick(); } };
-    const top = (n.countries || []).slice().sort((a, b) => (b.share_pct || 0) - (a.share_pct || 0))[0];
-    hover(g, () => '<b>' + esc(n.name) + '</b><br>' + DLAB[n.domain] + ' · ' + TIER[n.tier] + '<br>' + (n.companies || []).length + ' companies' + (top && top.share_pct ? '<br>Largest: ' + esc(top.country) + ' ' + top.share_pct + '% (' + esc(top.stage) + ')' : '') + (n.chokepoint ? '<br>Chokepoint' : '') + (window.POL && POL.nodes[n.id] ? '<br>US policy: ' + POL.nodes[n.id].effect + (POL.nodes[n.id].gap ? '<br>Gap: ' + esc(POL.nodes[n.id].gap) : '') : ''));
-    gn.append(g); } }
-function showDetail() { const el = $('detail'), n = nodeById[selId]; if (!n) { el.innerHTML = '<span class="mut">Select a box in the diagram.</span>'; return; }
-  let h = '<h3>' + esc(n.name) + '</h3><div class="mut small">' + DLAB[n.domain] + ' · ' + TIER[n.tier] + ' <span class="conf">' + esc(n.confidence || 'unrated') + '</span>' + (n.chokepoint ? '<span class="flag">! Chokepoint</span>' : '') + '</div>';
-  if (n.chokepoint_note) h += '<p style="margin:8px 0 0">' + esc(n.chokepoint_note) + '</p>';
-  const pn = window.POL && POL.nodes[n.id];
-  if (pn) { h += '<h4>US policy</h4>' + (pn.gap ? '<p style="margin:4px 0"><b>Gap:</b> ' + esc(pn.gap) + '</p>' : '') + (pn.us_share_pct != null ? '<p class="small" style="margin:2px 0">US share: ' + pn.us_share_pct + '%' + (pn.leader && pn.leader.country ? '; leader ' + esc(pn.leader.country) + (pn.leader.share_pct != null ? ' ' + pn.leader.share_pct + '%' : '') : '') + '</p>' : '')
-    + (pn.bottleneck && pn.bottleneck.note ? '<p class="small" style="margin:2px 0"><b>Bottleneck:</b> ' + esc(pn.bottleneck.note) + (pn.bottleneck.number ? ' (' + esc(pn.bottleneck.number) + ')' : '') + '</p>' : '')
-    + pn.policy.map(q => '<div class="small" style="margin:4px 0"><span class="flag" style="background:' + ({ restricts: '#c62828', promotes: '#2e7d32', protects: '#1565c0' }[q.effect] || '#757575') + ';color:#fff;border:0">' + esc(q.effect || '') + '</span> <b>' + esc(q.instrument) + '</b> <span class="mut">' + esc(q.agency || '') + '</span><br>' + esc(q.note || '') + ' ' + (q.url ? '<a href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">source</a>' : '') + ' <span class="conf">' + esc(q.confidence || '') + '</span></div>').join(''); }
-  if (n.lead_time) h += '<p style="margin:6px 0 0"><span class="mut">Lead time:</span> ' + esc(n.lead_time) + '</p>';
-  if ((n.companies || []).length) h += '<h4>Companies</h4><table>' + n.companies.map(c => '<tr><td>' + esc(c.name) + (c.ticker ? ' <span class="mut">' + esc(c.ticker) + '</span>' : '') + '</td><td class="mut">' + esc(c.hq || '') + '</td><td class="num">' + (c.share_pct != null ? c.share_pct + '%' : '') + '</td></tr>').join('') + '</table>';
-  if ((n.countries || []).length) h += '<h4>Where it is concentrated</h4><div class="mini">' + n.countries.slice().sort((a, b) => (b.share_pct || 0) - (a.share_pct || 0)).map(c => '<span>' + esc(c.country) + ' <span class="mut">' + esc(c.stage || '') + '</span></span><span><span class="t" style="display:block;width:' + Math.max(1, c.share_pct || 0) + '%"></span></span><span class="num">' + (c.share_pct != null ? c.share_pct + '%' : '') + '</span>').join('') + '</div>';
-  const bi = (n.bom_ids || []).map(item).filter(Boolean); if (bi.length) h += '<h4>In the bill of materials</h4>' + bi.map(i => '<div>' + esc(i.name) + (i.unit_cost_usd_low != null ? ' <span class="mut">' + range(i.unit_cost_usd_low, i.unit_cost_usd_high) + (i.price_unit !== 'each' ? ' ' + esc(i.price_unit) : '') + '</span>' : '') + '</div>').join('');
-  const nm = ids => [...ids].map(i => nodeById[i]).filter(Boolean).sort((a, b) => a.tier - b.tier).map(x => esc(x.name)).join(', ');
-  const u = reach(n.id, up), d = reach(n.id, down); if (u.size) h += '<h4>Upstream (' + u.size + ')</h4><div class="small">' + nm(u) + '</div>'; if (d.size) h += '<h4>Downstream (' + d.size + ')</h4><div class="small">' + nm(d) + '</div>';
-  if ((n.source_urls || []).length) h += '<h4>Sources</h4>' + n.source_urls.map(s => '<div class="small" style="overflow-wrap:anywhere"><a href="' + esc(s) + '" target="_blank" rel="noopener">' + esc(s.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70)) + '</a></div>').join(''); else h += '<h4>Sources</h4><div class="small mut">None opened for this step. Shares here are from general knowledge and should be checked.</div>';
-  el.innerHTML = h; }
-drawGraph();
-$('chokes').innerHTML = SC.nodes.filter(n => n.chokepoint).sort((a, b) => a.tier - b.tier).map(n => '<button class="chip" data-id="' + esc(n.id) + '"><span class="sw" style="background:var(--d-' + n.domain + ')"></span>' + esc(n.name) + '</button>').join('') || '<span class="mut small">None loaded.</span>';
-$('chokes').querySelectorAll('button').forEach(b => b.onclick = () => { selId = b.dataset.id; domOn[nodeById[selId].domain] = true; $('domains').querySelector('[data-d="' + nodeById[selId].domain + '"]').setAttribute('aria-pressed', true); drawGraph(); showDetail(); $('graph').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  // Cost endpoints stay paired, including a decreasing residual in the higher rack scenario.
+  const costIds = [
+    [rackId],
+    ['quantum-x800-q3400', optics, 'osfp-1p6t-transceiver'],
+    ['elec-benchmark-rollup'],
+    ['mech-benchmark-rollup'],
+    ['building-shell-core', 'egc-general-contractor', 'design-engineering'],
+    ['land-acquisition'],
+  ];
+  const rackIds = [
+    [gpu, 'cowos-l-packaging', 'abf-package-substrate'],
+    [memory],
+    ['lpddr5x-grace'],
+    ['connectx-8-supernic', 'bluefield-3-dpu'],
+    ['power-shelf-33kw'],
+    ['rack-cooling-rollup'],
+    ['nvlink-backplane-cartridge', 'nvlink-compute-cables'],
+    ['bianca-board-pcb', 'mlcc'],
+    [rackId],
+  ];
+  const hallNames = ['Compute racks', 'Network', 'Electrical', 'Cooling', 'Building & fees', 'Land'];
+  const rackNames = [
+    'GPU excl. HBM',
+    'HBM3E',
+    'CPU memory',
+    'NICs & DPUs',
+    'Power shelves',
+    'Liquid cooling',
+    'NVLink copper',
+    'Circuit boards',
+    'Residual',
+  ];
+  let scope = 'hall',
+    selected = 0;
+  const rows = () =>
+    scope === 'rack'
+      ? rollup.rack_breakdown
+      : rollup.buckets.filter((r, i) => scope === 'hall' || costIds[i][0] !== 'land-acquisition');
+  const names = () => (scope === 'rack' ? rackNames : hallNames);
+  const scale = (val, max) => (100 * val) / max + '%';
+  function rail(lo, hi, max) {
+    const start = Math.min(lo, hi);
+    return `<span class="rail" aria-hidden="true"><i style="width:${scale(start, max)}"></i>${lo === hi ? '' : `<i class="${hi < lo ? 'reverse' : ''}" style="left:${scale(start, max)};width:${scale(Math.abs(hi - lo), max)}"></i>`}</span>`;
+  }
+  function drawCost() {
+    const data = rows(),
+      rack = scope === 'rack',
+      lo = sum(data, 'low_usd'),
+      hi = sum(data, 'high_usd');
+    const rank = $('rank').checked;
+    const order = data.map((r, i) => ({ i, ...r, diff: r.high_usd - r.low_usd }));
+    if (rank) order.sort((a, b) => b.diff - a.diff);
+    const max = rank
+      ? Math.max(...order.map(r => Math.abs(r.diff)))
+      : Math.max(...data.flatMap(r => [r.low_usd, r.high_usd]));
+    $('total').textContent = pair(lo, hi);
+    $('unitCost').textContent = rack
+      ? 'One GB300 rack · USD · HBM is split out of the GPU price'
+      : pair(lo / meta.it_mw, hi / meta.it_mw) +
+        ' / MW IT · USD · ' +
+        (data.length === 6 ? 'includes land' : 'excludes land');
+    $('costbars').innerHTML =
+      `<div class="costrow axis"><span>${rack ? 'Inside rack' : 'Hall cost'}</span><span>0 → ${short(max)}</span><span>${rank ? 'Change' : 'Low'}</span><span>${rank ? 'Share' : 'High'}</span></div>` +
+      order
+        .map(({ i, low_usd: a, high_usd: b, diff }) => {
+          const change = (diff < 0 ? '−' : '') + short(Math.abs(diff)),
+            share = fmt((100 * diff) / (hi - lo)) + '%';
+          const desc = rank ? `change ${change}, ${share} of spread` : `low ${money(a)}, high ${money(b)}`;
+          const plot = rank ? (diff === 0 ? '' : rail(Math.abs(diff), Math.abs(diff), max)) : rail(a, b, max);
+          return `<button class="costrow ${rank && diff < 0 ? 'negative' : ''}" data-index="${i}" aria-pressed="${i === selected}" aria-label="${names()[i]}, ${desc}"><span>${names()[i]}</span>${plot || '<span></span>'}<strong>${rank ? change : short(a)}</strong><strong>${rank ? share : short(b)}</strong></button>`;
+        })
+        .join('');
+    $('spread').innerHTML = rack
+      ? 'The residual <b>falls by ' +
+        short(data.at(-1).low_usd - data.at(-1).high_usd) +
+        '</b> in the high case. It balances each column to the rack price.'
+      : `<b>${short(data[0].high_usd - data[0].low_usd)} of the ${short(hi - lo)} spread</b> comes from racks. They account for ${Math.round((data[0].low_usd / lo) * 100)}% of the low total and ${Math.round((data[0].high_usd / hi) * 100)}% of the high total.`;
+    $('spread').innerHTML += rank
+      ? ' Each share is the row’s change divided by the change in the total. Negative values narrow the range.'
+      : ' Stripes show the difference. Select a row to test its impact.';
+    $('method').textContent =
+      'Low and high are paired scenarios in nominal USD, not confidence intervals. The BOM mixes dates and purchase sizes. Only the displayed rows sum to this total. Rack components are already included in complete racks. ' +
+      (rack
+        ? 'The rack breakdown always describes GB300. Separate sourcing of these components at the indicated prices is not assumed. '
+        : scope === 'noLand'
+          ? 'This view removes land from the original estimate below. '
+          : '') +
+      rollup.notes;
+    selectCost();
+  }
+  function selectCost() {
+    const r = rows()[selected],
+      rack = scope === 'rack';
+    const ids = (rack ? rackIds : costIds)[selected];
+    $('costbars')
+      .querySelectorAll('button')
+      .forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.index) === selected));
+    const note = rack
+      ? r.note
+      : selected === 0
+        ? meta.racks +
+          ' racks × $3.99M to $5.03M per rack. Includes GPUs, CPUs, networking within the rack, power shelves and in-rack cooling.'
+        : r.method;
+    const unitImpact =
+      selected === 0 && !rack
+        ? 'Each $100k change per rack moves the hall by ' + short(meta.racks * 1e5) + '.'
+        : '';
+    const caveat =
+      !rack && selected === 0
+        ? 'The low uses an analyst estimate. The high rounds a small-order report of just under $5M plus about $32k for a cooling unit. Order scope differs.'
+        : !rack && selected === 3 && twin === base
+          ? 'The BOM benchmark reaches $5.2M/MW. This roll-up removes about $0.4M/MW of in-rack cooling at the high end.'
+          : !rack && selected === 5
+            ? 'Altus reports a $2.8M/acre Northern Virginia median. The $4M high is a scenario, not that median.'
+            : !rack && selected === 4
+              ? 'Fees stay fixed when testing other rows. This isolates one change at a time.'
+              : '';
+    $('costDetail').innerHTML =
+      `<div class="eyebrow">Price sensitivity · ${esc(r.confidence)}</div><h3>${esc(r.label)}</h3><p>${esc(note)}</p>${unitImpact ? '<p><b>' + unitImpact + '</b></p>' : ''}${caveat ? `<p class="fine">${caveat}</p>` : ''}`;
+    if (!rack && selected === 1) {
+      const parts = ids.map(item);
+      const extra =
+        twin === base ? '<div class="between"><span>Fibre allowance</span><b>$600k – $2M</b></div>' : '';
+      $('costDetail').innerHTML +=
+        `<div class="rule">${parts.map((i, j) => `<div class="between"><span>${fmt(i.qty)} × ${['switch', '800G optic', '1.6T optic'][j]}</span><b>${pair(i.ext_low, i.ext_high)}</b></div>`).join('')}${extra}<small>Listing prices include search excerpts. A twin-port module carries two 800G ports.</small></div>`;
+    }
+    const refs = ids.flatMap(id => item(id).source_urls || []);
+    const links =
+      !rack && selected === 0
+        ? source('https://www.itiger.com/news/1188068712', 'Deep News · May 2026') +
+          ' ' +
+          source('https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost', 'Data Gravity · Aug 2026')
+        : !rack && selected === 5
+          ? source(
+              'https://www.altusgroup.com/insights/where-value-is-created-in-data-center-land/',
+              'Altus · Aug 2026'
+            )
+          : sources(refs.slice(0, 3));
+    const captions = {
+      'nvlink-compute-cables': 'Cables',
+      'nvlink-backplane-cartridge': 'Backplane',
+      [optics]: '800G optics',
+      'osfp-1p6t-transceiver': '1.6T optics',
+      'connectx-8-supernic': 'NIC',
+      'bluefield-3-dpu': 'DPU',
+    };
+    const stage = !rack ? [rackId, optics, gear, cdu, 'building-shell-core'][selected] : ids[0];
+    $('costLinks').innerHTML = `<div class="eyebrow">Related evidence</div><div class="sources">${links}</div>
+    <div class="traces">${ids.map(id => jump('bom', id, ids.length === 1 ? 'Inspect BOM line' : captions[id] || item(id).category)).join('')}${nodes.has(stage) ? jump('chain', stage, 'Trace inputs') : ''}</div>`;
+    $('shock').value = 0;
+    recalc();
+  }
+  function recalc() {
+    const data = rows(),
+      r = data[selected],
+      pct = Number($('shock').value);
+    const shift = pct / 100,
+      a = shift * r.low_usd,
+      b = shift * r.high_usd;
+    const sign = n => (n > 0 ? '+' : n < 0 ? '−' : '') + short(Math.abs(n));
+    $('shock').setAttribute('aria-valuetext', pct + ' percent');
+    $('delta').textContent = (pct > 0 ? '+' : '') + pct + '%';
+    $('result').innerHTML =
+      `<div class="eyebrow">Adjusted ${scope === 'rack' ? 'rack' : 'hall'} · USD</div><div id="impact">${pair(sum(data, 'low_usd') + a, sum(data, 'high_usd') + b)}</div>
+    <small>Low ${sign(a)} · High ${sign(b)} · Other rows fixed</small>`;
+  }
+  $('shock').oninput = recalc;
+  $('rank').onchange = drawCost;
+  $('returnCost').onclick = () => {
+    const active = $('costbars').querySelector('[aria-pressed=true]');
+    active.focus({ preventScroll: true });
+    $('cost').scrollIntoView();
+  };
+  $('reset').onclick = () => {
+    $('shock').value = 0;
+    recalc();
+  };
+  $('costbars').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    selected = Number(b.dataset.index);
+    selectCost();
+    reveal($('costDetail'));
+  };
+  const scopes = [
+    ['hall', 'Hall'],
+    ['rack', 'One rack'],
+  ];
+  if (rollup.buckets.length === 6) scopes.splice(1, 0, ['noLand', 'Ex land']);
+  tabs('scope', scopes, scope, key => {
+    scope = key;
+    selected = 0;
+    drawCost();
+  });
+  drawCost();
 
-// ---------- companies ----------
-const BT = { chip: 3, tray: 3, rack: 4, network: 4, 'hall-mechanical': 4, 'hall-electrical': 4, yard: 4, 'building-site': 5 };
-const cos = new Map(); const key = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const addCo = (c, tier, what) => { if (!c || !c.name) return; const k = key(c.name); const o = cos.get(k) || { name: c.name, hq: c.hq || '', ticker: c.ticker || '', tiers: new Set(), what: new Set() }; if (!o.hq && c.hq) o.hq = c.hq; if (!o.ticker && c.ticker) o.ticker = c.ticker; o.tiers.add(tier); o.what.add(what); cos.set(k, o); };
-for (const n of SC.nodes) for (const c of (n.companies || [])) addCo(c, n.tier, n.name);
-for (const i of BOM.items) for (const s of (i.suppliers || [])) addCo(s, BT[i.tier] ?? 4, i.name);
-const coList = [...cos.values()].sort((a, b) => b.what.size - a.what.size || a.name.localeCompare(b.name));
-function drawCos() { const q = $('cq').value.toLowerCase(); const rows = coList.filter(c => !q || (c.name + ' ' + c.hq + ' ' + c.ticker + ' ' + [...c.what].join(' ')).toLowerCase().includes(q));
-  $('ccount').textContent = rows.length + ' of ' + coList.length + ' companies';
-  $('ctable').innerHTML = '<thead><tr><th>Company</th><th>Based in</th><th>Layers</th><th class="num">Steps</th><th>Appears in</th></tr></thead><tbody>' + rows.map(c => '<tr><td>' + esc(c.name) + (c.ticker ? ' <span class="mut">' + esc(c.ticker) + '</span>' : '') + '</td><td>' + esc(c.hq) + '</td><td class="layers" title="' + [...c.tiers].sort().map(t => TIER[t]).join(', ') + '">' + TIER.map((_, t) => '<i class="' + (c.tiers.has(t) ? 'on' : '') + '"></i>').join('') + '</td><td class="num">' + c.what.size + '</td><td class="small">' + esc([...c.what].slice(0, 6).join('; ')) + (c.what.size > 6 ? ' <span class="mut">and ' + (c.what.size - 6) + ' more</span>' : '') + '</td></tr>').join('') + '</tbody>'; }
-$('cq').oninput = drawCos; drawCos();
+  // Selected passages checked 2026-12-27. Keep supplier-level signals off the weeks axis.
+  const grid = 'https://www.woodmac.com/blogs/the-edge/speed-to-power-solutions-us-data-centres-challenges/';
+  const guide = 'https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026';
 
-// ---------- BOM table ----------
-const TL = { chip: 'Chip and package', tray: 'Tray', rack: 'Rack', network: 'Network', 'hall-mechanical': 'Hall cooling', 'hall-electrical': 'Hall electrical', yard: 'Yard', 'building-site': 'Building and site' };
-$('btier').innerHTML = '<option value="">All tiers</option>' + Object.entries(TL).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('');
-function drawBom() { const q = $('bq').value.toLowerCase(), tr = $('btier').value, po = $('bpriced').checked;
-  const rows = BOM.items.filter(i => (!tr || i.tier === tr) && (!po || i.unit_cost_usd_low != null) && (!q || (i.name + ' ' + (i.suppliers || []).map(s => s.name).join(' ') + ' ' + (i.category || '')).toLowerCase().includes(q)));
-  $('bcount').textContent = rows.length + ' of ' + BOM.items.length + ' items';
-  $('btable').innerHTML = '<thead><tr><th>Item</th><th>Tier</th><th class="num">Quantity</th><th class="num">Unit price</th><th class="num">Hall cost</th><th>Suppliers</th><th>Sourcing</th></tr></thead><tbody>' + rows.map(i => { const c = i.price_confidence || i.confidence; const src = (i.source_urls || [])[0];
-    const qty = i.kind === 'option' ? 'Option' : i.qty == null ? '' : Number(i.qty).toLocaleString() + ' <span class="mut">' + esc(i.qty_basis.replace('per MW IT', 'per MW')) + '</span>';
-    const note = [i.qty_note, i.ext_note, i.kind === 'rollup' ? 'Roll-up or benchmark: restates other rows' : ''].filter(Boolean).join('. ');
-    return '<tr data-id="' + esc(i.id) + '" style="cursor:pointer" class="' + (i.kind === 'rollup' ? 'rollup' : '') + '"><td>' + esc(i.name) + (note ? '<div class="mut small">' + esc(note) + '</div>' : '') + '</td><td class="small">' + TL[i.tier] + '</td><td class="num">' + qty + '</td><td class="num">' + (i.unit_cost_usd_low != null ? range(i.unit_cost_usd_low, i.unit_cost_usd_high) + (i.price_unit !== 'each' ? '<div class="mut small">' + esc(i.price_unit) + '</div>' : '') : '') + '</td><td class="num">' + range(i.ext_low, i.ext_high) + '</td><td class="small">' + esc((i.suppliers || []).map(s => s.name).join(', ')) + '</td><td><span class="conf">' + esc(c) + '</span>' + (src ? ' <a class="small" href="' + esc(src) + '" target="_blank" rel="noopener">source</a>' : '') + '</td></tr>'; }).join('') + '</tbody>'; }
-$('bq').oninput = $('btier').onchange = $('bpriced').onchange = drawBom; drawBom();
+  const waits = [
+    [
+      'Heavy-frame turbines',
+      278,
+      278,
+      'onsite-gas-turbine',
+      'Utility-scale generation. The optional on-site turbine line uses a different machine class.',
+    ],
+    [
+      'Transformers',
+      162,
+      162,
+      transformer,
+      'The commentary does not specify MVA. Use a size-specific range for procurement planning.',
+    ],
+    [
+      'Circuit breakers',
+      137,
+      137,
+      'hv-circuit-breaker',
+      'The published figure does not specify voltage. The linked high-voltage step is illustrative.',
+    ],
+  ];
+  const equipment = [
+    ['Substation transformer', 85, 110, transformer, '25–50 MVA'],
+    ['Diesel generator', 62, 82, diesel, '2.5–3.5 MW'],
+    ['Metal-clad switchgear', 60, 80, gear, '15 / 27 kV'],
+    ['Metal-enclosed switchgear', 52, 72, gear, '5 / 15 kV'],
+    ['Diesel generator', 50, 66, diesel, '1.5–2 MW'],
+    ['Pad-mount transformer', 40, 65, transformer, '0–5 MVA', 'padmount-transformers'],
+    ['Static UPS', 30, 48, 'ups-1000kva', '500–1,500 kVA'],
+  ];
+  const signals = [
+    [
+      'US power transformers',
+      '30%',
+      'Estimated supply deficit · 2025',
+      'Wood Mackenzie estimated a 30% gap for power transformers and 6% for distribution transformers using annual supply and demand. Different equipment classes have different shortfalls.',
+      'Wood Mackenzie · 13 Aug 2025',
+      'https://www.woodmac.com/news/opinion/transformer-troubles-manufacturing-and-policy-constraints-hit-us-transformer-supply/',
+      transformer,
+    ],
+    [
+      'SK hynix',
+      '>50%',
+      'Capacity under agreement · 2027–28',
+      'SK hynix said long-term agreements covered more than half of its production capacity for 2027 and 2028. This is a company statement across production, with no separate allocation for GB300 or HBM3E.',
+      'The Korea Times · 28 Oct 2026',
+      'https://www.koreatimes.co.kr/business/companies/20261028/sk-hynix-logs-record-q3-operating-profit-of-628-bil',
+      memory,
+    ],
+    [
+      'GE Vernova',
+      '122 GW',
+      'Gas Power equipment · Q3 2026',
+      'The combined backlog and slot reservations rose from 116 GW to 122 GW. A reserved slot may differ from a firm order. This number does not measure installed generation or free factory capacity.',
+      'GE Vernova · SEC exhibit · 28 Oct 2026',
+      'https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm',
+      'onsite-gas-turbine',
+    ],
+    [
+      'Corning',
+      '$2.38B',
+      'Optical Communications sales · Q3 2026',
+      'Corning reported 44% year-over-year growth for the segment. The figure spans products and customers. It cannot establish fibre shipment volume, module availability or a price per optic.',
+      'Corning · SEC exhibit · 27 Oct 2026',
+      'https://www.sec.gov/Archives/edgar/data/24741/000002474126000273/glw-20261027xex99xq32026.htm',
+      'optical-fibre-glass',
+    ],
+  ];
+  let market = 'weeks';
+  const record = (key, title, subtitle, value, active) =>
+    `<button class="record" data-id="${esc(key)}" aria-pressed="${active}"><span>${esc(title)}<small>${esc(subtitle)}</small></span><span>${esc(value)}</span></button>`;
+  function drawMarket() {
+    const dates = [
+      'Wood Mackenzie · US grid waitlists · 30 Oct 2026',
+      'Terrapin · US contractor estimates · Nov 2026',
+    ];
+    const group = (list, max, offset) =>
+      list
+        .map(
+          ([name, lo, hi, id, note], i) =>
+            `<button class="metric" data-id="${i + offset}" aria-pressed="false"><span>${name}${offset ? `<small>${note}</small>` : ''}</span>${rail(lo, hi, max)}<strong>${lo === hi ? lo : lo + '–' + hi} wk</strong></button>`
+        )
+        .join('');
+    let html;
+    if (market === 'weeks')
+      html = `<p class="fine">Orders can overlap. Stripes show the range in weeks. No project delivery dates are known.</p>
+    <div class="kicker">${dates[0]}</div>${group(waits, 280, 0)}
+    <div class="kicker">${dates[1]}</div>${group(equipment, 280, waits.length)}`;
+    if (market === 'signals')
+      html =
+        '<p class="annotation">A shortfall measures unmet demand. A reservation ties up a slot. Sales measure value delivered to customers. None translate directly into weeks.</p><div class="rule">' +
+        signals.map(([name, val, metric], i) => record(i, name, metric, val, false)).join('') +
+        '</div>';
+    if (market === 'archive')
+      html =
+        '<p class="fine">Industry notes from 16 Nov 2026. Includes forecasts and unverified search excerpts. Figures may have changed.</p><div class="list">' +
+        POL.themes.map((t, i) => record(i, t.title, t.companies.join(', '), '→', false)).join('') +
+        '</div>';
+    $('marketList').innerHTML = html;
+    selectMarket(0);
+  }
+  function selectMarket(i) {
+    $('marketList')
+      .querySelectorAll('button')
+      .forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.id) === i));
+    let html, step, ids;
+    if (market === 'weeks') {
+      const [name, lo, hi, id, note, line] = [...waits, ...equipment][i];
+      const range = i >= waits.length;
+      step = id;
+      ids = line ? [line] : item(id) ? [id] : [];
+      const caveat =
+        id === 'ups-1000kva'
+          ? ' The BOM specifies kW. Matching kVA requires the power factor.'
+          : id === diesel
+            ? ' The RD110 design includes both 2 MW and 3 MW units. Use the corresponding band for each size.'
+            : '';
+      html = `<div class="eyebrow">${range ? 'Estimated lead time' : 'Reported waitlist'}</div><h2>${name}</h2><h3>${pair(lo, hi, fmt)} weeks</h3>
+      <p class="rule">${range ? note + ' · Contractor planning range. The equipment table separates ratings that the headline combines.' + caveat : note}</p>
+      <p class="fine">${range ? 'Confirm the rating, configuration, approval date and factory slot.' : 'Broad US market context. Only the supplier can confirm a slot for specific equipment.'} Installation, utility connection and commissioning need separate schedules.</p>
+      <div class="sources">${range ? source(guide, 'Terrapin · equipment tables · Nov 2026') : source(grid, 'Wood Mackenzie · 30 Oct 2026')}</div>`;
+      if (id === transformer)
+        html += `<p class="fine">For comparison, US distribution transformer lead times went from 3–6 months in 2019 to 12–30 months in 2023. ${source('https://www.energy.gov/oe/articles/doe-and-industry-team-keep-lights-america', 'DOE · Feb 2024')}</p>`;
+    } else if (market === 'signals') {
+      const [name, val, metric, note, credit, url, id] = signals[i];
+      step = id;
+      ids = nodes.get(step).bom_ids;
+      html = `<div class="eyebrow">${name}</div><h2>${val}</h2><b>${metric}</b><p class="rule">${note}</p><div class="sources">${source(url, credit)}</div>`;
+    } else {
+      const t = POL.themes[i];
+      ids = t.bom.filter(item);
+      step = ids.find(id => nodes.has(id));
+      html = `<div class="eyebrow">Archived analysis · ${esc(t.hall_area.replaceAll('_', ' '))}</div><h3>${esc(t.title)}</h3>
+      <p>${esc(t.number)}</p><p>${esc(t.why)}</p><p class="fine">${esc(t.watch)}</p><p class="fine">${esc(t.us_vs_non_us)}</p>
+      <details><summary>Underlying references (${t.sources.length})</summary>${t.sources.map(s => `<p class="fine">${source(s.url)} · ${esc(s.date)} · ${esc(s.confidence)} ${s.quote ? '· excerpt on file' : '· no saved excerpt'} ${esc(s.note)}</p>`).join('')}</details>`;
+    }
+    $('marketDetail').innerHTML =
+      html +
+      `<div class="traces rule">${step ? trace(step) : ''}${ids.slice(0, 3).map(bomLink).join('')}${modelButton(ids)}</div><button id="returnMarket" class="link">↑ Back to comparison</button>`;
+    $('returnMarket').onclick = () => {
+      $('marketList').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+      $('market').scrollIntoView();
+    };
+  }
+  tabs(
+    'markets',
+    [
+      ['weeks', 'Lead times'],
+      ['signals', 'Capacity & sales'],
+      ['archive', 'Industry notes'],
+    ],
+    market,
+    key => {
+      market = key;
+      drawMarket();
+    }
+  );
+  $('marketList').onclick = e => {
+    const b = e.target.closest('button');
+    if (b) {
+      selectMarket(Number(b.dataset.id));
+      reveal($('marketDetail'));
+    }
+  };
+  drawMarket();
 
-$('method').innerHTML = 'Confidence tags: <b>confirmed</b> means a vendor or primary document states it; <b>reported</b> means trade press or an analyst report; <b>estimate</b> means derived, taken from a search-result snippet, or from general knowledge. '
-  + 'Rack prices are analyst and purchase-order figures, not list prices. Most facility equipment has no public unit price, so the facility categories use per-MW cost benchmarks instead of summing parts. '
-  + 'Supplier names for many parts come from industry knowledge and were not all verified against a source. Country shares in the supply chain should be checked against USGS and IEA figures before being relied on. '
-  + (CR.notes ? esc(CR.notes) : '') + ' Built ' + esc(BOM.meta.built) + '.';
+  // Same-tier links in research/raw/06-supply-chain.json omitted by the strict tier filter
+  // in build_data.py. Restore locally for traversal without changing any shared inputs.
+  const lateral = [
+    ['cu-cathode-rod', 'copper-foil'],
+    ['cu-cathode-rod', 'magnet-wire'],
+    ['copper-foil', 'ccl-laminate'],
+    ['polysilicon', 'wafer-300mm'],
+    ['quartz-crucible', 'wafer-300mm'],
+    ['t-glass-cloth', 'ccl-laminate'],
+    ['ndpr-oxide-metal', 'ndfeb-magnets'],
+    ['asml-euv', 'b300-die-tsmc-n4p'],
+    ['asml-euv', 'dram-lpddr5x-dies'],
+    ['wfe-process', 'b300-die-tsmc-n4p'],
+    ['wfe-process', 'dram-lpddr5x-dies'],
+    ['wfe-process', 'nand-flash'],
+    ['wfe-process', 'power-semis'],
+    ['b300-die-tsmc-n4p', 'cowos-l-packaging'],
+    ['cowos-l-packaging', 'gpu-test-osat'],
+    ['dram-lpddr5x-dies', memory],
+    ['hbm-bonders', memory],
+    ['ate-test', 'gpu-test-osat'],
+    ['power-semis', 'hbm-bonders'],
+    ['power-semis', 'ate-test'],
+    ['copper-alloy-strip', 'ate-test'],
+    [rackId, 'data-hall'],
+    ['data-hall', 'ai-campus-site'],
+  ];
+  const up = new Map(),
+    down = new Map();
+  for (const id of nodes.keys()) {
+    up.set(id, new Set());
+    down.set(id, new Set());
+  }
+  for (const { from, to } of [...SC.edges, ...lateral.map(([from, to]) => ({ from, to }))]) {
+    down.get(from).add(to);
+    up.get(to).add(from);
+  }
+  function reach(id, adj, seen = new Set()) {
+    for (const next of adj.get(id))
+      if (!seen.has(next)) {
+        seen.add(next);
+        reach(next, adj, seen);
+      }
+    return seen;
+  }
+  const domains = {
+    compute: 'Compute',
+    memory: 'Memory & storage',
+    network: 'Network & optics',
+    power: 'Power',
+    cooling: 'Cooling',
+    structure: 'Structure & site',
+  };
+  const tiers = [
+    'Raw materials',
+    'Processed materials',
+    'Fabs & subcomponents',
+    'Components',
+    'Subsystems',
+    'Systems',
+  ];
+  const paths = [
+    [gpu, 'GPU'],
+    [memory, 'HBM'],
+    [optics, 'Optics'],
+    [transformer, 'Power'],
+    [cdu, 'Cooling'],
+    ['ndfeb-magnets', 'Magnets'],
+  ];
+  $('paths').innerHTML = paths.map(([id, name]) => jump('chain', id, name)).join('');
+  $('domain').innerHTML = opts([['', 'All domains'], ...Object.entries(domains)]);
+  $('policy').innerHTML = opts([
+    ['', 'All steps'],
+    ['risk', 'Chokepoints'],
+    ['gap', 'Policy or supply gaps'],
+    ['restricts', 'Trade restrictions'],
+    ['promotes', 'Supply promotion'],
+    ...POL.instruments.map(p => [p.id, p.name]),
+  ]);
+  // The HBM country field aggregates company sales. Exclude HQ-based rows from production geography.
+  const geoIds = ['rare-earth-ore', 'ndpr-oxide-metal', 'ndfeb-magnets'];
+  const places = n =>
+    geoIds.includes(n.id)
+      ? ['China']
+      : n.id === memory
+        ? []
+        : n.countries.filter(c => !c.stage.startsWith('company share')).map(c => c.country);
+  $('place').innerHTML = opts([
+    ['', 'All regions'],
+    ...[...new Set(SC.nodes.flatMap(places))].sort().map(x => [x, x]),
+  ]);
+  const instrument = id => POL.instruments.find(p => p.id === id);
+  function populate(id) {
+    const domain = $('domain').value,
+      policy = $('policy').value;
+    const matches = SC.nodes.filter(n => {
+      if (domain && domain !== n.domain) return false;
+      if ($('place').value && !places(n).includes($('place').value)) return false;
+      if (!policy) return true;
+      if (policy === 'risk') return n.chokepoint;
+      const p = POL.nodes[n.id];
+      return p && (p.effect === policy || p.policy.some(s => s.instrument_id === policy || s.effect === policy));
+    });
+    $('component').innerHTML = opts(matches.map(n => [n.id, (n.chokepoint ? '! ' : '') + n.name]));
+    $('component').disabled = !matches.length;
+    if (matches.some(n => n.id === id)) $('component').value = id;
+    drawNode();
+  }
+  $('place').onchange = $('domain').onchange = $('policy').onchange = () => populate($('component').value);
+  $('component').onchange = drawNode;
+  function branch(id, adj, label) {
+    const direct = [...adj.get(id)];
+    return `<div><div class="eyebrow">${label} · ${direct.length}</div>${
+      direct
+        .map(key => {
+          const n = nodes.get(key);
+          const restored = lateral.some(([from, to]) =>
+            adj === up ? from === key && to === id : from === id && to === key
+          );
+          return `<button data-go="chain" data-id="${key}">${n.chokepoint ? '<em>! </em>' : ''}${esc(n.name)}${restored ? ' †' : ''}</button>`;
+        })
+        .join('') || '<small>No mapped steps</small>'
+    }</div>`;
+  }
+  function indirect(id, adj, label) {
+    const others = [...reach(id, adj)].filter(key => !adj.get(id).has(key));
+    return others.length
+      ? `<details><summary>${label} (${others.length})</summary><div class="traces">${others.map(trace).join('')}</div></details>`
+      : '';
+  }
 
-// ---------- bottlenecks people are watching ----------
-const AREA = { power_yard: 'Power yard', electrical_room: 'Electrical room', cooling_plant: 'Cooling plant', rack: 'Rack', network: 'Network', building: 'Policy and building' };
-let litTheme = null;
-if (window.POL) { $('themes').innerHTML = POL.themes.map(t => '<button class="theme" data-t="' + t.id + '"><span class="ar">' + esc(AREA[t.hall_area] || t.hall_area || '') + (t.sentiment ? ' · ' + esc(t.sentiment) : '') + '</span><b>' + esc(t.title) + '</b><span class="num2">' + esc(t.number || '') + '</span></button>').join('');
-  $('themes').onclick = e => { const b = e.target.closest('.theme'); if (!b) return; litTheme = litTheme === b.dataset.t ? null : b.dataset.t; const t = POL.themes.find(x => x.id === litTheme);
-    $('themes').querySelectorAll('.theme').forEach(x => x.classList.toggle('on', x.dataset.t === litTheme));
-    show3d(t ? t.bom : [], t ? t.title + (t.why ? ': ' + t.why : '') : ''); if (t) $('three').scrollIntoView({ behavior: 'smooth', block: 'center' }); }; }
-// ---------- 3D: the twin's viewer, embedded; parts are lit by BOM line ----------
-document.querySelector('h1').textContent = (BOM.meta.design || '').split(',')[0] + ': what it is made of, who makes it, what it costs';
-document.title = 'Cost and supply chain: ' + (BOM.meta.design || '').split(',')[0];
-const rackH = [...document.querySelectorAll('h2')].find(h => /Inside one/.test(h.textContent));
-if (rackH && BOM.meta.twin === 'amd-helios-rd121') rackH.textContent = 'Inside one rack (GB300 NVL72 prices, used as a proxy for Helios)';
-const TWIN3D = (typeof TWIN_Q === 'string' && TWIN_Q) || (BOM.meta && BOM.meta.twin) || 'gb300-nvl72-hall';
-$('three').src = '../viewer/?twin=' + encodeURIComponent(TWIN3D) + '&ui=0';
-let litId = null;
-let pending = null;
-function send3d() { const w = $('three').contentWindow; if (!pending || !w || !w.__ready) return false; w.postMessage(pending, location.origin); pending = null; return true; }
-function show3d(ids, label) {
-  pending = { highlight: ids, cam: ids.length ? 'building' : undefined };
-  $('three').loading = 'eager';
-  $('threenote').textContent = ids.length ? 'Showing: ' + label + '.' : '';
-  if (!send3d()) { let n = 0; const t = setInterval(() => { if (send3d() || ++n > 60) clearInterval(t); }, 150); }
-}
-window.addEventListener('message', e => { if (e.origin !== location.origin || !e.data || e.data.highlighted == null) return;
-  if ($('threenote').textContent) $('threenote').textContent = $('threenote').textContent.replace(/ \(\d[\d,]* parts in the model\)\.$| \(not drawn in the 3D model.*$/, '').replace(/\.$/, '') + (e.data.highlighted ? ' (' + e.data.highlighted.toLocaleString('en-US') + ' parts in the model).' : ' (not drawn in the 3D model: it sits inside a part, or upstream of the hall).'); });
-$('btable').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (!tr) return; litId = litId === tr.dataset.id ? null : tr.dataset.id;
-  document.querySelectorAll('#btable tr[data-id]').forEach(r => r.style.background = r.dataset.id === litId ? '#fff1e6' : '');
-  show3d(litId ? [litId] : [], litId ? (item(litId) || {}).name : ''); $('three').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  const geoUrl = 'https://www.iea.org/reports/rare-earth-elements/executive-summary';
+  function geography(n) {
+    if (geoIds.includes(n.id))
+      return `<div id="geoChart" class="rule"><b>China’s share of world output · 2024</b>
+    ${[60, 91, 94].map((v, i) => `<button data-go="chain" data-id="${geoIds[i]}" class="metric" aria-pressed="${geoIds[i] === n.id}"><span>${['Mining', 'Refining', 'Sintered magnets'][i]}</span>${rail(v, v, 100)}<b>${v}%</b></button>`).join('')}
+    <small>Magnet rare earths through refining, then sintered permanent magnets. Each stage has its own global denominator. ${source(geoUrl, 'IEA · executive summary')}</small></div>`;
+    if (n.id === memory)
+      return '<div class="rule"><b>HBM sales by supplier · Q3 2025</b><p>SK hynix 57% · Samsung 22% · Micron 21%</p><small>Catalog attribution to Counterpoint via secondary coverage. The 79% combined share of Korean companies measures sales. Factory locations cannot be inferred.</small></div>';
+    const countries = n.countries || [];
+    if (!countries.length) return '<p class="fine rule">Production geography unknown for this step.</p>';
+    return `<div class="rule"><b>Geography by stage</b>${countries.map(c => `<div class="between"><span>${esc(c.country)} · ${esc(c.stage)}</span><b>${c.share_pct == null ? '—' : '~' + c.share_pct + '%'}</b></div>`).join('')}
+    <small>Catalog indications only. Years and denominators vary or are missing. Company shares refer to firms, not factory locations. No shipment origins are established.</small></div>`;
+  }
+  const filing = 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm';
+  function drawNode() {
+    const id = $('component').value,
+      n = nodes.get(id),
+      p = POL.nodes[id],
+      filter = instrument($('policy').value);
+    const intro = filter ? `<p class="fine">${esc(filter.summary)} ${source(filter.url, filter.date)}</p>` : '';
+    if (!n) {
+      $('dependencies').innerHTML = intro + '<p>No matching steps. Try all domains or clear the policy filter.</p>';
+      $('detail').innerHTML = '';
+      return;
+    }
+    const neighbors = n.bom_ids.filter(item);
+    const label = n.chokepoint ? ' · ! Chokepoint' : '';
+    $('dependencies').innerHTML =
+      intro +
+      `<small>${$('component').length} of ${nodes.size} steps · Arrows show direct dependencies in the GB300 reference chain.</small>
+    <div class="flow">${branch(id, up, 'Inputs')}<div>${esc(n.name)}</div>${branch(id, down, 'Feeds')}</div>
+    <p class="fine">! Concentrated supply or capacity risk · † Same-layer link restored from the research graph. Select a neighbor to follow it across filters.</p>
+    ${indirect(id, up, 'Further upstream')}${indirect(id, down, 'Further downstream')}`;
+    const policy = p
+      ? `<details ${$('policy').value && $('policy').value !== 'risk' ? 'open' : ''}><summary>US policy · Nov 2026 snapshot</summary><p>${esc(p.gap)}</p>
+    ${p.policy.map(q => `<p><b>${esc(q.instrument)}</b> · ${esc(q.effect)}<small>${esc(q.agency)} · ${esc(q.date || 'date unknown')} · ${esc(q.confidence)}</small>${esc(q.note)} ${source(q.url, 'Reference')}</p>`).join('')}
+    <p class="fine">Policy gaps include missing coverage and capacity constraints. Check current rules separately.</p></details>`
+      : '';
+    const risks = {
+      [transformer]:
+        'Transformer production depends on core steel, winding material and bushings. Delivery ranges vary by rating.',
+      [diesel]: 'Generator lead times vary by engine rating. The archive combines several sizes.',
+      [gear]: 'Metal-clad and metal-enclosed gear have different delivery windows.',
+      'onsite-gas-turbine': 'Heavy-frame turbine waitlists do not establish delivery for smaller machines.',
+      'ndfeb-magnets':
+        'A concentration risk for motors and compressors. The linked IEA series covers global production.',
+      'ndpr-oxide-metal': 'Separation and refining are more concentrated than mining.',
+      [memory]:
+        'Stacked memory and the processor package must be available together. Sales by supplier do not measure manufacturing geography.',
+    };
+    const note = risks[id] || n.chokepoint_note;
+    const related =
+      id === gpu || id === 'cowos-l-packaging' || id === memory
+        ? '<p class="fine">Logic and high-bandwidth memory share a package. The process family is described by ' +
+          source('https://www.tsmc.com/english/dedicatedFoundry/technology/cowos', 'TSMC') +
+          '. The exact GB300 route here is a model.</p>'
+        : id === cdu
+          ? '<p class="fine">The graph uses a 1.35 MW example. RD110 describes roughly 1 MW per unit. The cost proxy scales a smaller unit to 1.35 MW.</p>'
+          : '';
+    const marketIdx = [...waits, ...equipment].findIndex(v => v[3] === id);
+    const signalIdx = signals.findIndex(v => v[6] === id);
+    const shares = n.companies.filter(c => c.share_pct != null);
+    const shareNote =
+      shares.length && id !== memory
+        ? `<details><summary>Supplier share estimates</summary>
+    <p class="fine">Archived market indications only. Period, product coverage and sales or volume basis may differ. These figures cannot establish hall purchase shares.</p>
+    ${shares.map(c => `<div class="between"><span>${esc(c.name)}</span><b>${c.share_pct}%</b></div>`).join('')}</details>`
+        : '';
+    $('detail').innerHTML =
+      `<div class="eyebrow">${esc(domains[n.domain])} · ${tiers[n.tier]}</div><h2>${esc(n.name)}</h2>
+    <small>Catalog · ${esc(n.confidence)}${label}</small>
+    ${note ? `<p class="annotation">${esc(note)}</p>` : ''}
+    ${marketIdx >= 0 ? jump('market', 'weeks-' + marketIdx, 'Compare equipment times') : '<small>No equipment lead time shown for this step.</small>'}
+    ${signalIdx >= 0 ? jump('market', 'signals-' + signalIdx, 'See market evidence') : ''}
+    ${related}${geography(n)}
+    <div class="rule"><b>Companies · headquarters</b><div class="traces">${n.companies.map(c => jump('vendors', key(c.name), c.name + (c.hq ? ' · ' + c.hq : ''))).join('') || 'No names mapped'}</div></div>
+    ${neighbors.length ? `<div class="traces rule">${neighbors.map(bomLink).join('')}${modelButton(neighbors)}</div>` : ''}
+    ${shareNote}${policy}
+    ${n.source_urls.length ? sources(n.source_urls) : '<small>No catalog source linked for this step.</small>'}`;
+  }
+
+  const key = name =>
+    name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  const companies = new Map();
+  function addCompany(c, id, kind) {
+    const k = key(c.name);
+    if (!companies.has(k)) companies.set(k, { name: c.name, hq: c.hq, ticker: c.ticker, links: [] });
+    const co = companies.get(k);
+    co.hq ||= c.hq;
+    co.ticker ||= c.ticker;
+    co.links.push({
+      id,
+      kind,
+      role: c.role || 'industry example',
+      name: kind === 'chain' ? nodes.get(id).name : item(id).name,
+    });
+  }
+  for (const n of nodes.values()) for (const c of n.companies) addCompany(c, n.id, 'chain');
+  for (const i of items) for (const c of i.suppliers) addCompany(c, i.id, 'bom');
+  const ordered = [...companies.keys()].sort(
+    (a, b) => companies.get(b).links.length - companies.get(a).links.length || a.localeCompare(b)
+  );
+  const roles = ['primary', 'second source', 'materials', 'industry example'];
+  $('role').innerHTML = opts([['', 'All roles'], ...roles.map(r => [r, r])]);
+  let vendor = 'nvidia',
+    line = rackId;
+  function selectRecord(table, id) {
+    const list = $(table);
+    for (const b of list.children) {
+      const active = b.dataset.id === id;
+      b.setAttribute('aria-pressed', active);
+      if (active) {
+        const dy = b.getBoundingClientRect().top - list.getBoundingClientRect().top;
+        if (dy < 0 || dy + b.offsetHeight > list.clientHeight) list.scrollTop += dy - 8;
+      }
+    }
+  }
+  function drawVendors() {
+    const q = $('cq').value.toLowerCase().trim(),
+      role = $('role').value;
+    const rows = ordered.filter(k => {
+      const c = companies.get(k);
+      const links = c.links.filter(l => !role || role === l.role);
+      return (
+        links.length && [c.name, c.hq, c.ticker, ...links.map(l => l.name)].join(' ').toLowerCase().includes(q)
+      );
+    });
+    if (!rows.includes(vendor)) vendor = rows[0];
+    $('ccount').textContent = rows.length + ' of ' + ordered.length + ' catalog names · HQ shown where recorded';
+    $('ctable').innerHTML = rows
+      .map(k => {
+        const c = companies.get(k);
+        return record(
+          k,
+          c.name,
+          [c.hq, c.ticker].filter(Boolean).join(' · '),
+          c.links.length + ' links',
+          k === vendor
+        );
+      })
+      .join('');
+    drawCompany();
+  }
+  function drawCompany() {
+    const c = companies.get(vendor);
+    if (!c) {
+      $('company').textContent = 'No matches. Try a different name or role.';
+      return;
+    }
+    selectRecord('ctable', vendor);
+    const layers = [...new Set(c.links.filter(l => l.kind === 'chain').map(l => nodes.get(l.id).tier))]
+      .sort()
+      .map(i => tiers[i]);
+    $('company').innerHTML =
+      `<div class="eyebrow">HQ · ${esc(c.hq || 'Unknown')} ${esc(c.ticker)}</div><h2>${esc(c.name)}</h2>
+    <p class="fine">${esc(layers.join(' · '))}</p>
+    <p class="annotation">Roles describe possible suppliers in this catalog. A second source may still need qualification. Headquarters give no plant location.</p>
+    ${roles
+      .map(role => {
+        const links = c.links.filter(l => l.role === role);
+        return links.length
+          ? `<div class="kicker">${role} · ${links.length}</div><div class="traces">${links.map(l => jump(l.kind, l.id, l.name)).join('')}</div>`
+          : '';
+      })
+      .join('')}
+    <div class="rule"><b>Who does what for NVIDIA?</b>
+    <p>TSMC and Samsung fabricate wafers. SK hynix, Micron and Samsung supply memory. Contractors including Hon Hai, Wistron and Fabrinet handle assembly, testing and packaging.</p>
+    <p class="fine">These are company-wide relationships. Allocation to individual racks is undisclosed. ${source(filing, 'NVIDIA FY2026 10-K · Manufacturing')}</p></div>`;
+  }
+  $('cq').oninput = $('role').onchange = drawVendors;
+  $('ctable').onclick = e => {
+    const b = e.target.closest('button');
+    if (b) {
+      vendor = b.dataset.id;
+      drawCompany();
+      reveal($('company'));
+    }
+  };
+  const lineTiers = {
+    chip: 'Chip & package',
+    tray: 'Tray',
+    rack: 'Rack',
+    network: 'Network',
+    'hall-mechanical': 'Hall cooling',
+    'hall-electrical': 'Hall electrical',
+    yard: 'Yard',
+    'building-site': 'Building & site',
+  };
+  $('btier').innerHTML = opts([['', 'All tiers'], ...Object.entries(lineTiers)]);
+  const units = {
+    'bess-site': 'per kWh',
+    'site-main-transformer': 'per MVA',
+    'land-acquisition': 'per acre',
+    'onsite-gas-turbine': 'per MW generation',
+    'onsite-recip-engines': 'per MW generation',
+    'bianca-board-pcb': 'per rack',
+    mlcc: 'per rack',
+    'rack-cooling-rollup': 'per rack',
+    'fuel-tanks': 'per tank',
+    'fire-detection': 'per detector',
+    'lpddr5x-grace': 'per CPU',
+  };
+  function price(i, compact = false) {
+    if (i.unit_cost_usd_low == null) return 'Unpriced';
+    if (i.price_unit === 'percent of construction')
+      return pair(i.unit_cost_usd_low, i.unit_cost_usd_high, x => fmt(x) + '%') + ' of construction';
+    const unit = units[i.id] || (i.qty_basis === 'per MW IT' ? 'per MW IT' : i.price_unit);
+    return pair(i.unit_cost_usd_low, i.unit_cost_usd_high, compact ? short : money) + ' ' + unit;
+  }
+  function drawBom() {
+    const q = $('bq').value.toLowerCase().trim(),
+      tier = $('btier').value;
+    const rows = items.filter(
+      i =>
+        (!tier || i.tier === tier) &&
+        (!$('bpriced').checked || i.unit_cost_usd_low != null) &&
+        [i.name, i.id, i.category, ...i.suppliers.map(s => s.name)].join(' ').toLowerCase().includes(q)
+    );
+    if (!rows.some(i => i.id === line)) line = rows[0]?.id;
+    $('bcount').textContent =
+      rows.length +
+      ' of ' +
+      items.length +
+      ' lines · ' +
+      items.filter(i => i.unit_cost_usd_low != null).length +
+      ' with unit pricing';
+    $('btable').innerHTML = rows
+      .map(i => record(i.id, i.name, lineTiers[i.tier] + ' · ' + i.kind, price(i, true), line === i.id))
+      .join('');
+    drawLine();
+  }
+  function drawLine() {
+    const i = item(line);
+    if (!i) {
+      $('line').textContent = 'No matching items. Try clearing the filters.';
+      return;
+    }
+    selectRecord('btable', line);
+    const steps = SC.nodes.filter(n => n.bom_ids.includes(line));
+    const qty =
+      i.qty == null ? 'Unknown' : fmt(i.qty) + (line === 'land-acquisition' ? ' acres' : '') + ' ' + i.qty_basis;
+    const note = i.price_note || i.note;
+    const designNote =
+      proxy && ['chip', 'tray', 'rack', 'network'].includes(i.tier) ? 'GB300 reference only. ' : '';
+    const coverage =
+      i.kind === 'option'
+        ? 'Optional. No separate addition to the hall total.'
+        : i.kind === 'rollup'
+          ? 'Roll-up or benchmark. Contains other items.'
+          : 'This may already be inside a rack price or facility allowance.';
+    $('line').innerHTML =
+      `<div class="eyebrow">${esc(lineTiers[i.tier])} · ${esc(i.kind)} · ${esc(i.price_confidence || i.confidence)}</div>
+    <h2>${esc(i.name)}</h2><p class="fine">${designNote}${coverage} Do not sum BOM lines.</p>
+    <div class="between rule"><span>Quantity</span><b>${esc(qty)}</b></div>
+    ${i.qty_basis === 'per rack' && i.qty != null ? `<small>${fmt(i.qty)} × ${meta.racks} racks = ${fmt(i.qty * meta.racks)} across the hall</small>` : ''}
+    <div class="between rule"><span>Unit basis</span><b>${esc(price(i))}</b></div>
+    <div class="between rule"><span>Hall extension</span><b>${i.ext_low == null ? 'Not calculated' : pair(i.ext_low, i.ext_high, money)}</b></div>
+    <p class="fine">${esc([i.qty_note, i.ext_note].filter(Boolean).join(' · '))}</p>
+    <p class="rule">${esc(note || 'No pricing note recorded.')}</p>
+    ${line === gpu ? `<p class="fine">${source('https://www.nvidia.com/en-us/data-center/gb300-nvl72/', 'NVIDIA · 72 GPUs and 36 CPUs per GB300 rack')}</p>` : ''}
+    <div class="traces">${i.suppliers.map(c => jump('vendors', key(c.name), c.name + ' · ' + (c.role || 'example'))).join('')}</div>
+    <div class="traces rule">${steps.map(n => trace(n.id)).join('')}${modelButton([line])}</div>
+    ${i.source_urls.length ? sources(i.source_urls) : '<small>No linked source for this line.</small>'}`;
+  }
+  $('bq').oninput = $('btier').onchange = $('bpriced').onchange = drawBom;
+  $('btable').onclick = e => {
+    const b = e.target.closest('button');
+    if (b) {
+      line = b.dataset.id;
+      drawLine();
+      reveal($('line'));
+    }
+  };
+  function reveal(el) {
+    if (
+      (el.getBoundingClientRect().bottom > innerHeight || el.getBoundingClientRect().top < 55) &&
+      matchMedia('(max-width:960px)').matches
+    ) {
+      el.scrollIntoView({ block: 'start' });
+    }
+  }
+  $('lab').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.model) {
+      openModel(b.dataset.model.split(','));
+      return;
+    }
+    const { go, id } = b.dataset;
+    if (!go) return;
+    show(go);
+    if (go === 'chain') {
+      $('place').value = $('domain').value = $('policy').value = '';
+      populate(id);
+    } else if (go === 'vendors') {
+      $('role').value = $('cq').value = '';
+      vendor = id;
+      drawVendors();
+    } else if (go === 'bom') {
+      $('bq').value = $('btier').value = '';
+      $('bpriced').checked = false;
+      line = id;
+      drawBom();
+    } else if (go === 'market') {
+      const [group, index] = id.split('-');
+      market = group;
+      mark('markets', group);
+      drawMarket();
+      selectMarket(Number(index));
+    }
+    const target =
+      go === 'chain'
+        ? $('component')
+        : go === 'bom'
+          ? $('line')
+          : go === 'vendors'
+            ? $('company')
+            : $('marketDetail');
+    if (go !== 'chain') target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+
+    reveal(target);
+  };
+
+  const frame = $('three'),
+    dialog = $('model'),
+    local = location.protocol === 'file:';
+  let retry,
+    highlight = [];
+  function openModel(ids) {
+    highlight = ids;
+    $('modelTitle').textContent = designs[twin];
+    $('threenote').textContent = 'Loading model…';
+    dialog.showModal();
+    if (!frame.hasAttribute('src'))
+      frame.src = '../viewer/' + (local ? 'index.html' : '') + '?twin=' + encodeURIComponent(twin) + '&ui=0';
+    let attempts = 0;
+    function send() {
+      if (!dialog.open) return;
+      frame.contentWindow.postMessage({ highlight: ids, cam: 'building' }, local ? '*' : location.origin);
+      if (++attempts < 60) retry = setTimeout(send, 300);
+      else $('threenote').textContent = 'Model did not respond. The bill of materials is still available.';
+    }
+    send();
+  }
+  window.addEventListener('message', e => {
+    if (
+      e.source !== frame.contentWindow ||
+      (e.origin !== location.origin && !(local && e.origin === 'null')) ||
+      !Number.isInteger(e.data?.highlighted)
+    )
+      return;
+    clearTimeout(retry);
+    $('threenote').textContent = highlight.length
+      ? (e.data.highlighted ? fmt(e.data.highlighted) + ' matching parts · ' : 'No separate geometry · ') +
+        highlight.map(id => item(id)?.name).join(', ')
+      : 'Drag to orbit the hall.';
+  });
+  dialog.onclose = () => clearTimeout(retry);
+  $('open3d').onclick = () => openModel([]);
+  $('close3d').onclick = () => dialog.close();
+  $('lab').hidden = false;
+  show(location.hash.slice(1));
+  drawVendors();
+  drawBom();
+  populate(gpu);
 }
 </script>
 </body>
