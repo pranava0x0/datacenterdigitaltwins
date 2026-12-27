@@ -150,6 +150,62 @@ body{margin:0;background:#f7f6f2;color:#24213b;font:15px/1.45 system-ui,sans-ser
 #ops #clock{font-size:18px}
 #ops .modes button{padding:3px}
 }
+.views{display:flex;gap:20px;border-bottom:1px solid var(--line);margin-bottom:16px}
+#ops .views a{border-bottom:3px solid transparent;text-decoration:none;color:var(--muted);text-align:center}
+#ops .views [aria-current]{color:var(--violet);border-color:currentColor}
+#ops #workModel{margin-left:auto}
+#replay .screen{color:white;background:#191b37;border-radius:12px;overflow:hidden}
+#replay .screen header{padding:16px 18px 0}
+#replay .screen .tag{color:#afaad6}
+#replay .screen strong{font-size:22px;letter-spacing:-.035em}
+#replay .screen time{font:600 17px var(--mono);color:#98f5de}
+#replay .screen svg{width:100%;display:block;max-height:315px;margin:6px auto}
+#ribbons text{font:600 13px system-ui,sans-serif;fill:#fff;text-anchor:middle}
+#ribbons .watts{font-size:16px}
+#replay #outdoor{border-top:1px solid #474862;padding:11px 16px;color:#e1e1fb;font-size:14px;min-height:65px}
+#ops .transport{display:flex;align-items:center;gap:6px;margin-top:9px}
+#ops .transport button{min-width:44px;background:white}
+#ops #play{background:var(--violet);color:white;min-width:76px}
+#ops #frame{flex:1;min-width:44px}
+#replay .controls{display:grid;gap:12px;min-width:0}
+#replay .schedule{display:grid;grid-template-columns:repeat(24,1fr);position:relative;gap:2px;height:135px;margin-top:6px;cursor:pointer}
+.schedule span{display:grid;grid-template-rows:15px 1fr 1fr;gap:3px;pointer-events:none;background:#eae8e3}
+.schedule span.open{background:#e2dfef}
+.schedule span.end{border-right:2px dashed #5d5775}
+.schedule span.now{outline:2px solid var(--ink);outline-offset:0;z-index:1}
+.schedule i{align-self:end}
+.schedule .rush{background:#6046b8}
+.schedule .later{background:#06766d}
+#replay .chapter{font-size:14px;min-height:4.4em}
+#replay .outcome{background:#e3efea;color:#114d48;border-left:4px solid #147867;padding:13px 16px}
+#replay .outcome.late{background:#ffead9;color:#853109;border-color:#ba4d1d}
+#replay .outcome strong{display:block;font-size:18px;line-height:1.25;margin-bottom:4px}
+#replay table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+#replay :is(td,th){padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+#replay th:first-child{text-align:left;font-weight:500}
+#replay thead th:nth-child(2){color:var(--violet)}
+#replay thead th:nth-child(3){color:#00665c}
+#busy{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0 6px}
+#busy span{display:grid;grid-template-columns:repeat(16,1fr);gap:2px}
+#busy i{height:12px;background:#565774;border-radius:1px}
+#busy .running{background:#98f5de}
+#replay #activity{font:12px var(--mono);color:#dcdcf6}
+#replay .controls .pair{gap:5px 16px}
+#replay .lead{margin-bottom:15px;max-width:80ch}
+@media(max-width:560px){
+  #ops .views{gap:15px;margin-bottom:12px}
+  #ops .views{gap:10px}
+  #ops .heading:has(#plannerDesign[hidden]){padding-bottom:0}
+  #ops .views a{font-size:clamp(11px,3.4vw,13px)}
+  #replay .screen header{padding:12px 12px 0}
+  #replay .screen strong{font-size:18px}
+  #replay .screen time{font-size:15px}
+  #replay table{font-size:12px}
+  #replay :is(td,th){padding:8px 2px}
+  #replay .schedule{height:112px}
+  #replay .columns{gap:14px}
+  #replay #outdoor{min-height:82px;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -157,7 +213,7 @@ body{margin:0;background:#f7f6f2;color:#24213b;font:15px/1.45 system-ui,sans-ser
 <div class="mast"><a href="../">← All models</a><span class="tag">Synthetic day · No telemetry</span></div>
 <div class="heading">
   <h1><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#5035af" d="M0 16 18 6l18 10-18 10zM0 22l18 10 18-10v5L18 37 0 27z"/><path fill="#e66329" d="m0 9 18-9 18 9-5 3-13-7-13 7z"/></svg>Operations &amp; staffing</h1>
-  <div class="row choose">
+  <div class="row choose" id="plannerDesign">
     <select id="design" aria-label="Public reference design"></select>
     <a id="viewer">3D model ↗</a>
   </div>
@@ -165,6 +221,98 @@ body{margin:0;background:#f7f6f2;color:#24213b;font:15px/1.45 system-ui,sans-ser
 <noscript>JavaScript is required to simulate a day.</noscript>
 <p id="error" role="alert" hidden></p>
 <div id="app" hidden>
+<nav class="views" aria-label="Operations views">
+  <a href="#shift-day" id="plannerLink">Shift planner</a>
+  <a href="#work" id="workLink">RD110 · Work &amp; heat</a>
+  <a id="workModel" href="../viewer/index.html?twin=gb300-nvl72-hall" hidden>3D model ↗</a>
+</nav>
+<div id="replay" hidden>
+  <div class="lead">
+    <h2>Can the queue wait for cooler air?</h2>
+    <p class="sub">At 08:00 a queue of simulations arrives. Each fictional case takes one rack-hour. Compare starting immediately with using a perfect forecast to minimize electricity.</p>
+  </div>
+  <div class="columns">
+    <div>
+      <div class="screen">
+        <header>
+          <div class="row"><span class="tag" id="policyName"></span><time id="period"></time></div>
+          <div class="row"><strong id="completed"></strong><span id="pending"></span></div>
+          <div id="busy" aria-hidden="true"></div>
+          <p id="activity"></p>
+        </header>
+        <svg id="ribbons" viewBox="0 0 360 220" role="img"></svg>
+        <p id="outdoor"></p>
+      </div>
+      <div class="transport">
+        <button id="play">▶ Play day</button>
+        <button id="backHour" aria-label="Step back one hour">←</button>
+        <input type="range" min="0" max="23" value="14" aria-label="Replay hour" id="frame">
+        <button id="aheadHour" aria-label="Step ahead one hour">→</button>
+      </div>
+    </div>
+    <section class="controls" aria-label="Schedule comparison">
+      <div class="modes" role="group" aria-label="Schedule shown in the power diagram">
+        <button data-plan="early">Run first</button><button data-plan="cool">Cool hours first</button>
+      </div>
+      <div>
+        <div class="keys"><span style="--c:linear-gradient(90deg,#7facca,#e66936)">Outdoor °C</span><span style="--c:#6046b8">Run first</span><span style="--c:#06766d">Cool hours first</span></div>
+        <div class="schedule" id="tape" aria-hidden="true"></div>
+        <div class="axis" aria-hidden="true"><span>00</span><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span><span>24</span></div>
+        <p class="sub">Each bar counts cases finished that hour, up to 48. The dashed line marks the deadline. Tap an hour to inspect it.</p>
+      </div>
+      <p class="chapter" id="chapter"></p>
+      <div class="pair">
+        <div><div class="row"><label for="cases">Cases</label><output id="casesOut" for="cases"></output></div>
+          <input id="cases" type="range" min="60" max="780" value="360" step="10"></div>
+        <div><div class="row"><label for="deadline">Deadline</label><output id="deadlineOut" for="deadline"></output></div>
+          <input id="deadline" type="range" min="12" max="24" value="23"></div>
+        <div><div class="row"><label for="budget">Power cap</label><output id="budgetOut" for="budget"></output></div>
+          <input id="budget" type="range" min="5000" max="9500" value="7800" step="100"></div>
+        <div><div class="row"><label for="offset">Day peak</label><output id="offsetOut" for="offset"></output></div>
+          <input id="offset" type="range" min="-12" max="0" value="0"></div>
+      </div>
+      <div class="outcome" role="status" id="result"></div>
+    </section>
+  </div>
+  <div class="section columns">
+    <section>
+      <div class="tag kicker">00:00–24:00 · Whole hall</div>
+      <div class="row"><h2>Same work, different timing</h2><button class="flat" id="restore">Reset replay</button></div>
+      <table aria-label="Daily energy and completed work by schedule">
+        <thead><tr><th>Day total</th><th>Run first</th><th>Cool first</th><th>Idle</th></tr></thead>
+        <tbody id="totals"></tbody>
+      </table>
+      <p class="sub">Idle keeps every rack powered with no cases. Extra kWh per case subtracts that idle day before dividing by finished cases. Unfinished cases get no credit or energy charge.</p>
+    </section>
+    <section>
+      <div class="tag kicker" id="workStamp"></div>
+      <h2>How much fits this hour?</h2>
+      <dl class="ledger" id="hourLimits"></dl>
+      <p class="sub" id="headroom"></p>
+      <p class="sub" id="closure"></p>
+    </section>
+  </div>
+  <section class="notes" aria-label="Work and cooling assumptions">
+    <details><summary>What counts as useful work?</summary>
+      <div>
+        <p>One completed case represents one identical simulation result. One hour per busy rack is an invented productivity assumption. There are no partial results, failures, startup delays or cross-rack dependencies. All cases arrive together. Stop at the deadline and keep the rest visible as unfinished.</p>
+        <p>Run first fills each available hour in order. Cool hours first assumes a perfect forecast and fills hours in order of lowest additional facility kWh per case, breaking ties by earlier time. Each hour has a constant incremental cost in this model. Both schedules fit as many whole cases as possible under the same cap.</p>
+        <p>No tokens, benchmark rates or operational records enter this exercise. The PowerX extracts in the workload-energy study lack matching GB300 runs. The AAU and ESIF accounting checks in energy-validation do not validate these predictions.</p>
+      </div>
+    </details>
+    <details><summary>Design ratings, assumptions and heat balance</summary>
+      <div>
+        <p id="workSource"></p>
+        <p>Pages 1 and 3 give 7,536 kW IT, a Paris maximum cooling duty of 8,315 kW and 37°C / 23°C facility water supplies. Compare that rating with IT heat alone. Auxiliary heat, weather derating and redundancy margins are outside this capacity screen. Estimated liquid and air allocations of 6,550 and 1,770 kW come from the twin’s assumed duty equipment. The separate aggregate limit still applies.</p>
+        <p>Fictional busy racks draw 142 kW each and idle racks draw 25% of that. The invented outdoor curve ranges from 10 to 35°C before shifting the entire day with the peak slider. The facility cap is a scenario choice. It has no connection to an actual electricity contract.</p>
+        <p>Following the RD110 design.py and tools/physics.py planning model, network power is 720 kW × (0.4 + 0.6 × compute power fraction). Liquid takes 87% of compute heat. Air takes the rest plus networking. Each loop uses free cooling when outdoor temperature plus 10 K fits its supply temperature. Otherwise add liquid duty ÷ 9 or air duty ÷ 5 as compressor power for that loop.</p>
+        <p>Pumps and outdoor fans each use 1.2% of IT power. Fan walls use 3.5% of air duty. Add 5% of IT for losses and miscellaneous loads. The ribbons show MW on a fixed scale. All facility electricity leaves as heat within the hour, including cooling electricity and losses. No storage, reuse, transients or feedback of auxiliary heat into the IT loops.</p>
+        <p>Sum one-hour intervals for energy. Divide total facility kWh by total IT kWh for the daily ratio. No PUE multiplier is applied. The separate shift planner uses a different load and overhead model. All results here are illustrative and rounded after calculation.</p>
+      </div>
+    </details>
+  </section>
+</div>
+<div id="planner">
 <div class="columns">
   <figure class="stage" id="stage" aria-label="Functional schematic, illustrative layout">
     <header class="row">
@@ -283,6 +431,7 @@ body{margin:0;background:#f7f6f2;color:#24213b;font:15px/1.45 system-ui,sans-ser
 </section>
 <div class="links"><a id="supply">Cost &amp; supply chain ↗</a><a href="cooling.html">Cooling systems ↗</a><a id="noise">Noise study ↗</a></div>
 </div>
+</div>
 </main>
 <script src="../data/thermal-models.js"></script>
 <script>
@@ -326,7 +475,7 @@ function reference(d, bundle) {
       cp <= 0 || supportKW <= 0 || pue < 1 || f <= 0 || f >= 1 || range[0] < 0 || range[1] < range[0]) {
     throw Error('Reference data missing or inconsistent');
   }
-  return {...d,total,compute,supportKW,f,pue,cp,range};
+  return {...d,total,compute,supportKW,f,pue,cp,range,model:t.model};
 }
 const series = (n, fn) => Array.from({length:n}, (_,i) => fn(i));
 const sum = (rows, key) => rows.reduce((s,r) => s + r[key], 0);
@@ -380,6 +529,76 @@ function workforce({posts,contract,hours,mode,events,rate}) {
   const cost = fte * 125000 + bought * rate;
   return {continuous,batch,eventHours,bought,employee,fte,cost,
     low:employee/(hours+150),high:employee/(hours-150),delta:cost-total/hours*125000};
+}
+
+// Independent RD110 exercise. Mirror the steady-state power terms in
+// tools/physics.py, using rack power fraction as its linear load input.
+const workWeather = [13,12,11,10,10,11,12,15,18,22,26,29,32,34,35,35,34,32,30,26,22,18,15,13];
+function workHour(d, active, ambient) {
+  const m = d.model;
+  if (d.id!=='gb300-nvl72-hall' || m?.compute_racks!==d.racks || m.rack_kw_max!==d.kw ||
+      m.other_it_kw!==d.supportKW || m.liquid_frac!==d.f ||
+      !Number.isInteger(active) || active<0 || active>d.racks ||
+      !Number.isFinite(ambient)) throw Error('Outside the RD110 exercise');
+  const compute = d.kw * (active + .25*(d.racks-active));
+  const network = d.supportKW * (.4 + .6*compute/d.compute);
+  const it = compute + network, liquid = compute*d.f, air = it-liquid;
+  const threshold = ambient+m.free_approach_k;
+  const highFree = threshold<=m.defaults.supply_c-m.cdu_approach_k, lowFree = threshold<=m.lt_supply_c;
+  const compressors = (highFree ? 0 : liquid/m.ht_chiller_cop) + (lowFree ? 0 : air/m.lt_chiller_cop);
+  const cooling = compressors + (m.pump_overhead+m.free_fan_overhead)*it + m.fanwall_overhead*air;
+  const other = (m.elec_loss_frac+m.misc_frac)*it, draw = it+cooling+other;
+  const rejected = liquid+air+cooling+other;
+  return {active,ambient,compute,network,it,liquid,air,highFree,lowFree,compressors,cooling,other,draw,rejected};
+}
+function fitsWorkHour(d, r, budget) {
+  // Published aggregate cooling capacity is load-side. Only screen IT duty
+  // against it. The two loop allocations are estimates from the twin.
+  return r.compute<=d.compute && r.network<=d.supportKW && r.it<=d.total &&
+    r.liquid<=6550 && r.air<=1770 && r.liquid+r.air<=8315 && r.draw<=budget;
+}
+function workPlans(d, {cases,deadline,offset,budget}) {
+  const m = d.model;
+  if (d.racks!==48 || d.total!==7536 || d.kw!==142 || d.f!==.87 ||
+      m?.defaults?.supply_c!==40 || m.cdu_approach_k!==3 || m.lt_supply_c!==23 ||
+      m.free_approach_k!==10 || m.ht_chiller_cop!==9 || m.lt_chiller_cop!==5 ||
+      m.pump_overhead!==.012 || m.free_fan_overhead!==.012 || m.fanwall_overhead!==.035 ||
+      m.elec_loss_frac!==.04 || m.misc_frac!==.01) throw Error('Review RD110 inputs against the replay notes');
+  if (!Number.isInteger(cases) || cases<1 || !Number.isInteger(deadline) || deadline<9 ||
+      deadline>24 || !Number.isFinite(offset) || offset < -12 || offset>0 ||
+      !Number.isFinite(budget) || budget<=0) throw Error('Invalid work scenario');
+  const slots = workWeather.map((temp,h)=>{
+    const ambient = temp+offset;
+    const idle = workHour(d,0,ambient);
+    if (!fitsWorkHour(d,idle,budget)) throw Error('Budget cannot cover idle power');
+    // Each power component is affine in active racks within a weather state.
+    const marginal = workHour(d,1,ambient).draw-idle.draw;
+    let capacity = d.racks;
+    while (!fitsWorkHour(d,workHour(d,capacity,ambient),budget)) capacity--;
+    return {h,ambient,capacity,marginal};
+  });
+  const available = slots.slice(8,deadline);
+  function dispatch(order) {
+    const schedule = Array(24).fill(0);
+    let left = cases;
+    for (const slot of order) {
+      schedule[slot.h] = Math.min(left,slot.capacity);
+      left -= schedule[slot.h];
+    }
+    let done = 0, last = null;
+    const rows = slots.map(({h,ambient,capacity})=>{
+      const r = workHour(d,schedule[h],ambient);
+      done += r.active;
+      if (r.active) last = h+1;
+      return {...r,h,capacity,done,waiting:h<8?0:cases-done};
+    });
+    const energy = sum(rows,'draw'), it = sum(rows,'it');
+    return {rows,done,left,finish:left?null:last,energy,it,cooling:sum(rows,'cooling'),
+      other:sum(rows,'other'),rejected:sum(rows,'rejected'),peak:Math.max(...rows.map(r=>r.draw)),ratio:energy/it};
+  }
+  const early = dispatch(available);
+  const cool = dispatch(available.slice().sort((a,b)=>a.marginal-b.marginal || a.h-b.h));
+  return {early,cool,idle:dispatch([])};
 }
 </script>
 <script>
@@ -676,6 +895,201 @@ catch (e) {
   put('error','Cannot load the reference model. Check data/thermal-models.js and reload.');
   console.error(e);
 }
+</script>
+<script>
+// Keep the replay independent of the shift planner's current twin and controls.
+function initWorkReplay() {
+  const design = reference(designs[0],window.THERMAL_MODELS);
+  const fields = ['cases','deadline','offset','budget'];
+  let policy = 'early', plans, config, timer = null, fromStart = true;
+  $('workModel').href = '../viewer/' + (location.protocol==='file:'?'index.html':'') + '?twin=' + design.id;
+  const names = {early:'Run first',cool:'Cool hours first'};
+  $('workSource').innerHTML = design.source;
+  $('busy').innerHTML = repeat(3,()=>'<span>'+repeat(16,()=>'<i></i>')+'</span>');
+  $('tape').innerHTML = repeat(24,()=>'<span><i></i><i class="rush"></i><i class="later"></i></span>');
+  function ribbons(r) {
+    // Width in SVG units per kW stays fixed across schedules and hours.
+    const streams = [
+      ['Liquid heat',r.liquid,70,'#70eadb'],['Air heat',r.air,158,'#a6c4ff'],
+      ['Cooling',r.cooling,232,'#ffb26e'],['Other',r.other,309,'#d3adff']
+    ];
+    let x = 180-r.draw*.01;
+    const paths = streams.map(([label,kw,center,color])=>{
+      const w = kw*.02, a = x, b = center-w/2;
+      x += w;
+      const path = `M${a},31 C${a},63 ${b},55 ${b},88 h${w}
+        C${b+w},55 ${a+w},63 ${a+w},31Z`;
+      return `<path d="${path}" fill="${color}"/>
+        <path d="${path}" transform="translate(0 220) scale(1 -1)" fill="${color}"/>
+        <text x="${center}" y="105" style="fill:${color}">${label}</text>
+        <text class="watts" x="${center}" y="123">${number(kw/1000,2)}</text>`;
+    }).join('');
+    $('ribbons').innerHTML = `<text x="180" y="20" class="watts">Electricity in · ${mw(r.draw)}</text>
+      ${paths}<text x="180" y="211" class="watts">Heat out · ${mw(r.rejected)}</text>`;
+    $('ribbons').setAttribute('aria-label',mw(r.draw)+' facility electricity. '+
+      streams.map(([label,kw])=>label+' '+mw(kw)).join(', ')+'. Total heat rejection '+mw(r.rejected));
+  }
+  function showFrame(h) {
+    const r = plans[policy].rows[h];
+    const {deadline,cases,budget} = config;
+    $('frame').value = h;
+    const period = clock(h)+'–'+clock(h+1);
+    $('frame').setAttribute('aria-valuetext',period+' · '+r.active+' active racks, '+r.done+' cases complete');
+    $('backHour').disabled = h===0;
+    $('aheadHour').disabled = h===23;
+    put('period',period);
+    put('policyName',names[policy]+' · RD110');
+    put('completed',r.done+' of '+cases+' done');
+    put('pending',h<8?'Arrival 08:00':r.waiting+(h+1>=deadline?' unfinished':' waiting'));
+    $('busy').querySelectorAll('i').forEach((el,i)=>el.classList.toggle('running',i<r.active));
+    put('activity',r.active+' busy · '+(design.racks-r.active)+' idle · '+r.active+' cases this hour');
+    ribbons(r);
+    put('outdoor',r.ambient+'°C outdoors · '+(r.lowFree?'Both loops use free cooling.':
+      r.highFree?'The air loop needs compressor power. Liquid uses free cooling.':
+      'Both loops need compressors.')+' Cooling uses '+number(r.cooling)+' kW.');
+    Array.from($('tape').children).forEach((el,i)=>el.classList.toggle('now',i===h));
+    const state = h<8?'Before arrival':h>=deadline?'Past deadline':
+      r.active?'Processing':r.waiting?'Waiting for a cooler hour':'Queue complete';
+    const other = policy==='early'?'cool':'early';
+    const alt = plans[other].rows[h];
+    put('chapter',clock(h)+' · '+state+'. '+names[policy]+' draws '+mw(r.draw)+' for '+r.active+
+      ' cases this hour. '+names[other]+' draws '+mw(alt.draw)+' for '+alt.active+'.');
+    put('workStamp',names[policy]+' · '+period+' · kW used / limit');
+    const pair = (x,limit)=>number(x)+' / '+number(limit);
+    ledger('hourLimits',[
+      ['Compute racks',pair(r.compute,design.compute)],['Network racks',pair(r.network,design.supportKW)],
+      ['Total IT',pair(r.it,design.total)],['Liquid duty',pair(r.liquid,6550)],
+      ['Air duty',pair(r.air,1770)],['IT heat',pair(r.liquid+r.air,8315)],
+      ['Facility power',pair(r.draw,budget)]
+    ]);
+    put('headroom',r.capacity===design.racks?'All 48 racks fit the power cap.':
+      'Up to '+r.capacity+' busy racks fit. One more would draw '+
+      number(workHour(design,r.capacity+1,r.ambient).draw)+' kW across the hall.');
+    put('closure',number(r.it)+' kW of IT heat plus '+number(r.cooling+r.other)+
+      ' kW of overhead leaves the hall as heat. Figures round independently.');
+  }
+  function compare() {
+    config = Object.fromEntries(fields.map(key=>[key,Number($(key).value)]));
+    const {cases,deadline,budget,offset} = config;
+    plans = workPlans(design,config);
+    const {early,cool,idle} = plans;
+    put('casesOut',cases);
+    put('deadlineOut',clock(deadline));
+    put('budgetOut',number(budget/1000,1)+' MW');
+    put('offsetOut',(35+offset)+'°C');
+    for (const id of fields) $(id).setAttribute('aria-valuetext',$(id+'Out').textContent);
+    early.rows.forEach((r,h)=>{
+      const el = $('tape').children[h];
+      el.className = (h>=8 && h<deadline ? 'open':'')+(h===deadline-1?' end':'');
+      const [weather,rush,later] = el.children;
+      const warmth = (r.ambient+2)/37;
+      weather.style.cssText = `height:100%;background:rgb(${97+140*warmth},${164-62*warmth},${205-155*warmth})`;
+      rush.style.height = r.active/design.racks*100+'%';
+      later.style.height = cool.rows[h].active/design.racks*100+'%';
+      el.title = clock(h)+' · '+r.ambient+'°C · '+r.active+' vs '+cool.rows[h].active+' cases';
+    });
+    const saved = early.energy-cool.energy;
+    const delay = early.left ? 0 : cool.finish-early.finish;
+    const difference = saved<10 ? number(saved,1)+' kWh' : number(saved/1000,2)+' MWh';
+    const headline = early.left ? early.left+' cases miss the deadline in both plans' :
+      saved<.01 ? 'Both plans use the same energy' :
+      'Cool hours first saves '+difference;
+    const detail = 'Both finish '+early.done+' cases. '+(early.left?
+      'Every available hour is full. Try a later deadline or a smaller queue.':
+      delay?'Waiting adds '+delay+' h. Cooling accounts for the entire difference.':
+      'Both finish by '+clock(early.finish)+'.');
+    $('result').classList.toggle('late',early.left>0);
+    $('result').innerHTML = '<strong>'+headline+'</strong>'+detail;
+    const energy = key => p=>number(p[key]/1000,2);
+    const rows = [
+      ['Cases done',p=>p.done],['Finish',p=>p.finish?clock(p.finish):p.done?'Missed':'—'],
+      ['IT MWh',energy('it')],['Cooling MWh',energy('cooling')],['Other MWh',energy('other')],
+      ['Facility MWh',energy('energy')],['Heat out MWh',energy('rejected')],
+      ['Peak MW',energy('peak')],['Facility / IT',p=>number(p.ratio,3)],
+      ['Extra kWh/case',p=>p.done?number((p.energy-idle.energy)/p.done,1):'—']
+    ];
+    $('totals').innerHTML = rows.map(([name,fmt])=>`<tr><th scope="row">${name}</th>`+
+      [early,cool,idle].map(p=>`<td>${fmt(p)}</td>`).join('')+'</tr>').join('');
+    showFrame(Number($('frame').value));
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    put('play',fromStart?'▶ Play day':'▶ Play');
+    $('play').setAttribute('aria-label',fromStart?'Play full day':'Play from selected hour');
+  }
+  function seek(h) {
+    fromStart = h>=23;
+    stop();
+    showFrame(Math.max(0,Math.min(23,h)));
+  }
+  function select(key) {
+    policy = key;
+    document.querySelectorAll('#replay [data-plan]').forEach(b=>pressed(b,b.dataset.plan===key));
+  }
+  $('play').onclick = ()=>{
+    if (timer!==null) return stop();
+    if (fromStart) showFrame(0);
+    fromStart = false;
+    put('play','Ⅱ Pause');
+    $('play').setAttribute('aria-label','Pause replay');
+    timer = setInterval(()=>{
+      const h = Number($('frame').value)+1;
+      showFrame(h);
+      if (h===23) {
+        fromStart = true;
+        stop();
+      }
+    },1100);
+  };
+  $('frame').oninput = e=>seek(Number(e.target.value));
+  $('backHour').onclick = ()=>seek(Number($('frame').value)-1);
+  $('aheadHour').onclick = ()=>seek(Number($('frame').value)+1);
+  $('tape').onclick = e=>{
+    const rect = $('tape').getBoundingClientRect();
+    seek(Math.floor(24*(e.clientX-rect.left)/rect.width));
+  };
+  for (const id of fields) $(id).oninput = ()=>{stop();compare();};
+  document.querySelectorAll('#replay [data-plan]').forEach(b=>b.onclick=()=>{
+    stop();
+    select(b.dataset.plan);
+    showFrame(Number($('frame').value));
+  });
+  $('restore').onclick = ()=>{
+    fromStart = true;
+    stop();
+    for (const id of [...fields,'frame']) $(id).value = $(id).defaultValue;
+    select('early');
+    compare();
+  };
+  const inputWarning = $('error').textContent;
+  function route() {
+    stop();
+    const work = location.hash==='#work';
+    $('planner').hidden = $('plannerDesign').hidden = work;
+    $('replay').hidden = $('workModel').hidden = !work;
+    const requested = new URLSearchParams(location.search).get('twin');
+    $('error').hidden = work || !inputWarning || designs.some(t=>t.id===requested);
+    put('error',inputWarning);
+    $('plannerLink').removeAttribute('aria-current');
+    $('workLink').removeAttribute('aria-current');
+    $(work?'workLink':'plannerLink').setAttribute('aria-current','page');
+    if (work) {
+      try { compare(); }
+      catch (err) {
+        $('replay').hidden = true;
+        $('error').hidden = false;
+        put('error','Replay unavailable. The RD110 inputs need review.');
+        console.error(err);
+      }
+    }
+  }
+  select('early');
+  window.addEventListener('hashchange',route);
+  document.addEventListener('visibilitychange',()=>{if (document.hidden) stop();});
+  route();
+}
+if (!$('app').hidden) initWorkReplay();
 </script>
 </body>
 </html>

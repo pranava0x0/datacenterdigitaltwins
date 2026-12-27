@@ -11,8 +11,8 @@ const context = vm.createContext({window:{}});
 vm.runInContext(fs.readFileSync(path.resolve(__dirname, '../data/thermal-models.js'), 'utf8'), context);
 const bundle = context.window.THERMAL_MODELS;
 const math = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-const {designs,reference,simulate,choose,workforce} =
-  vm.runInContext(math+'\n({designs,reference,simulate,choose,workforce})',context);
+const {designs,reference,simulate,choose,workforce,workHour,workPlans,fitsWorkHour} =
+  vm.runInContext(math+'\n({designs,reference,simulate,choose,workforce,workHour,workPlans,fitsWorkHour})',context);
 const near = (a,b) => assert.ok(Math.abs(a-b)<1e-6,`${a} != ${b}`);
 const defaults = {mode:'service',start:12,target:95,rise:10,posts:3,hours:1700,events:4,contract:'event',rate:115};
 const refs = designs.map(d=>reference(d,bundle));
@@ -78,6 +78,78 @@ for(const contract of ['none','event','all']) {
 assert.equal(workforce({...defaults,mode:'routine'}).bought,0);
 assert.equal(workforce({...defaults,mode:'response'}).bought,288);
 console.log('Operations model passed · 2,268 simulated days, hourly constraints, dispatch and labor');
+
+const rd = refs.find(d=>d.id==='gb300-nvl72-hall');
+const replay = {cases:360,deadline:23,offset:0,budget:7800};
+assert.throws(()=>workPlans(refs[1],replay));
+assert.throws(()=>workPlans({...rd,model:{...rd.model,ht_chiller_cop:0}},replay));
+assert.throws(()=>workPlans(rd,{...replay,budget:500}));
+assert.throws(()=>workPlans(rd,{...replay,cases:2.5}));
+assert.throws(()=>workHour(rd,49,10));
+const example = workPlans(rd,replay);
+near(example.early.energy,105880.4878);
+near(example.cool.energy,104150.9278);
+near(example.idle.energy,57942.1408);
+assert.equal(example.early.finish,18);
+assert.equal(example.cool.finish,23);
+assert.equal(example.cool.rows[14].active,0);
+assert.equal(example.early.rows[14].active,38);
+assert.equal(example.early.done,360);
+
+// Compare every discrete occupancy on either side of the two free cooling
+// boundaries with the existing offline solver, without writing any bundles.
+const states = JSON.parse(require('node:child_process').execFileSync('python3',['-B','-S','-c',`
+import json, sys
+sys.path.insert(0, 'tools')
+from physics import solve_cooling_state
+m = json.load(sys.stdin)
+print(json.dumps([
+    [n, t, s['it_kw'], s['q_liquid_kw'], s['q_air_kw'], s['p_cooling_kw'], s['p_total_kw']]
+    for t in (13, 14, 27, 28)
+    for n in range(49)
+    for s in [solve_cooling_state(m, .25 + .75*n/48, 40, t)]
+]))
+`],{input:JSON.stringify(rd.model),cwd:path.resolve(__dirname,'..'),encoding:'utf8'}));
+for (const [active,temp,...expected] of states) {
+  const r = workHour(rd,active,temp);
+  [r.it,r.liquid,r.air,r.cooling,r.draw].forEach((v,i)=>assert.ok(Math.abs(v-expected[i])<=.005001));
+}
+const full = workHour(rd,48,35);
+near(full.it,7536);
+assert.ok(fitsWorkHour(rd,full,9500));
+for(const [key,limit] of Object.entries({compute:6816,network:720,it:7536,liquid:6550,air:1770,draw:9500})) {
+  assert.ok(!fitsWorkHour(rd,{...full,[key]:limit+1},9500));
+}
+assert.ok(!fitsWorkHour(rd,{...full,liquid:6550,air:1770},9500));
+for (const cases of [60,360,780]) for (const deadline of [12,19,23,24]) {
+  for (const offset of [-12,-6,0]) for (const budget of [5000,7800,9500]) {
+    const {early,cool,idle} = workPlans(rd,{cases,deadline,offset,budget});
+    assert.equal(early.done,cool.done);
+    near(early.it,cool.it);
+    near(early.energy-cool.energy,early.cooling-cool.cooling);
+    assert.ok(cool.energy<=early.energy+1e-6 && cool.energy>idle.energy);
+    assert.equal(idle.done,0);
+    const slots = early.rows.slice(8,deadline).reduce((a,r)=>a+r.capacity,0);
+    assert.equal(early.done,Math.min(cases,slots));
+    for (const plan of [early,cool,idle]) {
+      near(plan.it+plan.cooling+plan.other,plan.energy);
+      near(plan.energy,plan.rejected);
+      near(plan.ratio,plan.energy/plan.it);
+      assert.equal(plan.done+plan.left,cases);
+      let done = 0;
+      for(const r of plan.rows) {
+        if(r.h<8 || r.h>=deadline) assert.equal(r.active,0);
+        assert.equal(r.done,done+=r.active);
+        assert.equal(r.waiting,r.h<8?0:cases-done);
+        near(r.draw,r.rejected);
+        near(r.liquid+r.air,r.it);
+        assert.ok(r.draw<=budget && r.it<=7536 && r.active<=r.capacity);
+        if(r.capacity<48) assert.ok(workHour(rd,r.capacity+1,r.ambient).draw>budget);
+      }
+    }
+  }
+}
+console.log('RD110 replay passed · 196 solver comparisons and 108 queue scenarios');
 if (process.argv.includes('--model-only')) process.exit(0);
 
 async function smoke() {
@@ -147,6 +219,36 @@ async function smoke() {
     }
     await page.reload();
     assert.equal(await page.inputValue('#design'),refs[2].id);
+    await click('#workLink');
+    await page.waitForSelector('#replay');
+    assert.equal(await page.isVisible('#planner'),false);
+    assert.match(await read('#result'),/1\.73 MWh/);
+    assert.equal(await page.locator('#busy .running').count(),38);
+    await click('[data-plan="cool"]');
+    assert.equal(await page.locator('#busy .running').count(),0);
+    assert.match(await read('#activity'),/48 idle/);
+    await page.locator('#deadline').press('Home');
+    assert.match(await read('#result'),/miss the deadline/);
+    await page.locator('#frame').press('End');
+    await click('#play');
+    await page.waitForFunction(()=>document.getElementById('frame').value==='1');
+    await click('#play');
+    assert.match(await read('#play'),/Play/);
+    await click('#aheadHour');
+    assert.match(await read('#period'),/02:00/);
+    await click('#restore');
+    for (const width of [320,390,768,900,1280]) {
+      await page.setViewportSize({width,height:850});
+      await fit();
+      await page.locator('#cases').press('End');
+      await page.locator('#budget').press('Home');
+      await page.locator('#offset').press('Home');
+      await fit();
+      await click('#restore');
+    }
+    await click('#plannerLink');
+    await page.waitForSelector('#planner');
+    assert.equal(await page.inputValue('#design'),refs[2].id);
     // Exercise root-relative publication links in memory. No integrated build or network.
     const root = 'https://example.invalid/';
     await page.route('**/*',route=>{
@@ -165,6 +267,9 @@ async function smoke() {
     for(const [id,route] of Object.entries({viewer:'viewer/',supply:'supply-chain.html',noise:'noise.html'})) {
       assert.equal(await page.locator('#'+id).evaluate(a=>a.href),root+route+'?twin=vertiv-027');
     }
+    await page.goto(root+'operations.html#work');
+    await page.waitForSelector('#replay');
+    assert.match(await read('#result'),/360 cases/);
     assert.deepEqual(errors,[]);
     console.log('Operations browser passed · three designs, five widths, staffing, traces and keyboard controls');
   } finally {
