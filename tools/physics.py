@@ -410,6 +410,50 @@ def solve_cooling_state(model: dict[str, Any], util: float, ts: float, ta: float
     }
 
 
+def rd110_loop_comparison(model: dict[str, Any]) -> dict[str, Any]:
+    """Compare a fixed full-load water balance with the two published loop pairs."""
+    # RD110DS rev 3 p. 4. The fraction applies only to the 142 kW racks.
+    tcs_supply, tcs_return = 40, 50
+    ht_supply, ht_return = 37, 47
+    n, rack_kw, capture = 48, 142, 0.87
+    # LP2357 table 27. Do not accept an interpolated point as vendor evidence.
+    if (model["compute_racks"], model["rack_kw_max"], model["liquid_frac"],
+            model["cdu_approach_k"]) != (n, rack_kw, capture, tcs_supply - ht_supply):
+        raise ValueError("RD110 full-load comparison needs the published rack and loop inputs")
+    rack_lpm = 119
+    if [flow for temp, flow in model["flow_table"] if temp == tcs_supply] != [rack_lpm]:
+        raise ValueError("Expected one LP2357 rack flow of 119 L/min at 40 C")
+
+    state = solve_cooling_state(model, 1.0, tcs_supply, model["defaults"]["ambient_c"])
+    liquid_kw = rack_kw * capture
+    rise = tcs_return - tcs_supply
+    flow_lpm = 60 * liquid_kw / (RHO_WATER_KG_L * CP_WATER_KJ_KGK * rise)
+    return {
+        "scope": "full-compute-load", "validation": "not-validated", "checked": "2026-12-26",
+        "rd110": {
+            "locator": "Schneider Electric, EcoStruxure™ Reference Design 110 (RD110DS), revision 3, p. 4, IT Space",
+            "tcs_supply_c": tcs_supply, "tcs_return_c": tcs_return,
+            "ht_supply_c": ht_supply, "ht_return_c": ht_return,
+            "compute_racks": n, "rack_kw": rack_kw, "liquid_frac": capture,
+        },
+        "lenovo": {
+            "url": "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai",
+            "locator": "Lenovo LP2357, 30 Aug 2026, Key features and Water requirements, table 27",
+            "supply_c": tcs_supply, "rack_lpm": rack_lpm,
+            "note": "Lenovo describes 135 kW TDP and about 90% liquid capture. The simulation combines Lenovo’s flow table with Schneider’s rack heat load.",
+        },
+        "water_balance": {
+            "basis": "estimate", "density_kg_l": RHO_WATER_KG_L, "cp_kj_kg_k": CP_WATER_KJ_KGK,
+            "liquid_kw_per_rack": round(liquid_kw, 3),
+            "rack_lpm_for_design_rise": round(flow_lpm, 3),
+            "hall_lpm_for_design_rise": round(n * flow_lpm, 3),
+            "modeled_tcs_return_c": state["tcs_return_c"],
+            "modeled_ht_return_c": state["ht_return_c"],
+            "note": "The model assumes equal temperature rises on both sides of the CDU. Actual coolant properties, delivered flow and return temperatures are unverified.",
+        },
+    }
+
+
 def build_thermal_models() -> dict[str, Any]:
     catalog = json.loads((ROOT / "twins/catalog.json").read_text(encoding="utf-8"))
     twins_out: dict[str, Any] = {}
@@ -536,6 +580,7 @@ def build_thermal_models() -> dict[str, Any]:
             scene = load_scene_js(ROOT / "twins/gb300-nvl72-hall/out/scene.js")
             gb300_model = scene["meta"]["model"]
             rec["model"] = gb300_model
+            rec["loop_comparison"] = rd110_loop_comparison(gb300_model)
             defs = gb300_model["defaults"]
             rec["follow_the_heat"] = solve_cooling_state(
                 gb300_model, util=1.0, ts=defs["supply_c"], ta=defs["ambient_c"]
