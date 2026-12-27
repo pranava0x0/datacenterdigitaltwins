@@ -25,6 +25,7 @@
   table { border-collapse:collapse; width:100%; }
   td { padding:2px 0; vertical-align:top; border-bottom:1px solid #edf0f3; }
   td:first-child { color:var(--mute); padding-right:8px; white-space:nowrap; }
+  #nsum.screening td:first-child { white-space:normal; }
   td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
   input[type=range] { width:100%; margin:2px 0 6px; }
   #twins,#cams { overflow:hidden; }
@@ -1014,8 +1015,78 @@ function showModelInputs(config) {
   document.getElementById('kcfg').hidden = false;
 }
 
+// The legacy realsite exporter assigned a single confirmed OSM type to mixed
+// receiver proxies. Keep the original scene, including groups and camera vectors.
+function legacySiteView(scene) {
+  if (!['great-oak-aws-manassas','cyrusone-chandler-az','dataone-vineland','marathon-granbury-tx',
+        'xai-southaven-colonial-hills','stargate-abilene-tx','aws-new-carlisle-in','aws-salem-township-pa',
+        'cyrusone-aurora-il','dowagiac-mi','aws-wilmington-oh','related-oracle-saline-mi'].includes(scene.id) ||
+      !scene.types.some(t => t.key === 'home' && t.label === 'Home (OpenStreetMap)')) return scene;
+  const types = scene.types.map(t => {
+    if (t.key === 'home') return {...t, label:'Modeled receiver proxy',
+      info:{confidence:'estimate', note:'Illustrative marker. Occupancy and on-site measurements are unverified.'}};
+    if (t.key === 'wall') return {...t, label:'Modeled building envelope',
+      info:{confidence:'estimate', note:'Simplified box around a selected footprint. As-built geometry is unverified.'}};
+    return t;
+  });
+  const label = scene.counts.home ? 'Receiver context' : 'Site context · no receiver markers';
+  return {...scene, types, cameras:{...scene.cameras, homes:{...scene.cameras.homes, label}}};
+}
+
+// Only recover the stored ordinal and rounded distance. The free-text middle
+// field mixes tags, inferred uses and imagery and cannot verify a dwelling.
+function receiverLocation(group) {
+  const match = /^Home (\d+) \(.+, (\d+) m from the data center\)$/.exec(group);
+  return match ? [['Marker', match[1]], ['Plan distance', match[2] + ' m to the nearest selected original footprint (rounded). The drawn bounding box can differ. Façade setback is unknown.']] : [];
+}
+
+// twinlib.write_scene_js stores metres to four decimal places. Match at that
+// precision (at most half a 0.0001 m step per axis), independent of row order.
+function receiverIndices(scene, homes) {
+  if (!Array.isArray(homes) || homes.length !== scene.counts.home) return [];
+  const key = (x,z) => Number.isFinite(x) && Number.isFinite(z)
+    ? Math.round(x * 10000) + ',' + Math.round(z * 10000) : null;
+  const type = scene.types.findIndex(t => t.key === 'home'), positions = new Map();
+  for (const [i,p] of scene.parts.entries()) {
+    if (p[0] !== type) continue;
+    const position = key(p[1],p[3]);
+    if (position === null || positions.has(position)) return [];
+    positions.set(position,i);
+  }
+  if (positions.size !== homes.length) return [];
+  return Array.from(homes, h => positions.get(key(h?.x,h?.z)));
+}
+
+function receiverScreening(count, indices, result) {
+  const rows = [], levels = result.homes;
+  // Only colour markers and count thresholds for a complete one-to-one match.
+  function complete(values, valid) {
+    if (!Array.isArray(values) || values.length !== count) return false;
+    // Array.every skips holes, which would make the maximum and counts invalid.
+    for (let i = 0; i < count; i++) if (!Object.hasOwn(values,i) || !valid(values[i])) return false;
+    return true;
+  }
+  const matched = count > 0 && complete(levels, Number.isFinite) &&
+    complete(indices, Number.isInteger) && new Set(indices).size === count;
+  if (!count) rows.push(['Receiver proxies', 'No markers in this scene']);
+  else {
+    rows.push(['Modeled receiver proxies', count.toLocaleString()]);
+    if (matched) {
+      rows.push(['Highest modeled level', Math.max(...levels).toFixed(1) + ' dB(A)']);
+      for (const db of [45,55]) rows.push(['Proxies above ' + db + ' dB(A)', levels.filter(d => d > db).length.toLocaleString()]);
+    } else rows.push(['Proxy levels', 'Unavailable']);
+  }
+  const range = Array.isArray(result.receivers) ? result.receivers.filter(r => /150$/.test(r?.id)) : [];
+  const db = range.map(r => r.dba);
+  rows.push(['Separate check · 150 m beyond modeled fence', db.length && db.every(Number.isFinite)
+    ? Math.min(...db).toFixed(0) + ' to ' + Math.max(...db).toFixed(0) + ' dB(A)' : 'Unavailable']);
+  return {rows, levels:matched ? levels : []};
+}
+
 function main() {
-  const T = window.TWIN, cv = document.getElementById('c'), errEl = document.getElementById('err');
+  const T = TWIN_ID === window.TWIN.id ? legacySiteView(window.TWIN) : window.TWIN;
+  const legacy = T !== window.TWIN;
+  const cv = document.getElementById('c'), errEl = document.getElementById('err');
   const KEEP_BUF = new URLSearchParams(location.search).get('capture') === '1' || new URLSearchParams(location.search).get('test') === '1' || new URLSearchParams(location.search).get('ui') === '0';
   const SH = (Q.get('capture') === '1' || Q.get('ui') === '0') ? 4096 : 2048;
   const gl = cv.getContext('webgl2', { antialias: true, preserveDrawingBuffer: KEEP_BUF });
@@ -1027,7 +1098,13 @@ function main() {
     document.getElementById('vineland').hidden = false;
     document.getElementById('vineland-record-note').hidden = false;
   }
-  const subtitle = vineland ? 'The model groups 62 natural-gas generators from the September 2026 inventory into 32 clusters. Nearby homes are inferred from OpenStreetMap.' : T.meta.subtitle;
+  let subtitle = vineland ? 'The model groups 62 natural-gas generators from the September 2026 inventory into 32 clusters.' : T.meta.subtitle;
+  if (legacy) {
+    subtitle = subtitle.replace(/, with (?:the Great Oak and Amberleigh|Brittany Heights|nearby) homes from OpenStreetMap\./, '.')
+      .replace(', and Colonial Hills homes from Microsoft building footprints.', '.')
+      .replace(', with homes across Louise Ave.', '.').replace(', and the Timber Glen and Southwind homes.', '.');
+    subtitle += T.counts.home ? ' Receiver proxies are estimates. Occupancy and on-site measurements are unverified.' : ' No receiver markers in this scene.';
+  }
   document.getElementById('subtitle').textContent = (subtitle || '') + ' ' + T.parts.length.toLocaleString() + ' parts, ' + T.types.length + ' component types.';
   showModelInputs(inputPresentation(T, vineland));
   document.title = T.title;
@@ -1223,7 +1300,7 @@ function main() {
     r.innerHTML = '<label class="row"><input type="checkbox" id="confchk"' + (confOn ? ' checked' : '') + '><b>Colour by source confidence</b></label><div class="legend" id="conflegend" style="display:' + (confOn ? 'flex' : 'none') + '">'
       + [['confirmed', 'confirmed (primary source)'], ['reported', 'reported (secondary)'], ['estimate', 'estimated or assumed']].map(([k, l]) => '<span><i style="background:' + css(CONF[k]) + '"></i>' + l + ': ' + n[k].toLocaleString() + '</span>').join('')
       + (n.none ? '<span><i style="background:' + css(CONF_NONE) + '"></i>not tagged: ' + n.none.toLocaleString() + '</span>' : '')
-      + '<div class="hint" style="flex-basis:100%">Counts are equipment and building parts, coloured by their type\'s tag.' + (homes ? ' ' + homes.toLocaleString() + ' nearby homes are coloured too but not counted.' : '')
+      + '<div class="hint" style="flex-basis:100%">Counts are equipment and building parts, coloured by their type\'s tag.' + (homes ? ' ' + homes.toLocaleString() + (legacy ? ' receiver proxies are estimates, excluded from these counts. Noise colours take precedence.' : ' nearby homes are coloured too but not counted.') : '')
       + (T.meta?.config?.length ? ' Open Model inputs to see the evidence behind individual values.' : '') + '</div></div>';
     lb.appendChild(r);
     r.querySelector('#confchk').onchange = e => { confOn = e.target.checked; document.getElementById('conflegend').style.display = confOn ? 'flex' : 'none'; updateDynamic(); }; }
@@ -1353,13 +1430,19 @@ function main() {
   function select(i) { selected = i; const el = document.getElementById('sel'); if (i < 0) { el.className = 'sub'; el.textContent = 'Nothing selected.'; updateDynamic(); return; }
     const p = T.parts[i], t = T.types[p[0]], cluster = vineland && t.key === 'gen';
     const s = [p[4], p[5], p[6]];
-    const rows = [['Layer', layerLabel[t.layer] || t.layer], cluster ? ['In this twin', '32 clusters · 62 sets'] : ['In this twin', (T.counts[t.key] || 0).toLocaleString() + ' x']];
-    if (p[9] >= 0) rows.push(['Location', T.groups[p[9]]]);
-    rows.push([cluster ? 'Drawn size (m)' : 'Size (m)', p[8] >= 0 ? 'dia ' + s[0].toFixed(2) + ' x ' + s[1].toFixed(2) : s.map(v => v.toFixed(2)).join(' x ')]);
+    const group = T.groups[p[9]], proxy = legacy && t.key === 'home';
+    // The screen type also contains explicit barriers. Keep their original role.
+    const otherBuilding = legacy && t.key === 'screen' && /^(Building \d+$|Other building \()/.test(group);
+    const envelope = otherBuilding || (legacy && t.key === 'wall');
+    const rows = [['Layer', layerLabel[t.layer] || t.layer], cluster ? ['In this twin', '32 clusters · 62 sets'] : [envelope ? 'Parts of type' : 'In this twin', (T.counts[t.key] || 0).toLocaleString() + ' x']];
+    if (proxy) rows.push(...receiverLocation(group));
+    else if (p[9] >= 0) rows.push(['Location', group]);
+    rows.push([cluster || proxy || envelope ? 'Drawn size (m)' : 'Size (m)', p[8] >= 0 ? 'dia ' + s[0].toFixed(2) + ' x ' + s[1].toFixed(2) : s.map(v => v.toFixed(2)).join(' x ')]);
     const names = { vendors: 'Suppliers', unit_kw: 'Unit power (kW)', unit_cost_usd: 'Unit cost (USD)', spec: 'Spec', confidence: 'Confidence', source: 'Source', note: 'Note', bom: 'BOM line' };
     for (const [k, v] of Object.entries(t.info)) { if (k === 'nopick') continue; rows.push([names[k] || k, typeof v === 'number' ? v.toLocaleString() : String(v)]); }
-    if (noiseHome[i] != null) rows.push(['Noise here', noiseHome[i].toFixed(1) + ' dB(A), ' + NO.caseLabel]);
-    const label = cluster ? 'Natural-gas generator cluster' : t.label;
+    if (otherBuilding) rows.push(['Note', 'As-built geometry is unverified. This part count includes both building boxes and any screening walls.']);
+    if (noiseHome[i] != null) rows.push([proxy ? 'Modeled level' : 'Noise here', noiseHome[i].toFixed(1) + ' dB(A), ' + NO.caseLabel]);
+    const label = cluster ? 'Natural-gas generator cluster' : otherBuilding ? 'Modeled building envelope' : t.label;
     el.className = ''; el.innerHTML = '<b>' + label + '</b><table>' + rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>'; updateDynamic(); }
 
   // ---------- interactive lumped energy model (catalog cooling and water scenarios) ----------
@@ -1948,7 +2031,9 @@ void main(){
       $('nload').style.display = 'none';
       const G = N.grid, LUT = {}; for (let i = 0; i < G.chars.length; i++) LUT[G.chars[i]] = G.lo + i;
       const grid = r => { if (typeof r.grid === 'string') r.grid = Array.from(r.grid, ch => LUT[ch]); return r.grid; };
-      const limitDb = N.default_limit?.dba || 45.0;
+      const configured = N.default_limit?.dba;
+      const limitDb = legacy ? (Number.isFinite(configured) ? configured : 45) : configured || 45.0;
+      if (legacy) $('nsum').classList.add('screening');
       // just above the highest ground-level slab so it is not hidden by paving or pads, and under every building
       const slab = Math.max(0, ...T.parts.filter(p => T.types[p[0]].info.nopick && p[8] < 0 && p[4] * p[6] > 400).map(p => p[2] + p[5] / 2));
       let PN, uPN, quad, vao, tex;
@@ -1977,10 +2062,13 @@ void main(){
       $('nmode').value = N.modes.some(m => m.id === N.default_mode) ? N.default_mode : N.modes[0].id;
       $('nvars').innerHTML = (LAYS.length ? '<select id="nlay" aria-label="Site layout"><option value="">Layout: ' + esc(N.base_label || 'as modelled') + '</option>' + LAYS.map(l => '<option value="' + esc(l.id) + '" title="' + esc(l.desc) + '">Layout: ' + esc(l.label) + '</option>').join('') + '</select>' : '') + VARS.map(v => '<label class="row" title="' + esc(v.desc) + '"><input type="checkbox" value="' + esc(v.id) + '">' + esc(v.label) + '</label>').join('');
       $('nlegend').innerHTML = COLS.map((c, i) => '<span><i style="background:' + c + (i === 0 ? ';opacity:.4' : '') + '"></i>' + (i === 0 ? '&lt;' + STEPS[0] : i === STEPS.length ? STEPS[i - 1] + '+' : STEPS[i - 1] + '–' + STEPS[i]) + '</span>').join('') + '<span>dB(A)</span>';
-      // match each modelled home to its part in the scene by position
-      const homeType = T.types.findIndex(t => /^home/.test(t.key)), homeAt = {};
-      if (homeType >= 0) T.parts.forEach((p, i) => { if (p[0] === homeType) homeAt[Math.round(p[1]) + ',' + Math.round(p[3])] = i; });
-      const homeIdx = (N.homes || []).map(h => homeAt[Math.round(h.x) + ',' + Math.round(h.z)]);
+      let homeIdx;
+      if (legacy) homeIdx = receiverIndices(T, N.homes);
+      else {
+        const homeType = T.types.findIndex(t => /^home/.test(t.key)), homeAt = {};
+        if (homeType >= 0) T.parts.forEach((p, i) => { if (p[0] === homeType) homeAt[Math.round(p[1]) + ',' + Math.round(p[3])] = i; });
+        homeIdx = (N.homes || []).map(h => homeAt[Math.round(h.x) + ',' + Math.round(h.z)]);
+      }
       const fz = N.site.fence;
       function show() { const m = $('nmode').value; noiseTint = {}; noiseHome = {};
         $('nvars').style.display = m ? '' : 'none';
@@ -1992,7 +2080,7 @@ void main(){
           picked = (pickAll ? all : []).concat([lay]); key = KEY[m + '|' + picked.slice().sort().join('+')]; }
         const R = key && N.results[key], v = key ? key.split('|')[1] : 'base';
         if (!R) { NO.tex = null; $('nsum').innerHTML = ''; $('nnote').textContent = 'This combination was not computed.'; return done(); }
-        const g = grid(vineland ? {...R} : R), px = new Uint8Array(G.nx * G.nz * 2);
+        const g = grid(vineland || legacy ? {...R} : R), px = new Uint8Array(G.nx * G.nz * 2);
         for (let j = 0; j < G.nz; j++) for (let i = 0; i < G.nx; i++) { const k = j * G.nx + i, lv = g[k];
           const x = G.x0 + (i + 0.5) * G.cell, z = G.z0 + (j + 0.5) * G.cell, inside = x > fz[0] && x < fz[2] && z > fz[1] && z < fz[3];
           px[k * 2] = Math.round(Math.max(0, Math.min(1, (lv - 20) / 80)) * 255);
@@ -2001,14 +2089,21 @@ void main(){
         const mode = N.modes.find(x => x.id === m), byConf = {}, src = ((N.geometry[v] || N.geometry.base || {}).sources || {})[m];
         new Set(src ? src.map(x => x[0]) : Object.keys(N.kinds)).forEach(id => { const k = N.kinds[id]; if (k) (byConf[k.confidence] = byConf[k.confidence] || []).push(k.name.match(/^(?:[^,(]|\([^)]*\))*/)[0].trim()); });
         NO.caseLabel = mode.label + (v === 'base' ? '' : ' + ' + picked.map(id => (VARS.concat(LAYS).find(x => x.id === id) || { label: id }).label).join(' + '));
-        const lv = R.homes || [];
+        const screening = legacy && receiverScreening(T.counts.home, homeIdx, R);
+        const lv = legacy ? screening.levels : R.homes || [];
         lv.forEach((d, n) => { const i = homeIdx[n]; if (i == null) return; noiseHome[i] = d; noiseTint[i] = rgb(COLS[band(d)]).map(c => c / 255); });
-        const rows = [];
-        if (lv.length) { const top = Math.max(...lv), over = (lim) => lv.filter(d => d > lim).length;
-          rows.push(['Homes modelled', lv.length.toLocaleString()], ['Loudest home', top.toFixed(1) + ' dB(A)'], ['Homes above 45 dB(A)', over(45).toLocaleString()], ['Homes above 55 dB(A)', over(55).toLocaleString()]); }
-        const r150 = R.receivers.filter(r => /150$/.test(r.id)); if (r150.length) rows.push(['150 m beyond the fence', Math.min(...r150.map(r => r.dba)).toFixed(0) + ' to ' + Math.max(...r150.map(r => r.dba)).toFixed(0) + ' dB(A)']);
+        const rows = legacy ? screening.rows : [];
+        if (!legacy) {
+          if (lv.length) { const top = Math.max(...lv), over = (lim) => lv.filter(d => d > lim).length;
+            rows.push(['Homes modelled', lv.length.toLocaleString()], ['Loudest home', top.toFixed(1) + ' dB(A)'], ['Homes above 45 dB(A)', over(45).toLocaleString()], ['Homes above 55 dB(A)', over(55).toLocaleString()]); }
+          const r150 = R.receivers.filter(r => /150$/.test(r.id)); if (r150.length) rows.push(['150 m beyond the fence', Math.min(...r150.map(r => r.dba)).toFixed(0) + ' to ' + Math.max(...r150.map(r => r.dba)).toFixed(0) + ' dB(A)']);
+        }
         $('nsum').innerHTML = rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join(''); $('nlegend').style.display = 'flex';
-        $('nnote').innerHTML = esc(mode.desc) + ' Ground colour: level 1.5 m above ground in each ' + G.cell + ' m square; homes take the colour of their own level; inside the fence is left clear. '
+        const reference = legacy ? (Number.isFinite(configured) ? 'Configured contour reference' : 'Default contour reference (configuration unavailable)') +
+          ' ' + limitDb + ' dB(A). ' + (lv.length ? 'Counts include only levels strictly above each threshold. ' : '') +
+          'Screening only. Compliance and occupancy are unverified. ' : '';
+        $('nnote').innerHTML = esc(mode.desc) + ' ' + reference + 'Ground colour: level 1.5 m above ground in each ' + G.cell + ' m square; '
+          + (legacy ? (lv.length ? 'markers show their modeled levels; ' : '') : 'homes take the colour of their own level; ') + 'inside the fence is left clear. '
           + 'Source levels: ' + ['confirmed', 'reported', 'estimate'].filter(c => byConf[c]).map(c => '<span class="basis b-' + (c === 'confirmed' ? 'known' : c === 'reported' ? 'reported' : 'assumed') + '">' + c + '</span> ' + esc(byConf[c].join('; '))).join(' ')
           + '. A screening estimate, not a measurement. <a href="' + NOISE_PAGE + '&mode=' + encodeURIComponent(m) + '&variant=' + encodeURIComponent(v) + '">Full noise study</a>';
         done(); }
