@@ -8,6 +8,85 @@ const entry = pathToFileURL(path.resolve(__dirname, '../viz/supply-chain.html'))
 const original = require('../research/raw/06-supply-chain.json');
 const usd = x => '$' + (x / 1e6).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'M';
 
+async function procurement(page) {
+  const click = selector => page.locator(selector).click();
+  const read = selector => page.locator(selector).innerText();
+  const finish = async expected => assert.equal(await read('#finish strong'), expected + ' wk');
+  const delay = (id, weeks) => page.locator('[data-delay=' + id + ']').evaluate((slider, n) => {
+    slider.value = n;
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+  }, weeks);
+  await page.goto(entry + '#schedule');
+  await finish('85–110');
+  assert.equal(await page.locator('#lanes button').count(), 7);
+  assert.match(await read('#overtake'), /generator \+29 wk/);
+  await click('#overtake');
+  await finish('91–111');
+  await page.locator('[data-delay=gen]').press('ArrowLeft');
+  assert.equal(await page.locator('.lane.critical').count(), 2);
+  await delay('gen', 24);
+  await finish('86–110');
+  assert.match(await read('#gates'), /Generator.*Transformer/);
+  await click('#alternate summary');
+  await page.fill('#bid [name=lo]', '50');
+  await page.fill('#bid [name=hi]', '49');
+  await page.fill('#bid [name=review]', '4');
+  await click('#bid button');
+  assert.equal(await page.locator('#bid').evaluate(form => form.checkValidity()), false);
+  await finish('86–110');
+  await page.fill('#bid [name=hi]', '70');
+  await click('#bid button');
+  await finish('85–110');
+  assert.match(await read('#effect'), /54–74/);
+  await click('#removeBid');
+  await finish('86–110');
+  await page.selectOption('#build', 'shell');
+  await finish('24–42');
+  await click('#pricing [data-key=machine]');
+  assert.equal(await page.locator('#choices em').count(), 2);
+  await click('[data-plant="2"]');
+  await finish('30–52');
+  await click('[data-order=tower]');
+  await delay('tower', 40);
+  await finish('54–66');
+  await click('[data-plant="0"]');
+  await finish('24–42');
+  assert.equal(await page.locator('[data-order=tower]').count(), 0);
+  await page.selectOption('#build', 'it');
+  assert.equal(await page.locator('#trade').isVisible(), false);
+  await delay('logic', 5);
+  await delay('hbm', 10);
+  await delay('pack', 3);
+  await finish('25–29');
+  await click('#constraint [data-id=hbm3e-12hi-stack]');
+  assert.equal(await page.locator('#component').inputValue(), 'hbm3e-12hi-stack');
+  await click('#detail [data-go=schedule]');
+  await finish('25–29');
+  await click('#views [data-key=market]');
+  await click('#markets [data-key=weeks]');
+  await click('#marketList [data-go=schedule]');
+  await finish('25–29');
+  await click('#views [data-key=market]');
+  await click('#marketList [data-id="4"]');
+  await click('#marketDetail [data-go=schedule]');
+  assert.equal(await read('#purchase'), 'Generator');
+  await click('[data-order=rack]');
+  assert.equal(await page.locator('[data-delay=hbm]').inputValue(), '10');
+  await click('#clearPlan');
+  await finish('85–110');
+  await click('#views [data-key=cost]');
+  await click('#costLinks [data-go=schedule]');
+  assert.match(await read('#purchase'), /GPU rack/);
+  await click('#constraint [data-go=bom]');
+  await click('#line [data-go=schedule]');
+  assert.match(await read('#purchase'), /GPU rack/);
+  for (const row of await page.locator('#lanes button').all()) {
+    await row.click();
+    assert.match(await read('#constraint .sources a >> nth=0'), /2026/);
+    assert.match(await page.locator('#constraint .sources a').first().getAttribute('href'), /^https:\/\//);
+  }
+}
+
 async function regression(page) {
   const errors = [];
   page.on('pageerror', e => {
@@ -159,11 +238,21 @@ async function regression(page) {
   await page.getByText(/^6 matching parts/).waitFor({ timeout: 22000 });
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#model').isVisible(), false);
+  await procurement(page);
   await page.goto(entry);
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 840 });
-    for (const view of ['cost', 'market', 'chain', 'vendors', 'bom']) {
+    for (const view of ['cost', 'market', 'schedule', 'chain', 'vendors', 'bom']) {
       await tab(view);
+      if (view === 'schedule') {
+        await click('[data-plant="2"]');
+        await click('[data-order=rack]');
+        await page.locator('[data-delay=hbm]').press('End');
+        await page.locator('[data-delay=pack]').press('End');
+        assert.equal(await read('#finish strong'), '220–224 wk');
+        assert.ok(await page.locator('#schedule button').evaluateAll(buttons =>
+          buttons.every(b => b.scrollWidth <= b.clientWidth + 1)), 'Schedule controls at ' + width);
+      }
       assert.ok(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         view + ' at ' + width
@@ -206,6 +295,9 @@ async function regression(page) {
   ]);
   await page.waitForSelector('#marketList button');
   assert.match(await read('#basis'), /2.512 MW IT/);
+  await tab('schedule');
+  await page.selectOption('#build', 'feed');
+  assert.equal(await read('#finish strong'), '62–82 wk');
   assert.equal(await page.locator('#three').getAttribute('src'), null);
   assert.deepEqual(errors, []);
 }
@@ -224,7 +316,7 @@ async function regression(page) {
   try {
     await regression(await browser.newPage());
     console.log(
-      'Supply chain passed · six designs, costs, evidence, dependency paths, BOM, viewer and responsive layout'
+      'Supply chain passed · six designs, costs, evidence, procurement, dependency paths, BOM, viewer and responsive layout'
     );
   } finally {
     await browser.close();
