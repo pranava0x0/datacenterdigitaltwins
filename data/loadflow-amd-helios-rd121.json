@@ -427,7 +427,32 @@
    "tank_kwh_thermal": 1276,
    "tank_runtime_min": 7.3,
    "time_without_chillers_min": 4.0,
-   "tank_margin_min": 3.3
+   "tank_margin_min": 3.3,
+   "isolated_storage": {
+    "basis": "nominal-water-at-it-load",
+    "validation": "not-validated",
+    "water_cp_kj_kg_k": 4.186,
+    "water_kg_l": 1.0,
+    "it_kw": 10439.94,
+    "support_kw": 599.94,
+    "support_heat_loop": "lt",
+    "ht": {
+     "heat_kw": 8265.6,
+     "delta_k": 12,
+     "energy_kwh": 1056.382,
+     "runtime_min": 7.668
+    },
+    "lt": {
+     "heat_kw": 2174.34,
+     "delta_k": 10,
+     "energy_kwh": 220.08,
+     "runtime_min": 6.073
+    },
+    "runtime_min": 6.073,
+    "limiting_loops": [
+     "lt"
+    ]
+   }
   },
   {
    "case": "One IT train out",
@@ -438,7 +463,32 @@
    "tank_kwh_thermal": 1276,
    "tank_runtime_min": 7.3,
    "time_without_chillers_min": 4.0,
-   "tank_margin_min": 3.3
+   "tank_margin_min": 3.3,
+   "isolated_storage": {
+    "basis": "nominal-water-at-it-load",
+    "validation": "not-validated",
+    "water_cp_kj_kg_k": 4.186,
+    "water_kg_l": 1.0,
+    "it_kw": 10439.94,
+    "support_kw": 599.94,
+    "support_heat_loop": "lt",
+    "ht": {
+     "heat_kw": 8265.6,
+     "delta_k": 12,
+     "energy_kwh": 1056.382,
+     "runtime_min": 7.668
+    },
+    "lt": {
+     "heat_kw": 2174.34,
+     "delta_k": 10,
+     "energy_kwh": 220.08,
+     "runtime_min": 6.073
+    },
+    "runtime_min": 6.073,
+    "limiting_loops": [
+     "lt"
+    ]
+   }
   }
  ],
  "groups": {
@@ -468,5 +518,33 @@
    "event": "Rated limit of the UPS batteries (5 minutes)."
   }
  ],
- "note": "Screening study. Inputs under 'assumptions' are not from the reference design. Battery runtime is on an energy basis from 5 minutes at 3,750 kW per train. Tank runtime uses the full 94.6 m3 over a 11.6 K loop temperature difference against the whole IT load."
+ "note": "Screening study. Inputs under 'assumptions' are not from the reference design. Battery runtime is on an energy basis from 5 minutes at 3,750 kW per train. Tank runtime uses the full 94.6 m3 over a 11.6 K loop temperature difference against the whole IT load.",
+ "storage_design": {
+  "ai_liquid_fraction": 0.84,
+  "ht": {
+   "us_gal": 20000,
+   "supply_c": 36,
+   "return_c": 48
+  },
+  "lt": {
+   "us_gal": 5000,
+   "supply_c": 20,
+   "return_c": 30
+  },
+  "rack_tcs": {
+   "supply_c": 40,
+   "return_c": 49.3
+  },
+  "requirement": {
+   "minutes": 5,
+   "basis": "maximum cooling capacity"
+  },
+  "reference": "Schneider Electric, EcoStruxure Reference Design 121 (RD121DS), revision 0, greenfield. Pages 7\u20138 and 15 cover facility cooling and storage. Pages 9\u201310 cover rack heat and temperatures.",
+  "engineering_source": {
+   "title": "Motivair Cooling Technology Enables the AMD Helios Reference Design",
+   "date": "2026-07-24",
+   "url": "https://www.motivaircorp.com/news/motivair-cooling-technology-enables-the-amd-helios-reference-design/",
+   "locator": "Rack heat split and MCDU-70 sections"
+  }
+ }
 }

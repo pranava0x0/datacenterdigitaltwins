@@ -15,6 +15,20 @@
  "swbd_ka": 65.0,
  "tank_m3": 94.6,
  "loop_dt_k": 11.6,
+ "storage_design": {
+  "ai_liquid_fraction": 0.84,
+  "ht": {"us_gal": 20000, "supply_c": 36, "return_c": 48},
+  "lt": {"us_gal": 5000, "supply_c": 20, "return_c": 30},
+  "rack_tcs": {"supply_c": 40, "return_c": 49.3},
+  "requirement": {"minutes": 5, "basis": "maximum cooling capacity"},
+  "reference": "Schneider Electric, EcoStruxure Reference Design 121 (RD121DS), revision 0, greenfield. Pages 7–8 and 15 cover facility cooling and storage. Pages 9–10 cover rack heat and temperatures.",
+  "engineering_source": {
+   "title": "Motivair Cooling Technology Enables the AMD Helios Reference Design",
+   "date": "2026-07-24",
+   "url": "https://www.motivaircorp.com/news/motivair-cooling-technology-enables-the-amd-helios-reference-design/",
+   "locator": "Rack heat split and MCDU-70 sections"
+  }
+ },
  "confirmed": "rack counts and power, powertrain count and ratings, 3 x 1,250 kW UPS per IT train with 5 minutes at rated load, 65 kA switchboards, 20,000 + 5,000 gal storage",
  "assumptions": {
   "ups_efficiency": 0.97,
