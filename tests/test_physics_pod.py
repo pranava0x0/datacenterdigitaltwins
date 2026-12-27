@@ -1,4 +1,5 @@
 import base64
+from collections import Counter
 import json
 import subprocess
 import sys
@@ -76,6 +77,59 @@ class TestPhysicsAndPod(unittest.TestCase):
             "Outside Air",
         ]
         self.assertEqual([s["name"] for s in fth["stops"]], expected)
+
+    def test_rd110_rack_and_loop_boundaries(self) -> None:
+        root = ROOT / "twins/gb300-nvl72-hall"
+        scene = physics.load_scene_js(root / "out/scene.js")
+        power = json.loads((root / "power.json").read_text())
+        bom = {i["id"]: i for i in json.loads((ROOT / "data/bom.json").read_text())["items"]}
+        types = scene["types"]
+        counts = Counter(types[p[0]]["key"] for p in scene["parts"])
+        # Each rack has two manifolds but contributes only one parallel flow.
+        racks = power["racks"][0]
+        self.assertEqual((racks["n"], racks["kw"]), (48, 142))
+        self.assertEqual((counts["man_s"], counts["man_r"], counts["netrack"]), (48, 48, 48))
+        self.assertEqual(bom["rack-manifold"]["qty_basis"], "per rack")
+        self.assertEqual(counts["man_s"] + counts["man_r"], racks["n"] * bom["rack-manifold"]["qty"])
+        self.assertEqual(bom["cdu-inrow-1350kw"]["qty_basis"], "per hall")
+        self.assertEqual(counts["cdu"], bom["cdu-inrow-1350kw"]["qty"])
+
+        twin = self.thermal["twins"]["gb300-nvl72-hall"]
+        comparison = twin["loop_comparison"]
+        self.assertEqual(comparison, physics.build_thermal_models()["twins"][twin["id"]]["loop_comparison"])
+        self.assertEqual(comparison["validation"], "not-validated")
+        d = comparison["rd110"]
+        labels = {t["key"]: t["label"] for t in types}
+        for pipe, field, temp in (("tcs_s", "tcs_supply_c", 40), ("tcs_r", "tcs_return_c", 50),
+                                  ("ht_s", "ht_supply_c", 37), ("ht_r", "ht_return_c", 47)):
+            self.assertEqual(d[field], temp)
+            self.assertTrue(labels[pipe].endswith(f", {temp} C"))
+
+        # Independent SI check. Only compute heat enters the liquid loop.
+        q_w = 142000 * 0.87
+        modeled_rise = q_w / (4184 * (119 / 60))
+        design_lpm = 60 * q_w / (4184 * 10)
+        w = comparison["water_balance"]
+        self.assertEqual(comparison["lenovo"]["rack_lpm"], 119)
+        self.assertAlmostEqual(w["liquid_kw_per_rack"], q_w / 1000)
+        self.assertAlmostEqual(w["rack_lpm_for_design_rise"], design_lpm, places=3)
+        self.assertAlmostEqual(w["hall_lpm_for_design_rise"], 48 * design_lpm, places=3)
+        self.assertAlmostEqual(w["modeled_tcs_return_c"], 40 + modeled_rise, places=3)
+        self.assertAlmostEqual(w["modeled_ht_return_c"], 37 + modeled_rise, places=3)
+        state = twin["follow_the_heat"]
+        self.assertEqual(state["it_kw"], sum(r["kw"] * r["n"] for r in power["racks"]))
+        self.assertEqual(state["flow_tcs_lpm"], 48 * 119)
+        self.assertEqual(state["tcs_return_c"], w["modeled_tcs_return_c"])
+        self.assertEqual(state["ht_return_c"], w["modeled_ht_return_c"])
+
+    def test_rd110_comparison_rejects_mixed_or_interpolated_evidence(self) -> None:
+        model = self.thermal["twins"]["gb300-nvl72-hall"]["model"]
+        with self.assertRaisesRegex(ValueError, "RD110"):
+            physics.rd110_loop_comparison(dict(model, rack_kw_max=135))
+        table = model["flow_table"]
+        for rows in ([row for row in table if row[0] != 40], table + [[40, 177]]):
+            with self.assertRaisesRegex(ValueError, "LP2357"):
+                physics.rd110_loop_comparison(dict(model, flow_table=rows))
 
     def test_pod_reconstruction_rmse_under_0p25c_and_size(self) -> None:
         pod_path = ROOT / "data/pod-gb300-nvl72-hall.js"
