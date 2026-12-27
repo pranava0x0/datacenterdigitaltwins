@@ -84,6 +84,16 @@
   #pod-heat button { min-height:38px; font-size:12px; }
   #pod-heat .heat-result { margin:6px 0 8px; border-left:3px solid var(--accent); padding-left:8px; }
   #pod-heat details summary { color:var(--accent); cursor:pointer; padding:8px 0; }
+  #martin-water { font-variant-numeric:tabular-nums; }
+  #martin-water p { margin:0 0 8px; }
+  #martin-water input { min-height:32px; accent-color:#08786f; }
+  #martin-water .scale { display:flex; justify-content:space-between; color:var(--mute); font-size:11px; }
+  #martin-water .plot { height:94px; display:flex; align-items:end; border:solid #87949c; border-width:0 0 1px 1px;
+    background:linear-gradient(#d9e2e8 1px,transparent 1px) 0 0/100% 25%,
+               linear-gradient(90deg,#d9e2e8 1px,transparent 1px) 0 0/25% 100% #f4f8fa; }
+  #martin-volume { background:#08786f; }
+  #martin-rate { color:#05645d; font-size:16px; }
+  #martin-water details summary { color:var(--accent); cursor:pointer; padding:12px 0; }
   #rack-collective { font-variant-numeric:tabular-nums; }
   #rack-collective p { margin:0 0 8px; }
   #rack-collective .pair { display:flex; justify-content:space-between; align-items:baseline; gap:6px; flex-wrap:wrap; }
@@ -315,6 +325,31 @@
     <div id="waterbox" style="display:none"></div>
     <div class="hint" id="modelnote"></div>
     <section id="annual-pue-evidence" class="hint" aria-label="Vendor annualized PUE design cases" hidden></section>
+  </details>
+  <details class="settings" id="martin-water" hidden>
+    <summary>Chiller water demand <span class="tag">Martin · 2024 proposal</span></summary>
+    <p>The proposed roof chillers could use up to <b>0.8 acre-feet/year</b> (about 987 m³) of recycled water when available. What flow would use that volume on hot days?</p>
+    <label for="martin-hours">Hours of water assist per year · <b id="martin-duration"></b></label>
+    <input type="range" id="martin-hours" min="50" max="500" step="10" value="200">
+    <div aria-live="polite">
+      <b id="martin-rate"></b>
+      <p id="martin-unit"></p>
+    </div>
+    <div aria-hidden="true">
+      <div class="scale"><span>350 L/min</span><span>Area = annual volume</span></div>
+      <div class="plot"><div id="martin-volume"></div></div>
+      <div class="scale"><span>0 h</span><span>250 h</span><span>500 h</span></div>
+    </div>
+    <p class="sub">Halving the assumed hours doubles the mean flow during use. Peak flow, staging and actual water service are unknown.</p>
+    <h2>Energy model cross-check</h2>
+    <p id="martin-screen"></p>
+    <p class="sub">The model scales cooling water with IT energy. The 0.8 figure covers recycled water for adiabatic assist only. Neither temperature slider sets assist hours. Both volumes are estimates.</p>
+    <details class="sub">
+      <summary>Source and calculation</summary>
+      <p>California Energy Commission, Martin Backup Generating Facility Final EIR, May 2024, CEC-700-2024-001-F, TN 256587. See pp. 3-7 and 4.18-3 for cooling, p. 4.13-5 for 48 chillers and §3.3.10 for design IT load.</p>
+      <p>The separate landscaping discussion (PDF p. 235) mentions 1.0 acre-foot/year. We exclude it, domestic use and grid water. Delivery and meter records remain unverified.</p>
+      <p>Assume 43,560 ft³ per acre-foot and 0.3048 m per foot. Divide annual litres by active minutes, then equally across all 48 units. The hours are hypothetical. The energy model holds the selected IT load for 8,760 hours.</p>
+    </details>
   </details>
   <details class="settings" id="rack-collective" hidden>
     <summary>GPU communication <span class="tag">one NVL72 rack</span></summary>
@@ -659,6 +694,45 @@ function rd110Economizer(scene, state, gap) {
   const floor = TwinModel.cooling(m, u, Ts, -5).coolingKw;
   const trial = TwinModel.cooling({...m, free_approach_k:gap}, u, Ts, Ta);
   return {loops, floor, trialKW:trial.coolingKw, outside:Ta > 39.3};
+}
+
+// Frozen Martin proposal. The FEIR gives an annual quantity only.
+function martinChillers(scene, model) {
+  const water = model?.wue_onsite;
+  if (scene?.id !== 'martin-santa-clara-ca' || model?.id !== scene.id ||
+      model.model_scope !== 'design-sensitivity' || model.it_mw !== 64 ||
+      model.capacity_kind !== 'it' || model.topology !== 'air-chiller' ||
+      water?.value !== 0.02 || water.unit !== 'L/kWh' || water.basis !== 'estimate' ||
+      scene.counts?.chiller !== 48 || !Array.isArray(scene.types) ||
+      !Array.isArray(scene.groups) || !Array.isArray(scene.parts)) return null;
+  const units = scene.parts.filter(p => scene.types[p?.[0]]?.key === 'chiller');
+  const names = new Set(units.map(p => scene.groups[p[9]]));
+  if (units.length !== 48 || units.some((_,i) => !names.has('Proposed chiller ' + (i+1)))) return null;
+  return units.length;
+}
+
+function setupMartinWater(scene, model) {
+  const count = martinChillers(scene, model);
+  if (!count) return;
+  const $ = id => document.getElementById(id);
+  const litres = 0.8 * 43560 * 0.3048 ** 3 * 1000;
+  const hours = $('martin-hours');
+  const render = () => {
+    const h = hours.valueAsNumber;
+    const rate = litres / (60 * h);
+    $('martin-duration').textContent = h + ' h';
+    $('martin-rate').textContent = rate.toFixed(1) + ' L/min · ' + (rate / 3.785411784).toFixed(1) + ' US gpm';
+    $('martin-unit').textContent = (rate / count).toFixed(2) + ' L/min each if all ' + count + ' share equally';
+    $('martin-volume').style.width = (100 * h / 500) + '%';
+    $('martin-volume').style.height = (100 * rate / 350) + '%';
+  };
+  hours.oninput = render;
+  render();
+  $('martin-water').hidden = false;
+  return (itKw, onSiteL) => {
+    $('martin-screen').textContent = 'At ' + (itKw / 1000).toFixed(2) + ' MW IT, the generic 0.02 L/kWh IT estimate gives ' +
+      Math.round(onSiteL / 1000).toLocaleString('en-US') + ' m³/year, ' + (onSiteL / litres).toFixed(2) + '× the proposed recycled volume.';
+  };
 }
 
 // Verify tray membership, not just the site-wide count. Support racks are excluded.
@@ -1105,6 +1179,7 @@ function main() {
   const escHtml = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const TM = window.THERMAL_MODELS;
   const TM_TWIN = (TM && TM.twins && TM.twins[TWIN_ID]) || null;
+  const updateMartinWater = setupMartinWater(T, TM_TWIN);
   const basisCls = b => b === 'confirmed' ? 'b-known' : b === 'reported' ? 'b-reported' : 'b-estimated';
   let onModelUpdate = null;
   function renderWaterBox(itKw, facKw) {
@@ -1113,6 +1188,7 @@ function main() {
     const wOn = TM_TWIN.wue_onsite || { value: 0, basis: 'estimate' };
     const wGr = TM_TWIN.wue_grid || (TM && TM.meta && TM.meta.wue_grid_default) || { value: 1.8, basis: 'estimate' };
     const onSiteL = itKw * 8760 * (wOn.value || 0);
+    updateMartinWater?.(itKw, onSiteL);
     const gridIntensity = Number.isFinite(wGr.value) ? wGr.value : null;
     const gridFraction = TM_TWIN.electricity_supply?.grid_fraction;
     const knownGrid = Number.isFinite(gridIntensity) && Number.isFinite(gridFraction);
