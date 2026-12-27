@@ -165,6 +165,25 @@ The slider spans mathematical bounds. Actual routing, achievable capture and aux
 
 Run `node tests/check_vertiv_pod_heat.cjs` with Node Playwright and Chrome to check the existing scene, normal case, input guards and all 101 slider settings on desktop and mobile layouts.
 
+## OneCore 12.5 transformer current
+
+Open **Model details → Transformer current** in `viewer/index.html?twin=vertiv-onecore-12p5`. The two switches isolate power factor and voltage at constant real load. The comparison reads the saved normal and four single-path outage cases independently of the power overlay. It requires identical active paths within each case and agreement across outages.
+
+**Evidence checked 2026-12-27.** Vertiv, *OneCore*, SL-80761, Reference Design 1, p. 14 (publisher asset `4aee74/globalassets/shared/vertiv-one-core--brochure.pdf`) identifies 12.5 MW, 236 racks including 80 compute racks and four electrical paths with three required. The indexed publisher PDF text was readable. Direct retrieval returned HTTP 403. The exact file hash, revision date and byte identity with the original design source remain unverified. No vendor files are included. The twin models two estimated 2.5 MVA units per path as a single 5 MVA equivalent. Neither that rating nor the assumed mechanical peak is a verified product limit.
+
+**Reproduction.** The modeled IT sum is `80 × 132 + 156 × 12.4 = 12,494.4 kW`. Use the rack sum from `twins/vertiv-onecore-12p5/power.json` before rounding. In `tools/loadflow.py`, the IT input is `A = 12494.4 / 0.97` kW and the mechanical load is `B = 2000` kW. For `n` active paths, take `P = (A + B) / n` kW and `Q = (A tan(acos(0.99)) + B tan(acos(0.90))) / n` kvar. The low-voltage current as a percentage of rated current is `100 × hypot(P,Q) / (5000 × v)`, where `v` is the saved low-voltage magnitude in per unit. The nominal line-to-line voltage and √3 cancel in the current ratio. Set Q to zero for unity power factor or v to one for nominal voltage.
+
+| Active paths | Saved v | Saved maximum | Reconstructed low side | Unity PF only | Nominal voltage only | Both |
+|---|---:|---:|---:|---:|---:|---:|
+| 4 | 0.9830 | 77.2% | 77.02% | 75.69% | 75.71% | 74.40% |
+| 3 | 0.9767 | 103.5% | 103.36% | 101.57% | 100.95% | 99.21% |
+
+The saved maximum in `data/loadflow-vertiv-onecore-12p5.json` uses pandapower 3.5.6. Its [runpp default](https://github.com/e2nIEE/pandapower/blob/v3.5.6/pandapower/run.py#L68-L70) selects current loading. The [two-winding calculation](https://github.com/e2nIEE/pandapower/blob/v3.5.6/pandapower/results_branch.py#L325-L342) takes the higher side relative to its own rated current. The twin uses one equivalent transformer per path with no derating. SHA-256 of the tagged raw files was `3315cf4973fc21bc4169b6e3d78cd5bd668e08c7bdc20cf54b24b6bada798670` for `run.py` and `a459bb04c6a4943914ef10030c3926155842bc05bf1d5fc4ae64e7d6ed7b5a0a` for `results_branch.py`.
+
+Even taking the saved voltage minus 0.00005 pu, the low-side estimates stay below 77.03% and 103.37%. The saved maxima are at least 77.15% and 103.45% allowing for rounding. This implies the high side sets the maximum under these assumptions. The export omits individual winding currents. Changing power factor can change voltage and losses in a fresh load flow. The switches hold other inputs fixed and give no operating recommendation, thermal limit, trip prediction or compliance determination.
+
+Run `node tests/check_onecore_current.cjs` with Playwright and Chrome for scene parity, independent current arithmetic, input perturbations and responsive interactions.
+
 ## Workload-energy research
 
 Use [the workload-energy workflow](workload-energy.md) for PowerX acquisition and offline replay. Research bundles and extracts are separate from twin inputs. A benchmark GPU-energy coefficient does not replace provisioned capacity, rack power or facility energy without matched boundaries and held-out validation. Promote supported inputs explicitly into the twin evidence and build dependency set before model use.
