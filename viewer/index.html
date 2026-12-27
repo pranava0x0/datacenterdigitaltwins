@@ -46,6 +46,20 @@
   #tank-study summary { cursor:pointer; color:var(--accent); padding:8px 0; }
   #tank-study p { margin:6px 0; }
   #powerbox:has(#tank-study:not([hidden])) td:first-child { white-space:normal; }
+  #sharing { font-size:12px; font-variant-numeric:tabular-nums; }
+  #sharing > summary { font-size:13px; }
+  #sharing .split { display:flex; align-items:baseline; justify-content:space-between; gap:4px; flex-wrap:wrap; }
+  #sharing select { margin:4px 0 10px; }
+  #sharing p { margin:6px 0; }
+  #sharing .mode { padding:9px 0; border-top:1px solid var(--line); }
+  #sharing .tracks { position:relative; margin:5px 0; background:#e9edf2; }
+  #sharing .tracks::after { content:""; position:absolute; top:-3px; bottom:-3px; left:var(--rating); border-left:2px solid var(--ink); }
+  #sharing .tracks i { display:block; background:#1768ac; height:8px; }
+  #sharing .tracks i + i { background:#739caa; border-top:2px solid var(--panel); height:6px; }
+  #sharing .over .tracks i:first-child { background:#b64b12; }
+  #sharing .over strong { color:#a43c0b; }
+  #sharing small { display:block; color:var(--mute); font-size:11px; }
+  #sharing details summary { color:var(--accent); cursor:pointer; padding:10px 0; }
   details.settings { margin-top:12px; border-top:1px solid var(--line); }
   details.settings > summary { cursor:pointer; font-weight:600; padding:12px 0; min-height:44px; }
   #right details.settings > summary .tag { font-weight:400; }
@@ -223,6 +237,36 @@
       </details>
     </section>
     <div class="hint" id="pnote"></div>
+  </details>
+  <details class="settings" id="sharing" hidden>
+    <summary>IT UPS load sharing <span class="tag">sensitivity</span></summary>
+    <label for="share-count">Active IT power trains</label>
+    <select id="share-count">
+      <option value="3">3 of 4 · one unavailable</option>
+      <option value="4">4 of 4 · all active</option>
+    </select>
+    <label class="split" for="share-extra">Busiest train above average <b id="share-value"></b></label>
+    <input id="share-extra" type="range" min="0" max="20" step="0.5" value="10">
+    <small id="share-key"></small>
+    <div id="share-modes" aria-live="polite"></div>
+    <template id="share-mode">
+      <div class="mode">
+        <div class="split"><b></b><strong></strong></div>
+        <small class="load"></small>
+        <div class="tracks" aria-hidden="true"><i></i><i></i></div>
+        <div class="split"><span class="busy"></span><span class="other"></span></div>
+        <small class="split"><span class="spare"></span><span class="threshold"></span></small>
+      </div>
+    </template>
+    <p id="share-basis"></p>
+    <details>
+      <summary>Calculation and source</summary>
+      <p id="share-rating"></p>
+      <p>The slider moves load to one train. The others split the remainder equally. The 0–20% range is illustrative. The threshold is the increase above equal share that brings the busiest train to its rating. Total spare is combined rated output minus IT load.</p>
+      <p>MaxLPS uses an estimated 156 kW per rack and a three-train minimum. Its four-train split is hypothetical. This comparison leaves the power study and 3D colours unchanged.</p>
+      <p>Actual feeder assignments and demand are unknown. This steady output estimate excludes transients, overload duration, cooling and upstream losses. It cannot establish operating limits or compliance.</p>
+      <small>Schneider Electric, RapidScale Modular Data Center Reference Design 115, revision 0. Page 2 covers rack operating states and networking. Page 3 gives IT UPS ratings.</small>
+    </details>
   </details>
   <details class="settings" id="noisebox" style="display:none">
     <summary>Outdoor noise <span class="tag">ISO 9613-2 screening</span></summary>
@@ -929,6 +973,43 @@ function main() {
 
   // ---------- power-train study (results of tools/loadflow.py, carried in the scene file) ----------
   const PW = T.meta.power;
+  if (T.id === 'schneider-rd115-rapidscale' && TwinModel.rd115Sharing) {
+    const $ = id => document.getElementById(id);
+    const count = $('share-count'), slider = $('share-extra');
+    const kw = n => n.toLocaleString('en-US', {maximumFractionDigits:1}) + ' kW';
+    function updateSharing() {
+      const live = Number(count.value), pct = Number(slider.value);
+      const study = TwinModel.rd115Sharing(T, live, pct);
+      $('sharing').hidden = !study;
+      if (!study) return;
+      const {ratingKw, networkKw, modes} = study;
+      const scale = ratingKw * 1.2;
+      $('sharing').style.setProperty('--rating', (100 * ratingKw / scale) + '%');
+      $('share-value').textContent = pct + '%';
+      slider.setAttribute('aria-valuetext', pct + '% above equal share');
+      $('share-key').textContent = `Top bar · busiest train. Lower bar · each other train. Vertical line · ${kw(ratingKw)} UPS output rating.`;
+      $('share-modes').replaceChildren(...modes.map(m => {
+        const row = $('share-mode').content.firstElementChild.cloneNode(true);
+        row.classList.toggle('over', m.marginKw < 0);
+        row.querySelector('b').textContent = m.mode;
+        row.querySelector('strong').textContent = Math.abs(m.marginKw) < 0.05 ? 'At rating'
+          : kw(Math.abs(m.marginKw)) + (m.marginKw < 0 ? ' above rating' : ' below rating');
+        row.querySelector('.load').textContent = `${m.racks} × ${m.mode === 'MaxLPS' ? '≈' : ''}${kw(m.rackKw)} AI · ${kw(m.itKw)} IT`;
+        row.querySelector('.busy').textContent = 'Busiest ' + kw(m.busiestKw);
+        row.querySelector('.other').textContent = 'Others ' + kw(m.otherKw) + ' each';
+        row.querySelector('.spare').textContent = 'Total spare ' + kw(live * ratingKw - m.itKw);
+        row.querySelector('.threshold').textContent = `Threshold +${m.crossoverPct.toFixed(2)}%`;
+        const bars = row.querySelectorAll('i');
+        bars[0].style.width = (100 * m.busiestKw / scale) + '%';
+        bars[1].style.width = (100 * m.otherKw / scale) + '%';
+        return row;
+      }));
+      $('share-basis').textContent = `Each total includes ${kw(networkKw)} of networking. Max-Q and Max-P rack counts change with train availability. These splits are hypothetical.`;
+      $('share-rating').textContent = `Each IT train has ${T.meta.params.ups_per_train} × ${kw(T.meta.params.ups_kw)} UPS units. The ${live} active trains provide ${kw(live * ratingKw)} of combined rated output.`;
+    }
+    count.onchange = slider.oninput = updateSharing;
+    updateSharing();
+  }
   function showStorage(ride) {
     const $ = id => document.getElementById(id);
     const design = PW.storage_design, result = ride?.isolated_storage;

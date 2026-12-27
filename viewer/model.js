@@ -62,7 +62,48 @@
     else t0=Math.max(t0,(clipY-o[1])/d[1]);
     return t0<=t1?t0:Infinity;
   }
-  const api={cooling,bounds,rayHit};
+  // RD115 rev 0 pp. 2–3. Compare steady IT UPS output only. No inference
+  // about actual feeder assignments, overload duration or cooling capacity.
+  function rd115Sharing(scene, live, excessPct) {
+    if (scene?.id !== 'schneider-rd115-rapidscale') return null;
+    const p = scene.meta?.params, power = scene.meta?.power, counts = scene.counts;
+    if (![3, 4].includes(live) || !Number.isFinite(excessPct) || excessPct < 0 || excessPct > 20)
+      throw new RangeError('Expected 3 or 4 IT trains and 0–20% above the mean');
+    if (power?.twin !== scene.id || p?.it_trains !== 4 || p.ai_racks !== 56 || counts?.ptmod !== p.it_trains ||
+        !Number.isInteger(p.ups_per_train) || p.ups_per_train <= 0 || !Number.isFinite(p.ups_kw) ||
+        counts.ups !== p.it_trains * p.ups_per_train || counts.busbar !== p.ai_racks ||
+        counts.netrack !== 32 || !Number.isFinite(p.net_kw) || p.net_kw <= 0 || !Array.isArray(power.cases)) return null;
+    const ratingKw = p.ups_per_train * p.ups_kw;
+    if (!Number.isFinite(ratingKw) || ratingKw <= 0) return null;
+
+    // Use the existing balanced studies, excluding mechanical outages and
+    // the deliberately uncurtailed 56-rack IT-train-out counterexample.
+    function study(mode, rackKw) {
+      const cases = power.cases.filter(c => c?.rack_kw === rackKw &&
+        (live === 4 ? c.out === null : typeof c.out === 'string' && c.out.startsWith('IT-') && c.active_racks < p.ai_racks));
+      const racks = cases[0]?.active_racks;
+      if (!Number.isInteger(racks) || racks <= 0 || racks > p.ai_racks ||
+          !Number.isFinite(rackKw) || rackKw <= 0 ||
+          !cases.every(c => c.active_racks === racks && c.ups_kw_per_train === ratingKw &&
+            c.it_kw === racks * rackKw + p.net_kw &&
+            Array.isArray(c.trains) && c.trains.filter(t => /^IT-/.test(t?.train)).length === live)) return null;
+      return {mode, racks, rackKw};
+    }
+    // MaxLPS is a vendor estimate, absent from the load-flow cases.
+    // Page 2 specifies at least three IT trains. Four is a sharing sensitivity.
+    const modes = [study('Max-Q', p.ai_kw_maxq), study('Max-P', p.ai_kw_maxp),
+      {mode:'MaxLPS', racks:p.ai_racks, rackKw:156}];
+    if (modes.some(m => !m)) return null;
+    return {ratingKw, networkKw:p.net_kw, modes:modes.map(m => {
+      const itKw = m.racks * m.rackKw + p.net_kw;
+      const meanKw = itKw / live;
+      const busiestKw = meanKw * (1 + excessPct / 100);
+      const otherKw = (itKw - busiestKw) / (live - 1);
+      return {...m, itKw, meanKw, busiestKw, otherKw, marginKw:ratingKw - busiestKw,
+        crossoverPct:100 * (ratingKw / meanKw - 1)};
+    })};
+  }
+  const api={cooling,bounds,rayHit,rd115Sharing};
   if(typeof module==='object' && module.exports)module.exports=api;
   else root.TwinModel=api;
 })(globalThis);
