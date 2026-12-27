@@ -71,6 +71,17 @@
   #pod-heat button { min-height:38px; font-size:12px; }
   #pod-heat .heat-result { margin:6px 0 8px; border-left:3px solid var(--accent); padding-left:8px; }
   #pod-heat details summary { color:var(--accent); cursor:pointer; padding:8px 0; }
+  #path-current { font-variant-numeric:tabular-nums; }
+  #path-current p { margin:0 0 8px; }
+  #path-current label { min-height:36px; }
+  #path-current .reading { display:flex; justify-content:space-between; flex-wrap:wrap; margin-top:10px; }
+  #path-current .scale { position:relative; height:9px; margin:6px 0; background:#e6ebf0; }
+  #path-current .scale::after { content:""; position:absolute; top:-4px; bottom:-4px; left:var(--rating); border-left:2px solid var(--ink); }
+  #path-current .scale i { display:block; height:100%; background:#1768ac; }
+  #path-current .above .scale i { background:#b64b12; }
+  #path-current .above strong { color:#a43c0b; }
+  #path-current .hint { border-top:1px solid var(--line); padding-top:8px; }
+  #path-current details summary { cursor:pointer; padding:10px 0; color:var(--accent); }
   details.settings { margin-top:12px; border-top:1px solid var(--line); }
   details.settings > summary { cursor:pointer; font-weight:600; padding:12px 0; min-height:44px; }
   #right details.settings > summary .tag { font-weight:400; }
@@ -273,6 +284,35 @@
     </section>
     <div class="hint" id="pnote"></div>
   </details>
+  <details class="settings" id="path-current" hidden>
+    <summary>Transformer current <span class="tag">OneCore 12.5</span></summary>
+    <p>Why can 4.96 MW on a 5 MVA path draw more than rated current?</p>
+    <p class="sub">Low-voltage current per active path at fixed real power. The mark shows 100% of the assumed rating.</p>
+    <label class="row"><input type="checkbox" id="unity-pf">Set power factor to 1</label>
+    <label class="row"><input type="checkbox" id="nominal-voltage">Set voltage to nominal</label>
+    <div aria-live="polite" aria-atomic="true">
+      <div id="four-paths">
+        <div class="reading"><b>Normal · 4 paths</b><strong></strong></div>
+        <div class="scale" aria-hidden="true"><i></i></div>
+        <div class="sub"></div>
+      </div>
+      <div id="three-paths">
+        <div class="reading"><b>One out · 3 paths</b><strong></strong></div>
+        <div class="scale" aria-hidden="true"><i></i></div>
+        <div class="sub"></div>
+      </div>
+    </div>
+    <div class="hint">
+      <p id="path-max"></p>
+      <p>These switches isolate arithmetic effects. Voltage can change with the load. The saved cases stay fixed. Actual operating limits are unknown.</p>
+    </div>
+    <details class="sub">
+      <summary>Basis and limits</summary>
+      <p>Vertiv OneCore, SL-80761, Reference Design 1, p. 14 gives four paths with three required. The twin estimates one 5 MVA equivalent per path and splits 12.4944 MW of IT plus conversion losses and 2 MW of mechanical load evenly.</p>
+      <p>With 97% conversion efficiency and IT and mechanical power factors of 0.99 and 0.90, the combined power factor is about 0.983. Divide apparent power by 5 MVA and by voltage in per unit (pu).</p>
+      <p>Actual transformer ratings, protection settings, thermal history and permissible overload duration are unknown. This comparison cannot establish trip risk or design compliance.</p>
+    </details>
+  </details>
   <details class="settings" id="sharing" hidden>
     <summary>IT UPS load sharing <span class="tag">sensitivity</span></summary>
     <label for="share-count">Active IT power trains</label>
@@ -473,6 +513,40 @@ function vertivPodBasis(scene, model) {
     support: 2 * p.support_racks_per_row * p.support_rack_kw,
     designLiquid: 968,
   };
+}
+
+// Read the two balanced OneCore states only when all four outage cases agree.
+function oneCorePaths(scene) {
+  if (scene.id !== 'vertiv-onecore-12p5') return null;
+  const {params:p, power} = scene.meta || {};
+  const a = power?.assumptions, cases = power?.cases;
+  if (power?.twin !== scene.id || power.tool !== 'pandapower 3.5.6' ||
+      p?.compute !== 80 || p.compute_kw !== 132 || p.others !== 156 || p.other_kw !== 12.4 ||
+      a?.ups_efficiency !== 0.97 || a.it_power_factor !== 0.99 || a.mech_power_factor !== 0.90 ||
+      a.mech_peak_kw !== 2000 || !Array.isArray(cases) || cases.length !== 5) return null;
+  const it = (p.compute * p.compute_kw + p.others * p.other_kw) / a.ups_efficiency;
+  const kw = it + a.mech_peak_kw;
+  const kvar = it * Math.tan(Math.acos(a.it_power_factor)) +
+    a.mech_peak_kw * Math.tan(Math.acos(a.mech_power_factor));
+  const names = ['PATH-A', 'PATH-B', 'PATH-C', 'PATH-D'];
+  const states = [];
+  for (const out of [null, ...names]) {
+    const rows = cases.find(c => c?.out === out)?.trains;
+    const live = names.filter(name => name !== out);
+    if (!Array.isArray(rows) || rows.length !== live.length ||
+        !live.every(name => rows.some(r => r?.train === name))) return null;
+    const {lv_voltage_pu:v, loading_pct:max} = rows[0];
+    if (!Number.isFinite(v) || v <= 0 || !Number.isFinite(max) || max <= 0 ||
+        !rows.every(r => r.rating_mva === 5 && r.load_kw === Math.round(kw / live.length) &&
+          r.lv_voltage_pu === v && r.loading_pct === max)) return null;
+    const mva = Math.hypot(kw, kvar) / live.length / 1000;
+    // The saved maximum includes both sides. Allow for rounded voltage and loading.
+    if (100 * mva / (5 * (v + 0.00005)) > max + 0.05) return null;
+    if (out && states[1]) {
+      if (states[1].v !== v || states[1].max !== max) return null;
+    } else states.push({mw:kw / live.length / 1000, mva, v, max});
+  }
+  return states;
 }
 
 function main() {
@@ -1051,6 +1125,31 @@ function main() {
 
   // ---------- power-train study (results of tools/loadflow.py, carried in the scene file) ----------
   const PW = T.meta.power;
+  const paths = oneCorePaths(T);
+  if (paths) {
+    const $ = id => document.getElementById(id);
+    const unity = $('unity-pf'), nominal = $('nominal-voltage');
+    const scale = Math.max(1.1, ...paths.map(r => r.mva / (5 * Math.min(1, r.v))));
+    $('path-current').style.setProperty('--rating', 100 / scale + '%');
+    function updateCurrent() {
+      paths.forEach(({mw, mva, v}, i) => {
+        const block = $(i ? 'three-paths' : 'four-paths');
+        const apparent = unity.checked ? mw : mva;
+        const voltage = nominal.checked ? 1 : v;
+        const pct = 100 * apparent / (5 * voltage);
+        block.querySelector('strong').textContent = pct.toFixed(2) + '%';
+        block.querySelector('.sub').textContent = mw.toFixed(3) + ' MW · ' +
+          apparent.toFixed(3) + ' MVA · ' + voltage.toFixed(4) + ' pu';
+        block.querySelector('i').style.width = pct / scale + '%';
+        block.classList.toggle('above', pct > 100);
+      });
+    }
+    $('path-max').textContent = 'Saved transformer loading is ' + paths[0].max.toFixed(1) +
+      '% normally and ' + paths[1].max.toFixed(1) + '% with one path out. pandapower reports the higher of the two winding current percentages.';
+    unity.onchange = nominal.onchange = updateCurrent;
+    updateCurrent();
+    $('path-current').hidden = false;
+  }
   if (T.id === 'schneider-rd115-rapidscale' && TwinModel.rd115Sharing) {
     const $ = id => document.getElementById(id);
     const count = $('share-count'), slider = $('share-extra');
