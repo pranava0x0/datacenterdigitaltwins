@@ -149,6 +149,22 @@ For total IT load `P` (AI plus all networking), `n` active IT trains and fractio
 
 Run `python3 -S -m unittest discover -s tests -p test_rd115_sharing.py` for the numerical sweep and scene checks. With Node Playwright and Chrome available, run `node tests/check_rd115_sharing.cjs` for the local viewer.
 
+## Vertiv #027 pod heat split
+
+Open **Model details → Pod heat split** in `viewer/index.html?twin=vertiv-027`. This viewer-only comparison holds one of two pods at nominal IT load, independent of the Energy model controls and power cases.
+
+Source checked 2026-12-27 — Vertiv, *Vertiv 360AI – High Density Reference Design for AI*, AI Reference Design #027, SL-80148. The twin uses the 04/25 issue, thermal option 1. Page 1 gives the 77% liquid and 23% air split. The 08/25 issue gives the same nominal pod load on p. 1, 968 kW liquid and 288 kW air in the pod diagram on pp. 2–3, and the rack mix on p. 4. Use those design heat figures as a separate comparison only. Equipment revisions stay outside the twin. The diagram implies 77.07% liquid, so using the rounded 77% would understate the diagram's liquid duty by 0.88 kW per pod. The August figures were checked against indexed publisher text; a fresh request to the August URL served the April issue, so the original August PDF bytes are unverified. Neither source file is included.
+
+The scene and `twins/vertiv-027/power.json` give 8 × 142 = 1,136 kW compute and 12 × 10 = 120 kW support per pod. This agrees with the normal case in `data/loadflow-vertiv-027.json` (4 × 628 kW IT across two pods). Exclude the separate 155 kW peak case. The 0.85 liquid fraction in `data/thermal-models.js` has no rack scope. As a sensitivity, assign it to compute and vary the support fraction `s` from 0 to 1. Assume steady state with all IT power becoming heat inside the boundary.
+
+- Liquid heat is `0.85 × 1136 + 120s` kW. Air takes the balance of 1,256 kW.
+- Air-only support leaves 290.4 kW to air. Applying 85% across both groups leaves 188.4 kW, shifting 102 kW per pod between cooling paths without changing IT load.
+- Matching the diagram requires a compute fraction of `(968 − 120s) / 1136`. Both 85.21% compute with air-only support (rounded) and 85% compute with 2% support fit the aggregate. The split by rack group remains undetermined.
+
+The slider spans mathematical bounds. Actual routing, achievable capture and auxiliary loads are unknown. These are heat duties in kW. No cooling electricity, energy savings, capacity margin or measured performance follows from this balance alone.
+
+Run `node tests/check_vertiv_pod_heat.cjs` with Node Playwright and Chrome to check the existing scene, normal case, input guards and all 101 slider settings on desktop and mobile layouts.
+
 ## Workload-energy research
 
 Use [the workload-energy workflow](workload-energy.md) for PowerX acquisition and offline replay. Research bundles and extracts are separate from twin inputs. A benchmark GPU-energy coefficient does not replace provisioned capacity, rack power or facility energy without matched boundaries and held-out validation. Promote supported inputs explicitly into the twin evidence and build dependency set before model use.
