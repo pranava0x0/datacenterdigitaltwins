@@ -10,27 +10,27 @@
     "published": true
   },
   "through": "full",
-  "python": "3.14.2 (main, Jan 14 2026, 23:37:46) [Clang 21.1.4 ]",
+  "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
   "evidence": "legacy-unmigrated",
   "inputs": {
     "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
-    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "data/noise_sources.json": "729c7e3c8e13f1855565fdd9a19ba1317a5c01e6043b414c0c2b99d5da9ad42a",
     "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
     "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
-    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/noise.py": "081ecbc90bb66ba608158b31957e1e4d106593253f0a88ff00bba2981aa5a1f5",
     "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
     "tools/twin_catalog.py": "489b4c334b4628696e3bdba17cbc348133b4956363a48410f661ab8ae09e4d30",
     "tools/twinlib.py": "d84c3458f3d3a457818126a89cc0a0042c62c53427f7b584e4e6e5de8b3fe492",
     "tools/validate_data.py": "39a82f9eff6f84dae440adfd3b976fb8ba3310da3469aaf66e6ab3f94d5b70aa",
     "twins/vantage-va2/design.py": "86439e090c04627ba69df2c335662b10c75d1f21aa7be3bc6e7613d06b1fd0f0",
-    "twins/vantage-va2/noise.json": "5f46c37aa0d6bd5ba44bc6b790c1c06f9b53a3745c6c5ce62da3c017901b36aa",
+    "twins/vantage-va2/noise.json": "e2ef923a12384428795200487503a9dfe850505db01d90ecad5e769464fc7a6d",
     "twins/vantage-va2/osm_geom.json": "26d7d62a391d8fa0aa2e9871c8c7a53c6330bb2b270e112afbf1d81c15d2c9b4"
   },
   "outputs": {
-    "data/noise-vantage-va2.js": "807bc39161cd568e98ecbd8a485746976bddef4061f0ee9cff76ed3a2f8474cf",
+    "data/noise-vantage-va2.js": "2527067483f8901144751e546d32d3b2ca2164fbeabada50f28f72c5e0b8dc94",
     "twins/vantage-va2/out/parts.csv": "25de3d4f7810525c0a17739340ac874edffe8c0b3f91562320e921c230baeef2",
-    "twins/vantage-va2/out/scene.js": "ca64b63595f15e0d54a6e3815c962466b4549b113d2eea8afa096bb20377f97a",
-    "twins/vantage-va2/out/vantage-va2.glb": "3905c5a548a1b29d418090089f1b33f04d0f288ee242bc3587cb7c413efe28bb",
+    "twins/vantage-va2/out/scene.js": "6430d15d215af9597087814968fe44e2e468716aa6afd1a6e110882c4e0ab7b6",
+    "twins/vantage-va2/out/vantage-va2.glb": "11c13ba267c258a3125b0fd7a155796bd28039383945925d9134c4b676852cb2",
     "twins/vantage-va2/out/vantage-va2.usda": "f6c8982b5495f88028f4557d9d18b7ecae5f4a37c10bfc1b91c3ebfcd54c3c42"
   },
   "steps": [

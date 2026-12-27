@@ -14,31 +14,32 @@
   "evidence": "legacy-unmigrated",
   "inputs": {
     "data/bom.json": "801da474110a140b787cda2210c6a0007112a300dfb461dc7b05f46c4593dd70",
-    "data/noise_sources.json": "38f40097f0d4f2ccda6037bf0730a12171d0163780122c646dfe3834063ad1d9",
+    "data/noise_sources.json": "729c7e3c8e13f1855565fdd9a19ba1317a5c01e6043b414c0c2b99d5da9ad42a",
     "requirements.lock": "2505928cc3cd99229fc3004ae4e29d238a098d97650d8230a5f0ec76bbc126dd",
     "tools/blocks.py": "e8f120defacd3cf795a1c9cc620cff756a33d02164bdc911981cc8a280667dbc",
     "tools/build_bom_twin.py": "7e3debb9ba02172eeeab804eeeb5642a45737d0b8b9c0c5506cbff87f6aedca7",
     "tools/check_scripts.py": "2f6ab1d9221dc5660d4e4363b7e05739d182a19ee3212ca5425b9e21ea3d84f7",
-    "tools/loadflow.py": "9daa0713be52c842693d99ac1b2196f59e8470c2a353bd7233cbd6390227537b",
-    "tools/noise.py": "7cac9a0120e65076cc4c5a4f7f7bbceb1b372f7a676d5fb31763e99b7304f421",
+    "tools/loadflow.py": "92af1df3616e401f74369c56a0b0adfca30b910e0007b4bca7e9c6a5b22c1e69",
+    "tools/noise.py": "081ecbc90bb66ba608158b31957e1e4d106593253f0a88ff00bba2981aa5a1f5",
     "tools/noise_data.py": "cf00bdb7f9675487e97d2769a99e54f90188f8869da8d3dd8724b7b6356d1d5e",
+    "tools/thermal_storage.py": "e9f16316be2c6597e51648ae1cce6e24bc780ab58cd90ee4df8c84a73be902d4",
     "tools/twin_catalog.py": "489b4c334b4628696e3bdba17cbc348133b4956363a48410f661ab8ae09e4d30",
     "tools/twinlib.py": "d84c3458f3d3a457818126a89cc0a0042c62c53427f7b584e4e6e5de8b3fe492",
     "tools/validate_data.py": "39a82f9eff6f84dae440adfd3b976fb8ba3310da3469aaf66e6ab3f94d5b70aa",
     "twins/amd-helios-rd121/bom.json": "4c7b37df073d29f206709d4a3cceb46602a3f11f56b71aed0fac69a91a7c9787",
     "twins/amd-helios-rd121/design.py": "33204dddfeb980a75510bfccec6951b5eceb84895315f92a904b43e5be94b222",
-    "twins/amd-helios-rd121/noise.json": "9d11b53e8370dd3575689a5dc5ac62d3215d4bbce252eff0ef0b219c08f47fef",
-    "twins/amd-helios-rd121/power.json": "ede3b56879c2ff691196ace887b8cb34d0a4a3491ee01a82659197aaf8e71556"
+    "twins/amd-helios-rd121/noise.json": "25cf4d046090d646e0d478a440cb9924ada51ade5e98f768adb862c2d6915b18",
+    "twins/amd-helios-rd121/power.json": "a3c1744c8e1f9d9afd8e5858fca1b8126e8b83c298f3cc7f19ba5d131158978c"
   },
   "outputs": {
     "data/bom-amd-helios-rd121.js": "d7ced5cf27ceb2a2f50a8a4833e2b853eb0e66d19b84b4a65793d31ddcf400a9",
     "data/bom-amd-helios-rd121.json": "de025c291fce426fa3269da5e52b9f81a832fa73a2d2cf42006c45b88f4e72f0",
-    "data/loadflow-amd-helios-rd121.json": "90c864cf7e922d06d98b7429a0c71f5fea86ca6009742948c90f3f2cb610859d",
-    "data/noise-amd-helios-rd121.js": "ed005a8d5ddbba0bf87cf400ceeaea77c434c743c3d451ef9dfcb29a5c1e5a7b",
-    "twins/amd-helios-rd121/out/amd-helios-rd121.glb": "f40796e247059b03373d25b2f58dd15e3fff090142875056b06efbc8ddc033ba",
+    "data/loadflow-amd-helios-rd121.json": "ae0a660d67e13a3e5888b59fe980fa6dd53eb162e4b411738847391583542e1a",
+    "data/noise-amd-helios-rd121.js": "6547990028b8ccf4c34d64ab944ebfddfbe99c9ac0a6d44c40ec963991a4c290",
+    "twins/amd-helios-rd121/out/amd-helios-rd121.glb": "335fb57f9dea0e6ce0dc037953f83e691e24f9ad11d66fb0d2d3f8c8c6c9c772",
     "twins/amd-helios-rd121/out/amd-helios-rd121.usda": "ad8d09c4b69ec13d0a44321b7c0e2e005a3b024f6f3a0b8b4212ec85b1dbef01",
     "twins/amd-helios-rd121/out/parts.csv": "26f44e2252e54c93a8631e65da9b52d165f30242cff7070ae824876fc1493cbb",
-    "twins/amd-helios-rd121/out/scene.js": "1d1c036733d8ab84224fa117f0ff1b70237c004e255a6c32a832179b25b3af99"
+    "twins/amd-helios-rd121/out/scene.js": "369dce3589e4237b0b3d24d6a9035a24ee7d013d5acfb52f36e9efb43e7f8d65"
   },
   "steps": [
     [
