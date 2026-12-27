@@ -101,7 +101,7 @@ TWIN_OVERRIDES: dict[str, dict[str, Any]] = {
         "it_mw": 10.440, "it_mw_basis": "confirmed",
         "it_mw_note": "40 AMD Helios MI455X racks x 246 kW + 22 support racks (Schneider RD121).",
         "topology": "dlc-dry-cooler", "topology_basis": "confirmed",
-        "pue_design": 1.12, "liquid_frac": 0.86,
+        "pue_design": 1.12, "liquid_frac": 0.86,  # Legacy catalog fallback only.
     },
     "schneider-rd115-rapidscale": {
         "it_mw": 11.408, "it_mw_basis": "reported",
@@ -575,6 +575,13 @@ def build_thermal_models() -> dict[str, Any]:
         for key in ("capacity_scope", "model_scope", "pue_note", "annual_pue_design"):
             if key in ov:
                 rec[key] = ov[key]
+
+        if tid == "amd-helios-rd121":
+            power = json.loads((ROOT / "twins" / tid / "power.json").read_text(encoding="utf-8"))
+            design = power.get("storage_design")
+            if design is not None:
+                rec["liquid_frac"] = round(design["ai_liquid_fraction"], 3)
+                rec["liquid_frac_scope"] = "AI rack heat only (RD121DS revision 0, p. 9)"
 
         if tid == "gb300-nvl72-hall":
             scene = load_scene_js(ROOT / "twins/gb300-nvl72-hall/out/scene.js")
