@@ -37,6 +37,19 @@
   #loop-comparison th, #loop-comparison td { text-align:right; }
   #loop-comparison td:first-child,
   #loop-comparison th:first-child { text-align:left; }
+  #economizer { margin:4px 0 8px; border-block:1px solid var(--line); font-size:12px; font-variant-numeric:tabular-nums; }
+  #economizer summary { cursor:pointer; padding:10px 0; color:var(--accent); }
+  #economizer > summary { font-size:13px; font-weight:600; }
+  #economizer .outside { color:#993c08; background:#fff0df; }
+  #economizer input { min-height:28px; }
+  #economizer svg { width:100%; display:block; font-size:11px; fill:var(--mute); }
+  #economizer .pair { display:flex; justify-content:space-between; gap:4px; flex-wrap:wrap; }
+  #economizer .trial { color:#006a67; }
+  #economizer .key::before { content:""; display:inline-block; width:14px; margin:0 4px 3px 0; border-top:2px dashed; }
+  #economizer .trial::before { border-top-style:solid; }
+  #economizer th, #economizer td { text-align:right; padding:3px 0; }
+  #economizer tr > :first-child { text-align:left; }
+  #economizer p { margin:6px 0; }
   #annual-pue-evidence ul { padding-left:18px; }
   #tank-study { border-top:1px solid var(--line); margin-top:10px; padding-top:10px; font-size:12px; }
   #tank-study h3 { margin:0 0 6px; font-size:13px; }
@@ -232,6 +245,44 @@
     <div>IT load <b id="vU"></b></div><input type="range" id="sU" min="10" max="100" value="100">
     <div>Coolant supply to racks <b id="vT"></b></div><input type="range" id="sT" min="25" max="45" value="35">
     <div>Outdoor dry-bulb <b id="vA"></b></div><input type="range" id="sA" min="-5" max="45" value="25">
+    <details id="economizer" hidden>
+      <summary>Free cooling thresholds <span class="tag" id="ambient-scope"></span></summary>
+      <label class="pair" for="yard-gap">Trial minimum water–air gap <b id="gap-value"></b></label>
+      <input type="range" id="yard-gap" min="6" max="14" value="12">
+      <div class="pair"><span class="key" id="base-cooling"></span><b class="key trial" id="trial-cooling"></b></div>
+      <svg viewBox="0 0 280 132" role="img" aria-labelledby="cooling-title">
+        <title id="cooling-title"></title>
+        <text x="2" y="13">Cooling power (kW)</text>
+        <text x="278" y="13" text-anchor="end">Outdoor air (°C)</text>
+        <rect id="outside-band" y="26" height="84" fill="#fce5ce"/>
+        <path d="M36 26H268 M36 68H268 M36 110H268" stroke="#c9d1da"/>
+        <g text-anchor="end">
+          <text x="32" y="30" id="cooling-top"></text><text x="32" y="72" id="cooling-mid"></text>
+          <text x="32" y="114">0</text>
+        </g>
+        <g text-anchor="middle">
+          <text x="36" y="126">−5</text><text x="82.4" y="126">5</text>
+          <text x="128.8" y="126">15</text><text x="175.2" y="126">25</text>
+          <text x="221.6" y="126">35</text><text x="268" y="126">45</text>
+        </g>
+        <path id="trial-curve" fill="none" stroke="#007872" stroke-width="3"/>
+        <path id="base-curve" fill="none" stroke="#283e58" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <line id="air-marker" y1="22" y2="110" stroke="#17212b"/>
+        <circle id="trial-point" r="4.5" fill="#007872" stroke="white" stroke-width="1.5"/>
+      </svg>
+      <b id="cooling-change" aria-live="polite"></b>
+      <table>
+        <thead><tr><th scope="col">Trial loop</th><th scope="col">Free through</th><th scope="col">Power step</th></tr></thead>
+        <tbody id="cooling-steps"></tbody>
+      </table>
+      <p class="hint">The trial follows load and rack supply above. Its slider leaves the 10 K model unchanged. The steps simulate on/off control. Shading marks temperatures above RD110’s −9.6 to 39.3°C ambient range.</p>
+      <details>
+        <summary>Model rule and sources</summary>
+        <p>Free cooling applies while outdoor air plus the trial gap is at or below facility water supply. Above that boundary the model adds loop heat divided by the assumed coefficient of performance (9 for liquid, 5 for air). Pumps and fans still draw power in free cooling.</p>
+        <p>Schneider Electric, EcoStruxure Reference Design 110, RD110DS revision 3, pp. 3–4. Design supplies are 40°C to racks, 37°C to CDUs and 23°C to fan walls. The model keeps the CDU gap at 3 K as rack supply changes.</p>
+        <p>The 6–14 K trial range explores the model’s 10 K outdoor approach. These switches are illustrative. Actual control settings, partial cooling and delivered capacity are unknown. Schneider Electric, Economizer Modes of Data Center Cooling Systems, White Paper 132 revision 0, p. 3 describes partial compressor bypass.</p>
+      </details>
+    </details>
     <table id="model"></table>
     <section id="loop-comparison" class="hint" aria-labelledby="loop-heading" hidden>
       <h3 id="loop-heading">Full load · fixed comparison</h3>
@@ -537,6 +588,28 @@ precision highp float;
 in vec3 vWPos;
 uniform float uClipY;
 void main(){ if(vWPos.y > uClipY) discard; }`;
+
+// Fixed RD110 reference, live rack supply. Only the outdoor approach varies in the trial.
+function rd110Economizer(scene, state, gap) {
+  const m = scene?.meta?.model;
+  const p = scene?.meta?.params;
+  if (scene?.id !== 'gb300-nvl72-hall' || m?.free_approach_k !== 10 ||
+      p?.tcs_c?.[0] !== 40 || p.ht_c?.[0] !== 37 || p.lt_c?.[0] !== 23 ||
+      m.cdu_approach_k !== 3 || m.lt_supply_c !== 23 || m.ht_chiller_cop !== 9 || m.lt_chiller_cop !== 5 ||
+      !Number.isFinite(gap) || gap < 6 || gap > 14 || !state) return null;
+  const {u, Ts, Ta, htSupply, liqKw, airKw, coolingKw} = state;
+  if (![u, Ts, Ta, htSupply, liqKw, airKw, coolingKw].every(Number.isFinite) ||
+      u < 0.1 || u > 1 || Ts < 25 || Ts > 45 || Ta < -5 || Ta > 45 ||
+      htSupply !== Ts - m.cdu_approach_k || liqKw <= 0 || airKw <= 0) return null;
+  const loops = [
+    {label:'Fan walls', supply:m.lt_supply_c, step:airKw / m.lt_chiller_cop},
+    {label:'CDUs', supply:htSupply, step:liqKw / m.ht_chiller_cop}
+  ].sort((a,b) => a.supply - b.supply);
+  // Both loops are free at the cold edge of this plot for every permitted setting.
+  const floor = TwinModel.cooling(m, u, Ts, -5).coolingKw;
+  const trial = TwinModel.cooling({...m, free_approach_k:gap}, u, Ts, Ta);
+  return {loops, floor, trialKW:trial.coolingKw, outside:Ta > 39.3};
+}
 
 // SL-80148 (08/25) compares two identical pods. Recheck if the mix or fraction scope changes.
 function vertivPodBasis(scene, model) {
@@ -1000,8 +1073,56 @@ function main() {
       $('loop-flow-source').href = l.url;
       $('loop-flow-source').textContent = l.locator;
     }
+    function showEconomizer(state) {
+      const gap = $('yard-gap').valueAsNumber;
+      const study = rd110Economizer(T, state, gap);
+      $('economizer').hidden = !study;
+      if (!study) return;
+      const {loops, floor, trialKW, outside} = study;
+      const top = Math.ceil((floor + loops[0].step + loops[1].step) / 200) * 200;
+      const x = temp => 36 + (temp + 5) * 232 / 50;
+      const y = kw => 110 - kw * 84 / top;
+      const curve = approach => {
+        let kw = floor, path = 'M36 ' + y(kw);
+        for (const loop of loops) {
+          kw += loop.step;
+          path += 'H' + x(loop.supply - approach) + 'V' + y(kw);
+        }
+        return path + 'H268';
+      };
+      $('ambient-scope').textContent = outside ? 'Beyond RD110 range' : 'RD110';
+      $('ambient-scope').classList.toggle('outside', outside);
+      $('gap-value').textContent = gap + ' K';
+      $('yard-gap').setAttribute('aria-valuetext', gap + ' kelvin');
+      $('base-cooling').textContent = 'Model · ' + state.coolingKw.toFixed(1) + ' kW';
+      $('trial-cooling').textContent = 'Trial · ' + trialKW.toFixed(1) + ' kW';
+      $('cooling-top').textContent = top;
+      $('cooling-mid').textContent = top / 2;
+      $('outside-band').setAttribute('x', x(39.3));
+      $('outside-band').setAttribute('width', 268 - x(39.3));
+      $('base-curve').setAttribute('d', curve(MD.free_approach_k));
+      $('trial-curve').setAttribute('d', curve(gap));
+      $('air-marker').setAttribute('x1', x(state.Ta));
+      $('air-marker').setAttribute('x2', x(state.Ta));
+      $('trial-point').setAttribute('cx', x(state.Ta));
+      $('trial-point').setAttribute('cy', y(trialKW));
+      const delta = trialKW - state.coolingKw;
+      const change = delta === 0 ? 'Same cooling power' :
+        Math.abs(delta).toFixed(1) + ' kW ' + (delta > 0 ? 'more' : 'less') + ' in trial';
+      $('cooling-change').textContent = change + ' at ' + state.Ta + '°C outdoors';
+      $('cooling-title').textContent = 'Modeled cooling electricity against outdoor temperature. ' + $('cooling-change').textContent;
+      $('cooling-steps').replaceChildren();
+      for (const loop of loops) {
+        const row = $('cooling-steps').insertRow();
+        row.insertCell().textContent = loop.label;
+        row.insertCell().textContent = (loop.supply - gap) + '°C';
+        row.insertCell().textContent = '+' + loop.step.toFixed(1) + ' kW';
+      }
+    }
+    $('yard-gap').oninput = () => showEconomizer(window.__model);
     const upd = (init) => { const u = +$('sU').value / 100, Ts = +$('sT').value, Ta = +$('sA').value;
       const state = TwinModel.cooling(MD, u, Ts, Ta);
+      showEconomizer(state);
       const { rackKw, itKw, liqKw, airKw, lpm, dT, Tret, htSupply, freeL, freeA, loss, other } = state;
       const fac = state.facKw;
       $('vU').textContent = Math.round(u * 100) + '%'; $('vT').textContent = Ts + ' C'; $('vA').textContent = Ta + ' C';
