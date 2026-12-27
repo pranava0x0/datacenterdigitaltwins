@@ -60,6 +60,17 @@
   #sharing .over strong { color:#a43c0b; }
   #sharing small { display:block; color:var(--mute); font-size:11px; }
   #sharing details summary { color:var(--accent); cursor:pointer; padding:10px 0; }
+  #pod-heat { font-variant-numeric:tabular-nums; }
+  #pod-heat p { margin:0 0 8px; }
+  #pod-heat .heat-label { display:flex; justify-content:space-between; flex-wrap:wrap; gap:2px; font-size:12px; }
+  #pod-heat .heat-label span:first-child { color:#075da4; }
+  #pod-heat .heat-label span:last-child { color:#96430c; }
+  #pod-heat .heat-bar { background:#ca702f; margin:3px 0 10px; border-radius:3px; overflow:hidden; }
+  #pod-heat .heat-bar i { display:block; height:10px; background:#1768ac; border-right:2px solid white; }
+  #pod-heat input { min-height:28px; }
+  #pod-heat button { min-height:38px; font-size:12px; }
+  #pod-heat .heat-result { margin:6px 0 8px; border-left:3px solid var(--accent); padding-left:8px; }
+  #pod-heat details summary { color:var(--accent); cursor:pointer; padding:8px 0; }
   details.settings { margin-top:12px; border-top:1px solid var(--line); }
   details.settings > summary { cursor:pointer; font-weight:600; padding:12px 0; min-height:44px; }
   #right details.settings > summary .tag { font-weight:400; }
@@ -215,6 +226,30 @@
     <div id="waterbox" style="display:none"></div>
     <div class="hint" id="modelnote"></div>
     <section id="annual-pue-evidence" class="hint" aria-label="Vendor annualized PUE design cases" hidden></section>
+  </details>
+  <details class="settings" id="pod-heat" hidden>
+    <summary>Pod heat split <span class="tag">fixed IT load</span></summary>
+    <p>One 1,256 kW pod · 8 compute racks at 142 kW and 12 support racks at 10 kW.</p>
+    <p class="sub">Assume liquid takes 85% of compute heat. How much support heat follows it?</p>
+    <label for="support-share">Support heat to liquid <b id="support-pct"></b></label>
+    <input id="support-share" type="range" min="0" max="100" value="0">
+    <p><button id="support-air">Air-only support</button><button id="support-same">85% on both</button></p>
+    <b>Vertiv design · Aug 2025</b>
+    <div class="heat-label"><span>968 kW liquid</span><span>288 kW air</span></div>
+    <div class="heat-bar" aria-hidden="true"><i id="design-liquid"></i></div>
+    <b>Assumed split</b>
+    <div class="heat-label"><span id="pod-liquid"></span><span id="pod-air"></span></div>
+    <div class="heat-bar" aria-hidden="true"><i id="scenario-liquid"></i></div>
+    <div class="heat-result" aria-live="polite" aria-atomic="true">
+      <strong id="air-difference"></strong>
+      <div class="sub" id="capture-match"></div>
+    </div>
+    <p class="hint">IT heat only. Independent of the Energy model sliders. Actual rack splits and cooling electricity are unknown.</p>
+    <details class="sub">
+      <summary>Assumptions and sources</summary>
+      <p>Vertiv 360AI Reference Design #027, SL-80148. The twin uses 04/25, p. 1 (77% liquid, 23% air). Only the pod heat comparison uses 08/25, pp. 2–3 (pod diagram) and p. 4 (rack mix). August figures were checked against indexed publisher text; a fresh PDF request served the April issue.</p>
+      <p>The twin catalog gives 85% without specifying which racks. Here each kW of IT becomes one kW of heat. Liquid takes the assumed shares and air takes the rest. The slider explores mathematical bounds. Equipment capability and measured performance are unverified.</p>
+    </details>
   </details>
   <details class="settings" id="powerbox" style="display:none">
     <summary>Power trains <span class="tag">screening study</span></summary>
@@ -424,6 +459,21 @@ precision highp float;
 in vec3 vWPos;
 uniform float uClipY;
 void main(){ if(vWPos.y > uClipY) discard; }`;
+
+// SL-80148 (08/25) compares two identical pods. Recheck if the mix or fraction scope changes.
+function vertivPodBasis(scene, model) {
+  if (scene.id !== 'vertiv-027' || model?.id !== scene.id || model.it_mw !== 2.512 ||
+      model.liquid_frac !== 0.85 || model.liquid_frac_scope != null) return null;
+  const p = scene.meta?.params;
+  if (p?.pods !== 2 || p.it_racks_per_row !== 4 || p.support_racks_per_row !== 6 ||
+      p.rack_kw !== 142 || p.support_rack_kw !== 10 ||
+      scene.counts?.busbar !== 16 || scene.counts.suprack !== 24) return null;
+  return {
+    compute: 2 * p.it_racks_per_row * p.rack_kw,
+    support: 2 * p.support_racks_per_row * p.support_rack_kw,
+    designLiquid: 968,
+  };
+}
 
 function main() {
   const T = window.TWIN, cv = document.getElementById('c'), errEl = document.getElementById('err');
@@ -885,6 +935,34 @@ function main() {
     };
     for (const id of ['sU', 'sT', 'sA']) $(id).oninput = () => updGen(false);
     updGen(true);
+  }
+
+  const pod = vertivPodBasis(T, TM_TWIN);
+  if (pod) {
+    const $ = id => document.getElementById(id);
+    const {compute, support, designLiquid} = pod;
+    const total = compute + support;
+    const slider = $('support-share');
+    const updateSplit = () => {
+      const supportLiquid = support * slider.valueAsNumber / 100;
+      const liquid = compute * TM_TWIN.liquid_frac + supportLiquid;
+      const airDelta = designLiquid - liquid;
+      const match = 100 * (designLiquid - supportLiquid) / compute;
+      $('support-pct').textContent = slider.value + '%';
+      slider.setAttribute('aria-valuetext', slider.value + '%');
+      $('pod-liquid').textContent = liquid.toFixed(1) + ' kW liquid';
+      $('pod-air').textContent = (total - liquid).toFixed(1) + ' kW air';
+      $('scenario-liquid').style.width = 100 * liquid / total + '%';
+      $('air-difference').textContent = airDelta === 0 ? 'Air heat matches the design' :
+        Math.abs(airDelta).toFixed(1) + ' kW ' + (airDelta > 0 ? 'more' : 'less') + ' heat to air than design';
+      $('capture-match').textContent = 'To match the design at this support share, liquid would need to take ' + match.toFixed(2) + '% of compute heat.';
+    };
+    $('design-liquid').style.width = 100 * designLiquid / total + '%';
+    slider.oninput = updateSplit;
+    $('support-air').onclick = () => { slider.value = '0'; updateSplit(); };
+    $('support-same').onclick = () => { slider.value = '85'; updateSplit(); };
+    updateSplit();
+    $('pod-heat').hidden = false;
   }
 
   function draw() {
