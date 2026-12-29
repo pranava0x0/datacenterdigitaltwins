@@ -207,6 +207,93 @@ body{margin:0;background:#f7f6f2;color:#24213b;font:15px/1.45 system-ui,sans-ser
   #replay #outdoor{min-height:82px;font-size:13px}
 }
 </style>
+<style>
+#opt{--night:#171d39;--aqua:#78ebd0;--lilac:#c6baff;--cider:#ffb372;min-width:0}
+#ops #opt :is(h2,h3){letter-spacing:-.035em}
+#ops #opt p{font-size:14px;max-width:78ch}
+#opt .arena{display:grid;gap:18px;align-items:start;margin-top:15px}
+#opt .brief{display:grid;gap:12px;min-width:0}
+#opt .brief select{width:100%;background:white}
+#opt .brief label{display:block}
+#opt .brief .row label{flex:1}
+#opt details{border-top:1px solid var(--line)}
+#ops #opt summary{padding:10px 0}
+#opt .plots{min-width:0;background:var(--night);border-radius:12px;color:white;padding:16px 18px 10px}
+#opt .plots .tag{color:var(--aqua)}
+#ops #opt .plots h3{font-size:21px;margin:5px 0 10px}
+#ops #opt .plots p{color:#d3d8f0;font-size:13px;margin:8px 0}
+#opt #options{display:grid;gap:2px}
+#ops #opt .option{border:1px solid transparent;border-top-color:#414661;display:grid;grid-template-columns:116px 1fr 95px;align-items:center;gap:10px;padding:9px 6px;text-align:left;color:white;border-radius:4px}
+#ops #opt button.option:is(:hover,:focus-visible,[aria-pressed=true]){border-color:var(--aqua);background:#262f50}
+#ops #opt .option small{display:block;font:12px/1.4 var(--mono);color:#d1d8ef;margin-top:3px}
+#opt .option .rank{text-align:right;font:600 14px var(--mono)}
+#opt .option .rank small{color:var(--aqua)}
+#opt .option.bad .rank small{color:var(--cider)}
+#opt .candidate{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center}
+#ops #opt .candidate a{color:#ddd6ff;justify-content:center;font-size:11px}
+#opt #sweep{position:relative;height:44px;display:flex;padding:10px 0;cursor:pointer}
+#opt #sweep i{flex:1}
+#opt #sweep i+ i{border-left:1px solid #fff2}
+#opt #sweep .current{outline:2px solid var(--ink);z-index:1}
+#opt #sweep .current:before{content:'';position:absolute;top:0;border:5px solid transparent;border-top-color:var(--ink);margin-left:-3px}
+#opt .scale{display:flex;justify-content:space-between;color:var(--muted);font:11px var(--mono)}
+#opt #sweepKey{display:flex;gap:4px 12px;flex-wrap:wrap;margin-top:8px;font-size:12px}
+#opt #sweepKey i{width:9px;height:9px;display:inline-block;background:var(--color);margin-right:4px}
+#ops #opt #matched[aria-pressed=true]{background:#dceee6;border-color:#157565;color:#13584c}
+#ops #opt #matched{font-size:13px}
+#opt .compare tr:last-child td{vertical-align:top}
+#opt .track{display:block;position:relative;height:15px;background:#303651;border-radius:2px}
+#opt .track i{display:block;height:100%;background:var(--lilac);border-radius:2px}
+#opt .front .track i{background:var(--aqua)}
+#opt .bad .track i{background:repeating-linear-gradient(-45deg,#e99661 0 2px,#714d4b 2px 5px)}
+#opt .track b{position:absolute;height:25px;top:-5px;border-left:2px solid #fff}
+#opt .brief .limits{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+#opt .limits>div{min-width:0}
+#ops #opt .limits :is(label,output){font-size:13px}
+#opt .auditText{font-size:13px;color:var(--muted);margin:10px 0}
+#opt .headToHead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+#ops #opt .headToHead select{width:100%;background:white}
+#opt .drawing{display:block;width:100%;max-height:205px;background:#e9e9f0;margin:8px 0}
+#opt .drawing text{font:12px var(--mono);fill:#504d69}
+#ops #opt #bandNote{padding:10px 12px;background:#e4eee9;border-left:3px solid #00766c;margin-top:12px}
+#ops #opt .plots a{color:#dbd6ff}
+#opt .chips{color:var(--muted);font-size:13px}
+#opt .compare{width:100%;table-layout:fixed;border-collapse:collapse;margin:14px 0;font-size:14px}
+#opt .compare :is(td,th){text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#opt .compare th:first-child{width:26%;padding-left:0}
+#opt .compare td{font-variant-numeric:tabular-nums}
+#opt .over{color:#913107;background:#fff0d9}
+#opt .chosen{background:#e5f2eb}
+#opt .sources{display:flex;flex-wrap:wrap;gap:0 16px}
+#ops #opt .sources a{font-size:13px}
+#opt .facts{padding-bottom:12px}
+#ops #opt .facts p{margin-top:8px}
+#ops #opt .facts ul{padding-left:20px;max-width:80ch}
+#ops #opt .facts li+li{margin-top:8px}
+#ops #opt .brief .modes button{font-size:13px}
+@media(min-width:900px){
+ #opt .arena{grid-template-columns:minmax(355px,.85fr) minmax(0,1.45fr);gap:30px}
+ #opt .plots{position:sticky;top:12px}
+}
+@media(max-width:600px){
+ #opt .plots{padding:13px 10px}
+ #ops #opt .option{grid-template-columns:97px 1fr 76px;gap:5px;padding:8px 4px;font-size:13px}
+ #ops #opt .option small{font-size:10px}
+ #opt .candidate{grid-template-columns:minmax(0,1fr) 40px}
+ #ops #opt .candidate a{font-size:10px}
+ #opt .option .rank{font-size:12px}
+ #opt .compare{font-size:12px}
+ #opt .compare :is(td,th){padding:8px 3px}
+ #opt .headToHead{gap:10px}
+ #ops #opt .headToHead select{font-size:13px;padding:6px}
+ #ops #opt .chips{font-size:12px}
+ #opt .brief{gap:7px}
+ #ops .views{justify-content:space-between;gap:4px}
+ #ops .views a{font-size:12px}
+ #ops .views #workModel{display:none}
+ #ops #opt .limits .row{gap:1px 6px}
+}
+</style>
 </head>
 <body>
 <main id="ops">
@@ -224,8 +311,89 @@ body{margin:0;background:#f7f6f2;color:#24213b;font:15px/1.45 system-ui,sans-ser
 <nav class="views" aria-label="Operations views">
   <a href="#shift-day" id="plannerLink">Shift planner</a>
   <a href="#work" id="workLink">RD110 · Work &amp; heat</a>
+  <a href="#optimize" id="optLink">Optimizer</a>
   <a id="workModel" href="../viewer/index.html?twin=gb300-nvl72-hall" hidden>3D model ↗</a>
 </nav>
+<section id="opt" hidden aria-labelledby="optTitle">
+  <div class="row"><h2 id="optTitle">Design optimizer</h2><button id="optReset" class="flat">Reset limits</button></div>
+  <p class="sub" id="optIntro">Compare six designs at equal IT power. Find the smallest whole build of each kind that covers demand. Computing output can differ.</p>
+  <p id="optStatus" role="status">Reading local cost and thermal models…</p>
+  <div id="optBody" hidden>
+    <div class="arena">
+      <div class="brief">
+        <div>
+          <div class="row"><label for="itTarget">Continuous IT</label><output for="itTarget" id="targetMW"></output></div>
+          <input type="range" id="itTarget" min="2" max="12" step=".1" value="7.5">
+          <div id="sweepBox">
+            <div id="sweep" aria-hidden="true"></div>
+            <div class="scale"><span>2 MW</span><span>Top choice by load</span><span>12 MW</span></div>
+            <div id="sweepKey"></div>
+          </div>
+        </div>
+        <button id="matched" aria-pressed="false">Match 48 GB300 racks · 7.536 MW</button>
+        <div>
+          <label for="reserve">Capacity required during service</label>
+          <select id="reserve">
+            <option value="normal">Normal load only</option>
+            <option value="train" selected>One IT train reserved per build</option>
+            <option value="hall">One complete build held spare</option>
+          </select>
+        </div>
+        <div>
+          <label for="objective">Minimize among feasible designs</label>
+          <select id="objective"></select>
+        </div>
+        <div class="modes" role="group" aria-label="Uncertainty scenario">
+          <button data-bound="central">Planning case</button><button data-bound="upper">High estimates</button>
+        </div>
+        <p id="caseNote" class="fine"></p>
+        <details id="capDrawer">
+          <summary>Adjust seven limits and maintenance hours</summary>
+          <div class="limits" id="limitsGrid"></div>
+          <p class="auditText">Source sum compares identical outdoor sound sources. It cannot predict noise at a home. Staffing assumes two continuous posts plus service work.</p>
+        </details>
+      </div>
+      <div class="plots">
+        <div class="tag" id="scoreline"></div>
+        <h3 id="leadDesign" role="status"></h3>
+        <div id="options" role="group" aria-label="Choose the left comparison design"></div>
+        <p id="plotKey"></p>
+        <p id="blocked"></p>
+        <p id="stress"></p>
+      </div>
+    </div>
+    <section class="section">
+      <div class="row"><h2>Compare two builds</h2><button class="flat" id="topPair">Show top two</button></div>
+      <p class="sub">One strip per build. Width shows installed MW. Purple marks compute power, silver marks support and teal shows liquid duty. These are capacity diagrams.</p>
+      <p id="bandNote"></p>
+      <div class="headToHead">
+        <div><select id="leftDesign" aria-label="Left design"></select><div id="leftPlan"></div></div>
+        <div><select id="rightDesign" aria-label="Right design"></select><div id="rightPlan"></div></div>
+      </div>
+      <table class="compare" aria-label="Inputs and estimates for both designs"><thead id="pairHead"></thead><tbody id="pairRows"></tbody></table>
+      <p class="fine">Orange cells exceed a limit. Bands show alternative inputs. Check the sources below each drawing before comparing estimates.</p>
+    </section>
+    <section class="notes">
+      <details id="optMethod"><summary>Calculation, uncertainty and exclusions</summary>
+        <div class="facts">
+          <p>Use one architecture per candidate. Test one to six whole builds. Take the first that covers demand under the chosen reserve. Extra builds increase cost, floor and equipment without improving the other objectives in this linear model. A full spare costs the same as an active unit. Spare standby energy and interconnection costs are unknown and omitted.</p>
+          <ul>
+            <li><b>Capacity.</b> Balance demand across copies. In the train case use the smaller of design IT and three nominal UPS train outputs per build. RD115 also respects its reduced Max-Q count. In the whole-build case remove one complete unit instead. These are separate arithmetic tests. Transfer paths, transient loading, fault tolerance, maintainability certification and actual availability remain unverified.</li>
+            <li><b>Layout.</b> Compare summed IT floor only. Area excludes support rooms and outdoor yards. Repeated modules assume independent infrastructure. The diagram encodes capacity, not physical placement.</li>
+            <li><b>Heat and electricity.</b> Scale both rack groups together. Liquid share uses a published hall split where available, otherwise compute capture times compute share. Air takes the rest. Screen air duty against the selected budget. No plant sizing or part-load curve is inferred. Estimated facility draw = IT × twin PUE. High adds 0.06 to PUE as in the shift planner. Heat to ambient equals facility draw without recovery or storage. Daily energy assumes 24 equal hours.</li>
+            <li><b>Water.</b> Multiply IT MWh/day by the twin’s on-site cooling L/kWh. Planning uses the point estimate. High uses the upper bound. This is an intensity sensitivity, excluding grid water and domestic use. Zero is a modeled endpoint.</li>
+            <li><b>Noise.</b> Hold sound power per outdoor cooling package equal and assume independent simultaneous operation. Relative to one such source, the increase is 10 log₁₀(count) dB. High adds an illustrative 3 dB per source relative to the fixed baseline. Equipment sound, spectrum, screening and distance are unknown. This constraint measures source count exposure only.</li>
+            <li><b>Labor.</b> Add service hours per CDU, outdoor package and IT train group per year to 2 × 8,760 employee hours. Divide by 1,700 available hours per FTE. These are editable workload assumptions and a fixed coverage example. No workforce records or shift feasibility implied.</li>
+            <li><b>Capital.</b> Sum the first five non-land BOM buckets once per build in nominal USD. Planning uses the midpoint, high uses the upper end. Price proxies and construction allowances can dominate the comparison. No bids, financing, land or operating expenses.</li>
+          </ul>
+          <p>Among designs meeting all seven limits, a frontier design has no other feasible choice at least as good on every metric and strictly better on one. Sort by the selected metric, then frontier membership and capital. The strip above the controls repeats this screen every 0.1 MW, showing the first result at ties. A tie is not evidence of equivalence. High inputs move together as a stress test, without probabilities. No guarantee outside the chosen assumptions.</p>
+          <div class="sources"><a href="../data/thermal-models.js">Thermal inputs</a><a href="https://www.osha.gov/otm/section-3-health-hazards/chapter-5">OSHA · decibel addition</a><a href="#shift-day">Staffing assumptions</a><a href="#work">RD110 workload replay</a></div>
+        </div>
+      </details>
+      <details><summary>Evidence for all six reference designs</summary><div class="facts" id="refNotes"></div></details>
+    </section>
+  </div>
+</section>
 <div id="replay" hidden>
   <div class="lead">
     <h2>Can the queue wait for cooler air?</h2>
@@ -1090,6 +1258,330 @@ function initWorkReplay() {
   route();
 }
 if (!$('app').hidden) initWorkReplay();
+</script>
+<script id="design-model">
+'use strict';
+// Version 1 inputs. ID is the shared catalog key. No cross-repository writes.
+const referenceOptions = [
+  {id:'gb300-nvl72-hall',name:'RD110',rack:'GB300',layout:'Three pods',kw:7536,ai:48,aux:48,density:142,area:510,
+    plant:'Two chilled loops · fan walls',power:'Separate IT and mechanical trains',train:3000,
+    cdu:9,outdoor:9,source:'Schneider RD110 · pp. 1–4',url:'https://download.se.com/files?p_Doc_Ref=RD110DSR0&p_File_Name=RD110DSR3-GB300.pdf&p_enDocType=Other+technical+guide#page=4',
+    note:'IT floor and rack ratings from the design. Nine chillers are a twin estimate. Apply the twin’s 87% capture to compute only.'},
+  {id:'vertiv-027',name:'360AI 027',rack:'GB300',layout:'Two pods',kw:2512,ai:16,aux:24,density:142,area:320,inferred:true,
+    plant:'XDU + perimeter air · chillers',power:'Shared sources · separate IT UPS',train:1000,
+    cdu:4,outdoor:3,source:'Vertiv SL-80148 · pp. 1–4',url:'https://www.vertiv.com/4989b2/globalassets/documents/brochures/vertiv-reference-design-027-ds-en-na-2025-sl-80148-web.pdf#page=1',split:.77,
+    note:'Option 1. Published 77% liquid share for the hall. The twin assumes a 20 × 16 m hall and unity output factor for the 1,000 kVA UPS. Equipment revisions differ.'},
+  {id:'vertiv-megamod-hdx-combo',name:'MegaMod',rack:'Liquid racks',layout:'Four stacked blocks',kw:5200,ai:32,aux:40,density:142,area:478,
+    plant:'Trim coolers + air chillers',power:'Four modular UPS groups',train:2400,
+    cdu:8,outdoor:5,source:'Vertiv Combo 2 · pp. 14–16',url:'https://www.vertiv.com/48fafe/globalassets/shared/vertiv-megamod-coolchip-brochure.pdf#page=14',split:.87,
+    note:'Published 87% liquid share for the hall. Rack power allocation, five outdoor units and grouping each power module as one train are estimates. The cost model borrows GB300 prices.'},
+  {id:'amd-helios-rd121',name:'RD121',rack:'Helios',layout:'Two AI pods + support',kw:10440,ai:40,aux:22,density:246,area:6516*.09290304,
+    plant:'Adiabatic dry coolers + chillers',power:'Separate IT and mechanical trains',train:3750,
+    cdu:6,outdoor:13,source:'Schneider RD121 · pp. 1, 3, 7–10',url:'https://download.se.com/files?p_Doc_Ref=RD121DS&p_File_Name=RD121DSR0-MI455X.pdf',
+    note:'Greenfield fan walls. IT floor 6,516 ft². Capture is 84% of compute heat. Outdoor counts are estimates. Rack and network costs use GB300 proxies.'},
+  {id:'schneider-rd115-rapidscale',name:'RD115',rack:'Rubin Max-Q',layout:'Four prefab clusters',kw:11408,ai:56,aux:32,density:188,area:5486*.09290304,
+    plant:'Adiabatic fluid coolers + chillers',power:'Prefabricated IT trains · 2N mechanical',train:3750,
+    cdu:6,outdoor:13,source:'Schneider RD115 · pp. 2–6',url:'https://download.se.com/files?p_Doc_Ref=RD115DSR0&p_enDocType=Application+Notes#page=2',
+    note:'All-active Max-Q. The service case caps compute at 50 × 188 kW plus 880 kW networking. IT floor 5,486 ft². Six CDUs follow the drawing despite a conflicting table. Fluid cooler count and 88% compute capture are assumptions. GB300 price proxy.'},
+  {id:'vertiv-onecore-12p5',name:'OneCore',rack:'GB200',layout:'Hybrid shell + skids',kw:12494,ai:80,aux:156,density:132,area:24.7*40,inferred:true,
+    plant:'Trim coolers + air chillers',power:'Four paths · modular power skids',train:4200,
+    cdu:9,outdoor:8,source:'Vertiv OneCore 1 · pp. 12–14',url:'https://www.vertiv.com/4aee74/globalassets/shared/vertiv-one-core--brochure.pdf#page=14',split:.8,
+    note:'Published 80% liquid share for the hall. The 12.5 MW headline rounds the twin’s 12,494.4 kW rack sum. Use the thermal bundle’s 12,494 kW. Hall rectangle, rack kW, train size and equipment counts are inferred. GB300 price proxy.'}
+];
+const dimensions = {
+  capex:['Capital · $M',100,5000,10,800],area:['IT floor · m²',250,6000,25,1500],
+  power:['Facility · MW',2,16,.1,12],air:['Air heat · MW',.3,4,.1,3],
+  water:['Water · m³/day',0,150,1,100],sound:['Source sum · +dB',0,24,.5,16],
+  staff:['Staff · FTE',10,25,.5,14]
+};
+function designInput(def,twin,bom) {
+  const buckets=bom?.cost_rollup?.buckets;
+  const base=def.id==='gb300-nvl72-hall';
+  if (twin?.kind!=='reference' || twin.id!==def.id || twin.capacity_kind!=='it' ||
+      Math.round(twin.it_mw*1000)!==def.kw || !Number.isFinite(twin.pue_design) || twin.pue_design<1 ||
+      !(twin.liquid_frac>0 && twin.liquid_frac<1) || !Number.isFinite(twin.liquid_frac) ||
+      (bom?.meta?.twin || 'gb300-nvl72-hall')!==def.id || bom.meta.racks!==def.ai ||
+      !Number.isFinite(bom.meta.it_mw) || Math.abs(bom.meta.it_mw*1000-def.kw)>6.01 ||
+      !Array.isArray(buckets) || buckets.length!==(base?6:5) || (base && buckets[5].label!=='Land'))
+    throw Error('Reference mismatch');
+  const water=twin.wue_onsite;
+  if (water?.unit!=='L/kWh' || water.range.length!==2 || ![...water.range,water.value].every(Number.isFinite) ||
+      water.range[0]<0 || water.value<water.range[0] || water.value>water.range[1]) throw Error('Water mismatch');
+  const included=buckets.slice(0,5);
+  const prefixes=['','Networking','Electrical','Cooling','Building'];
+  if(included.some((b,i)=>!b.label.startsWith(prefixes[i]) || !Number.isFinite(b.low_usd) ||
+      !Number.isFinite(b.high_usd) || b.low_usd<=0 || b.high_usd<b.low_usd)) throw Error('Cost mismatch');
+  return {...def,pue:twin.pue_design,water,liquid:def.split ?? twin.liquid_frac*def.ai*def.density/def.kw,
+    cost:['low_usd','high_usd'].map(key=>included.reduce((total,b)=>total+b[key],0)/1e6)};
+}
+function solveDesigns(inputs,s) {
+  if (!Number.isFinite(s.load) || s.load<2 || s.load>12 ||
+      !['normal','train','hall'].includes(s.service) || !Object.hasOwn(dimensions,s.goal) ||
+      !['central','upper'].includes(s.bounds) || !Number.isFinite(s.hours) || s.hours<0 ||
+      Object.keys(dimensions).some(k=>!Number.isFinite(s[k]) || s[k]<0)) throw Error('Invalid limits');
+  const high=s.bounds==='upper';
+  const rows=inputs.map(d=>{
+    const load=s.load*1000;
+    const serviceKW=Math.min(d.kw,3*d.train,d.id==='schneider-rd115-rapidscale'?50*188+880:d.kw);
+    // Minimal whole copies per family. Extra copies only raise installed quantities.
+    const capacity=n=>s.service==='hall'?(n-1)*d.kw:n*(s.service==='train'?serviceKW:d.kw);
+    const n=[1,2,3,4,5,6].find(i=>capacity(i)>=load);
+    if (!n) throw Error('No capacity cover');
+    const cost=d.cost.map(v=>v*n);
+    const waterBand=d.water.range.map(v=>v*s.load*24);
+    const baseSound=10*Math.log10(n*d.outdoor);
+    const powerBand=[d.pue,d.pue+.06].map(p=>s.load*p);
+    const maintenance=n*(d.cdu+d.outdoor+4)*s.hours;
+    const metrics={capex:high?cost[1]:(cost[0]+cost[1])/2,area:n*d.area,
+      power:powerBand[Number(high)],air:s.load*(1-d.liquid),
+      water:high?waterBand[1]:s.load*24*d.water.value,
+      sound:baseSound+(high?3:0),staff:(2*8760+maintenance)/1700};
+    const fails=Object.keys(metrics).filter(k=>metrics[k]>s[k]+1e-9);
+    return {d,n,cost,waterBand,powerBand,baseSound,maintenance,metrics,fails,available:capacity(n),serviceKW};
+  });
+  const keys=Object.keys(dimensions);
+  const feasible=rows.filter(r=>!r.fails.length);
+  for(const r of rows) r.front=!r.fails.length && !feasible.some(a=>
+    keys.every(k=>a.metrics[k]<=r.metrics[k]) && keys.some(k=>a.metrics[k]<r.metrics[k]));
+  return rows.sort((a,b)=>a.fails.length-b.fails.length || a.metrics[s.goal]-b.metrics[s.goal] ||
+    Number(b.front)-Number(a.front) || a.metrics.capex-b.metrics.capex);
+}
+</script>
+<script>
+(()=>{
+  const ids = referenceOptions.map(d=>d.id);
+  const file = d=>'../data/'+(d.id===ids[0]?'bom':'bom-'+d.id)+'.js';
+  let inputs, loading, previousLeft, previousRight, bounds='central', pin=false, matched=false;
+  const labels={capex:'Capital',area:'IT floor',power:'Facility draw',air:'Air duty',water:'Cooling water',sound:'Source sum',staff:'Staffing'};
+  const units={capex:'M',area:' m²',power:' MW',air:' MW',water:' m³/d',sound:' dB',staff:' FTE'};
+  const fmt=(key,value)=>(key==='capex'?'$':'')+number(value,
+    ['capex','sound'].includes(key)?1:key==='area'?0:2)+units[key];
+  const link=(url,name)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`;
+  const costLink=d=>link('supply-chain.html?twin='+d.id,'Cost sources');
+  const keys=Object.keys(dimensions);
+  const controls={...dimensions,hours:['Hours / item',0,120,5,30]};
+  const get=id=>Number($(id).value);
+  const read=()=>({...Object.fromEntries(Object.keys(controls).map(k=>[k,get('max-'+k)])),
+    load:matched?7.536:get('itTarget'),service:$('reserve').value,goal:$('objective').value,bounds});
+  const intro=$('optIntro').textContent;
+  const palette=['#5940ad','#077267','#b94a16','#ae285f','#226db4','#886001'];
+  function sweep(s) {
+    const shown=new Set();
+    $('sweep').innerHTML=repeat(101,i=>{
+      const load=(20+i)/10;
+      const best=solveDesigns(inputs,{...s,load})[0];
+      const index=best.fails.length?-1:ids.indexOf(best.d.id);
+      shown.add(index);
+      return `<i class="${load===s.load?'current':''}" style="background:${palette[index]||'#d2cfdb'}"></i>`;
+    });
+    $('sweepKey').innerHTML=Array.from(shown,i=>`<span><i style="--color:${palette[i]||'#d2cfdb'}"></i>${inputs[i]?.name||'None fit'}</span>`).join('');
+  }
+  function diagram(r) {
+    const {d,n}=r;
+    const width=d.kw/12500*310;
+    const ai=width*d.ai*d.density/d.kw;
+    const height=Math.min(44,Math.floor(170/n)-12);
+    const layer=repeat(n,i=>{
+      const y=87-height/2+(i-(n-1)/2)*(height+12);
+      const face=(x,w,color)=>`<path fill="${color}" d="M${x} ${y}h${w}v${height}h-${w}Z"/>`;
+      return `<g transform="translate(18,0)">
+        <path fill="#9a97bb" d="M0 ${y}l10-8h${width}l-10 8Z"/>
+        <path fill="#504477" d="M${width} ${y}l10-8v${height}l-10 8Z"/>
+        ${face(0,ai,'#443493')}${face(ai,width-ai,'#acaec6')}
+        ${repeat(d.ai,j=>`<path stroke="#c9bbef" stroke-width=".6" d="M${j*ai/d.ai} ${y}v${height}"/>`)}
+        ${repeat(Math.floor(height/5),j=>`<path stroke="#28196e" d="M0 ${y+3+j*5}h${ai}"/>`)}
+        <path stroke="#009b83" stroke-width="3" d="M9 ${y-5}h${width*d.liquid}"/>
+        </g>`;
+    });
+    return `<svg class="drawing" viewBox="0 0 360 198" role="img" aria-label="${n} copies of ${d.name}, each ${d.kw} kilowatts IT">
+      ${repeat(6,i=>`<path stroke="#cbcbd9" d="M${18+i*62} 8v166"/><text x="${18+i*62}" y="189" text-anchor="middle">${i*2.5}${i===5?' MW':''}</text>`)}
+      ${layer}</svg>`;
+  }
+  function showPlan(id,r) {
+    const {d,n}=r;
+    const viewer='../viewer/'+(location.protocol==='file:'?'index.html':'')+'?twin='+d.id;
+    $(id).innerHTML=diagram(r)+
+      `<strong>${n} × ${d.name} · ${number(n*d.kw/1000,3)} MW</strong>
+      <div class="chips">${d.rack} · ${d.layout}<br>${d.plant}<br>${d.power}</div>
+      <div class="sources">${link(d.url,'Original design')}${costLink(d)}${link(viewer,'3D model')}</div>
+      <details><summary>Input quality</summary><p class="facts">${d.note}</p></details>`;
+  }
+  function comparison(a,b,s) {
+    showPlan('leftPlan',a);
+    showPlan('rightPlan',b);
+    const overlap=Math.min(a.cost[1],b.cost[1])-Math.max(a.cost[0],b.cost[0]);
+    put('bandNote',overlap>=0?
+      'Capital ranges overlap. A midpoint ranking can reverse with different quotes.':
+      'Capital ranges are separated by '+fmt('capex',-overlap)+' at the closest endpoints. Compare scope before using that gap.');
+    $('pairHead').innerHTML=`<tr><th>At ${s.load} MW</th><th>${a.d.name}</th><th>${b.d.name}</th></tr>`;
+    const rows=[
+      ['Limit check',r=>r.fails.map(k=>labels[k]).join(', ')||'Within limits'],
+      ['Usable IT',r=>number(r.available/1000,3)+' MW'],
+      ['Compute + support',r=>r.n*r.d.ai+' + '+r.n*r.d.aux+' racks'],
+      ['Per AI rack',r=>r.d.density+' kW'+(r.d.id.includes('vertiv-') && r.d.id!=='vertiv-027'?' est.':'')],
+      ['IT floor',r=>fmt('area',r.metrics.area)+(r.d.inferred?' est.':''),'area'],
+      ['UPS per group',r=>number(r.d.train)+' kW'+(['vertiv-027','vertiv-onecore-12p5'].includes(r.d.id)?' est.':'')],
+      ['Capital',r=>'$'+r.cost.map(x=>number(x,1)).join('–')+'M','capex'],
+      ['PUE assumption',r=>number(r.metrics.power/s.load,2)],
+      ['Facility draw',r=>fmt('power',r.metrics.power),'power'],
+      ['Electricity',r=>number(r.metrics.power*24,1)+' MWh/day'],
+      ['Liquid heat',r=>mw(1000*(s.load-r.metrics.air))],
+      ['Air heat',r=>fmt('air',r.metrics.air),'air'],
+      ['Cooling water',r=>fmt('water',r.metrics.water),'water'],
+      ['Water band',r=>r.waterBand.map(v=>number(v,1)).join('–')+' m³/d'],
+      ['CDUs + outdoor',r=>r.n*r.d.cdu+' + '+r.n*r.d.outdoor+' est.'],
+      ['Source sum',r=>'+'+fmt('sound',r.metrics.sound),'sound'],
+      ['Service work',r=>number(r.maintenance)+' h/yr'],
+      ['Staffing',r=>fmt('staff',r.metrics.staff),'staff']
+    ];
+    $('pairRows').innerHTML=rows.map(([label,value,k])=>`<tr><th scope="row">${label}</th>`+
+      [a,b].map(r=>`<td class="${r.fails.includes(k)?'over':s.goal===k?'chosen':''}">${value(r)}</td>`).join('')+'</tr>').join('');
+  }
+  function renderOpt() {
+    const s=read(), k=s.goal;
+    const pool=matched?inputs.slice(0,2):inputs;
+    $('itTarget').hidden=$('sweepBox').hidden=matched;
+    pressed($('matched'),matched);
+    put('matched',matched?'Return to all six designs':'Match 48 GB300 racks · 7.536 MW');
+    put('optIntro',matched?'Match 48 active GB300 racks at 142 kW plus 720 kW of support. RD110 uses 48 network racks. Three 027 units use 72 support racks. Matching power and compute count does not guarantee equal throughput.':intro);
+    if(!matched) sweep(s);
+    put('targetMW',number(s.load,matched?3:1)+' MW');
+    for(const id of Object.keys(controls)) put('val-'+id,number(s[id],Number(controls[id][3]<1)));
+    document.querySelectorAll('[data-bound]').forEach(el=>pressed(el,el.dataset.bound===bounds));
+    put('caseNote',bounds==='upper'?'Upper capital and water estimates, +0.06 PUE and +3 dB per outdoor package.':
+      'Midpoint capital, modeled PUE and water intensity. Compare high estimates to test the result.');
+    const rows=solveDesigns(pool,s);
+    const feasible=rows.filter(r=>!r.fails.length);
+    const first=rows[0];
+    const alt=solveDesigns(pool,{...s,bounds:bounds==='upper'?'central':'upper'}).filter(r=>!r.fails.length);
+    put('stress',(bounds==='upper'?'Planning case':'High estimates')+' · '+(alt.length?
+      alt.length+' fit. First by '+labels[k].toLowerCase()+' is '+alt[0].d.name+'.':'None fit.'));
+    put('scoreline',feasible.length+' of '+pool.length+' within limits · '+rows.filter(r=>r.front).length+' on frontier');
+    const ties=feasible.filter(r=>r.front && r.metrics[k]===first.metrics[k]);
+    put('leadDesign',!feasible.length?'No design fits all limits':ties.length>1?
+      ties.length+' frontier designs tie on '+labels[k].toLowerCase():
+      first.d.name+' · '+fmt(k,first.metrics[k]));
+    const scale=Math.max(...rows.map(r=>r.metrics[k]),.01);
+    const marker=s[k]<=scale?'<b style="left:'+s[k]/scale*100+'%"></b>':'';
+    Array.from($('options').children).forEach((el,i)=>el.hidden=i>=pool.length);
+    rows.forEach((r,i)=>{
+      const el=$('options').children[i],btn=el.firstElementChild;
+      const source=el.lastElementChild;
+      source.href=k==='capex'?'supply-chain.html?twin='+r.d.id:
+        ['water','power'].includes(k)?'../data/thermal-models.js':r.d.url;
+      source.setAttribute('aria-label',r.d.name+' source inputs for '+labels[k]);
+      btn.dataset.id=r.d.id;
+      btn.className='option '+(r.fails.length?'bad':r.front?'front':'');
+      btn.innerHTML=`<span>${r.d.name}<small>${r.n} × ${number(r.d.kw/1000,3)} MW</small></span>
+        <span class="track"><i style="width:${r.metrics[k]/scale*100}%"></i>${marker}</span>
+        <span class="rank">${fmt(k,r.metrics[k])}<small>${r.fails.length?r.fails.length+' over':r.front?'Frontier':'Feasible'}</small></span>`;
+    });
+    put('plotKey',labels[k]+' · limit '+fmt(k,s[k])+(marker?' (white line)':'')+
+      '. Stripes exceed one or more limits. Tap a row for the comparison and sources.');
+    if(!pin){
+      $('leftDesign').value=first.d.id;
+      $('rightDesign').value=rows[1].d.id;
+    }
+    const active=rows.find(r=>r.d.id===$('leftDesign').value);
+    const other=rows.find(r=>r.d.id===$('rightDesign').value);
+    Array.from($('options').querySelectorAll('button')).forEach(b=>pressed(b,b.dataset.id===active.d.id));
+    put('blocked',active.d.name+' · '+(active.fails.length?'Over limit by '+
+      active.fails.map(id=>fmt(id,active.metrics[id]-s[id])+' ('+labels[id].toLowerCase()+')').join(', '):
+      active.front?'No feasible design improves a metric without giving up another.':'Another design matches or improves every metric.'));
+    previousLeft=active.d.id;
+    previousRight=other.d.id;
+    comparison(active,other,s);
+  }
+  function setup() {
+    $('objective').innerHTML=keys.map(k=>`<option value="${k}">${labels[k]}</option>`).join('');
+    $('limitsGrid').innerHTML=Object.entries(controls).map(([k,[title,min,max,step,value]])=>
+      `<div><div class="row"><label for="max-${k}">${title}</label><output id="val-${k}" for="max-${k}"></output></div>
+      <input id="max-${k}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></div>`).join('');
+    $('options').innerHTML=repeat(inputs.length,()=>'<div class="candidate"><button></button><a target="_blank" rel="noopener noreferrer">Inputs</a></div>');
+    $('refNotes').innerHTML=inputs.map(d=>`<p><b>${d.name}</b> · ${d.note}</p>
+      <div class="sources">${link(d.url,d.source)}${link(file(d),'BOM data')}${costLink(d)}</div>`).join('');
+    const list=inputs.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
+    $('leftDesign').innerHTML=$('rightDesign').innerHTML=list;
+    function setPool(pairOnly) {
+      pin=false;
+      matched=pairOnly;
+      for(const id of ['leftDesign','rightDesign']){
+        Array.from($(id).options).forEach((option,i)=>option.hidden=option.disabled=matched && i>=2);
+      }
+      renderOpt();
+    }
+    $('matched').onclick=()=>setPool(!matched);
+    $('sweep').onclick=e=>{
+      const box=$('sweep').getBoundingClientRect();
+      $('itTarget').value=(20+Math.floor(101*(e.clientX-box.left)/box.width))/10;
+      renderOpt();
+    };
+    function pick(side,id) {
+      const opposite=side==='leftDesign'?'rightDesign':'leftDesign';
+      if($(opposite).value===id) $(opposite).value=side==='leftDesign'?previousLeft:previousRight;
+      $(side).value=id;
+      pin=true;
+      renderOpt();
+    }
+    $('options').onclick=e=>{
+      const button=e.target.closest('button');
+      if(button) pick('leftDesign',button.dataset.id);
+    };
+    $('leftDesign').onchange=e=>pick('leftDesign',e.target.value);
+    $('rightDesign').onchange=e=>pick('rightDesign',e.target.value);
+    $('topPair').onclick=()=>{pin=false;renderOpt();};
+    $('optBody').querySelectorAll('.brief input,.brief select').forEach(el=>el.oninput=renderOpt);
+    document.querySelectorAll('[data-bound]').forEach(b=>b.onclick=()=>{bounds=b.dataset.bound;renderOpt();});
+    $('optReset').onclick=()=>{
+      $('optBody').querySelectorAll('input').forEach(el=>el.value=el.defaultValue);
+      $('reserve').value='train';
+      $('objective').value='capex';
+      bounds='central';setPool(false);
+    };
+    renderOpt();
+    $('optBody').hidden=false;
+    $('optStatus').hidden=true;
+  }
+  // The supply lab publishes classic scripts under one global. Serialize reads,
+  // consume only the roll-up, then restore the prior binding without editing it.
+  async function loadInputs() {
+    const prior=window.BOM;
+    const result=[];
+    for(const d of referenceOptions){
+      const script=document.createElement('script');
+      script.src=file(d);
+      try {
+        await new Promise((resolve,reject)=>{
+          script.onload=resolve;
+          script.onerror=()=>reject(Error('Unavailable BOM'));
+          document.head.append(script);
+        });
+        result.push(designInput(d,window.THERMAL_MODELS.twins[d.id],window.BOM));
+      } finally {
+        script.remove();
+        if(prior===undefined) delete window.BOM;
+        else window.BOM=prior;
+      }
+    }
+    return result;
+  }
+  function routeOptimizer(){
+    const active=location.hash==='#optimize';
+    $('opt').hidden=!active;
+    $('optLink').toggleAttribute('aria-current',active);
+    if(active){
+      $('optLink').setAttribute('aria-current','page');
+      $('plannerLink').removeAttribute('aria-current');
+      $('planner').hidden=$('plannerDesign').hidden=true;
+      if(!loading) loading=loadInputs().then(data=>{inputs=data;setup();}).catch(()=>{
+        $('optStatus').hidden=false;
+        put('optStatus','Comparison unavailable. Check the six bill-of-materials files and thermal inputs, then reload.');
+      });
+    }
+  }
+  window.addEventListener('hashchange',routeOptimizer);
+  if(!$('app').hidden) routeOptimizer();
+})();
 </script>
 </body>
 </html>
