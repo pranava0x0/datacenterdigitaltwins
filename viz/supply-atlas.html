@@ -1,0 +1,1954 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Data center supply atlas</title>
+    <style>
+      :root {
+        --paper: #f7f7f2;
+        --ink: #102c3b;
+        --muted: #4d6470;
+        --line: #cdd6d8;
+        --blue: #075e76;
+        --wash: #e1f1ee;
+        --navy: #092638;
+        --mint: #87efd3;
+        --accent: #b74019;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      footer {
+        width: min(1480px, 100%);
+        padding: 0 clamp(16px, 3.6vw, 64px);
+        margin: auto;
+      }
+      main {
+        padding-top: clamp(20px, 3vw, 42px);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.12;
+        text-wrap: balance;
+        letter-spacing: -0.035em;
+      }
+      h1 {
+        font-size: clamp(30px, 3.4vw, 54px);
+        font-weight: 670;
+      }
+      h2 {
+        font-size: clamp(22px, 2vw, 30px);
+      }
+      h3 {
+        font-size: 20px;
+      }
+      a,
+      button,
+      summary {
+        color: var(--blue);
+        cursor: pointer;
+      }
+      a {
+        text-underline-offset: 3px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        min-height: 44px;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button {
+        background: transparent;
+        border: none;
+        padding: 6px 10px;
+        font-weight: 600;
+        text-align: left;
+      }
+      select,
+      input {
+        border: 1px solid #99adb4;
+        background: white;
+        border-radius: 6px;
+        color: var(--ink);
+        padding: 7px 10px;
+      }
+      button:hover,
+      summary:hover {
+        background: var(--wash);
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #e47923;
+        outline-offset: -2px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      small,
+      .note,
+      footer {
+        font-size: 14px;
+        line-height: 1.48;
+        color: var(--muted);
+      }
+      small {
+        display: block;
+      }
+      main a,
+      main p,
+      main small,
+      main h3,
+      main button {
+        overflow-wrap: anywhere;
+      }
+      .line,
+      .head,
+      .tools,
+      .tabs,
+      .switch,
+      .refs,
+      .jump,
+      .legend {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .line,
+      .head,
+      .tools {
+        justify-content: space-between;
+      }
+      .head {
+        gap: 12px 32px;
+        align-items: end;
+      }
+      .head p {
+        margin-top: 8px;
+        color: var(--muted);
+        max-width: 68ch;
+      }
+      .head a {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .tabs {
+        margin: 20px 0 16px;
+        border-bottom: 1px solid #adbdc1;
+        gap: 0 clamp(16px, 3vw, 44px);
+      }
+      .tabs button {
+        padding: 7px 0 11px;
+        color: var(--muted);
+        border-bottom: 3px solid transparent;
+      }
+      .tabs button[aria-pressed='true'] {
+        color: var(--ink);
+        border-color: var(--accent);
+      }
+      .tools {
+        margin: 12px 0;
+        gap: 10px;
+      }
+      .switch {
+        border: 1px solid #9badb5;
+        border-radius: 7px;
+        gap: 0;
+        overflow: hidden;
+      }
+      .switch button {
+        font-size: 14px;
+        padding: 6px 16px;
+      }
+      .switch [aria-pressed='true'],
+      .jump button[aria-pressed='true'] {
+        background: var(--ink);
+        color: white;
+      }
+      .tools input {
+        flex: 1 1 220px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 2.12fr) minmax(320px, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .layout > *,
+      .cards > *,
+      .parts > * {
+        min-width: 0;
+      }
+      .mapbox {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        color: white;
+        background: var(--navy);
+      }
+      #field {
+        position: relative;
+        height: clamp(395px, 36vw, 565px);
+        overflow: hidden;
+        touch-action: pan-y;
+        isolation: isolate;
+        cursor: grab;
+      }
+      #field.zoomed {
+        touch-action: none;
+      }
+      #field:active {
+        cursor: grabbing;
+      }
+      #mapPanel.signals .legend,
+      #mapPanel.signals #stage {
+        display: none;
+      }
+      #mapPanel.signals .directory {
+        height: clamp(395px, 36vw, 565px);
+      }
+      #mapPanel.signals .directory .cards {
+        overflow: auto;
+        display: block;
+      }
+      #mapPanel.signals .directory .card {
+        margin: 0 2px 12px;
+      }
+      #mapPanel.signals .site {
+        grid-template-columns: 1fr;
+      }
+      #cluster {
+        margin-bottom: 6px;
+      }
+      #cluster button {
+        padding: 0;
+      }
+      #focus:focus {
+        outline-offset: 1px;
+      }
+      @media (max-width: 900px) {
+        #mapPanel.signals .directory {
+          height: auto;
+        }
+        #mapPanel.signals .directory .cards {
+          max-height: 450px;
+        }
+      }
+      canvas,
+      #pins {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #pins {
+        pointer-events: none;
+      }
+      .marker {
+        position: absolute;
+        pointer-events: auto;
+        transform: translate(-50%, -50%);
+        width: 40px;
+        height: 40px;
+        min-height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 100%;
+        padding: 0;
+        z-index: 1;
+      }
+      .marker::before {
+        content: '';
+        border: 2px solid #0e3141;
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot) 24%, transparent);
+        border-radius: 100%;
+        background: var(--dot);
+        width: 13px;
+        height: 13px;
+      }
+      .marker.group::before {
+        width: 31px;
+        height: 31px;
+        border: 2px solid var(--dot);
+        background: #112f42;
+      }
+      .marker span {
+        position: absolute;
+        color: #fff;
+        font-size: 14px;
+      }
+      .marker:hover,
+      .marker:focus-visible,
+      .marker[aria-pressed='true'] {
+        background: #ffffff30;
+        z-index: 3;
+        outline: 2px solid white;
+        outline-offset: -3px;
+      }
+      .marker[aria-pressed='true']::after {
+        content: attr(data-place);
+        position: absolute;
+        top: 41px;
+        color: var(--navy);
+        background: white;
+        border-radius: 4px;
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 3px 7px;
+      }
+      .marker.upper[aria-pressed='true']::after {
+        top: auto;
+        bottom: 41px;
+      }
+      .zoom {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        display: flex;
+        gap: 3px;
+      }
+      .zoom button {
+        color: white;
+        background: #092638eb;
+        border: 1px solid #6d94a4;
+        text-align: center;
+        width: 44px;
+        border-radius: 6px;
+        font-size: 21px;
+      }
+      .zoom button:last-child {
+        font-size: 12px;
+      }
+      .zoom button:hover {
+        background: #326075;
+      }
+      .legend {
+        background: #0d3044;
+        padding: 8px 14px;
+        gap: 4px 14px;
+      }
+      .legend button {
+        color: #ebf4f5;
+        font-size: 13px;
+        padding: 4px 2px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+      }
+      .legend button:hover,
+      .legend button[aria-pressed='true'] {
+        background: transparent;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        display: inline-block;
+        border-radius: 50%;
+        background: var(--dot);
+        flex: none;
+      }
+      .mapnote {
+        padding: 10px 0;
+      }
+      .directory {
+        height: calc(clamp(395px, 36vw, 565px) + 54px);
+        display: flex;
+        flex-direction: column;
+      }
+      .directory h2 {
+        font-size: 18px;
+      }
+      .directory .line {
+        margin: 0 0 8px;
+      }
+      #directory {
+        overflow: auto;
+        flex: 1;
+        min-height: 104px;
+        scrollbar-gutter: stable;
+      }
+      .site {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 12px 1fr auto;
+        gap: 9px;
+        align-items: center;
+        border-top: 1px solid var(--line);
+        padding: 11px 8px;
+        color: var(--ink);
+        font-size: 15px;
+      }
+      .site small {
+        font-weight: 400;
+      }
+      .site[aria-pressed='true'] {
+        background: var(--wash);
+      }
+      .site .dot {
+        border: 1px solid #0e314177;
+      }
+      .panel {
+        padding: 16px 18px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 12px;
+      }
+      .panel p,
+      .card p,
+      .panel .refs,
+      .card .refs,
+      .card .jump {
+        margin-top: 10px;
+      }
+      #focus {
+        border-left: 4px solid var(--blue);
+        font-size: 15px;
+        overflow: auto;
+        max-height: 65%;
+        flex-shrink: 0;
+      }
+      #focus h3 {
+        margin-bottom: 5px;
+      }
+      #focus .close {
+        float: right;
+        min-height: 32px;
+        padding: 0;
+        width: 32px;
+        text-align: center;
+        font-size: 24px;
+      }
+      .refs {
+        gap: 5px 12px;
+        align-items: start;
+      }
+      .refs a,
+      .source {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 550;
+      }
+      .jump {
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .jump button,
+      .jump a {
+        background: #e7efef;
+        border-radius: 5px;
+        font-size: 14px;
+        min-height: 38px;
+        padding: 8px 10px;
+        text-decoration: none;
+        font-weight: 570;
+      }
+      .jump button:hover,
+      .jump a:hover {
+        background: #cee3e1;
+      }
+      .section {
+        margin: 24px 0 14px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 335px), 1fr));
+        gap: 14px;
+      }
+      .card {
+        padding: 18px 20px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .card .refs {
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .card .jump {
+        margin: 6px 0 12px;
+      }
+      .card .value {
+        font-size: clamp(24px, 2.2vw, 34px);
+        font-weight: 650;
+        color: var(--accent);
+        line-height: 1.12;
+        margin: 8px 0 2px;
+      }
+      .card p {
+        font-size: 15px;
+        margin: 4px 0 10px;
+      }
+      .card small {
+        font-weight: 500;
+      }
+      .card .tag {
+        color: #7d371c;
+        font-weight: 600;
+      }
+      #pressures .cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .table {
+        width: 100%;
+        font-size: 14px;
+        text-align: right;
+        border-collapse: collapse;
+        margin: 10px 0 14px;
+      }
+      .table th:first-child,
+      .table td:first-child {
+        text-align: left;
+      }
+      .table th,
+      .table td {
+        padding: 8px 2px;
+        border-bottom: 1px solid var(--line);
+      }
+      .table th {
+        font-weight: 600;
+      }
+      .meter {
+        display: block;
+        width: 100%;
+        height: 5px;
+        margin-top: 5px;
+        background: #e1eeed;
+      }
+      .meter i {
+        display: block;
+        background: #097a78;
+        height: 100%;
+      }
+      .parts {
+        display: grid;
+        grid-template-columns: minmax(250px, 1fr) minmax(0, 2fr);
+        gap: 24px;
+        margin-top: 14px;
+      }
+      .tree {
+        border-top: 1px solid var(--line);
+      }
+      details {
+        border-bottom: 1px solid var(--line);
+      }
+      summary {
+        font-weight: 620;
+        padding: 12px 0;
+      }
+      .tree button {
+        display: block;
+        width: 100%;
+        font-size: 15px;
+        font-weight: 500;
+        padding-left: 15px;
+        border-left: 2px solid var(--line);
+      }
+      .tree button[aria-pressed='true'] {
+        border-left: 4px solid var(--blue);
+        background: var(--wash);
+        color: var(--ink);
+      }
+      .tree {
+        max-height: 70vh;
+        overflow: auto;
+      }
+      #part {
+        position: sticky;
+        top: 10px;
+        align-self: start;
+      }
+      #part h3 {
+        margin-top: 16px;
+      }
+      #part .line {
+        margin: 10px 0;
+      }
+      .parts h2 {
+        font-size: 24px;
+      }
+      #spec {
+        margin: 12px 0;
+      }
+      .rackSketch {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        align-items: center;
+        gap: 20px;
+        margin: 18px 0;
+        padding: 20px;
+        color: white;
+        background: var(--navy);
+        border-radius: 10px;
+      }
+      .rackSketch .note,
+      .rackSketch a {
+        color: #d5e7ec;
+      }
+      .cabinet {
+        background: #123448;
+        border-radius: 7px;
+        padding: 5px 10px;
+      }
+      .cabinet button {
+        display: grid;
+        width: 100%;
+        grid-template-columns: minmax(170px, 1fr) 1.6fr;
+        align-items: center;
+        gap: 6px;
+        color: #fff;
+        font-size: 14px;
+      }
+      .cabinet button:hover {
+        background: #205065;
+      }
+      .cabinet button span + span {
+        display: grid;
+        grid-template-columns: repeat(18, 1fr);
+        gap: 3px;
+      }
+      .cabinet i {
+        background: var(--dot);
+        height: 20px;
+        border-radius: 2px;
+      }
+      @media (max-width: 760px) {
+        .rackSketch {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          padding: 14px;
+        }
+        .cabinet button {
+          grid-template-columns: 1fr;
+        }
+        .cabinet i {
+          height: 10px;
+        }
+      }
+      #spec .card h3 {
+        font-size: 18px;
+      }
+      #spec h2 {
+        margin-top: 20px;
+      }
+      #spec h3 {
+        margin: 6px 0;
+      }
+      #spec .note {
+        margin: 7px 0 14px;
+      }
+      #spec .item {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      #spec .item:last-child {
+        border: 0;
+      }
+      #spec .item p {
+        margin: 4px 0;
+      }
+      #spec .refs {
+        margin: 8px 0 4px;
+      }
+      footer {
+        padding-top: 22px;
+        padding-bottom: 44px;
+      }
+      footer details {
+        padding-bottom: 8px;
+        border-top: 1px solid var(--line);
+      }
+      footer p {
+        margin: 7px 0;
+      }
+      footer li {
+        padding: 5px 0;
+      }
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        #field {
+          height: clamp(300px, 58vw, 430px);
+        }
+        .directory {
+          height: auto;
+        }
+        #mapPanel.signals .layout {
+          grid-template-columns: 1fr;
+        }
+        #focus {
+          max-height: none;
+        }
+        #directory {
+          max-height: 300px;
+        }
+        #pressures .cards {
+          grid-template-columns: 1fr;
+        }
+        .parts {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        .tree {
+          max-height: 310px;
+        }
+        #part {
+          position: static;
+        }
+      }
+      @media (max-width: 600px) {
+        main {
+          padding-top: 16px;
+        }
+        .head {
+          gap: 7px;
+        }
+        .head p {
+          font-size: 14px;
+          margin-top: 6px;
+        }
+        .head a {
+          font-size: 14px;
+        }
+        .tabs {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          margin: 12px 0;
+          gap: 2px 10px;
+        }
+        .tabs button {
+          font-size: 14px;
+          text-align: center;
+          padding: 5px 0;
+        }
+        .tools .switch {
+          flex: 1;
+        }
+        .tools .switch button {
+          flex: 1;
+          text-align: center;
+          padding: 5px;
+        }
+        .tools input {
+          flex-basis: 72%;
+        }
+        #clear {
+          padding: 5px;
+        }
+        #filters {
+          gap: 8px;
+        }
+        .tools select {
+          max-width: 49%;
+        }
+        #design {
+          width: 100%;
+          max-width: none;
+        }
+        .legend {
+          gap: 2px 12px;
+          padding: 6px 12px;
+        }
+        .legend button {
+          font-size: 12px;
+        }
+        .zoom {
+          top: 7px;
+          left: 8px;
+          display: flex;
+        }
+        .zoom button {
+          width: 39px;
+          min-height: 39px;
+        }
+        #field {
+          height: clamp(280px, 77vw, 365px);
+        }
+        .card,
+        .panel {
+          padding: 14px;
+        }
+        .mapnote,
+        .note {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="head">
+        <div>
+          <h1>Data center supply atlas</h1>
+          <p>Find factories, trace supplier relationships and inspect the parts inside an AI rack.</p>
+        </div>
+        <a id="labLink" href="supply-chain.html">Costs and supply chain research ↗</a>
+      </header>
+      <nav class="tabs" id="tabs" aria-label="Supply atlas"></nav>
+      <div class="tools" id="filters">
+        <div id="region" class="switch" role="group" aria-label="Geography">
+          <button data-region="World">Global</button><button data-region="US">US</button>
+        </div>
+        <select id="sector" aria-label="Industry"></select>
+        <input id="search" type="search" aria-label="Search this view" placeholder="Search this view" />
+        <button id="clear">Reset</button>
+      </div>
+      <section id="mapPanel" aria-label="Production sites">
+        <div class="layout">
+          <div>
+            <div class="mapbox">
+              <div id="field">
+                <canvas aria-hidden="true"></canvas>
+                <div id="pins"></div>
+              </div>
+              <div class="zoom">
+                <button data-scale="2" aria-label="Zoom in">+</button>
+                <button data-scale="0.5" aria-label="Zoom out">−</button>
+                <button data-scale="0" aria-label="Fit map">Fit</button>
+              </div>
+              <div class="legend" aria-label="Filter by industry"></div>
+            </div>
+            <p class="note mapnote" id="mapNote">
+              Select a group to zoom. Drag a zoomed map to pan. Locations are approximate. Counts cover the
+              listed records only.
+            </p>
+          </div>
+          <aside class="directory">
+            <div class="line">
+              <h2 id="count" aria-live="polite"></h2>
+              <select id="stage" aria-label="Project stage" style="max-width: 55%">
+                <option value="">All stages</option>
+                <option value="listed">Listed plants</option>
+                <option value="projects">Projects & contracts</option>
+              </select>
+            </div>
+            <div id="cluster" hidden></div>
+            <div id="focus" class="panel" tabindex="-1" hidden></div>
+            <div id="directory" tabindex="-1" aria-label="Map results"></div>
+          </aside>
+        </div>
+        <div id="pressures"></div>
+      </section>
+      <section id="records" hidden></section>
+      <section id="bomPanel" hidden>
+        <div class="tools">
+          <select id="design" aria-label="Reference design"></select>
+          <div class="switch" role="group" aria-label="Parts view">
+            <button data-mode="spec">Design specs</button>
+            <button data-mode="tree">Parts tree</button>
+          </div>
+          <a id="viewer">View in 3D ↗</a>
+        </div>
+        <div id="spec"></div>
+        <div id="tree" hidden>
+          <p class="note" id="boundary"></p>
+          <div class="parts">
+            <div>
+              <input
+                type="search"
+                id="findPart"
+                placeholder="Search all parts"
+                aria-label="Find a part"
+                style="width: 100%"
+              />
+              <div class="tree" id="branches"></div>
+            </div>
+            <article class="panel" id="part" tabindex="-1"></article>
+          </div>
+        </div>
+      </section>
+      <p id="error" role="alert" hidden></p>
+    </main>
+    <footer>
+      <details>
+        <summary>Sources and coverage</summary>
+        <p>
+          Evidence reviewed December 28, 2026. Dates show the publication, reporting period or document
+          version. Undated directories describe listed capabilities. A project’s stage reflects the cited
+          release. Check current production and available capacity with the manufacturer.
+        </p>
+        <p>
+          Locations mark approximate towns or industrial areas. Map groups count matching records. Several
+          plants can share a town. Market figures describe the named sector and geography. Supplier contracts,
+          installed parts and design examples have different evidence.
+        </p>
+        <p>
+          Map geometry from
+          <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/">Natural Earth, 1:110m</a
+          >. The component tree reads the shared <a href="../data/supply_chain.js">supply graph</a> and the
+          selected design’s parts catalog. Published quantities and model estimates can differ. Use the linked
+          design documents for procurement review.
+        </p>
+        <ol id="sources"></ol>
+      </details>
+    </footer>
+    <script src="../data/supply-geography.js"></script>
+    <script src="../data/supply-atlas.js"></script>
+    <script src="../data/supply_chain.js"></script>
+    <script>
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const db = window.SUPPLY_ATLAS;
+      const geography = window.SUPPLY_GEOGRAPHY;
+      const palette = {
+        Chips: '#6debd8',
+        Memory: '#bdacff',
+        Systems: '#ffb893',
+        Power: '#ffd05e',
+        Cooling: '#81c3ff',
+        Fiber: '#ff8da9',
+        Materials: '#c0db85',
+      };
+      const views = {
+        map: 'Map',
+        constraints: 'Bottlenecks',
+        markets: 'Market shares',
+        links: 'Relationships',
+        products: 'Products',
+        bom: 'Rack & hall BOM',
+      };
+      const placeholders = {
+        map: 'Search plant, city, country or company',
+        constraints: 'Search constraints',
+        markets: 'Search supplier or market',
+        links: 'Search either company or product',
+        products: 'Search shelves, connectors, rails…',
+      };
+      const params = new URLSearchParams(location.search);
+      const firstDesign = Object.keys(db.designs)[0];
+      const design = Object.hasOwn(db.designs, params.get('twin')) ? params.get('twin') : firstDesign;
+      const config = db.designs[design];
+      const file = design === firstDesign ? 'bom.js' : 'bom-' + design + '.js';
+      const graph = new Map(SC.nodes.map((row) => [row.id, row]));
+      const esc = (value) =>
+        String(value ?? '').replace(
+          /[&<>"]/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+        );
+      const external = (url, label) =>
+        /^https:\/\//.test(url)
+          ? '<a href="' + esc(url) + '" rel="noopener noreferrer" target="_blank">' + esc(label) + ' ↗</a>'
+          : '';
+      function cite(id) {
+        const { publisher, title, date, url } = db.sources[id];
+        return external(url, [publisher, title, date].join(' · '));
+      }
+      const refs = (ids) => '<div class="refs">' + ids.map(cite).join('') + '</div>';
+      const option = ([key, name]) => '<option value="' + esc(key) + '">' + esc(name) + '</option>';
+      const empty = '<p class="note">No matching records. Try another term or reset the filters.</p>';
+      const names = new Intl.DisplayNames(['en'], { type: 'region' });
+      const place = (site) => (site.city === site.region ? site.city : site.city + ', ' + site.region);
+      const fold = (value) =>
+        value
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      function matches(values, query) {
+        const text = fold(values.join(' '));
+        return fold(query.trim())
+          .split(/\s+/)
+          .every((word) => text.includes(word));
+      }
+      function press(container, key, value) {
+        for (const button of container.querySelectorAll('button')) {
+          button.setAttribute('aria-pressed', String(button.dataset[key] === value));
+        }
+      }
+      function action(view, label, term = '') {
+        return '<button data-go="' + view + '" data-query="' + esc(term) + '">' + esc(label) + ' →</button>';
+      }
+      function partsLink(id, title) {
+        return (
+          '<button data-part="' +
+          esc(id) +
+          '">' +
+          esc(title || graph.get(id)?.name || id.replaceAll('-', ' ')) +
+          '</button>'
+        );
+      }
+      let view = 'map',
+        region = 'World',
+        selected = '',
+        partId = 'power-shelf-33kw';
+      let sites = [],
+        groups = [],
+        cluster = [],
+        zoom = 1,
+        center = [0, 0];
+      const field = $('field');
+      const canvas = field.querySelector('canvas');
+      const ctx = canvas.getContext('2d');
+      const project = (x, y) => [(x - center[0]) * scale + width / 2, (center[1] - y) * scale + height / 2];
+      let width = 0,
+        height = 0,
+        scale = 1;
+
+      function fit() {
+        zoom = 1;
+        center = region === 'US' ? [-96, 38] : [8, 16];
+        paint();
+      }
+      function changeZoom(target, location = center) {
+        if (target <= 1) return fit();
+        zoom = Math.min(64, target);
+        center = location;
+        paint();
+      }
+      function paint() {
+        if (!field.clientWidth) return;
+        width = field.clientWidth;
+        height = field.clientHeight;
+        const ratio = Math.min(devicePixelRatio, 2);
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        scale =
+          zoom * (region === 'US' ? Math.min(width / 68, height / 34) : Math.min(width / 319, height / 154));
+        field.classList.toggle('zoomed', zoom > 1);
+        ctx.fillStyle = '#0a2739';
+        ctx.fillRect(0, 0, width, height);
+        ctx.strokeStyle = '#19394b';
+        ctx.lineWidth = 0.7;
+        const step = zoom <= 2 ? (region === 'US' ? 10 : 30) : zoom <= 8 ? 5 : 1;
+        ctx.beginPath();
+        for (let x = -180; x <= 180; x += step) {
+          ctx.moveTo(...project(x, -90));
+          ctx.lineTo(...project(x, 90));
+        }
+        for (let y = -90; y <= 90; y += step) {
+          ctx.moveTo(...project(-180, y));
+          ctx.lineTo(...project(180, y));
+        }
+        ctx.stroke();
+        for (const layer of region === 'US' ? ['world', 'states'] : ['world']) {
+          ctx.fillStyle = layer === 'world' && region === 'US' ? '#17394a' : '#245164';
+          ctx.strokeStyle = '#548094';
+          ctx.lineWidth = 0.65;
+          ctx.beginPath();
+          for (const ring of geography[layer]) {
+            ctx.moveTo(...project(...ring[0]));
+            for (let i = 1; i < ring.length; i++) ctx.lineTo(...project(...ring[i]));
+            ctx.closePath();
+          }
+          ctx.fill();
+          ctx.stroke();
+        }
+        if (view === 'map') {
+          for (const flow of db.flows) {
+            const endpoints = [flow.from, flow.to].map((id) => sites.find((s) => s.id === id));
+            if (!endpoints.every(Boolean)) continue;
+            const [a, b] = endpoints.map((s) => project(s.lon, s.lat));
+            ctx.save();
+            ctx.strokeStyle = palette.Materials;
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 3]);
+            ctx.beginPath();
+            ctx.moveTo(...a);
+            ctx.lineTo(...b);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+        groups = [];
+        for (const site of sites) {
+          const [x, y] = project(site.lon, site.lat);
+          if (x < 0 || x > width || y < 0 || y > height) continue;
+          const group = groups.find((g) => Math.hypot(g.x - x, g.y - y) < 42);
+          if (group) group.rows.push(site);
+          else groups.push({ x, y, rows: [site] });
+        }
+        if (zoom === 1) {
+          const labels =
+            region === 'US'
+              ? [
+                  ['PACIFIC', -123, 29],
+                  ['ROCKIES', -108, 43],
+                  ['GULF OF MEXICO', -91, 25],
+                  ['GREAT LAKES', -85, 46],
+                ]
+              : [
+                  ['NORTH AMERICA', -98, 56],
+                  ['SOUTH AMERICA', -59, -23],
+                  ['EUROPE', 15, 63],
+                  ['AFRICA', 18, 14],
+                  ['ASIA', 88, 52],
+                  ['AUSTRALIA', 135, -27],
+                  ['ATLANTIC', -35, 20],
+                  ['INDIAN OCEAN', 76, -18],
+                ];
+          ctx.font = '500 ' + (width < 480 ? 9 : 11) + 'px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#b9d4dc';
+          for (const [label, lon, lat] of labels) {
+            const [x, y] = project(lon, lat);
+            if (
+              groups.every(
+                (g) => Math.abs(g.y - y) > 22 || Math.abs(g.x - x) > ctx.measureText(label).width / 2 + 21,
+              )
+            )
+              ctx.fillText(label, x, y);
+          }
+        }
+        $('pins').innerHTML = groups
+          .map(({ x, y, rows }, i) => {
+            const many = rows.length > 1;
+            const active = rows.find((s) => s.id === selected);
+            const site = active || rows[0];
+            const color =
+              view === 'constraints'
+                ? '#ff965b'
+                : rows.every((s) => s.sector === site.sector)
+                  ? palette[site.sector]
+                  : '#e4f6ff';
+            const label =
+              view === 'constraints'
+                ? [...new Set(rows.map((s) => s.area))].join(', ')
+                : many
+                  ? rows.length + ' records near ' + site.city
+                  : site.supplier + ' · ' + place(site);
+            const posX = Math.max(21, Math.min(width - 21, x));
+            const posY = Math.max(21, Math.min(height - 21, y));
+            return (
+              '<button class="marker ' +
+              (many ? 'group ' : '') +
+              (y > height - 60 ? 'upper' : '') +
+              '" data-group="' +
+              i +
+              '" data-place="' +
+              esc(site.city) +
+              '" title="' +
+              esc(label) +
+              '" aria-label="' +
+              esc(label) +
+              '" aria-pressed="' +
+              Boolean(active) +
+              '" style="left:' +
+              posX +
+              'px;top:' +
+              posY +
+              'px;--dot:' +
+              color +
+              '">' +
+              (many ? '<span>' + rows.length + '</span>' : '') +
+              '</button>'
+            );
+          })
+          .join('');
+        document.querySelector('[data-scale="0.5"]').disabled = zoom <= 1;
+        document.querySelector('[data-scale="2"]').disabled = zoom >= 64;
+      }
+      let drag;
+      field.addEventListener('pointerdown', (e) => {
+        if (zoom === 1 || e.target.closest('button')) return;
+        field.setPointerCapture(e.pointerId);
+        drag = { x: e.clientX, y: e.clientY, origin: center };
+      });
+      field.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        center = [
+          drag.origin[0] - (e.clientX - drag.x) / scale,
+          drag.origin[1] + (e.clientY - drag.y) / scale,
+        ];
+        paint();
+      });
+      field.addEventListener('lostpointercapture', () => {
+        drag = null;
+      });
+      new ResizeObserver(paint).observe(field);
+      function directory(rows) {
+        $('cluster').hidden = !cluster.length;
+        $('cluster').innerHTML = '<button data-reset-map="true">← Show all · ' + sites.length + '</button>';
+        if (view === 'constraints') {
+          $('directory').classList.add('cards');
+          $('directory').innerHTML = rows.map(constraintCard).join('') || empty;
+          return;
+        }
+        $('directory').classList.remove('cards');
+        $('directory').innerHTML =
+          rows
+            .map(
+              (s) =>
+                '<button class="site" data-site="' +
+                s.id +
+                '" aria-pressed="' +
+                (s.id === selected) +
+                '"><i class="dot" style="--dot:' +
+                palette[s.sector] +
+                '"></i><span>' +
+                esc(s.supplier) +
+                '<small>' +
+                esc(place(s)) +
+                '</small></span><small>' +
+                esc(s.sector) +
+                '</small></button>',
+            )
+            .join('') || empty;
+      }
+      function showSite(id, fromMap = false) {
+        const site = sites.find((s) => s.id === id);
+        const prior = selected;
+        selected = site ? id : '';
+        const focus = $('focus');
+        focus.hidden = !site;
+        if (site) {
+          const related = db.links.some((row) => matches([row.supplier, row.customer], site.supplier));
+          const parts = db.sectors[site.sector];
+          const sectorMarkets = db.markets.some((m) => m.sector === site.sector);
+          focus.innerHTML =
+            '<button class="close" aria-label="Close site" data-site="">×</button><h3>' +
+            esc(site.supplier) +
+            '</h3><small>' +
+            esc(place(site)) +
+            ' · ' +
+            esc(site.status) +
+            '</small><p>' +
+            esc(site.activity) +
+            '</p>' +
+            refs([site.source]) +
+            '<div class="jump">' +
+            (related ? action('links', 'Relationships', site.supplier) : '') +
+            (sectorMarkets
+              ? '<button data-sector="' + site.sector + '" data-go="markets">Sector shares →</button>'
+              : '') +
+            (db.constraints.some((c) => c.sector === site.sector)
+              ? '<button data-sector="' +
+                site.sector +
+                '" data-go="constraints">Sector constraints →</button>'
+              : '') +
+            '</div>' +
+            '<details><summary>Related component families</summary><small>Industry context only. Plant-to-rack allocation is unknown.</small><div class="jump">' +
+            parts.map((key) => partsLink(key)).join('') +
+            '</div></details>';
+          for (const flow of db.flows.filter((f) => f.from === id || f.to === id)) {
+            const other = db.sites.find((s) => s.id === (flow.from === id ? flow.to : flow.from));
+            const label = (flow.from === id ? 'To ' : 'From ') + place(other);
+            focus.innerHTML +=
+              '<p>' +
+              esc(flow.material) +
+              '</p><div class="jump"><button data-endpoint="' +
+              other.id +
+              '">' +
+              esc(label) +
+              '</button></div>' +
+              refs([flow.source]);
+          }
+          focus.scrollTop = 0;
+          if (!fromMap) changeZoom(Math.max(zoom, region === 'US' ? 2 : 4), [site.lon, site.lat]);
+        }
+        for (const button of $('directory').querySelectorAll('button'))
+          button.setAttribute('aria-pressed', String(button.dataset.site === id));
+        paint();
+        if (site) focus.focus({ preventScroll: !matchMedia('(max-width:900px)').matches });
+        else [...$('directory').querySelectorAll('button')].find((b) => b.dataset.site === prior)?.focus();
+        save();
+      }
+      function selectGroup(group) {
+        const { rows } = group;
+        if (view === 'map' && rows.length === 1) {
+          if (!cluster.includes(rows[0])) {
+            cluster = [];
+            directory(sites);
+            $('count').textContent = sites.length + (sites.length === 1 ? ' location' : ' locations');
+          }
+          return showSite(rows[0].id, true);
+        }
+        const lon = rows.reduce((sum, s) => sum + s.lon, 0) / rows.length;
+        const lat = rows.reduce((sum, s) => sum + s.lat, 0) / rows.length;
+        const extent = Math.max(
+          ...rows.map((s) => Math.max(Math.abs(s.lon - lon) / width, Math.abs(s.lat - lat) / height)),
+        );
+        if (view === 'map' && extent > 0 && zoom < 64)
+          changeZoom(zoom * Math.min(6, 0.38 / (extent * scale)), [lon, lat]);
+        selected = '';
+        $('focus').hidden = true;
+        cluster = rows;
+        directory(rows);
+        $('count').textContent =
+          rows.length + (view === 'constraints' ? ' mapped findings' : ' grouped sites');
+        $('directory').scrollTop = 0;
+        paint();
+        $('directory').focus({ preventScroll: !matchMedia('(max-width:900px)').matches });
+        save();
+      }
+      function constraintCard(c) {
+        return (
+          '<article class="card"><h3>' +
+          esc(c.name) +
+          '</h3><div class="value">' +
+          esc(c.value) +
+          '</div><small>' +
+          esc(c.period) +
+          '</small><p>' +
+          esc(c.detail) +
+          '</p><div class="jump">' +
+          '<button data-go="map" data-sector="' +
+          c.sector +
+          '" data-region="' +
+          c.scope +
+          '">Map this sector →</button>' +
+          partsLink(c.part, 'Related part') +
+          '</div>' +
+          refs([c.source]) +
+          '</article>'
+        );
+      }
+      const siteNote =
+        $('mapNote').textContent +
+        ' Dashed lines connect documented material origins and processors. Shipping routes are unknown.';
+      function mapView() {
+        cluster = [];
+        $('mapPanel').classList.toggle('signals', view === 'constraints');
+        $('mapNote').textContent =
+          view === 'constraints'
+            ? 'Select a marker for regional findings. Orange dots represent study areas. They do not locate individual factory delays. Broader benchmarks appear below.'
+            : siteNote;
+        if (view === 'constraints') return records();
+        const stage = $('stage').value;
+        const sector = $('sector').value;
+        sites = db.sites.filter(
+          (s) =>
+            (region === 'World' || s.country === 'US') &&
+            (!sector || s.sector === sector) &&
+            (!stage || (stage === 'listed') === (s.status === 'Plant listed')) &&
+            matches(
+              [s.supplier, s.city, s.country, s.region, names.of(s.country), s.activity, s.sector, s.status],
+              $('search').value,
+            ),
+        );
+        $('count').textContent = sites.length + (sites.length === 1 ? ' location' : ' locations');
+        directory(sites);
+        $('directory').scrollTop = 0;
+        if (!sites.some((s) => s.id === selected)) selected = '';
+        $('focus').hidden = true;
+        fit();
+        if (selected) showSite(selected);
+        const constraints = db.constraints.filter(
+          (c) => c.scope === region && (!sector || c.sector === sector),
+        );
+        const previews =
+          sector || region === 'US'
+            ? constraints.slice(0, 3)
+            : constraints
+                .filter((c, i, all) => all.findIndex((r) => r.sector === c.sector) === i)
+                .slice(0, 3);
+        $('pressures').innerHTML = previews.length
+          ? '<div class="line section"><h2>Where supply is tight</h2>' +
+            '<button data-go="constraints" data-region="' +
+            region +
+            '">All bottlenecks →</button>' +
+            '</div><div class="cards">' +
+            previews.map(constraintCard).join('') +
+            '</div>'
+          : '';
+        for (const b of document.querySelectorAll('.legend button'))
+          b.setAttribute('aria-pressed', String(sector === b.dataset.filter));
+      }
+      const percent = (n) => Number(n.toFixed(1)) + '%';
+      function marketCard(m) {
+        const rows = Object.entries(m.shares)
+          .map(([supplier, values]) => {
+            const last = values.at(-1);
+            const columns = values
+              .map((v) => '<td>' + (supplier === m.approx ? '≈' : '') + percent(v) + '</td>')
+              .join('');
+            const range =
+              values.length > 1
+                ? '<small>' + percent(Math.min(...values)) + '–' + percent(Math.max(...values)) + '</small>'
+                : '';
+            return (
+              '<tr><td>' +
+              esc(supplier) +
+              range +
+              '<span class="meter"><i style="width:' +
+              last +
+              '%"></i></span></td>' +
+              columns +
+              '</tr>'
+            );
+          })
+          .join('');
+        const related = m.part
+          ? partsLink(m.part, 'Follow this material')
+          : '<button data-go="map" data-sector="' +
+            m.sector +
+            '">Explore ' +
+            m.sector.toLowerCase() +
+            ' sites →</button>';
+        return (
+          '<article class="card"><h3>' +
+          esc(m.name) +
+          '</h3><small>' +
+          esc(m.unit) +
+          '</small><table class="table"><thead><tr><th>Supplier</th>' +
+          m.periods.map((period) => '<th>' + period + '</th>').join('') +
+          '</tr></thead><tbody>' +
+          rows +
+          '</tbody></table><div class="jump">' +
+          related +
+          '</div>' +
+          refs(m.sources) +
+          '</article>'
+        );
+      }
+      function relationshipCard(link) {
+        const sites = db.sites.filter((s) => link.supplier.includes(s.supplier));
+        return (
+          '<article class="card"><h3>' +
+          esc(link.supplier) +
+          ' → ' +
+          esc(link.customer) +
+          '</h3><small class="tag">' +
+          esc(link.status) +
+          '</small><p>' +
+          esc(link.detail) +
+          '</p>' +
+          (sites.length
+            ? '<div class="jump">' + action('map', 'Supplier locations', sites[0].supplier) + '</div>'
+            : '') +
+          refs([link.source]) +
+          '</article>'
+        );
+      }
+      function productCard(product) {
+        return (
+          '<article class="card"><h3>' +
+          esc(product.supplier) +
+          ' · ' +
+          esc(product.type) +
+          '</h3><p>' +
+          esc(product.detail) +
+          '</p><div class="jump">' +
+          (product.part
+            ? partsLink(product.part, 'Related catalog line')
+            : '<a href="?twin=' + esc(product.design) + '#bom">See RD110 network power →</a>') +
+          '</div>' +
+          refs([product.source]) +
+          '</article>'
+        );
+      }
+      function records() {
+        const options = {
+          constraints: [
+            'Supply constraints',
+            'Read the date and equipment class before comparing lead times. National and sector figures cannot identify an individual factory backlog.',
+            constraintCard,
+          ],
+          markets: [
+            'Supplier shares and US import origins',
+            'Bars show the most recent period. Ranges span the two reported quarters where available. Lists are partial. A supplier’s share of industry revenue does not establish its share of a particular rack.',
+            marketCard,
+          ],
+          links: [
+            'Who works with whom',
+            'Each record runs from a supplier to a customer or design partner. The source describes the relationship and its scope. Order quantities and supplier splits are unknown.',
+            relationshipCard,
+          ],
+          products: [
+            'Catalog products and interfaces',
+            'These examples document products or interfaces. A matching rating alone cannot establish compatibility or a purchase by a rack maker.',
+            productCard,
+          ],
+        };
+        const [title, note, card] = options[view];
+        const rows = db[view].filter(
+          (r) =>
+            (view !== 'constraints' || region === 'World' || r.scope === 'US') &&
+            (!$('sector').value || $('sector').value === r.sector) &&
+            matches(
+              [
+                r.area,
+                r.value,
+                r.name,
+                r.detail,
+                r.supplier,
+                r.customer,
+                r.type,
+                r.sector,
+                r.period,
+                r.status,
+                r.unit,
+                ...Object.keys(r.shares || {}),
+                ...(r.periods || []),
+                ...(r.sources || [r.source]).map((k) => db.sources[k].publisher),
+              ],
+              $('search').value,
+            ),
+        );
+        if (view === 'constraints') {
+          sites = rows.filter((r) => r.area).map((r) => ({ ...r, id: r.source, city: r.area }));
+          $('count').textContent = sites.length + ' regional findings';
+          $('focus').hidden = true;
+          directory(sites);
+          $('directory').scrollTop = 0;
+          fit();
+          const wider = rows.filter((r) => !r.area);
+          $('pressures').innerHTML = wider.length
+            ? '<h2 class="section">Industry benchmarks</h2><p class="note">' +
+              note +
+              '</p><div class="cards">' +
+              wider.map(card).join('') +
+              '</div>'
+            : '';
+          return;
+        }
+        $('records').innerHTML =
+          '<h2 class="section">' +
+          title +
+          '</h2><p class="note" style="margin-bottom:18px">' +
+          note +
+          '</p><div class="cards">' +
+          (rows.map(card).join('') || empty) +
+          '</div>';
+      }
+      const tiers = {
+        'building-site': 'Site & building',
+        yard: 'Utility & yard',
+        'hall-electrical': 'Hall power',
+        'hall-mechanical': 'Cooling loops',
+        network: 'Network & optics',
+        rack: 'Rack',
+        tray: 'Tray',
+        chip: 'Silicon & memory',
+      };
+      function specs() {
+        const items = [...config.parts];
+        const rack = db.racks[config.rack];
+        if (rack) {
+          items.push(
+            [
+              'Rack',
+              rack.name + ' · compute and switching',
+              '18 compute trays, nine NVLink switch trays and two management switches per NVL72 rack.',
+              rack.source,
+            ],
+            [
+              'Rack',
+              'Power, cabling and cooling',
+              rack.shelves +
+                ' The rack uses a DC busbar, a passive copper NVLink backplane and liquid manifolds.',
+              rack.source,
+            ],
+            [
+              'Tray',
+              'Compute tray',
+              'Two ' + rack.cpu + ' CPUs and four ' + rack.gpu + ' GPUs. ' + rack.nic + ' per tray.',
+              rack.source,
+            ],
+          );
+        }
+        const groups = ['Facility', 'Row', 'Rack', 'Tray'].map((level) => {
+          const rows = items.filter((r) => r[0] === level);
+          if (!rows.length) return '';
+          return (
+            '<article class="card"><h3>' +
+            level +
+            '</h3>' +
+            rows
+              .map(
+                ([, name, detail, source]) =>
+                  '<div class="item"><b>' +
+                  esc(name) +
+                  '</b><p>' +
+                  esc(detail) +
+                  '</p>' +
+                  refs([source || config.source]) +
+                  '</div>',
+              )
+              .join('') +
+            '</article>'
+          );
+        });
+        const diagram = rack
+          ? '<div class="rackSketch"><div><h3>Inside one ' +
+            esc(rack.name) +
+            ' rack</h3><p class="note">Groups show counts. Physical positions vary. Choose a group to inspect its catalog family.' +
+            (config.rack === 'gb300' ? '' : ' The parts tree uses GB300 comparison lines.') +
+            '</p>' +
+            cite(rack.source) +
+            '</div><div class="cabinet">' +
+            [
+              [18, 'Compute trays', 'tray-chassis', '#78e0d7'],
+              [9, 'NVLink switch trays', 'nvlink-switch-tray-pcb', '#ffaf84'],
+              [config.rack === 'rubin' ? 4 : 8, 'Power shelves', 'power-shelf-33kw', '#ffda6c'],
+              [2, 'Management switches', 'rack-tor-oob-switch', '#baa9ff'],
+            ]
+              .map(
+                ([qty, label, id, color]) =>
+                  '<button data-part="' +
+                  id +
+                  '"><span>' +
+                  qty +
+                  ' × ' +
+                  label +
+                  '</span><span aria-hidden="true" style="--dot:' +
+                  color +
+                  '">' +
+                  '<i></i>'.repeat(qty) +
+                  '</span></button>',
+              )
+              .join('') +
+            '</div></div>'
+          : '';
+        $('spec').innerHTML =
+          '<h2>' +
+          esc(config.platform) +
+          ' · ' +
+          esc(config.name) +
+          '</h2><p class="note">' +
+          esc(config.summary) +
+          ' ' +
+          cite(config.source) +
+          '</p>' +
+          (rack
+            ? '<p class="note">NVIDIA rows describe the corresponding DGX reference rack. A hall using that architecture can have a different integrator and bill of materials.</p>'
+            : '') +
+          diagram +
+          '<div class="cards">' +
+          groups.join('') +
+          '</div><div class="jump"><button data-mode="tree">Open all catalog lines →</button>' +
+          action('products', 'Compare rack products') +
+          '</div>';
+      }
+      const cleanRefs = (urls) =>
+        [...new Set(urls || [])]
+          .filter((url) => /^https:\/\//.test(url))
+          .map((url) => {
+            try {
+              return external(url, new URL(url).hostname.replace(/^www\./, ''));
+            } catch {
+              return '';
+            }
+          })
+          .join('');
+      function branches() {
+        const query = $('findPart').value;
+        const entries = BOM.items.filter((i) =>
+          matches([i.name, i.category, i.id, tiers[i.tier], ...i.suppliers.map((s) => s.name)], query),
+        );
+        $('branches').innerHTML =
+          Object.entries(tiers)
+            .map(([key, name]) => {
+              const rows = entries.filter((i) => i.tier === key);
+              if (!rows.length) return '';
+              const open = query || rows.some((i) => i.id === partId);
+              return (
+                '<details' +
+                (open ? ' open' : '') +
+                '><summary>' +
+                name +
+                ' · ' +
+                rows.length +
+                '</summary>' +
+                rows.map((i) => partsLink(i.id, i.name)).join('') +
+                '</details>'
+              );
+            })
+            .join('') || empty;
+        for (const b of $('branches').querySelectorAll('button'))
+          b.setAttribute('aria-pressed', String(b.dataset.part === partId));
+      }
+      function partCard() {
+        const i = BOM.items.find((row) => row.id === partId);
+        const node = graph.get(partId);
+        if (!i && !node) return;
+        const proxy =
+          i &&
+          (i.qty_note?.toLowerCase().includes('proxy') || (design !== firstDesign && i.tier === 'network'));
+        const title = i?.name || node.name;
+        const sources = cleanRefs(i?.source_urls);
+        const graphSources = cleanRefs(node?.source_urls);
+        const product = db.products.filter((p) => p.part === partId);
+        const upstream = SC.edges.filter((e) => e.to === partId).map((e) => e.from);
+        const downstream = SC.edges.filter((e) => e.from === partId).map((e) => e.to);
+        const links = (heading, ids) =>
+          ids.length
+            ? '<h3>' +
+              heading +
+              '</h3><div class="jump">' +
+              ids.map((id) => partsLink(id)).join('') +
+              '</div>'
+            : '';
+        let body = '<h2>' + esc(title) + '</h2>';
+        if (i) {
+          const quantity = i.qty == null ? 'Unknown' : i.qty.toLocaleString('en-US') + ' ' + i.qty_basis;
+          body +=
+            '<p><b>' +
+            (proxy ? 'GB300 comparison only' : 'Catalog quantity') +
+            '</b> · ' +
+            esc(quantity) +
+            '</p>' +
+            '<p class="note">' +
+            esc(i.confidence) +
+            ' · ' +
+            esc(i.qty_note || 'See catalog for assumptions') +
+            '.</p>' +
+            '<div class="refs">' +
+            (sources || 'Direct line source unknown.') +
+            '</div>';
+        }
+        if (product.length)
+          body +=
+            '<h3>Product examples</h3>' +
+            product
+              .map((p) => '<p>' + esc(p.supplier) + ' · ' + esc(p.detail) + '</p>' + refs([p.source]))
+              .join('');
+        if (i?.suppliers.length || node?.companies.length) {
+          const companies = [
+            ...new Set([...(i?.suppliers || []), ...(node?.companies || [])].map((s) => s.name)),
+          ];
+          body +=
+            '<h3>Catalog names</h3><p class="note">Supplier selection and purchase shares are unknown.</p><p>' +
+            companies.map(esc).join(' · ') +
+            '</p>';
+        }
+        if (node)
+          body +=
+            links('Inputs', upstream) +
+            links('Used in', downstream) +
+            '<p class="note">These are component dependencies from the shared supply graph. Individual shipments are unknown.</p><div class="refs">' +
+            (graphSources || 'Direct process source unknown.') +
+            '</div>';
+        const exposures = db.constraints.filter((c) => c.part === partId);
+        if (exposures.length)
+          body +=
+            '<h3>Supply evidence</h3>' +
+            exposures
+              .map(
+                (c) =>
+                  '<p>' +
+                  esc(c.name) +
+                  ' · ' +
+                  esc(c.value) +
+                  '</p><small>' +
+                  esc(c.period) +
+                  '</small>' +
+                  refs([c.source]),
+              )
+              .join('');
+        const sector = Object.keys(db.sectors).find((s) => db.sectors[s].includes(partId));
+        body +=
+          '<div class="jump">' +
+          (sector
+            ? '<button data-go="map" data-sector="' +
+              sector +
+              '">Map ' +
+              sector.toLowerCase() +
+              ' sites →</button>'
+            : '') +
+          '<a href="supply-chain.html?twin=' +
+          design +
+          '#bom">Original BOM ↗</a><a href="../data/' +
+          file +
+          '">Catalog data ↗</a></div>';
+        $('part').innerHTML =
+          body + '<div class="jump"><button data-back-tree="true">Back to parts ↑</button></div>';
+      }
+      function showPart(id, move = false) {
+        partId = id;
+        if (window.BOM && !graph.has(id) && !BOM.items.some((row) => row.id === id))
+          partId = 'power-shelf-33kw';
+        branches();
+        partCard();
+        if (move && !matchMedia('(max-width:900px)').matches) $('part').scrollIntoView({ block: 'start' });
+        if (move && matchMedia('(max-width:900px)').matches) $('part').focus();
+        save();
+      }
+      function showMode(mode) {
+        press(document.querySelector('#bomPanel .switch'), 'mode', mode);
+        $('spec').hidden = mode !== 'spec';
+        $('tree').hidden = mode !== 'tree';
+        if (mode === 'tree' && window.BOM) showPart(partId);
+        save();
+      }
+      function save() {
+        const options = new URLSearchParams();
+        if (view === 'map' || view === 'constraints') {
+          if (region === 'US') options.set('region', region);
+          if (view === 'map' && selected) options.set('site', selected);
+          if (view === 'map' && $('stage').value) options.set('stage', $('stage').value);
+        }
+        if (view === 'bom') {
+          if (!$('tree').hidden) options.set('part', partId);
+        } else {
+          if ($('sector').value) options.set('sector', $('sector').value);
+          if ($('search').value) options.set('q', $('search').value);
+        }
+        const url = new URL(location.href);
+        url.hash = view + (options.size ? '?' + options : '');
+        if (url.href !== location.href) history.replaceState(null, '', url);
+      }
+      function render() {
+        if (view === 'map' || view === 'constraints') mapView();
+        else if (view !== 'bom') records();
+        save();
+      }
+      function show(key, options = new URLSearchParams()) {
+        view = Object.hasOwn(views, key) ? key : 'map';
+        press($('tabs'), 'view', view);
+        $('mapPanel').hidden = view !== 'map' && view !== 'constraints';
+        $('bomPanel').hidden = view !== 'bom';
+        $('records').hidden = ['map', 'constraints', 'bom'].includes(view);
+        $('filters').hidden = view === 'bom';
+        $('region').hidden = !['map', 'constraints'].includes(view);
+        region = options.get('region') === 'US' ? 'US' : 'World';
+        press($('region'), 'region', region);
+        selected = view === 'map' ? options.get('site') || '' : '';
+        $('stage').value = options.get('stage') || '';
+        if (!$('stage').value) $('stage').value = '';
+        $('sector').hidden = view === 'products';
+        const sectors =
+          view === 'map'
+            ? Object.keys(palette)
+            : [...new Set((db[view] || []).map((r) => r.sector).filter(Boolean))];
+        $('sector').innerHTML =
+          '<option value="">All industries</option>' + sectors.map((s) => option([s, s])).join('');
+        if (sectors.includes(options.get('sector'))) $('sector').value = options.get('sector');
+        $('search').value = options.get('q') || '';
+        $('search').placeholder = placeholders[view] || '';
+        if (view === 'bom') {
+          const key = options.get('part');
+          partId = key && /^[a-z0-9-]+$/.test(key) ? key : 'power-shelf-33kw';
+          showMode(key ? 'tree' : 'spec');
+        }
+        render();
+      }
+      function route() {
+        const [key, query] = location.hash.slice(1).split('?');
+        show(key, new URLSearchParams(query));
+      }
+      $('tabs').innerHTML = Object.entries(views)
+        .map(([key, title]) => '<button data-view="' + key + '">' + title + '</button>')
+        .join('');
+      $('sources').innerHTML = Object.keys(db.sources)
+        .map((key) => '<li>' + cite(key) + '</li>')
+        .join('');
+      $('design').innerHTML = Object.entries(db.designs)
+        .map(([key, d]) => option([key, d.name + ' · ' + d.platform]))
+        .join('');
+      $('design').value = design;
+      $('design').onchange = () => {
+        const url = new URL(location.href);
+        url.searchParams.set('twin', $('design').value);
+        location.assign(url);
+      };
+      $('viewer').href =
+        '../viewer/' + (location.protocol === 'file:' ? 'index.html' : '') + '?twin=' + design;
+      $('labLink').href = 'supply-chain.html?twin=' + design;
+      document.querySelector('.legend').innerHTML = Object.entries(palette)
+        .map(
+          ([key, color]) =>
+            '<button data-filter="' +
+            key +
+            '"><i class="dot" style="--dot:' +
+            color +
+            '"></i>' +
+            key +
+            '</button>',
+        )
+        .join('');
+      function filter() {
+        selected = '';
+        render();
+      }
+      $('search').oninput = filter;
+      $('sector').onchange = filter;
+      $('stage').onchange = filter;
+      $('clear').onclick = () => show(view);
+      $('findPart').oninput = branches;
+      document.querySelector('main').addEventListener('click', (event) => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        const data = button.dataset;
+        if (data.go) {
+          const options = new URLSearchParams();
+          if (data.query) options.set('q', data.query);
+          if (data.sector) options.set('sector', data.sector);
+          if (data.region) options.set('region', data.region);
+          show(data.go, options);
+          $('tabs').scrollIntoView({ block: 'nearest' });
+        } else if (data.view) show(data.view, new URLSearchParams({ region }));
+        else if (data.backTree) $('findPart').focus();
+        else if (data.endpoint) show('map', new URLSearchParams({ site: data.endpoint, region }));
+        else if (data.resetMap || data.scale === '0') filter();
+        else if (data.region) {
+          region = data.region;
+          press($('region'), 'region', region);
+          filter();
+        } else if (data.filter) {
+          $('sector').value = $('sector').value === data.filter ? '' : data.filter;
+          filter();
+        } else if (data.scale) changeZoom(zoom * Number(data.scale));
+        else if (data.group) selectGroup(groups[Number(data.group)]);
+        else if ('site' in data) showSite(data.site);
+        else if (data.mode) showMode(data.mode);
+        else if (data.part) {
+          if (view !== 'bom') {
+            show('bom', new URLSearchParams({ part: data.part }));
+            $('tabs').scrollIntoView({ block: 'nearest' });
+          } else {
+            if ($('tree').hidden) {
+              partId = data.part;
+              showMode('tree');
+              $('tree').scrollIntoView({ block: 'start' });
+            } else showPart(data.part, true);
+          }
+        }
+      });
+      specs();
+      const script = document.createElement('script');
+      script.src = '../data/' + file;
+      script.onload = () => {
+        if (!window.BOM || (BOM.meta.twin || firstDesign) !== design) return script.onerror();
+        $('boundary').textContent =
+          'All ' +
+          BOM.items.length +
+          ' catalog lines for ' +
+          config.name +
+          ' are grouped below. Counts may include alternatives and estimates. ' +
+          (config.rack === 'gb300' ? '' : 'GB300 proxy rows describe a different rack. ') +
+          'See Design specs for documented equipment.';
+        if (view === 'bom' && !$('tree').hidden) showPart(partId);
+      };
+      script.onerror = () => {
+        $('error').textContent = 'The parts catalog could not load. Reload the page to try again.';
+        $('error').hidden = false;
+      };
+      document.head.append(script);
+      window.addEventListener('hashchange', route);
+      route();
+    </script>
+  </body>
+</html>

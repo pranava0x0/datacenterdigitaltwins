@@ -37,7 +37,8 @@ details[open]{padding-bottom:10px}
 .mast{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at right,#17474e,transparent 68%),#0b2933;color:white;padding:19px clamp(18px,3vw,38px)}
 .mast:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0b2933,transparent),repeating-linear-gradient(0deg,#82dad314 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#82dad314 0 1px,transparent 1px 24px)}
 #drawing{position:absolute;right:1%;height:100%;top:0;width:44%;z-index:-1}
-.mast .eyebrow{color:#8eecd6}
+#atlasLink{display:inline-flex;align-items:center;min-height:44px;color:#8eecd6;font-weight:650;text-underline-offset:4px}
+#basis{color:#d1e5e4;font-size:13px}
 #context{font-size:14px;color:#d1e5e4;max-width:57%;margin-top:5px}
 #proxy{max-width:60%;color:#ffcb94;font-weight:600}
 #views{position:sticky;top:0;z-index:4;background:var(--paper);display:flex;gap:clamp(12px,3vw,42px);border-bottom:1px solid #9dada9;margin-bottom:22px}
@@ -154,7 +155,6 @@ h1{max-width:78%;margin-top:2px;line-height:1.05}
 #chain .tools{margin:6px 0}
 .flow>div{min-width:0}
 #cost .head{gap:6px}
-.mast .eyebrow{font-size:10px}
 #views button{min-width:32px}
 #views{margin-bottom:12px;gap:0}
 #views button{font-size:12px;justify-content:center;min-height:46px}
@@ -258,9 +258,10 @@ h1{max-width:78%;margin-top:2px;line-height:1.05}
   </div>
   <div class="mast">
     <svg id="drawing" viewBox="0 0 510 150" aria-hidden="true"></svg>
-    <div class="eyebrow">Infrastructure lab &nbsp; / &nbsp; <span id="basis"></span></div>
     <h1>Data center supply chain</h1>
+    <p id="basis"></p>
     <p id="context">Loading bill of materials…</p><small id="proxy"></small>
+    <a id="atlasLink" href="supply-atlas.html">Map suppliers and bottlenecks →</a>
   </div>
   <nav id="views" aria-label="Supply chain views"></nav>
   <div id="error" role="alert"></div>
@@ -467,6 +468,7 @@ const esc = s =>
 const opts = rows => rows.map(([id, name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('');
 $('design').innerHTML = opts(Object.entries(designs));
 $('design').value = twin;
+if (Object.hasOwn(designs, twin)) $('atlasLink').href = 'supply-atlas.html?twin=' + encodeURIComponent(twin);
 $('design').onchange = () => {
   const url = new URL(location.href);
   url.searchParams.set('twin', $('design').value);
