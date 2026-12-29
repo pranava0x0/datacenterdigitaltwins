@@ -974,6 +974,7 @@
       const fold = (value) =>
         value
           .toLowerCase()
+          .replaceAll('ł', 'l')
           .normalize('NFD')
           .replace(/[\u0300-\u036f]/g, '');
       function matches(values, query) {
@@ -1690,6 +1691,7 @@
         const title = i?.name || node.name;
         const sources = cleanRefs(i?.source_urls);
         const graphSources = cleanRefs(node?.source_urls);
+        const context = db.context.filter((row) => row.part === partId);
         const product = db.products.filter((p) => p.part === partId);
         const upstream = SC.edges.filter((e) => e.to === partId).map((e) => e.from);
         const downstream = SC.edges.filter((e) => e.from === partId).map((e) => e.to);
@@ -1716,12 +1718,17 @@
             esc(i.qty_note || 'See catalog for assumptions') +
             '.</p>' +
             '<div class="refs">' +
-            (sources || 'Direct line source unknown.') +
+            (sources || 'The catalog gives no direct external source for this quantity.') +
             '</div>';
         }
+        if (context.length)
+          body +=
+            '<h3>Documented examples</h3>' +
+            '<p class="note">Each example applies to the named system. Catalog estimates remain separate.</p>' +
+            context.map((row) => '<p>' + esc(row.detail) + '</p>' + refs([row.source])).join('');
         if (product.length)
           body +=
-            '<h3>Product examples</h3>' +
+            '<h3>Product examples</h3><p class="note">Confirm the exact model and interfaces before selecting a part.</p>' +
             product
               .map((p) => '<p>' + esc(p.supplier) + ' · ' + esc(p.detail) + '</p>' + refs([p.source]))
               .join('');
@@ -1768,11 +1775,11 @@
               sector.toLowerCase() +
               ' sites →</button>'
             : '') +
-          '<a href="supply-chain.html?twin=' +
-          design +
-          '#bom">Original BOM ↗</a><a href="../data/' +
-          file +
-          '">Catalog data ↗</a></div>';
+          (i
+            ? '<a href="supply-chain.html?twin=' + design + '#bom">Original BOM ↗</a><a href="../data/' + file + '">Catalog data ↗</a>'
+            : '') +
+          (node ? '<a href="../data/supply_chain.js">Dependency data ↗</a>' : '') +
+          '</div>';
         $('part').innerHTML =
           body + '<div class="jump"><button data-back-tree="true">Back to parts ↑</button></div>';
       }

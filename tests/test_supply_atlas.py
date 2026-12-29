@@ -77,6 +77,16 @@ class SupplyAtlas(unittest.TestCase):
         for item in DB['products']:
             self.assertTrue(item.get('part') in PARTS or item.get('design') in DB['designs'])
 
+    def test_component_context(self):
+        examples = {(r['part'], r['source']) for r in DB['context']}
+        self.assertEqual(len(examples), len(DB['context']))
+        self.assertIn(('thermal-storage-water-tank', 'urlSch'), examples)
+        self.assertIn(('thermal-storage-water-tank', 'url115'), examples)
+        self.assertIn(('water-treatment-filtration', 'waterloopp'), examples)
+        self.assertTrue(all(row['detail'] for row in DB['context']))
+        for item in DB['context'] + DB['products']:
+            self.assertIn(item['source'], DB['sources'])
+
     def test_percentages(self):
         for market in DB['markets']:
             self.assertTrue(market['unit'].startswith(('Worldwide', 'Origin shares of US')))

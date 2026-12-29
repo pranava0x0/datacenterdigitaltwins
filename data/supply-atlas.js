@@ -466,6 +466,90 @@ window.SUPPLY_ATLAS = {
       "title": "Rack systems guide · p. 7",
       "date": "2026",
       "url": "https://download.se.com/files?p_Doc_Ref=SP_RacksPocketGuide_230V&p_File_name=1014w-APC_RackSystems_eGuide2026_v050126.pdf#page=7"
+    },
+    "dcdown": {
+      "publisher": "Amazon",
+      "title": "Wiwynn server manufacturing",
+      "date": "2026-09-09",
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-wiwynn-data-center-manufacturing-jobs-texas"
+    },
+    "wiwynn": {
+      "publisher": "Wiwynn",
+      "title": "Johor rack integration",
+      "date": "2024-04-17",
+      "url": "https://www.wiwynn.com/news/wiwynn-unveils-milestone-server-plant-in-johor-malaysia-initiates-rack-integration-for-hyperscale-data-centers"
+    },
+    "smus": {
+      "publisher": "Supermicro",
+      "title": "Silicon Valley expansion",
+      "date": "2026-04-27",
+      "url": "https://www.supermicro.com/en/pressreleases/supermicro-adds-largest-silicon-valley-campus-new-dcbbs-facility-advance-delivery"
+    },
+    "osat": {
+      "publisher": "Amkor",
+      "title": "K5 test facility",
+      "date": "2026-12-18",
+      "url": "https://amkor.com/blog/amkor-k5-test-facility-grand-opening/"
+    },
+    "osat_1": {
+      "publisher": "Amkor",
+      "title": "Gwangju expansion",
+      "date": "2026-10-29",
+      "url": "https://amkor.com/blog/amkor-breaks-ground-on-expansion-in-gwangju/"
+    },
+    "pump2": {
+      "publisher": "Grundfos",
+      "title": "Cloud House cooling system",
+      "date": "Undated",
+      "url": "https://www.grundfos.com/about-us/cases/grundfos-pumps-are-at-the-heart-of-an-innovative-cooling-system"
+    },
+    "cabq": {
+      "publisher": "Stäubli",
+      "title": "UQD and UQDB couplings",
+      "date": "Undated",
+      "url": "https://www.staubli.com/us/en/fluid-connectors/products/quick-and-dry-disconnect-couplings/thermal-management/uqd-universal-quick-disconnect.html"
+    },
+    "ptp": {
+      "publisher": "NVIDIA",
+      "title": "Precision Time Protocol",
+      "date": "Cumulus Linux 5.7",
+      "url": "https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-57/System-Configuration/Date-and-Time/Precision-Time-Protocol-PTP/"
+    },
+    "itconn": {
+      "publisher": "Open Compute Project",
+      "title": "TE IT gear input connector",
+      "date": "Undated",
+      "url": "https://www.opencompute.org/ai-marketplace/products/653/te-connectivity-it-gear-input-connector"
+    },
+    "timint": {
+      "publisher": "Henkel",
+      "title": "HI FLOW THF 3000UT",
+      "date": "Undated",
+      "url": "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-hi-flow-thf-3000ut/112263IB.html"
+    },
+    "swgear": {
+      "publisher": "Siemens",
+      "title": "8DJH 24 switchgear",
+      "date": "Undated",
+      "url": "https://www.siemens.com/en-us/products/energy-systems/8djh24/"
+    },
+    "bbup": {
+      "publisher": "Open Compute Project",
+      "title": "Eaton battery shelf",
+      "date": "Undated",
+      "url": "https://www.opencompute.org/marketplace/facilities-physical-infrastructure/eaton-50v-dc-bbu-shelf/"
+    },
+    "chilldoc": {
+      "publisher": "Rittal",
+      "title": "Liquid cooling equipment",
+      "date": "Undated",
+      "url": "https://www.rittal.com/uk-en/products/Innovations/Direct-Liquid-Cooling"
+    },
+    "waterloopp": {
+      "publisher": "Open Compute Project",
+      "title": "Liquid CDU testing · pp. 8–18",
+      "date": "August 2024",
+      "url": "https://www.opencompute.org/documents/ocp-wp-l-lcdu-test-methodology-performance-rating-r1-pdf/#page=8"
     }
   },
   "sites": [
@@ -1183,6 +1267,71 @@ window.SUPPLY_ATLAS = {
       "activity": "Semiconductor cluster · first Phase 1 cleanroom targeted for 2027",
       "source": "hynixfab",
       "status": "Planned"
+    },
+    {
+      "id": "socorro",
+      "city": "Socorro",
+      "region": "Texas",
+      "country": "US",
+      "lon": -106.3,
+      "lat": 31.65,
+      "supplier": "Wiwynn",
+      "sector": "Systems",
+      "activity": "Server manufacturing and rack integration for Amazon · expansion announced",
+      "source": "dcdown",
+      "status": "Plant listed"
+    },
+    {
+      "id": "senai",
+      "city": "Senai",
+      "region": "Malaysia",
+      "country": "MY",
+      "lon": 103.66,
+      "lat": 1.63,
+      "supplier": "Wiwynn",
+      "sector": "Systems",
+      "activity": "Senai Airport City · Phase I rack integration plant",
+      "source": "wiwynn",
+      "status": "Plant listed"
+    },
+    {
+      "id": "san-jose",
+      "city": "San Jose",
+      "region": "California",
+      "country": "US",
+      "lon": -121.89,
+      "lat": 37.34,
+      "supplier": "Supermicro",
+      "sector": "Systems",
+      "activity": "Silicon Valley expansion for system manufacturing, testing and distribution",
+      "source": "smus",
+      "status": "Planned"
+    },
+    {
+      "id": "songdo",
+      "city": "Songdo",
+      "region": "South Korea",
+      "country": "KR",
+      "lon": 126.64,
+      "lat": 37.39,
+      "supplier": "Amkor",
+      "sector": "Chips",
+      "activity": "K5 campus in Incheon · semiconductor test facility opened",
+      "source": "osat",
+      "status": "Plant listed"
+    },
+    {
+      "id": "gwangju",
+      "city": "Gwangju",
+      "region": "South Korea",
+      "country": "KR",
+      "lon": 126.85,
+      "lat": 35.16,
+      "supplier": "Amkor",
+      "sector": "Chips",
+      "activity": "Wafer bumping, flip-chip packaging and testing · expansion groundbreaking",
+      "source": "osat_1",
+      "status": "Plant listed"
     }
   ],
   "markets": [
@@ -1580,6 +1729,30 @@ window.SUPPLY_ATLAS = {
       "detail": "The 2.3 MW CoolChip CDU qualified for DSX Ready. A purchase order is unconfirmed.",
       "source": "nvcool",
       "sector": "Cooling"
+    },
+    {
+      "supplier": "Wiwynn",
+      "customer": "Amazon",
+      "status": "Customer disclosure",
+      "detail": "Server and rack integration in Socorro, Texas. Amazon announced a factory expansion. The share of Amazon racks is unknown.",
+      "source": "dcdown",
+      "sector": "Systems"
+    },
+    {
+      "supplier": "Amkor",
+      "customer": "NVIDIA",
+      "status": "Production disclosure",
+      "detail": "Amkor reports advanced packaging production in South Korea for NVIDIA. The exact split between campuses is unknown.",
+      "source": "osat",
+      "sector": "Chips"
+    },
+    {
+      "supplier": "Grundfos",
+      "customer": "Digital Realty",
+      "status": "Installation case study",
+      "detail": "Cloud House in London uses Grundfos dock water pumps and chilled water distribution pumps. Gratte Brothers handled installation.",
+      "source": "pump2",
+      "sector": "Cooling"
     }
   ],
   "constraints": [
@@ -1857,6 +2030,16 @@ window.SUPPLY_ATLAS = {
           "Management switches",
           "The NVIDIA GB300 NVL72 reference rack uses two DC-powered SN2201 switches for out-of-band management.",
           "gbpsu"
+        ],
+        [
+          "Facility",
+          "Thermal storage",
+          "The two water systems have 56.8 m³ of combined storage for five minutes of cooling during chiller restart."
+        ],
+        [
+          "Row",
+          "Tap-off protection",
+          "Each AI rack has eight 63 A feeds. Tap-off options include ComPacT NSXm breakers and Acti9 iEM3000 metering."
         ]
       ]
     },
@@ -1891,6 +2074,16 @@ window.SUPPLY_ATLAS = {
           "Rack",
           "Network power shelves",
           "MGX 1.1 racks use 1+1 shelves for 15 kW and 2+2 for 35 or 45 kW, all rated 33 kW."
+        ],
+        [
+          "Facility",
+          "Thermal storage",
+          "Five minutes of cooling during restart. CDUs and facility pumps use UPS power."
+        ],
+        [
+          "Row",
+          "Distribution and metering",
+          "PowerLogic HDPM monitors branches. PowerPacT H-Frame breakers support optional shunt trips. Two 500 kVA Galaxy PDUs feed eight Galaxy remote panels for networking."
         ]
       ]
     },
@@ -2095,6 +2288,62 @@ window.SUPPLY_ATLAS = {
       "detail": "SN2201 · two per GB300 reference rack, powered from the DC busbar.",
       "source": "gbpsu",
       "part": "rack-tor-oob-switch"
+    },
+    {
+      "supplier": "Grundfos",
+      "type": "Primary pumps",
+      "detail": "The Cloud House case names the NBG 150-125-315/336 for dock water. Pump selection depends on the fluid and loop design.",
+      "source": "pump2",
+      "part": "primary-chw-pumps"
+    },
+    {
+      "supplier": "Eaton",
+      "type": "Battery shelf",
+      "detail": "50 V DC, 16.8 kW battery shelf with space for six hot-swappable 2.8 kW modules in 1U.",
+      "source": "bbup",
+      "part": "bbu-supercap"
+    },
+    {
+      "supplier": "Stäubli",
+      "type": "Quick disconnects",
+      "detail": "UQDB blind mates connect behind blades. UQD couplings can connect racks to the cooling system via hoses.",
+      "source": "cabq",
+      "part": "quick-disconnects"
+    },
+    {
+      "supplier": "TE Connectivity",
+      "type": "IT gear connector",
+      "detail": "ORv3 48 V input connector for power from a busbar to server, storage or switch equipment.",
+      "source": "itconn",
+      "part": "tray-power-connectors"
+    },
+    {
+      "supplier": "Henkel",
+      "type": "Thermal interface material",
+      "detail": "BERGQUIST HI FLOW THF 3000UT · phase change material between a processor lid or die and a heat sink.",
+      "source": "timint",
+      "part": "tim-materials"
+    },
+    {
+      "supplier": "Siemens",
+      "type": "Medium-voltage switchgear",
+      "detail": "8DJH 24 uses air insulation and a vacuum interrupter in the secondary path for distribution up to 24 kV.",
+      "source": "swgear",
+      "part": "mv-switchgear-15kv"
+    },
+    {
+      "supplier": "Rittal",
+      "type": "In-row CDU",
+      "detail": "Liquid-to-liquid unit rated up to 1.5 MW and 1,500 L/min. Pumps, sensors, controllers and filters can be replaced in operation.",
+      "source": "chilldoc",
+      "part": "cdu-inrow-1350kw"
+    },
+    {
+      "supplier": "Rittal",
+      "type": "Rear door heat exchanger",
+      "detail": "80 kW at 13,500 m³/h of air. Used for air-cooled equipment or residual heat removal.",
+      "source": "chilldoc",
+      "part": "rear-door-hx"
     }
   ],
   "sectors": {
@@ -2163,6 +2412,128 @@ window.SUPPLY_ATLAS = {
       "to": "kuantan",
       "material": "Mt Weld concentrate for processing",
       "source": "australia"
+    }
+  ],
+  "context": [
+    {
+      "part": "gpu-test-osat",
+      "source": "osat",
+      "detail": "Amkor opened a semiconductor test facility for advanced computing at K5. The specific chips tested there are undisclosed."
+    },
+    {
+      "part": "tray-hoses-fittings",
+      "source": "cabq",
+      "detail": "Stäubli distinguishes manual hose connections from blind mates behind blades. The selected fittings and hose lengths are unknown."
+    },
+    {
+      "part": "tray-chassis",
+      "source": "rack",
+      "detail": "NVIDIA specifies 18 one-unit compute trays in the DGX GB NVL72 rack. The bare chassis supplier is undisclosed."
+    },
+    {
+      "part": "bmc-mgmt-controller",
+      "source": "rack",
+      "detail": "DGX GB trays use board and host management controllers. The board controller has an out-of-band Ethernet connection."
+    },
+    {
+      "part": "tray-integration-assembly",
+      "source": "dcdown",
+      "detail": "Wiwynn integrates servers and racks for Amazon. The company responsible for the selected reference design is unknown."
+    },
+    {
+      "part": "rack-leak-detection",
+      "source": "gbpsu",
+      "detail": "The NVIDIA GB300 enterprise architecture includes leak detection at tray and rack level. Sensor counts are undisclosed."
+    },
+    {
+      "part": "network-timing-ptp",
+      "source": "ptp",
+      "detail": "NVIDIA documents PTPv2 clock synchronization on Ethernet switches. It does not specify a separate timing appliance for this hall."
+    },
+    {
+      "part": "secondary-loop-piping",
+      "source": "vhd",
+      "detail": "Vertiv specifies stainless steel secondary piping for MegaMod HDX. The lengths and fitting counts are unknown."
+    },
+    {
+      "part": "water-treatment-filtration",
+      "source": "waterloopp",
+      "detail": "OCP lists primary filtration at 200 microns or finer and secondary filtration at 50 microns or finer in its test guidance."
+    },
+    {
+      "part": "thermal-storage-water-tank",
+      "source": "urlSch",
+      "detail": "RD110 specifies 56.8 m³ combined across both facility water systems. Five minutes is the design target for cooling during restart."
+    },
+    {
+      "part": "thermal-storage-water-tank",
+      "source": "url115",
+      "detail": "RD115 also provides five minutes of thermal storage."
+    },
+    {
+      "part": "cold-plate",
+      "source": "rack",
+      "detail": "DGX GB coolant runs from rack manifolds through cold plates attached to CPUs and GPUs."
+    },
+    {
+      "part": "nvlink-switch-tray",
+      "source": "gbpsu",
+      "detail": "Each GB300 reference rack contains nine NVLink switch trays with two NVSwitch ASICs per tray."
+    },
+    {
+      "part": "epms-metering",
+      "source": "url115",
+      "detail": "RD115 specifies branch monitoring on its remote power panels."
+    },
+    {
+      "part": "lv-circuit-breakers",
+      "source": "urlSch",
+      "detail": "RD110 describes configurable ComPacT NSXm breakers in busway tap-offs."
+    },
+    {
+      "part": "expansion-buffer-tanks",
+      "source": "waterloopp",
+      "detail": "OCP includes expansion tanks in the assembly guidance for liquid-to-liquid CDUs."
+    },
+    {
+      "part": "flow-sensors-valves-controls",
+      "source": "chilldoc",
+      "detail": "Rittal lists replaceable sensors and controllers in its in-row CDU."
+    },
+    {
+      "part": "plate-heat-exchangers",
+      "source": "waterloopp",
+      "detail": "OCP describes separation between facility and technology coolant circuits via a heat exchanger. Specific exchanger construction is unknown."
+    },
+    {
+      "part": "propylene-glycol",
+      "source": "waterloopp",
+      "detail": "The OCP performance guide includes curves using PG25 in the technology cooling system."
+    },
+    {
+      "part": "vacuum-interrupters",
+      "source": "swgear",
+      "detail": "Siemens uses a vacuum interrupter in the secondary path of the 8DJH 24."
+    },
+    {
+      "part": "sf6-alternatives",
+      "source": "swgear",
+      "detail": "Siemens specifies Clean Air insulation in the 8DJH 24."
+    },
+    {
+      "part": "fiber-connectors-ferrules",
+      "source": "opticx",
+      "detail": "The MMA4Z00-NS transceiver uses two MPO-12/APC connectors."
+    },
+    {
+      "part": "aisle-containment",
+      "source": "rd121",
+      "detail": "RD121 includes an air cooling option with fan walls and containment."
+    },
+    {
+      "part": "data-hall",
+      "source": "urlSch",
+      "detail": "The RD110 facility design arranges three two-row pods in a hall."
     }
   ]
 };
